@@ -107,11 +107,12 @@ export async function deferStage(pool: pg.Pool, lease: StageLease, reason: strin
       'state','UNKNOWN','reason_code',$3::text,'updated_at',$4::text) WHERE id=$1`, [lease.id, Math.min(60, Math.max(1, delaySeconds)), reason, iso()]);
   });
 }
-export async function failStage(pool: pg.Pool, lease: StageLease, code: string): Promise<void> {
+export async function failStage(pool: pg.Pool, lease: StageLease, code: string,afterFailure?:(db:pg.PoolClient,lease:StageLease,code:string)=>Promise<boolean>): Promise<void> {
   await transaction(pool, async db => {
     await assertLease(db, lease);
     await db.query(`UPDATE stage_runs SET state='FAILED',lease_owner=NULL,lease_expires_at=NULL,updated_at=now(),
       data=data||jsonb_build_object('state','FAILED','reason_code',$2::text,'updated_at',$3::text) WHERE id=$1`, [lease.id, code, iso()]);
+    if(afterFailure&&await afterFailure(db,lease,code))return;
     if (lease.scope_type === 'ANALYSIS') await db.query(`UPDATE analysis_jobs SET state='FAILED',updated_at=now(),
       data=data||jsonb_build_object('state','FAILED','reason_codes',jsonb_build_array($3::text),'updated_at',$4::text) WHERE id=$1 AND tenant_id=$2`, [lease.scope_id, lease.tenant_id, code, iso()]);
     if (lease.scope_type === 'PLAN') await db.query(`UPDATE plan_versions SET state='FAILED',updated_at=now(),

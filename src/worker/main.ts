@@ -96,6 +96,7 @@ try {
   const tools = new ToolConsumer(pool, `${workerId}-tools`, handlers, log, admissionGuard);
   const runtime = new WorkerRuntime({ pool, workerId, stages, events, log,
     afterStageCommit:(db,lease)=>repairs.afterStageCommit(db,lease),
+    afterStageFailure:(db,lease,code)=>repairs.afterStageFailure(db,lease,code),
     scheduleReconciliation: () => payments.scheduleReconciliation(), admissionGuard });
   log({ event: 'worker_ready', worker_id: workerId, skill_cache: skills, stage_handlers: Object.keys(stages),
     event_handlers: Object.keys(events), incomplete_stages: missing, stage_registry_complete: missing.length === 0 });

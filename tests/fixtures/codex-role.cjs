@@ -122,6 +122,11 @@ async function dispatch(message) {
       if (mode === 'REFERENCE_FAKE_PASS') output.frames[0].anchors[0].verdict = 'UNCERTAIN';
       if (mode === 'REFERENCE_WRONG_IDENTITY') output.thread_id = 'invented-thread';
       if (mode !== 'SKIP_PERSIST') await tool('persist_stage_result', { result: output });
+    } else if (input.original_plan && input.technical_defect && input.target_slot_ids) {
+      // Technical reconstruction preserves the sold content exactly.
+      output = structuredClone(input.original_plan);
+      await tool('validate_content_plan', { plan: output });
+      if (mode !== 'SKIP_PERSIST') await tool('persist_stage_result', { result: output });
     } else if (input.original_plan && input.failed_reports && input.target_slot_ids) {
       output = structuredClone(input.original_plan);
       const slot = output.image_slots.find(s => input.target_slot_ids.includes(s.slot_id));

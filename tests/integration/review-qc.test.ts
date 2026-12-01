@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
-import { beforeAll, afterAll, afterEach, it, expect } from 'vitest';
+import { beforeAll, beforeEach, afterAll, afterEach, it, expect } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 import { testDatabase, type TestDatabase } from '../helpers/database.js';
 import { mediaFixture } from '../helpers/media.js';
@@ -24,10 +24,11 @@ import { FONT_BINDING, loadProductionFont } from '../../src/worker/media/font.js
 import { renderLayout } from '../../src/worker/media/layout.js';
 
 let db: TestDatabase; let app: FastifyInstance | undefined; let f: Awaited<ReturnType<typeof mediaFixture>>;
-let consumerTask: Promise<void> | undefined; const controller = new AbortController();
+let consumerTask: Promise<void> | undefined; let controller:AbortController;
 let qc: QualityControlService; let postId: string;
-beforeAll(async () => {
-  db = await testDatabase(); f = await mediaFixture(db);
+beforeAll(async()=>{db=await testDatabase();});
+beforeEach(async () => {
+  controller=new AbortController();f = await mediaFixture(db);
   app = await buildApp({ cfg: f.cfg, pool: db.pool, inferenceHttp: async () => ({ status: 200,
     headers: { 'content-type': 'text/event-stream' }, bytes: syntheticSse(f.admission), json: () => null }) });
   await app.listen({ host: '127.0.0.1', port: 0 }); const address = app.server.address();
@@ -42,12 +43,15 @@ beforeAll(async () => {
   await handle(f.lease); const post = (await claimStage(db.pool, id('post'), ['POST']))!; postId = post.id; await handle(post);
   qc = new QualityControlService(db.pool, f.cfg, f.store);
 });
-// Fault cases never complete their attempted QC stage; remove only those test
-// rows so the next independent case still respects the two-attempt contract.
-afterEach(async () => { await db.pool.query("DELETE FROM stage_runs WHERE stage_name='QC' AND state<>'SUCCEEDED'"); });
-afterAll(async () => { controller.abort(); await consumerTask; await app?.close(); await db?.close(); });
+// Every fault case owns a distinct sold order and FIRST_PASS QC. A second
+// independent test must never impersonate the original order's repair attempt.
+afterEach(async () => {
+  controller?.abort();await consumerTask;consumerTask=undefined;await app?.close();app=undefined;
+  if(f)await db.pool.query("UPDATE stage_runs SET state='CANCELLED',lease_owner=NULL,lease_expires_at=NULL WHERE scope_id=$1 AND state IN ('READY','RUNNING','CLAIMED','UNKNOWN')",[f.orderId]);
+});
+afterAll(async () => { await db?.close(); });
 async function lease(): Promise<StageLease> {
-  const attempt = Number((await db.pool.query("SELECT count(*) AS n FROM stage_runs WHERE scope_id=$1 AND stage_name='QC'", [f.orderId])).rows[0].n) + 1;
+  const attempt=1;
   const stageId = await enqueueStage(db.pool, { tenantId: f.p.tenantId, scopeType: 'ORDER', scopeId: f.orderId,
     name: 'QC', attempt, inputHash: f.snapshotHash, deadlineAt: f.snapshot.deadline_at, jobId: f.lease.job_id!, dependencies: [postId] });
   const claimed = (await claimStage(db.pool, id('qc'), ['QC']))!;

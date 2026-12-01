@@ -3,7 +3,7 @@
   "requirements_version": "3.1",
   "development_contract_version": "1.1",
   "status": "IN_PROGRESS",
-  "checked_at": "2026-12-01T13:30:25.590Z",
+  "checked_at": "2026-12-01T14:42:18.859Z",
   "full_product_verified": false,
   "production_admitted": false,
   "cloud_deployed": false,
@@ -23,8 +23,8 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 12566,
-      "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/typecheck.log",
+      "elapsed_ms": 17548,
+      "log_path": "runtime/delivery-builds/2026-12-01T14-38-37-022Z-c6505dd2/typecheck.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
@@ -40,29 +40,29 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 4820,
-      "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/server.log",
+      "elapsed_ms": 2978,
+      "log_path": "runtime/delivery-builds/2026-12-01T14-38-37-022Z-c6505dd2/server.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "task": "exec",
-      "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T13-27-23-438Z-a827feac\\runtime\\build\\preview",
+      "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T14-38-37-022Z-c6505dd2\\runtime\\build\\preview",
       "argv": [
         "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
         "build",
         "--config",
         "src/preview/vite.config.ts",
         "--outDir",
-        "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T13-27-23-438Z-a827feac\\runtime\\build\\preview"
+        "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T14-38-37-022Z-c6505dd2\\runtime\\build\\preview"
       ],
       "shell": false,
       "status": "PASS",
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 6822,
-      "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/preview.log",
-      "log_sha256": "0dec0c00c39dd6021e4ab5ffaa40ba0cc5e4ebf39d2f67c18afc45e3aaa371f5"
+      "elapsed_ms": 14034,
+      "log_path": "runtime/delivery-builds/2026-12-01T14-38-37-022Z-c6505dd2/preview.log",
+      "log_sha256": "67ddc6a842f7389bfa72503620778a4611d556b6038b2925bc4d58fe2d40c21e"
     },
     {
       "task": "build:alipay",
@@ -76,9 +76,9 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 360000,
-      "elapsed_ms": 136781,
-      "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/alipay.log",
-      "log_sha256": "a2369a62f0b71790a4e8e9fe3e7d8048f67007d25ce897aa078ffeafbec015e5"
+      "elapsed_ms": 167197,
+      "log_path": "runtime/delivery-builds/2026-12-01T14-38-37-022Z-c6505dd2/alipay.log",
+      "log_sha256": "27a17767d5b9dfcd23e8e259d40641a7f7570506fc34933d356767dff0bafef5"
     },
     {
       "task": "build:douyin",
@@ -92,14 +92,14 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 360000,
-      "elapsed_ms": 12939,
-      "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/douyin.log",
-      "log_sha256": "85713c5ece5e82e508b1b694ebc9f67d0d6307ce6d019c42cc2c9d5d1f4a5e54"
+      "elapsed_ms": 15235,
+      "log_path": "runtime/delivery-builds/2026-12-01T14-38-37-022Z-c6505dd2/douyin.log",
+      "log_sha256": "0e23c18134dc1a4f5d0fb3953fb96a0b6e8959e768065f4a5c7e96d3a3719c36"
     }
   ],
   "suites": [],
-  "source_files": 605,
-  "source_set_hash": "599e298fcf8d78b5d700901622defbc17d5de1d274ce87ecd4d6843b897d6a74",
+  "source_files": 611,
+  "source_set_hash": "8e3eb2a4215596b1437a02eb3b1b31abe7367513142825f2511f560f9cb1bcc0",
   "files": [
     {
       "path": "src/api/adapters/alipay.ts",
@@ -284,6 +284,14 @@
     {
       "path": "src/api/db/migrations/041_object_publication_proof.sql",
       "sha256": "23e31ae1f86dde9896e0cf1173bc0bfd6ee7a21b0bd84d5043997e36689159a1"
+    },
+    {
+      "path": "src/api/db/migrations/042_early_qc_repair.sql",
+      "sha256": "13d71089c5bf7abe108e65b19008aebca7016a46dffabe093c06e1bab0585014"
+    },
+    {
+      "path": "src/api/db/migrations/043_early_qc_source_binding.sql",
+      "sha256": "7e40c74e7b62b0a96216d0ae7703b41e6aa39473a9b7c7d1d8479b294fd727c0"
     },
     {
       "path": "src/api/db/pool.ts",
@@ -1259,7 +1267,7 @@
     },
     {
       "path": "src/worker/main.ts",
-      "sha256": "abd406ecebd17f4aba454910896860f5e5aa39b242fa4888c84550a9f5ed0f9e"
+      "sha256": "ecb9ababea652725806b58e19475c589e441c5d9e53c12791525d76fbefe0d32"
     },
     {
       "path": "src/worker/media/artifacts.ts",
@@ -1311,7 +1319,7 @@
     },
     {
       "path": "src/worker/media/photo-pipeline.ts",
-      "sha256": "bb0e8099b9b6064275054c8ab2c78c7c6768af677167bfddbbe5cbc50a34cb6b"
+      "sha256": "f120933bf496e8ac43fce82b11e7aaf76d08434cbaffb1c9c4882e24bdb3d809"
     },
     {
       "path": "src/worker/media/photo-video.ts",
@@ -1332,6 +1340,10 @@
     {
       "path": "src/worker/media/plus-video.ts",
       "sha256": "1970f72dd394064b561409a1956fdf80c21ed09ea3d5c1367c5a865c0c159c4a"
+    },
+    {
+      "path": "src/worker/media/technical-defect.ts",
+      "sha256": "6c31eff92dae1c610a9c77e76d72d8326b94708b66263113bfb207b66e4608f0"
     },
     {
       "path": "src/worker/media/text-layout.ts",
@@ -1371,7 +1383,7 @@
     },
     {
       "path": "src/worker/queue/leases.ts",
-      "sha256": "3da63d2bb7b26fd5078bf3b7557eeeccf901fec7694fc669b8389458b6dfb6e5"
+      "sha256": "b3413993f8e0159cb0e44dfbb702f3b9458d23dce5595acab6dd133af6f88e17"
     },
     {
       "path": "src/worker/queue/outbox.ts",
@@ -1379,15 +1391,19 @@
     },
     {
       "path": "src/worker/repair/context.ts",
-      "sha256": "fad4e7dab974db88ee5a3cc1c2d38ae6c0677347e3b04384d76cb28ec65411ac"
+      "sha256": "ba1cce1d894e46d6c30040ae909840e55c5bc0994e620af5b25fd4de00a8555e"
     },
     {
       "path": "src/worker/repair/coordinator.ts",
-      "sha256": "52b456183675fcf6f75488c96e855a3c36c70fff4cc8fcced98be0421d949336"
+      "sha256": "c3bb722d965c5a09f785f20721e9a7226dd2e97c1e875f12f7816efc96de538b"
     },
     {
       "path": "src/worker/repair/cost-authorization.ts",
-      "sha256": "2c566359114ecf3c671f573a09a9e2924ab954482b2bf7407edad0dd9a5b7999"
+      "sha256": "872d1cff00ef8291ca339945b83eaec2869b30fdfa4374fba2bf2e55b392422a"
+    },
+    {
+      "path": "src/worker/repair/early-qc.ts",
+      "sha256": "66cad4eda81633652c018b2be3fac674ffc90a2a6e5c12901baa2dc32b70cf72"
     },
     {
       "path": "src/worker/repair/generation.ts",
@@ -1395,7 +1411,7 @@
     },
     {
       "path": "src/worker/repair/planning.ts",
-      "sha256": "87a20074c7f85303569b06359d0a55cf1022ef9120e2e34dc185c0c452a134ba"
+      "sha256": "c6bc014e5f78a44291d62d6fc74ec84414dcce3cbf0d6beefab7be6a8a169820"
     },
     {
       "path": "src/worker/repair/targets.ts",
@@ -1435,7 +1451,7 @@
     },
     {
       "path": "src/worker/review/qc.ts",
-      "sha256": "f5fc16c53b02201bcce43ab3440d17905afc30ad9afe66585ba4ba73cef5b359"
+      "sha256": "b1aaa6246601e52484bcbdf45769cbdaae344278bbf78517cc33e2f9f6ddb7e2"
     },
     {
       "path": "src/worker/review/reports.ts",
@@ -1479,7 +1495,7 @@
     },
     {
       "path": "src/worker/runtime.ts",
-      "sha256": "de0e80fbc8a777317a5c01293337f0ef16cc6b095d2ef1e74594f0cbaaa3dc0a"
+      "sha256": "b967293f3928dd1667ef936abbaba6bf1439dec49a4503589edbd9302a57f649"
     },
     {
       "path": "src/worker/samples/audio-context.ts",
@@ -1599,7 +1615,7 @@
     },
     {
       "path": "tests/fixtures/codex-role.cjs",
-      "sha256": "e6bcd34ac29e9fa4be34f72c8c9b45e3f8ceae10716a8f07de34e7d42523aefb"
+      "sha256": "1ea10725672e0ca3243dec010235f6db3151ff86f8259e286706a50b94b3ce5b"
     },
     {
       "path": "tests/fixtures/native-agent-probe.c",
@@ -1748,6 +1764,10 @@
     {
       "path": "tests/integration/disclosure.test.ts",
       "sha256": "2cb76d6286cd3934fc4fa44bf4c8a950c9768331c20bb9d82e282604b0cfeb1d"
+    },
+    {
+      "path": "tests/integration/early-qc-repair.test.ts",
+      "sha256": "c4ff53f3759d671a4ae21aebdc7a761b4f7bf9028c73a8a1bd97049e3f9314b7"
     },
     {
       "path": "tests/integration/generated-production.test.ts",
@@ -1899,7 +1919,7 @@
     },
     {
       "path": "tests/integration/review-qc.test.ts",
-      "sha256": "a5b6c15a4e1f3630e3d6c63d918f33c9c506a63ad8b110594ab6d2182ed4b4c5"
+      "sha256": "0f4618a8180df9409e2b8e6c4f03040762044c67697a9469376c691b8c0a64fd"
     },
     {
       "path": "tests/integration/sample-production.test.ts",
@@ -1980,6 +2000,10 @@
     {
       "path": "tests/unit/draft-selection.test.ts",
       "sha256": "f58ffb8f5a3c6b8f2015ecfaa6edd066ea40b2997a894c561c50d6b08a6b0d4b"
+    },
+    {
+      "path": "tests/unit/early-qc.test.ts",
+      "sha256": "d6a1fdf25677d59380bcdea23fa420ae85dacf534661492bd037cc205629e66f"
     },
     {
       "path": "tests/unit/http-transport.test.ts",
@@ -3562,7 +3586,7 @@
   "current_browser_checks_executed": true,
   "delivery_selected_builds_passed": true,
   "latest_evidence": "docs/verification/video-range-source.json",
-  "delivery_build_id": "2026-12-01T13-27-23-438Z-a827feac",
+  "delivery_build_id": "2026-12-01T14-38-37-022Z-c6505dd2",
   "delivery_all_builds_passed": true,
   "focused_functional_evidence": "docs/verification/final-closure-source.json",
   "retained_application_evidence": {

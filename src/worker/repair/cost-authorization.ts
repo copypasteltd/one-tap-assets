@@ -8,12 +8,14 @@ import { currentReviewPacket } from '../review/context.js';
 import { packetReports } from '../review/reports.js';
 import { unsettledOrderCalls } from '../review/qc.js';
 import { productionCeiling } from '../budget/envelope.js';
+import {readEarlyQcSource,verifyEarlyQcBytes} from './early-qc.js';
+import {storage} from '../../api/storage/storage.js';
 
 export interface RepairGenerationNode {
   kind: 'IMAGE' | 'VIDEO'; operation_key: string; original_submission_id: string;
 }
 export interface RepairCostRequest {
-  tenantId: string; orderId: string; snapshotHash: string; sourcePacketId: string;
+  tenantId: string; orderId: string; snapshotHash: string; sourcePacketId: string|null; sourceStageId?:string;
   stageIds: string[]; generationNodes: RepairGenerationNode[];
   preparationStageIds?:string[];
 }
@@ -48,7 +50,12 @@ export async function authorizeRepairCosts(db: Db, cfg: Config, request: RepairC
     && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/.test(n.operation_key))
     && new Set(nodes.map(n => `${n.kind}:${n.operation_key}`)).size === nodes.length,
   'REPAIR_NODES_INVALID', '修复生成节点必须唯一并在原调用上限内', 422);
+  requireThat(Boolean(request.sourcePacketId)!==Boolean(request.sourceStageId),'REPAIR_SOURCE_INVALID','修复只接受一种明确失败来源',409);
+  const early=request.sourceStageId?await readEarlyQcSource(db,context,request.sourceStageId):null;
+  requireThat(!early||(nodes.length===0&&preparationIds.length===1),'EARLY_QC_NOT_REPAIRABLE','技术早期修复不能购买生成节点或跳过准备',409);
+  if(early)await verifyEarlyQcBytes(db,storage(cfg),context,early);
   const binding = { order_id: request.orderId, snapshot_hash: context.snapshotHash, source_packet_id: request.sourcePacketId,
+    ...(early?{source_stage_id:request.sourceStageId,source_hash:hash(early)}:{}),
     ceiling_micro: budget.repair_ceiling_micro, extra_calls_limit: budget.extra_calls_limit,
     deadline_at: context.snapshot.deadline_at, stage_ids: stageIds, generation_nodes: nodes,
     ...(preparationIds.length?{preparation_stage_ids:preparationIds}:{}) };
@@ -58,14 +65,14 @@ export async function authorizeRepairCosts(db: Db, cfg: Config, request: RepairC
     requireThat(prior.binding_hash === hash(binding), 'REPAIR_AUTHORIZATION_CHANGED', '原修复费用授权不能更换节点、阶段或来源', 409);
     return prior.id;
   }
-  const packet = await currentReviewPacket(db, context);
-  requireThat(packet.packet_id === request.sourcePacketId && packet.state === 'FAILED' && packet.publication_decision === 'BLOCK',
+  const packet = early?null:await currentReviewPacket(db, context);
+  if(packet){requireThat(packet.packet_id === request.sourcePacketId && packet.state === 'FAILED' && packet.publication_decision === 'BLOCK',
     'REPAIR_SOURCE_INVALID', '只有原封存包的失败复核可进入修复费用授权', 409);
   const reports = await packetReports(db, cfg, context, packet);
   requireThat(reports.length > 0 && hash(reports) === hash(packet.reports)
     && reports.every(r => r.evidence_complete && r.verdict !== 'INSUFFICIENT_EVIDENCE')
     && reports.some(r => r.verdict === 'FAIL' || r.findings.length > 0),
-  'REPAIR_SOURCE_INVALID', '修复必须引用已完成并经平台重新验证的独立失败报告', 409);
+  'REPAIR_SOURCE_INVALID', '修复必须引用已完成并经平台重新验证的独立失败报告', 409);}
   requireThat(await unsettledOrderCalls(db, context) === 0 && (await db.query(`SELECT id FROM budget_reservations
     WHERE tenant_id=$1 AND order_id=$2 AND state IN ('RESERVED','UNKNOWN') LIMIT 1`, [request.tenantId, request.orderId])).rowCount === 0,
   'REPAIR_ORIGINAL_CALL_UNRESOLVED', '原付费调用尚未核对，不能授权新的修复购买', 409);
@@ -79,9 +86,11 @@ export async function authorizeRepairCosts(db: Db, cfg: Config, request: RepairC
   requireThat((await db.query(`SELECT id FROM stage_runs WHERE tenant_id=$1 AND job_id=$2 AND attempt=1
     AND state NOT IN ('SUCCEEDED','FAILED','CANCELLED') LIMIT 1`, [request.tenantId, job.id])).rowCount === 0,
   'REPAIR_ORIGINAL_STAGE_ACTIVE', '原阶段尚未结束或撤销，不能同时启动修复费用域', 409);
-  requireThat((await db.query(`SELECT p.id FROM review_packets p JOIN stage_runs s ON s.tenant_id=p.tenant_id AND s.id=p.qc_stage_id
+  if(packet)requireThat((await db.query(`SELECT p.id FROM review_packets p JOIN stage_runs s ON s.tenant_id=p.tenant_id AND s.id=p.qc_stage_id
     WHERE p.tenant_id=$1 AND p.id=$2 AND s.job_id=$3 AND s.attempt=1 AND s.state='SUCCEEDED'`,
   [request.tenantId, packet.packet_id, job.id])).rowCount === 1, 'REPAIR_SOURCE_INVALID', '修复必须引用首轮任务已完成的文件验收封存包', 409);
+  if(early)requireThat((await db.query(`SELECT id FROM stage_runs WHERE tenant_id=$1 AND id=$2 AND job_id=$3 AND attempt=1
+    AND stage_name='QC' AND state='FAILED'`,[request.tenantId,early.stage_id,job.id])).rowCount===1,'REPAIR_SOURCE_INVALID','早期缺陷不属于原任务',409);
   const stages = (await db.query<{ id: string; stage_name: string; dependencies: string[] }>(`SELECT id,stage_name,dependencies FROM stage_runs WHERE tenant_id=$1
     AND id=ANY($2::text[]) AND job_id=$3 AND scope_type='ORDER' AND scope_id=$4 AND input_hash=$5
     AND attempt=2 AND state='READY' AND fencing_token=0 AND lease_owner IS NULL AND deadline_at=$6::timestamptz FOR UPDATE`,
@@ -105,7 +114,7 @@ export async function authorizeRepairCosts(db: Db, cfg: Config, request: RepairC
   }
   const authorizationId = id('repair_cost');
   await insert(db, 'repair_cost_authorizations', { id: authorizationId, tenant_id: request.tenantId, order_id: request.orderId,
-    job_id: job.id, source_packet_id: packet.packet_id, source_packet_hash: packet.packet_hash, snapshot_hash: context.snapshotHash,
+    job_id: job.id, source_packet_id: packet?.packet_id??null, source_stage_id:early?.stage_id??null, source_packet_hash:early?hash(early):packet!.packet_hash, snapshot_hash: context.snapshotHash,
     binding_hash: hash(binding), ceiling_micro: budget.repair_ceiling_micro, extra_calls_limit: budget.extra_calls_limit,
     deadline_at: context.snapshot.deadline_at, stage_ids: stageIds, generation_nodes: JSON.stringify(nodes),preparation_stage_ids:preparationIds });
   const changed = await db.query(`UPDATE render_jobs SET repair_rounds=1,data=data||'{"repair_rounds":1}'::jsonb,updated_at=now()

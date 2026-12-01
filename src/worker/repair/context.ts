@@ -6,9 +6,10 @@ import {validateCreativePlan,type CreativePlan} from '../compiler/plan.js';
 import type {RepairGenerationNode} from './cost-authorization.js';
 import type {DTO} from '../../shared/contracts/types.js';
 import {repairTargets} from './targets.js';
+import {readEarlyQcSource} from './early-qc.js';
 
 export interface RepairContext {
-  authorization_id:string; source_packet_id:string; source_packet_hash:string;
+  authorization_id:string; source_packet_id:string|null; source_stage_id:string|null; source_packet_hash:string;
   source_production_stage_id:string; planning_stage_id:string; stage_ids:string[];
   generation_nodes:RepairGenerationNode[]; target_slot_ids:string[];
   original_plan:CreativePlan; plan_hash:string|null;
@@ -18,7 +19,8 @@ export function checkedRepairPlan(context:ExecutionContext,raw:unknown):Creative
   const plan=raw as CreativePlan,original=context.repair?.original_plan;
   requireThat(original&&context.repair,'REPAIR_PLAN_NOT_AUTHORIZED','当前运行没有修复计划权限',409);
   validateCreativePlan(plan,context.contract.profile,context.contract.source);
-  requireThat(hash(plan)!==hash(original)||context.snapshot.engine!=='PHOTO_LAYOUT'&&context.repair.generation_nodes.length>0,
+  if(context.repair.source_stage_id)requireThat(hash(plan)===hash(original),'EARLY_QC_PLAN_CHANGED','技术文件重建不能修改已售内容计划',422);
+  requireThat(context.repair.source_stage_id||hash(plan)!==hash(original)||context.snapshot.engine!=='PHOTO_LAYOUT'&&context.repair.generation_nodes.length>0,
     'REPAIR_PLAN_UNCHANGED','修复需要修改计划或依据原失败证据重制获准生成节点',422);
   const fixed=(p:CreativePlan)=>({identity_lock_id:p.identity_lock_id,profile_hash:p.profile_hash,variant_id:p.variant_id,
     fps:p.fps,target_frames:p.target_frames,native_voice_id:p.native_voice_id,character_version_id:p.character_version_id,
@@ -54,7 +56,7 @@ export async function repairExecutionContext(db:Db,base:ExecutionContext,stageId
   requireThat(stage,'REPAIR_STAGE_BINDING_INVALID','执行阶段不属于原订单快照',409);
   if(stage.attempt===1)return base;
   requireThat(stage.attempt===2,'REPAIR_ROUND_EXHAUSTED','只允许原订单的一轮修复',409);
-  const grant=(await db.query<{id:string;source_packet_id:string;source_packet_hash:string;stage_ids:string[];
+  const grant=(await db.query<{id:string;source_packet_id:string|null;source_stage_id:string|null;source_packet_hash:string;stage_ids:string[];
     preparation_stage_ids:string[];generation_nodes:RepairGenerationNode[]}>(`SELECT a.* FROM repair_cost_authorizations a
     JOIN render_jobs j ON j.tenant_id=a.tenant_id AND j.id=a.job_id AND j.repair_rounds=1
     WHERE a.tenant_id=$1 AND a.order_id=$2 AND a.job_id=$3 AND a.snapshot_hash=$4
@@ -62,7 +64,7 @@ export async function repairExecutionContext(db:Db,base:ExecutionContext,stageId
   [base.tenantId,base.orderId,stage.job_id,base.snapshotHash,stageId,base.snapshot.deadline_at])).rows[0];
   requireThat(grant&&grant.preparation_stage_ids.length===1,'REPAIR_PLAN_NOT_AUTHORIZED','缺少原订单修复准备阶段的唯一授权',409);
   const planning=(await db.query<{state:string;private:{target_slot_ids?:string[];role_run_id?:string;result_hash?:string;candidate_plan?:CreativePlan;
-    source_packet_id?:string;source_packet_hash?:string;source_reports_hash?:string}}>(
+    source_packet_id?:string;source_stage_id?:string;source_packet_hash?:string;source_reports_hash?:string}}>(
     `SELECT state,private FROM stage_runs WHERE tenant_id=$1 AND id=$2 AND job_id=$3 AND scope_id=$4
       AND stage_name='REPAIR_PLAN' AND attempt=2 AND input_hash=$5 AND deadline_at=$6::timestamptz`,
   [base.tenantId,grant.preparation_stage_ids[0],stage.job_id,base.orderId,base.snapshotHash,base.snapshot.deadline_at])).rows[0];
@@ -70,17 +72,22 @@ export async function repairExecutionContext(db:Db,base:ExecutionContext,stageId
     &&new Set(planning.private.target_slot_ids).size===planning.private.target_slot_ids.length
     &&planning.private.target_slot_ids.every(id=>base.snapshot.outputs.some(o=>o.slot_id===id)),
   'REPAIR_TARGETS_INVALID','修复需要原失败证据定位的素材清单',409);
-  const source=(await db.query<{data:DTO<'ReviewPacket'>}>(`SELECT data FROM review_packets WHERE tenant_id=$1 AND id=$2
+  requireThat(Boolean(grant.source_packet_id)!==Boolean(grant.source_stage_id),'REPAIR_SOURCE_CHANGED','修复来源必须唯一',409);
+  const early=grant.source_stage_id?await readEarlyQcSource(db,base,grant.source_stage_id,grant.source_packet_hash):null;
+  const source=early?null:(await db.query<{data:DTO<'ReviewPacket'>}>(`SELECT data FROM review_packets WHERE tenant_id=$1 AND id=$2
     AND order_id=$3 AND snapshot_hash=$4 AND state='FAILED'`,[base.tenantId,grant.source_packet_id,base.orderId,base.snapshotHash])).rows[0]?.data;
-  requireThat(source&&source.packet_hash===grant.source_packet_hash&&source.publication_decision==='BLOCK'&&source.reports.length===2
+  if(early)requireThat(grant.generation_nodes.length===0&&planning.private.source_stage_id===early.stage_id
+    &&planning.private.source_packet_hash===hash(early)&&hash(early.target_slot_ids)===hash(planning.private.target_slot_ids),
+    'REPAIR_SOURCE_CHANGED','原技术失败证据或问题定位已变化',409);
+  else requireThat(source&&source.packet_hash===grant.source_packet_hash&&source.publication_decision==='BLOCK'&&source.reports.length===2
     &&planning.private.source_packet_id===source.packet_id&&planning.private.source_packet_hash===source.packet_hash
     &&planning.private.source_reports_hash===hash(source.reports)
     &&hash(await repairTargets(db,source,source.reports))===hash([...planning.private.target_slot_ids].sort()),
     'REPAIR_SOURCE_CHANGED','原失败证据或问题素材定位已变化',409);
-  const repair:RepairContext={authorization_id:grant.id,source_packet_id:grant.source_packet_id,source_packet_hash:grant.source_packet_hash,
+  const repair:RepairContext={authorization_id:grant.id,source_packet_id:grant.source_packet_id,source_stage_id:grant.source_stage_id,source_packet_hash:grant.source_packet_hash,
     source_production_stage_id:'',planning_stage_id:grant.preparation_stage_ids[0]!,stage_ids:grant.stage_ids,
     generation_nodes:grant.generation_nodes,target_slot_ids:planning.private.target_slot_ids,original_plan:base.contract.creative,plan_hash:null,
-    findings:source.reports.flatMap(r=>r.findings)};
+    findings:early?early.findings:source!.reports.flatMap(r=>r.findings)};
   const original=(await db.query<{id:string}>(`SELECT id FROM stage_runs WHERE tenant_id=$1 AND job_id=$2
     AND scope_id=$3 AND scope_type='ORDER' AND stage_name='PRODUCTION' AND attempt=1 AND state='SUCCEEDED' AND input_hash=$4`,
   [base.tenantId,stage.job_id,base.orderId,base.snapshotHash])).rows;

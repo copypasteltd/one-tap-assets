@@ -6,7 +6,7 @@ import { writePrivateObject } from '../../api/storage/private-objects.js';
 import type pg from 'pg';
 import { inside, type Config } from '../../api/config.js';
 import { hash, id, sha256 } from '../../api/lib/crypto.js';
-import { requireThat } from '../../api/lib/errors.js';
+import { AppError,requireThat } from '../../api/lib/errors.js';
 import type { ObjectStorage } from '../../api/storage/storage.js';
 import { executionContext, type ExecutionContext } from '../compiler/order-context.js';
 import type { ToolScope } from '../tool-gateway/http.js';
@@ -23,6 +23,8 @@ import {frozenAiDisclosure} from '../compiler/disclosure.js';
 import {disclosureRaster,markDisclosureImage,inspectDisclosure} from './disclosure.js';
 import { artifactSetHash, claimMediaGeneration, commitMediaOperation, operationArtifacts, operationFor, originalMediaReceipt,
   type ArtifactSpec, type MediaOperation, type MediaPhase, type MediaReceipt, type PrivateArtifact } from './artifacts.js';
+
+import {TechnicalMediaDefect} from './technical-defect.js';
 
 export const PHOTO_PIPELINE_VERSION = 'YPCC-PHOTO-PIPELINE-1.2.0';
 export function assertMediaAlive(context: ExecutionContext, signal: AbortSignal): void {
@@ -111,6 +113,7 @@ export class PhotoMediaPipeline {
         && hash(artifact.spec.resource_bindings) === hash(context.snapshot.resource_versions),
         'MEDIA_RECEIPT_MISMATCH', '产物来源不属于冻结合同或执行器版本', 503);
       let actual: ArtifactSpec['inspection'];
+      try {
       if (slot.kind === 'image') {
         actual = await inspectImage(bytes,this.pixelLimit(context));
         requireThat(actual.width === slot.width && actual.height === slot.height, 'MEDIA_CONTRACT_FAILED', '图片实际尺寸不符合合同', 422);
@@ -125,6 +128,11 @@ export class PhotoMediaPipeline {
         actual = { kind: 'copy', bytes: bytes.length, encoding: 'utf-8' };
       }
       requireThat(hash(actual) === hash(artifact.spec.inspection), 'MEDIA_INSPECTION_MISMATCH', '实际文件与原媒体检测记录不一致', 503);
+      }catch(error){
+        if(error instanceof AppError&&['MEDIA_CONTRACT_FAILED','MEDIA_COPY_MISMATCH'].includes(error.code))
+          throw new TechnicalMediaDefect(artifact.id,artifact.slot_id,receipt.phase,error.code);
+        throw error;
+      }
     }
   }
   protected async produce(context: ExecutionContext, operation: MediaOperation, directory: string, signal: AbortSignal, _scope:ToolScope): Promise<PrivateArtifact[]> {

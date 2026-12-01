@@ -29,6 +29,9 @@ import {plusVideoBinding,PLUS_VIDEO_QC} from '../../shared/domain/plus-video.js'
 import {PlusVideoMediaPipeline} from '../media/plus-video.js';
 import {plusVideoQc,verifyPlusVideoEvidence} from './plus-video.js';
 
+import {TechnicalMediaDefect} from '../media/technical-defect.js';
+import {earlyQcRoute,recordEarlyQcDefect,readEarlyQcSource} from '../repair/early-qc.js';
+
 export const PHOTO_QC_POLICY = 'YPCC-QC-PHOTO-1.0.0';
 export function mediaQcPolicy(context:ExecutionContext):string{
   if(plusVideoBinding(context.contract.source)){
@@ -99,11 +102,14 @@ export class QualityControlService {
     requireThat(['run_id', 'thread_id', 'process_ref'].every(key => new Set(identities.map(i => i[key as keyof ProductionIdentity])).size === 2),
       'REVIEW_PROVENANCE_REUSED', '制作与后期缺少不同的运行身份', 503);
     if(context.repair){
-      const source=(await this.pool.query<{data:DTO<'ReviewPacket'>}>(
+      const early=context.repair.source_stage_id?await readEarlyQcSource(this.pool,context,context.repair.source_stage_id,context.repair.source_packet_hash):null;
+      const source=early?null:(await this.pool.query<{data:DTO<'ReviewPacket'>}>(
         "SELECT data FROM review_packets WHERE tenant_id=$1 AND id=$2 AND state='FAILED'",
         [context.tenantId,context.repair.source_packet_id])).rows[0]?.data;
-      requireThat(source?.packet_hash===context.repair.source_packet_hash&&post.receipt.artifacts.some(a=>
-        context.repair!.target_slot_ids.includes(a.slot_id)&&source.outputs.some(o=>o.slot_id===a.slot_id&&o.sha256!==a.sha256)),
+      const oldOutputs=early?early.outputs.filter(o=>o.phase===early.phase):source?.outputs;
+      const candidate=early?.phase==='PRODUCTION'?production.receipt:post.receipt;
+      requireThat((early||source?.packet_hash===context.repair.source_packet_hash)&&candidate.artifacts.some(a=>
+        context.repair!.target_slot_ids.includes(a.slot_id)&&oldOutputs?.some(o=>o.slot_id===a.slot_id&&o.sha256!==a.sha256)),
         'REPAIR_CANDIDATE_UNCHANGED','修复必须生成至少一份问题素材实际字节已改变的新候选',422);
     }
     const packetId = `review_${hash({ stage: lease.id, production: production.operation.manifest_hash, post: post.operation.manifest_hash, policy }).slice(0, 40)}`;
@@ -114,10 +120,10 @@ export class QualityControlService {
       const pipeline = videoEdit?new PlusVideoMediaPipeline(this.pool,this.cfg,this.store):context.snapshot.engine==='PHOTO_LAYOUT'?new PhotoMediaPipeline(this.pool,this.cfg,this.store)
         :native?new NativeOrderMediaPipeline(this.pool,this.cfg,this.store):new GeneratedMediaPipeline(this.pool,this.cfg,this.store);
       const photos = await pipeline.photos(context);
+      this.checkSources(context, production.receipt, post.receipt);
       for (const [phase, receipt] of [['production', production.receipt], ['post', post.receipt]] as const) {
         const verify = join(directory, phase); await mkdir(verify); await pipeline.verify(context, receipt, verify, signal);
       }
-      this.checkSources(context, production.receipt, post.receipt);
       const audio:NativeQcBundle|undefined=native?await nativeAudioQc(this.pool,this.cfg,this.store,context,production.receipt,post.receipt,join(directory,'audio'),signal):undefined;
       const videoBundle=videoEdit?await plusVideoQc(this.cfg,this.store,context,post.receipt,join(directory,'plus-video'),signal):undefined;
       const evidence: ReviewEvidence[] = [];
@@ -165,7 +171,7 @@ export class QualityControlService {
         ...(plus?{plus_render:{binding:plus,user_input_status:'USER_PROVIDED_UNVERIFIED',review_instruction:'核对所选原图、裁切、完整文字与规格。用户品牌/事实仅是补充，必须由原商品证据支持，不能提升为观察事实；源图的AI属性须保留。'}}:{}),
         ...(videoEdit?{plus_video:{binding:videoEdit,user_input_status:'USER_PROVIDED_UNVERIFIED',review_instruction:'逐项核对原片选段、裁切、真实封面和定时字幕；SUBTITLE必须与实际声音一致，ON_SCREEN_COPY须符合商品证据。保留声音时两位复核者须消费已结算的独立听音。'}}:{}),
         ...(context.repair?{repair_binding:{authorization_id:context.repair.authorization_id,source_packet_id:context.repair.source_packet_id,
-          source_packet_hash:context.repair.source_packet_hash,planning_stage_id:context.repair.planning_stage_id,
+          source_packet_hash:context.repair.source_packet_hash,source_stage_id:context.repair.source_stage_id,planning_stage_id:context.repair.planning_stage_id,
           plan_hash:context.repair.plan_hash,target_slot_ids:context.repair.target_slot_ids}}:{}),
         ...(context.contract.ai_disclosure_contract?{ai_disclosure_contract:context.contract.ai_disclosure_contract}:{}),
         outputs: post.receipt.artifacts.map(a => ({ artifact_id: a.id, slot_id: a.slot_id, sha256: a.sha256, spec: a.spec })) })), null, { snapshot_hash: context.snapshotHash });
@@ -225,6 +231,10 @@ export class QualityControlService {
         await db.query(`UPDATE stage_runs SET private=private||jsonb_build_object('review_packet_id',$3::text,'packet_hash',$4::text)
           WHERE tenant_id=$1 AND id=$2`, [context.tenantId, lease.id, packetId, packet.packet_hash]);
       };
+    } catch(error){
+      if(error instanceof TechnicalMediaDefect&&earlyQcRoute(context)&&!context.repair&&lease.attempt===1)
+        await recordEarlyQcDefect(this.pool,this.store,context,lease,production.receipt,post.receipt,error);
+      throw error;
     } finally { await rm(directory, { recursive: true, force: true }); }
   }
   private checkSources(context: ExecutionContext, production: MediaReceipt, post: MediaReceipt): void {

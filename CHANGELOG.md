@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-01 — Early technical QC repair subset / 持续构建第二批
+
+- 原图无声确定技术缺陷冻结YPCC-EARLY-QC-1，与双复核包区分；新增042/043前向迁移保护互斥费用来源和原阶段/快照/截止绑定，既有001—041不改。 / Separate technical defect proof and forward-only source bindings; no fabricated semantic review.
+- 失败阶段同事务取消旧READY复核/交付并创建原单准备＋六阶段；不改内容计划，仍需问题文件实际变化和新双独立复核。费用未知/篡改/轮次耗尽/无冻结额度均不获新权限。 / Atomic original-order, once-only repair; unknown costs and invalid inputs never authorize new purchases.
+- 4相关单元、23原生专项及类型和四目标构建PASS，见[准确证据](docs/verification/early-qc-progress-2026-12-01.json)。首轮付款账本缺失、QC用例误用attempt=2及不完整单元夹具失败保持来源，未放宽断言或生产门禁。 / Focused checks and all initial failures retained.
+- C03只有原图无声技术子项推进；C04、其他路线技术失败和C07继续待办。未执行全面测试、浏览器/真机、真实模型/资金或部署；HTTP-only与禁虚拟化/禁子代理不变。 / No full-product or production-admission claim.
+
 ## 2026-12-01 — Durability, privacy progress and album lifecycle / 持续构建第一批
 
 - 新增原子发布证明协议及041前向迁移，恢复原进程死亡后的已发布WRITING；旧协议/发布前未知继续保守阻断，不重PUT。 / Added original-publication proof recovery without replaying uncertain writes.

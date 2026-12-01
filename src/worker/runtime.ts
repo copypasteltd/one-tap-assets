@@ -20,6 +20,7 @@ interface RuntimeOptions {
   admissionGuard?: () => Promise<void>;
   heartbeatMs?: number;
   afterStageCommit?:(db:pg.PoolClient,lease:StageLease)=>Promise<void>;
+  afterStageFailure?:(db:pg.PoolClient,lease:StageLease,code:string)=>Promise<boolean>;
 }
 export class WorkerRuntime {
   private options: RuntimeOptions; private lastMaintenance = -Infinity;
@@ -109,7 +110,7 @@ export class WorkerRuntime {
       }
       try {
         if (error instanceof PendingExternal) await deferStage(this.options.pool, lease, code, error.delaySeconds);
-        else await failStage(this.options.pool, lease, code);
+        else await failStage(this.options.pool, lease, code,this.options.afterStageFailure);
       } catch (settleError) {
         // A deadline sweep/takeover can legitimately win this race. The stale
         // handler must not force any terminal state or release unknown costs.
