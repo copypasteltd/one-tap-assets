@@ -1,0 +1,404 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-01T13:32:23.089Z",
+  "scope": "FOCUSED_DURABILITY_PRIVACY_AND_ALBUM_LIFECYCLE",
+  "base_commit": "4148d1599ff60f30fed062e4ef23db03dfd58740",
+  "build_id": "2026-12-01T13-27-23-438Z-a827feac",
+  "source_set_hash": "599e298fcf8d78b5d700901622defbc17d5de1d274ce87ecd4d6843b897d6a74",
+  "source_files": [
+    {
+      "path": "src/api/db/migrations/041_object_publication_proof.sql",
+      "sha256": "23e31ae1f86dde9896e0cf1173bc0bfd6ee7a21b0bd84d5043997e36689159a1"
+    },
+    {
+      "path": "src/api/storage/oss-versions.ts",
+      "sha256": "9eb99dbe49608b27ca4919b00d4989e6f0916ce85409155a860161645ca15357"
+    },
+    {
+      "path": "src/api/storage/private-objects.ts",
+      "sha256": "40dcdddcae3398382277324c07fdbe5f5cbbe39e538955d2a42464ba1e5054b7"
+    },
+    {
+      "path": "src/api/storage/publication.ts",
+      "sha256": "899d5a2ec0d2d627bc5ed519ecef747b457d039610db1f7904a666dbd56b9857"
+    },
+    {
+      "path": "src/api/storage/storage.ts",
+      "sha256": "bdd1d765d1198aca041cb8cb99eee06c319bdba3eb1b4e3aff3f149b62e18f71"
+    },
+    {
+      "path": "src/mini-alipay/host.ts",
+      "sha256": "a92f24c9a1c6dca5e35652ba3c722be2800ca81e686a80bcc37723a84a25564a"
+    },
+    {
+      "path": "src/mini-douyin/host.ts",
+      "sha256": "fcf3a4248f993d94d1b420a52fc415bdbc80d97d48658d0aedbbb33dd09f95ce"
+    },
+    {
+      "path": "src/preview/fixtures.ts",
+      "sha256": "70675d714b91c43516cb6dacc0228316d81298def13822a6ac7bd0e284ada41c"
+    },
+    {
+      "path": "src/preview/main.tsx",
+      "sha256": "bbad6be0b15bca0f5c2b23010fbb1f9a5dc57e7c5bc3d326225254f58e259c77"
+    },
+    {
+      "path": "src/shared/client/album.ts",
+      "sha256": "8176a5a08590e9d5ccef318570ec0345cebc2532766e3db86d8f2018cf05d768"
+    },
+    {
+      "path": "src/shared/client/privacy-deletion.ts",
+      "sha256": "075d43a4044ba4eb8bf35ffd6771d8f7087a0c77590c10eb2bed2a2438283099"
+    },
+    {
+      "path": "src/shared/platform/album-save.ts",
+      "sha256": "1afb2b672e9c5027fbcf418df40384a6f371a187677808e027c1ab032b5a1694"
+    },
+    {
+      "path": "src/shared/platform/payments.ts",
+      "sha256": "742f81bb8224378985b197d4e7c1c36bad36ae5c5bc71b2ff7f4c0b9fa4ec8ac"
+    },
+    {
+      "path": "src/shared/platform/ports.ts",
+      "sha256": "e0399b2fa700069b057b3abf0001e897e4786ce2cd5501b7c667815d2a1d3220"
+    },
+    {
+      "path": "src/shared/platform/taro-host.ts",
+      "sha256": "782fa2f5413ed1af4747da0399fcd6833fd64f3aed3d615766c0d5a9190a56fc"
+    },
+    {
+      "path": "src/shared/platform/temporary-media.ts",
+      "sha256": "3fe144779ec982a977cf9638813fa1af5516a08eeec9e8e5126aaf108ad24bec"
+    },
+    {
+      "path": "src/shared/platform/temporary-native.ts",
+      "sha256": "4d1335259272a85a2a473d56fb726b40f5c7a87886f8f8b3a3da165912f26b42"
+    },
+    {
+      "path": "src/shared/ui/account-bindings.tsx",
+      "sha256": "1f2f1c5c7d6f64dc7154ff4246634c19e6340cc0f38e14c945c9ab5e903db707"
+    },
+    {
+      "path": "src/shared/ui/pack.tsx",
+      "sha256": "e6053f3658e62c9e7e286be56798a60bb3f454407765555d527e368a50a66ec5"
+    },
+    {
+      "path": "src/shared/ui/pages.tsx",
+      "sha256": "70d51d4201b9e169139fd9eb99182797ec2109ea2e488caa288a329f2efcdad0"
+    },
+    {
+      "path": "tests/fixtures/object-write-crash.mjs",
+      "sha256": "f1900d6aff931dfdfc6eefc393357ba2d05ded28888e8ac0d792cd7a141ebd36"
+    },
+    {
+      "path": "tests/integration/private-object-recovery.test.ts",
+      "sha256": "f52c4eadde2be24cc1be1218b1825db06d4c949dfe4570208425242efbbe4237"
+    },
+    {
+      "path": "tests/unit/album-save.test.ts",
+      "sha256": "a0cb5d64b43d7ed65e4ad175acf7b211ea67f659144be7eab68d30e9e16b5de5"
+    },
+    {
+      "path": "tests/unit/album.test.ts",
+      "sha256": "034cfe212d83e42a3f1c5438e98cf1ef2e8c1c0249cce9e0eb5b811e27d356be"
+    },
+    {
+      "path": "tests/unit/object-publication.test.ts",
+      "sha256": "0745e34b3c7e7560386d9a236ba7a157317d283ba782d2656b3c26b902338b8b"
+    },
+    {
+      "path": "tests/unit/privacy-deletion.test.ts",
+      "sha256": "cada84fa652d5307afa23798606ff6944924aff0ee48eae4dd0f122ada2e6e20"
+    },
+    {
+      "path": "tests/unit/temporary-media.test.ts",
+      "sha256": "703e55e5661253a7e2054c6b962ff437434ae1174df84b88e8ea7e587f043379"
+    },
+    {
+      "path": "tests/unit/temporary-native.test.ts",
+      "sha256": "17fd295696e9a515d93584f353480762d559f569662b346f3985df45d5ff4f5e"
+    },
+    {
+      "path": "scripts/delivery/common.ts",
+      "sha256": "c977880995ecaef3ff6f50ea6647f2c8078e7af519ac8e48720475fb69b7f366"
+    },
+    {
+      "path": "scripts/verify-implementation.ts",
+      "sha256": "7f0640af48bcbd8a1d4972b7dbeb07bb9a7d8c0d03fd4250b500966d14468ab1"
+    }
+  ],
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/lifecycle-2026-12-01/unit-final.json",
+      "sha256": "147e75e35000e424ecaaf1981dbdb38bda05a332f161200f3669eeedd8b84250",
+      "start_time": 1796131363959,
+      "success": true,
+      "tests": 56,
+      "passed": 56,
+      "failed": 0,
+      "pending": 0
+    },
+    "native_storage": {
+      "name": "storage-native-final",
+      "path": "docs/verification/lifecycle-2026-12-01/storage-native-final.json",
+      "sha256": "76768ec6f7087e87bb112c7df52d22072ab0cb6d27b95421d7a919dcc68a31c6",
+      "start_time": 1796128476942,
+      "success": true,
+      "tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "pending": 0
+    },
+    "native_consumers": {
+      "name": "storage-consumers-final",
+      "path": "docs/verification/lifecycle-2026-12-01/storage-consumers-final.json",
+      "sha256": "61e34362b4a9c700305a463e97c339a7d3e8bfc7c8c767d9ff8e01bd38ed5977",
+      "start_time": 1796130652248,
+      "success": true,
+      "tests": 45,
+      "passed": 45,
+      "failed": 0,
+      "pending": 0
+    },
+    "native_album_api": {
+      "name": "album-api-final",
+      "path": "docs/verification/lifecycle-2026-12-01/album-api-final.json",
+      "sha256": "69d4a6090e5a3f761937bcb305dda36eed43dc0f41b8539440d5c0ef3394707e",
+      "start_time": 1796131791762,
+      "success": true,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "pending": 0
+    },
+    "build": {
+      "status": "PASS",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 71,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 22,
+            "project_configuration": "mini.project.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        },
+        {
+          "name": "douyin",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 70,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 21,
+            "project_configuration": "project.config.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 12566,
+          "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 4820,
+          "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T13-27-23-438Z-a827feac\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T13-27-23-438Z-a827feac\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 6822,
+          "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/preview.log",
+          "log_sha256": "0dec0c00c39dd6021e4ab5ffaa40ba0cc5e4ebf39d2f67c18afc45e3aaa371f5"
+        },
+        {
+          "task": "build:alipay",
+          "command": "node scripts/build-mini.cjs alipay",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "alipay"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 136781,
+          "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/alipay.log",
+          "log_sha256": "a2369a62f0b71790a4e8e9fe3e7d8048f67007d25ce897aa078ffeafbec015e5"
+        },
+        {
+          "task": "build:douyin",
+          "command": "node scripts/build-mini.cjs tt",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "tt"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 12939,
+          "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/douyin.log",
+          "log_sha256": "85713c5ece5e82e508b1b694ebc9f67d0d6307ce6d019c42cc2c9d5d1f4a5e54"
+        }
+      ]
+    },
+    "typecheck": "PASS",
+    "browser": {
+      "status": "NOT_RUN_NO_CONNECTED_BRIDGE",
+      "attempted": [
+        "browser_snapshot",
+        "bsk_session start"
+      ],
+      "task_tabs_created": 0,
+      "preview_service_stopped": true
+    },
+    "native_device": "NOT_RUN",
+    "paid_model_and_payment_calls": false,
+    "full_suite_executed": false
+  },
+  "migrations": {
+    "added": "041_object_publication_proof.sql",
+    "tested_in_isolated_schemas": true,
+    "production_or_existing_dev_schema_migrated": false,
+    "existing_001_040_unchanged": true
+  },
+  "implementation": {
+    "C06": "PARTIAL_CODE_VERIFIED: original publication proof can recover process-crashed WRITING; pre-publication orphan and legacy WRITING remain conservatively blocked, real OSS and power-loss durability unverified",
+    "C08": "IMPLEMENTED_FOCUSED_VERIFIED: persisted original intent/query/account boundaries; actual browser/device acceptance still pending",
+    "C09": "IMPLEMENTED_FOCUSED_VERIFIED: 30MB per transfer/100MB reservation, explicit local path, native-complete pin/release and late completion; missing-callback/restart PINNED ownership remains reserved, host/device acceptance pending",
+    "C10": "IMPLEMENTED_FOCUSED_VERIFIED: explicit successful-item repeat increments attempt; default skip and old-success protection preserved, real-device acceptance pending"
+  },
+  "attempts": [
+    {
+      "name": "unit-initial",
+      "path": "docs/verification/lifecycle-2026-12-01/unit-initial.json",
+      "sha256": "25206ef5296937571ac8639c4df3f6c060ced1bd200d6717cbd39395fe2e9d4a",
+      "start_time": 1796128834772,
+      "success": false,
+      "tests": 4,
+      "passed": 3,
+      "failed": 1,
+      "pending": 0
+    },
+    {
+      "name": "storage-native-attempt1",
+      "path": "docs/verification/lifecycle-2026-12-01/storage-native-attempt1.json",
+      "sha256": "c7834ced4011ef66164714dab7969519e1f74e34df5020bd990ee6f78bf207d3",
+      "start_time": 1796127677869,
+      "success": false,
+      "tests": 20,
+      "passed": 0,
+      "failed": 0,
+      "pending": 20
+    },
+    {
+      "name": "storage-native-attempt2",
+      "path": "docs/verification/lifecycle-2026-12-01/storage-native-attempt2.json",
+      "sha256": "42d9435741a64a84513b08f8f443bdf9460007c756e16dc98b42ea2d9aba5565",
+      "start_time": 1796128189247,
+      "success": false,
+      "tests": 20,
+      "passed": 17,
+      "failed": 1,
+      "pending": 0
+    },
+    {
+      "name": "storage-native-attempt3",
+      "path": "docs/verification/lifecycle-2026-12-01/storage-native-attempt3.json",
+      "sha256": "51dd78c46bdbfba2c53b926b1a541d5aab29ef7d622b1602d81639ef1d935f82",
+      "start_time": 1796128357011,
+      "success": true,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "storage-consumers-attempt1",
+      "path": "docs/verification/lifecycle-2026-12-01/storage-consumers-attempt1.json",
+      "sha256": "1715b20299aeea93331875285abbedcfcb040a8e4be190af768f9e52a959bdad",
+      "start_time": 1796130420415,
+      "success": false,
+      "tests": 45,
+      "passed": 0,
+      "failed": 0,
+      "pending": 45
+    }
+  ],
+  "failure_history": [
+    "Initial native test setup refused 127.0.0.1:55432; zero business tests ran.",
+    "Original tsx crash child exceeded unchanged 15 second launch bound; fixture was precompiled, not test timeouts weakened.",
+    "Initial privacy account-switch test expected later tracker code; ApiClient correctly rejected earlier as ACCOUNT_CHANGED; expectation fixed without weakening behavior.",
+    "pg_ctl startup lost foreground process ownership on session transition; managed postgres recovered existing WAL and was cleanly stopped after tests.",
+    "No browser bridge connected; no substituted backend or fabricated screenshots."
+  ],
+  "limitations": [
+    "Native tests use actual project PostgreSQL and real PNG/MP4/FFmpeg, but provider/billing/identity/semantic data are synthetic.",
+    "Local publication proof is process-crash recovery, not certified disk power-loss fsync/SLA.",
+    "OSS requests/metadata signature are synthetic transport tests; actual bucket/versioning/forbid-overwrite behavior must be admitted.",
+    "Schema 041 adds metadata only and does not upgrade old publication protocols.",
+    "Native temporary filesystem API support varies by host/version; build/type tests do not certify real-device capability.",
+    "No release/sales enablement, no HTTPS change or virtualization."
+  ],
+  "full_product_verified": false,
+  "production_admitted": false,
+  "sales_enabled": false
+}

@@ -146,10 +146,12 @@
         "src/api/storage/private-objects.ts#L118-L149",
         "src/worker/lifecycle/media-maintenance-main.ts#L34-L41"
       ],
-      "status": "OPEN",
+      "status": "PARTIAL_CODE_VERIFIED",
       "tasks": [
         "T12"
-      ]
+      ],
+      "progress_evidence": "docs/verification/lifecycle-progress-2026-12-01.json",
+      "remaining_after_update": "原对象发布前无证明/旧WRITING继续阻断，真实OSS与断电耐久未验证，C07另做。"
     },
     {
       "id": "C07",
@@ -192,10 +194,12 @@
         "src/shared/ui/pages.tsx#L81-L87",
         "src/api/routes/business.ts#L123-L124"
       ],
-      "status": "OPEN",
+      "status": "IMPLEMENTED_FOCUSED_VERIFIED",
       "tasks": [
         "T13"
-      ]
+      ],
+      "progress_evidence": "docs/verification/lifecycle-progress-2026-12-01.json",
+      "remaining_after_update": "原请求/进度源码与规则测试完成，浏览器及四环境真机仍未验。"
     },
     {
       "id": "C09",
@@ -216,10 +220,12 @@
         "src/shared/client/album.ts#L78-L102",
         "docs/03-架构数据与接口.md#L165-L167"
       ],
-      "status": "OPEN",
+      "status": "IMPLEMENTED_FOCUSED_VERIFIED",
       "tasks": [
         "T13"
-      ]
+      ],
+      "progress_evidence": "docs/verification/lifecycle-progress-2026-12-01.json",
+      "remaining_after_update": "本地规则/宿主适配与测试完成；具体宿主USER_DATA_PATH/filePath/stat/unlink能力、缺回调跨重启恢复仍未验或保守占位。"
     },
     {
       "id": "C10",
@@ -237,10 +243,12 @@
         "src/shared/client/album.ts#L80-L94",
         "docs/02-功能需求与用户流程.md#L143-L147"
       ],
-      "status": "OPEN",
+      "status": "IMPLEMENTED_FOCUSED_VERIFIED",
       "tasks": [
         "T13"
-      ]
+      ],
+      "progress_evidence": "docs/verification/lifecycle-progress-2026-12-01.json",
+      "remaining_after_update": "明确再存源码与本机尝试规则完成；四环境相册与并发全链仍待。"
     },
     {
       "id": "C11",
@@ -2578,27 +2586,31 @@
       "title": "补WRITING崩溃恢复与财务备份恢复",
       "priority": "P0",
       "owner": "存储/支付/运维",
-      "status": "待开发",
+      "status": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED",
       "refs": [
         "C06",
         "C07"
       ],
       "dependencies": [],
-      "exit": "原对象/原费用对账，财务证据后解锁，不直接改布尔值"
+      "exit": "原对象/原费用对账，财务证据后解锁，不直接改布尔值",
+      "progress_evidence": "docs/verification/lifecycle-progress-2026-12-01.json",
+      "remaining_after_update": "C06发布后恢复已补；发布前/旧协议孤儿及C07财务恢复未完成。"
     },
     {
       "id": "T13",
       "title": "补隐私进度与手机临时文件/再存",
       "priority": "P0",
       "owner": "客户端/后端",
-      "status": "待开发",
+      "status": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED",
       "refs": [
         "C08",
         "C09",
         "C10"
       ],
       "dependencies": [],
-      "exit": "原删除请求可重进；逐文件容量/回收与明确再存，用户相册不删"
+      "exit": "原删除请求可重进；逐文件容量/回收与明确再存，用户相册不删",
+      "progress_evidence": "docs/verification/lifecycle-progress-2026-12-01.json",
+      "remaining_after_update": "C08/C09/C10已有实现与相关回归；浏览器/宿主真机及未知原生任务跨重启收尾未完成。"
     },
     {
       "id": "T14",
@@ -3089,7 +3101,8 @@
     "work_packages": 20,
     "full_product_verified": false,
     "formal_requirement_closures_in_this_report": 0,
-    "completion_percentage": null
+    "completion_percentage": null,
+    "last_progress_update": "LIFECYCLE_1"
   },
   "registration": {
     "checked_at": "2026-12-01T10:42:02.113Z",
@@ -3986,5 +3999,27 @@
       "path": "src/worker/runtime.ts",
       "sha256": "de0e80fbc8a777317a5c01293337f0ef16cc6b095d2ef1e74594f0cbaaa3dc0a"
     }
-  ]
+  ],
+  "progress_updates": [
+    {
+      "at": "2026-12-01",
+      "batch": "LIFECYCLE_1",
+      "base_commit": "4148d15",
+      "evidence": "docs/verification/lifecycle-progress-2026-12-01.json",
+      "build_id": "2026-12-01T13-27-23-438Z-a827feac",
+      "updates": {
+        "C06": "PARTIAL_CODE_VERIFIED: original-published WRITING recovery; pre-publication/legacy orphan and real OSS remain open",
+        "C08": "IMPLEMENTED_FOCUSED_VERIFIED: original intent/progress/account boundaries; browser/device pending",
+        "C09": "IMPLEMENTED_FOCUSED_VERIFIED: controlled native path, budgets, completion/late cleanup; missing-callback/restart reservations and host/device pending",
+        "C10": "IMPLEMENTED_FOCUSED_VERIFIED: explicit repeat attempt with old-success fencing; device pending"
+      },
+      "unit_passed": 56,
+      "native_storage_passed": 20,
+      "native_consumers_passed": 45,
+      "native_album_api_passed": 4,
+      "all_four_builds_passed": true,
+      "full_product_verified": false
+    }
+  ],
+  "evidence_snapshot_policy": "evidence_files/source_commit/原矩阵保存最初静态盘点时点，不追写成当前证据；看progress_updates和每项progress_evidence获取后续进度。"
 }

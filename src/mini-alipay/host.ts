@@ -13,5 +13,5 @@ export const host = taroHost({ platform: 'alipay',
     const tradeNO = payload.tradeNO;
     return new Promise(resolve => my.tradePay({ tradeNO, success: result => resolve(result.resultCode === '6001' ? 'CANCELLED' : 'RETURNED'), fail: () => resolve('UNKNOWN') }));
   },
-  save:(path,kind)=>saveNativeAlbum(my,'alipay',path,kind),
+  save:(path,kind,onComplete)=>saveNativeAlbum(my,'alipay',path,kind,onComplete),
 });

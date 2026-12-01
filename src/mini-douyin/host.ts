@@ -14,5 +14,5 @@ export const host = taroHost({ platform: 'douyin',
       (data, byteAuthorization) => new Promise(resolve => tt.requestOrder({ data, byteAuthorization, success: r => resolve(r.orderId ?? null), fail: () => resolve(null) })),
       orderId => new Promise(resolve => tt.getOrderPayment({ orderId, success: () => resolve('RETURNED'), fail: () => resolve('UNKNOWN') })));
   },
-  save:(path,kind)=>saveNativeAlbum(tt,'douyin',path,kind),
+  save:(path,kind,onComplete)=>saveNativeAlbum(tt,'douyin',path,kind,onComplete),
 });

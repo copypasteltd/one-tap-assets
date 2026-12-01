@@ -10,15 +10,15 @@ export interface NativeAlbumApi {
 const pending=new WeakSet<NativeAlbumApi>();
 export const ALBUM_CALLBACK_TIMEOUT_MS=60000;
 /** Serialize through complete, including across queues. A missing callback never authorizes a second native write. */
-export async function saveNativeAlbum(api:NativeAlbumApi,platform:'alipay'|'douyin',path:string,kind:'image'|'video'):Promise<'SAVED'|'UNKNOWN'>{
+export async function saveNativeAlbum(api:NativeAlbumApi,platform:'alipay'|'douyin',path:string,kind:'image'|'video',onComplete?:()=>void):Promise<'SAVED'|'UNKNOWN'>{
   const method=kind==='image'?api.saveImageToPhotosAlbum:api.saveVideoToPhotosAlbum;
   if(typeof method!=='function')throw new ClientError('HOST_ALBUM_UNAVAILABLE','当前应用版本不支持保存这类素材，请升级后从原素材包继续');
   if(pending.has(api))throw new ClientError('ALBUM_CALLBACK_PENDING','上一项相册保存结果仍待核对，请先查看相册并稍后从原素材包继续');
   pending.add(api);
   return new Promise((resolve,reject)=>{
-    let outcome:'SAVED'|'FAILED'|undefined,failure:ClientError|undefined,settled=false;
+    let outcome:'SAVED'|'FAILED'|undefined,failure:ClientError|undefined,settled=false,nativeCompleted=false;
     const finish=(completed:boolean)=>{
-      if(completed)pending.delete(api);
+      if(completed){if(nativeCompleted)return;nativeCompleted=true;pending.delete(api);try{onComplete?.();}catch{/* Cleanup cannot downgrade the native result. */}}
       if(settled)return;settled=true;clearTimeout(timer);
       if(outcome==='FAILED')reject(failure);
       else resolve(completed&&outcome==='SAVED'?'SAVED':'UNKNOWN');

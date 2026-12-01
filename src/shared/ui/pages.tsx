@@ -18,6 +18,7 @@ import {Help} from './help';
 import {PlusConnections} from './plus-connections';
 import {AccountBindings,BoundProjects} from './account-bindings';
 import {PlusPlanDetails} from './plus-render-requests';
+import {PrivacyDeletionTracker,deletionStateText} from '../client/privacy-deletion';
 export { navigate } from './base';
 
 const title = { home: '一品成片', catalog: '方案社区', library: '我的素材', photos: '拍下你的商品', analysis: '整理商品信息', preset: '方案详情', confirm: '确认素材清单', order: '我的订单', pack: '领取素材', settings: '账户与隐私', help: '帮助与反馈', favorites: '我的收藏', creator: '我的方案', draft: '编辑方案', rights: '授权资料', publication: '发布记录', moderation: '举报与申诉' };
@@ -79,11 +80,23 @@ function Library() {
   </>;
 }
 function Settings() {
-  const action = useAction(); const [deletion, setDeletion] = useState<DTO<'PrivacyDeletion'>>();
+  const action=useAction();const tracker=useRef<PrivacyDeletionTracker>();const trackerUser=useRef<string|null>(null);
+  const currentTracker=()=>{const user=client().api.userId;if(!tracker.current||trackerUser.current!==user){tracker.current=new PrivacyDeletionTracker(client());trackerUser.current=user;}return tracker.current;};
+  const resource=useResource(async()=>{await client().login();const buyer=client().api.userId;const deletion=await currentTracker().restore();return {buyer,deletion};},
+    value=>!!value.deletion&&['REQUESTED','PROCESSING'].includes(value.deletion.state));
+  const deletion=resource.data?.buyer===client().api.userId?resource.data.deletion:null;
   return <><Text className='page-headline'>账户与隐私</Text><Notice>照片用于当前商品识别与制作，成品在领取期内保留。财务和争议记录按必要范围留存。</Notice>
-    <Action disabled={action.busy} secondary onClick={() => void action.run(async () => { await client().login(); const answer = await Taro.showModal({ title: '删除本账户的媒体资料？', content: '进行中的制作将受影响，领取链接会撤销。已保存到手机的文件不会被远程删除。', confirmText: '确认申请', confirmColor: '#B83232' });
-      if (answer.confirm) setDeletion(await client().api.call('requestPrivacyDeletion', { body: { scope: 'ACCOUNT_MEDIA', acknowledge_inflight_contract: true }, key: client().intent('privacy-deletion', { nonce: Date.now() }) })); })}>申请删除媒体资料</Action>
-    {deletion && <Notice>删除申请已受理，正在处理。清理结果确认后才算完成。</Notice>}{action.error && <Notice error>{action.error}</Notice>}<Action secondary onClick={() => { client().logout(); navigate('home'); }}>退出当前会话</Action><Action secondary onClick={() => navigate('help')}>查看帮助</Action><AccountBindings/><PlusConnections/>
+    <ResourceState error={resource.error} busy={resource.busy} retry={resource.reload}/>
+    {deletion&&<Panel><Text className='card-title'>{deletionStateText[deletion.state]}</Text><Text className='caption'>原申请时间：{new Date(deletion.created_at).toLocaleString()}</Text>
+      {deletion.state==='PARTIAL_BLOCKED'&&<Notice>受控资料可能已完成部分清理，备份或外部副本仍待确认；不会提前标记全部删除。</Notice>}
+      {deletion.limitations.map((text,index)=><Text className='secondary' key={index}>{text}</Text>)}
+      {!!deletion.retained_categories.length&&<Text className='caption'>必要保留：{deletion.retained_categories.join('、')}</Text>}
+      <Action secondary disabled={action.busy||resource.busy} onClick={resource.reload}>查询原删除进度</Action></Panel>}
+    {(!deletion||deletion.state==='COMPLETED')&&<Action disabled={action.busy||resource.busy||!!resource.error} secondary onClick={()=>void action.run(async()=>{
+      await client().login();const original=currentTracker();const answer=await Taro.showModal({title:'删除本账户的媒体资料？',content:'进行中的制作将受影响，领取链接会撤销。已保存到手机的文件不会被远程删除。',confirmText:'确认申请',confirmColor:'#B83232'});
+      if(answer.confirm){if(deletion?.state==='COMPLETED')await original.requestNew();else await original.request();resource.reload();}
+    })}>{deletion?'申请清理后续新增资料':'申请删除媒体资料'}</Action>}
+    {action.error&&<Notice error>{action.error}</Notice>}<Action secondary onClick={()=>{client().logout();navigate('home');}}>退出当前会话</Action><Action secondary onClick={()=>navigate('help')}>查看帮助</Action><AccountBindings/><PlusConnections/>
   </>;
 }
 const screens: Record<PageName, () => ReactNode> = { home: Home, catalog: Catalog, library: Library, photos: Photos, analysis: Analysis, preset: Preset, confirm: Confirm, order: Order, pack: Pack, settings: Settings, help: Help, favorites: Favorites, creator: Creator, draft: DraftEditor, rights: Rights, publication: Publication, moderation: Moderation };

@@ -9,7 +9,8 @@ export interface HostPort {
   upload(grant: DTO<'UploadGrant'>, photo: LocalPhoto): Promise<void>;
   pay(action: DTO<'PaymentAction'>): Promise<'RETURNED' | 'CANCELLED' | 'UNKNOWN'>;
   download(link: DTO<'DownloadLink'>): Promise<string>;
-  save(path: string, kind: 'image' | 'video'): Promise<'SAVED' | 'UNKNOWN'>;
+  save(path: string, kind: 'image' | 'video',onComplete?:()=>void): Promise<'SAVED' | 'UNKNOWN'>;
+  releaseTemporary?(path:string):Promise<void>;
   copy(text: string): Promise<void>;
   observeVisibility?(nodeId: string, onRatio: (ratio: number) => void): () => void;
 }

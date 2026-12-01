@@ -84,7 +84,11 @@ function BoundLibrary({grant,close}:{grant:DTO<'PlusBrowserSession'>;close():voi
   async function save(item:DTO<'Deliverable'>){
     if(item.kind==='copy'){await client().host.copy(item.text??'');setNotice('文案已复制');return;}
     const link=await api.call('createDownloadLink',{params:{deliverable_id:item.deliverable_id},key:`bound:${grant.connection.session_id}:${item.deliverable_id}:${Date.now()}`});
-    const path=await client().host.download(link),result=await client().host.save(path,item.kind);setNotice(result==='SAVED'?'已收到设备保存成功的结果。':'设备尚未确认保存结果，请到相册检查后再试。');
+    if(client().api.userId!==nativeUser)throw new ClientError('ACCOUNT_CHANGED','本端账号已变化，请关闭后重新打开',401);
+    const path=await client().host.download(link);try{
+      if(client().api.userId!==nativeUser)throw new ClientError('ACCOUNT_CHANGED','本端账号已变化，请关闭后重新打开',401);
+      const result=await client().host.save(path,item.kind);setNotice(result==='SAVED'?'已收到设备保存成功的结果。':'设备尚未确认保存结果，请到相册检查后再试。');
+    }finally{await client().host.releaseTemporary?.(path).catch(()=>{});}
   }
   return <><Text className='card-title'>{platformName(grant.connection.platform)}作品 · 临时访问至{new Date(grant.expires_at).toLocaleTimeString()}</Text>
     <Action secondary onClick={close}>关闭另一端作品</Action>{expired?<Notice error>连接已到期或绑定已解除，请关闭后重新打开。</Notice>:<>

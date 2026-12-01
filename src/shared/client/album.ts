@@ -3,7 +3,7 @@ import type { ClientSession } from './session';
 import { ClientError } from './api';
 export interface AlbumItem { id: string; kind: 'image' | 'video'; state: DTO<'AlbumSaveItemState'>; attempt: number; error: string | null; pendingReceipt: boolean; occurredAt: string }
 interface Journal { sessionId: string; items: AlbumItem[] }
-export interface AlbumSelection { kind?:'image'|'video'; deliverableIds?:string[]; confirmedMissingIds?:string[] }
+export interface AlbumSelection { kind?:'image'|'video'; deliverableIds?:string[]; confirmedMissingIds?:string[];repeatSavedIds?:string[] }
 /** The journal belongs to one buyer, installation and immutable manifest revision. */
 export class AlbumQueue {
   private journal: Journal | null = null; private stopped = false; private running = false;
@@ -22,8 +22,9 @@ export class AlbumQueue {
     const stored=this.client.host.storage.get<Journal>(this.key);
     if(!this.journal||stored?.sessionId!==this.journal.sessionId||!Array.isArray(stored.items))return;
     for(const item of this.journal.items){
-      const known=stored.items.find(i=>i&&i.id===item.id&&i.kind===item.kind&&i.state==='SAVED');
-      if(known&&item.state!=='SAVED')Object.assign(item,known);
+      const known=stored.items.find(i=>i&&i.id===item.id&&i.kind===item.kind);
+      if(!known||!Number.isSafeInteger(known.attempt)||known.attempt<0||known.attempt>1000)continue;
+      if(known.attempt>item.attempt||known.attempt===item.attempt&&known.state==='SAVED'&&item.state!=='SAVED')Object.assign(item,known);
     }
   }
   private publish(): void { this.scope(); this.mergeConfirmed();this.client.host.storage.set(this.key, this.journal); this.changed(this.items); }
@@ -75,19 +76,23 @@ export class AlbumQueue {
       if(options.deliverableIds?.some(id=>!this.pack.items.some(i=>i.deliverable_id===id&&i.kind!=='copy')))
         throw new ClientError('SAVE_SELECTION_INVALID','保存列表与原素材包不一致');
       if (!this.journal) await this.open();this.scope();this.mergeConfirmed();
+      if(options.repeatSavedIds&&(new Set(options.repeatSavedIds).size!==options.repeatSavedIds.length||!options.deliverableIds
+        ||options.repeatSavedIds.some(id=>!options.deliverableIds!.includes(id)||!this.journal!.items.some(i=>i.id===id&&i.state==='SAVED'))))
+        throw new ClientError('SAVE_REPEAT_INVALID','再存一份必须明确选择当前已保存的素材');
       for (const item of this.journal!.items) {
         if (this.stopped) break;this.scope();
         if((options.kind&&item.kind!==options.kind)||(options.deliverableIds&&!options.deliverableIds.includes(item.id)))continue;
         await this.report(item);if(this.stopped)break;this.mergeConfirmed();
-        if (item.state === 'SAVED' || (item.state === 'UNKNOWN' && !options.confirmedMissingIds?.includes(item.id))) continue;
+        if (item.state === 'SAVED'&&!options.repeatSavedIds?.includes(item.id) || (item.state === 'UNKNOWN' && !options.confirmedMissingIds?.includes(item.id))) continue;
         if (item.attempt >= 1000) continue; item.attempt++;
-        let nativeReturned=false;
+        let nativeReturned=false,temporaryPath:string|undefined;
         try {
           await this.state(item, 'DOWNLOADING'); if (this.stopped) break;if(this.saved(item))continue;
           const link = await this.client.api.call('createDownloadLink', { params: { deliverable_id: item.id }, key: this.client.intent('download', { session: this.journal!.sessionId, id: item.id, attempt: item.attempt }) });
           this.scope();if(this.stopped){await this.state(item,'FAILED','SAVE_PAUSED');break;}this.mergeConfirmed();if(this.saved(item))continue;
           if(link.deliverable_id!==item.id)throw new ClientError('SAVE_LINK_INVALID','领取链接与当前素材不一致，请重新查询');
-          const path = await this.client.host.download(link); if (this.stopped) { await this.state(item, 'FAILED', 'SAVE_PAUSED'); break; }
+          const original=this.pack.items.find(i=>i.deliverable_id===item.id)!;if(original.size_bytes!==null&&original.size_bytes>30_000_000)throw new ClientError('MEDIA_TOO_LARGE','这份素材超过当前手机单项30MB保存上限');
+          const path = await this.client.host.download(link);temporaryPath=path;this.scope();if (this.stopped) { await this.state(item, 'FAILED', 'SAVE_PAUSED'); break; }
           await this.state(item, 'SAVING');
           this.scope();if(this.stopped){await this.state(item,'FAILED','SAVE_PAUSED');break;}this.mergeConfirmed();if(this.saved(item))continue;
           const result = await this.client.host.save(path, item.kind);nativeReturned=true;
@@ -97,7 +102,7 @@ export class AlbumQueue {
           const code = error instanceof ClientError ? error.code : 'ALBUM_PERMISSION_OR_SAVE_FAILED';
           // A missing native callback is ambiguous; a rejected native callback is a known failure.
           await this.state(item, 'FAILED', code);
-        }
+        }finally{if(temporaryPath)await this.client.host.releaseTemporary?.(temporaryPath).catch(()=>{});}
       }
     } finally { this.running = false; }
   }

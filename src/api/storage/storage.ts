@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile, rename, rm, stat, lstat, readdir, unlink } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rename, rm, stat, lstat, readdir, unlink, rmdir } from 'node:fs/promises';
 import { basename, dirname, relative, resolve, sep, join } from 'node:path';
 import { createHmac } from 'node:crypto';
 import type { Config } from '../config.js';
@@ -6,6 +6,7 @@ import { inside } from '../config.js';
 import { id, sha256 } from '../lib/crypto.js';
 import { AppError, requireThat } from '../lib/errors.js';
 import { ossVersionPage } from './oss-versions.js';
+import {PUBLICATION_PROTOCOL,publicationProof,checkPublication,type ObjectWriteIdentity,type ObjectPublicationProof} from './publication.js';
 
 export interface ObjectErasure { driver: 'local' | 'oss'; current_absent: true; all_versions_absent: true; versions_removed: number; request_ids: string[] }
 
@@ -14,6 +15,9 @@ export interface ObjectStorage {
   delete(key: string): Promise<void>; exists(key: string): Promise<boolean>;
   erase?(key: string, signal?: AbortSignal): Promise<ObjectErasure>;
   signedReadUrl?(key:string,expiresAt:Date):string;
+  publicationProtocol?:typeof PUBLICATION_PROTOCOL;
+  putRecorded?(key:string,bytes:Buffer,mime:string,identity:ObjectWriteIdentity):Promise<void>;
+  inspectPublication?(key:string,identity:ObjectWriteIdentity,maxBytes:number):Promise<ObjectPublicationProof>;
 }
 export function validObjectKey(key: string): string {
   if (!/^[a-zA-Z0-9][a-zA-Z0-9/_.-]{0,500}$/.test(key) || key.split('/').some(s => s === '..' || s === '.' || !s)) throw new AppError('INVALID_OBJECT_KEY', '无效的存储路径', 500);
@@ -21,21 +25,75 @@ export function validObjectKey(key: string): string {
 }
 export class LocalStorage implements ObjectStorage {
   private root: string;
-  constructor(private cfg: Config) { this.root = inside(cfg.runtimeRoot, 'objects'); }
+  private publicationRoot:string;
+  get publicationProtocol():typeof PUBLICATION_PROTOCOL{return PUBLICATION_PROTOCOL;}
+  constructor(private cfg: Config) { this.root = inside(cfg.runtimeRoot, 'objects'); this.publicationRoot=inside(cfg.runtimeRoot,'object-publications'); }
+  private bundle(key:string):string{return inside(this.publicationRoot,sha256(validObjectKey(key)));}
+  async putRecorded(key:string,bytes:Buffer,_mime:string,identity:ObjectWriteIdentity):Promise<void>{
+    const proof=publicationProof(key,identity);requireThat(sha256(bytes)===proof.sha256,'OBJECT_PUBLICATION_PROOF_MISMATCH','原写入字节摘要不匹配',503);
+    const path=inside(this.root,validObjectKey(key)),bundle=this.bundle(key);
+    requireThat(!await this.exists(key),'OBJECT_PUBLICATION_EXISTS','对象已经发布，禁止再次写入',409);
+    await this.noLinks(dirname(path));await this.noLinks(this.publicationRoot,this.publicationRoot);
+    await mkdir(dirname(path),{recursive:true});await mkdir(this.publicationRoot,{recursive:true});
+    requireThat(await this.noLinks(dirname(path))&&await this.noLinks(this.publicationRoot,this.publicationRoot),'STORAGE_PATH_REPARSE','对象存储路径无效',503);
+    const temp=inside(this.publicationRoot,`${sha256(key)}.${id('upload')}.tmp`);await mkdir(temp);
+    // Both payload and its exact original write identity become visible in one
+    // directory rename. A crash before rename cannot publish either one alone.
+    await writeFile(join(temp,'payload'),bytes,{flag:'wx'});
+    await writeFile(join(temp,'proof.json'),JSON.stringify(proof),{flag:'wx'});
+    await rename(temp,bundle);
+  }
+  async inspectPublication(key:string,identity:ObjectWriteIdentity,maxBytes:number):Promise<ObjectPublicationProof>{
+    const bundle=this.bundle(key);
+    requireThat(await this.noLinks(bundle,this.publicationRoot)&&(await lstat(bundle)).isDirectory(),
+      'OBJECT_PUBLICATION_UNVERIFIED','原对象尚未原子发布，不能恢复',503);
+    const proofPath=join(bundle,'proof.json');
+    requireThat(await this.noLinks(proofPath,this.publicationRoot)&&(await lstat(proofPath)).isFile()&&(await stat(proofPath)).size<=1024,
+      'OBJECT_PUBLICATION_UNVERIFIED','原对象发布证明缺失或超限',503);
+    const proof=checkPublication(JSON.parse(await readFile(proofPath,'utf8')),key,identity);
+    requireThat(sha256(await this.get(key,maxBytes))===identity.sha256,'PRIVATE_OBJECT_HASH_MISMATCH','原发布字节与登记不符',503);return proof;
+  }
   async put(key: string, bytes: Buffer, _mime: string): Promise<void> {
-    const path = inside(this.root, validObjectKey(key)); await mkdir(dirname(path), { recursive: true });
-    const temp = `${path}.${id('upload')}.tmp`; await writeFile(temp, bytes); await rename(temp, path);
+    let path=inside(this.root,validObjectKey(key));const bundle=this.bundle(key);
+    if(await this.noLinks(bundle,this.publicationRoot)){
+      requireThat((await lstat(bundle)).isDirectory(),'STORAGE_PATH_INVALID','对象发布位置不是目录',503);path=join(bundle,'payload');
+      requireThat(await this.noLinks(path,this.publicationRoot),'OBJECT_PUBLICATION_UNVERIFIED','原发布文件缺失',503);
+    }
+    const storageRoot=path.startsWith(this.publicationRoot+sep)?this.publicationRoot:this.root;
+    await this.noLinks(dirname(path),storageRoot);await mkdir(dirname(path),{recursive:true});
+    requireThat(await this.noLinks(dirname(path),storageRoot),'STORAGE_PATH_REPARSE','对象存储路径无效',503);
+    // Low-level legacy writes do not create or update a publication proof.
+    // Corruption of an already-published payload must still be observable.
+    const temp=`${path}.${id('upload')}.tmp`;await writeFile(temp,bytes);await rename(temp,path);
   }
   async get(key: string, maxBytes = 2_000_000_000): Promise<Buffer> {
-    const path = inside(this.root, validObjectKey(key)); const s = await stat(path);
+    let path=inside(this.root,validObjectKey(key));const bundle=this.bundle(key);
+    if(await this.noLinks(bundle,this.publicationRoot)){
+      requireThat((await lstat(bundle)).isDirectory(),'STORAGE_PATH_INVALID','对象发布位置不是目录',503);path=join(bundle,'payload');
+      requireThat(await this.noLinks(path,this.publicationRoot),'OBJECT_PUBLICATION_UNVERIFIED','原发布文件缺失',503);
+    }else requireThat(await this.noLinks(path),'STORAGE_NOT_FOUND','私有文件不存在',404);
+    const s=await lstat(path);requireThat(s.isFile(),'STORAGE_PATH_INVALID','对象不是普通文件',503);
     if (s.size > maxBytes) throw new AppError('OBJECT_TOO_LARGE', '文件超过允许大小', 413);
     return readFile(path);
   }
-  async delete(key: string): Promise<void> { await rm(inside(this.root, validObjectKey(key)), { force: true }); }
-  async exists(key: string): Promise<boolean> { try { await stat(inside(this.root, validObjectKey(key))); return true; } catch { return false; } }
-  private async noLinks(path: string): Promise<boolean> {
+  async delete(key:string):Promise<void>{await this.erase(key);}
+  private async eraseBundle(path:string,signal?:AbortSignal):Promise<number>{
+    if(!await this.noLinks(path,this.publicationRoot))return 0;
+    requireThat((await lstat(path)).isDirectory(),'STORAGE_PATH_INVALID','发布对象不是受控目录',503);
+    const names=await readdir(path);requireThat(names.every(name=>['payload','proof.json'].includes(name)||name.startsWith('payload.upload_')&&name.endsWith('.tmp')),'STORAGE_PATH_INVALID','发布目录含未知文件，保留等待核对',503);
+    let removed=0;for(const name of names){
+      requireThat(!signal?.aborted,'OBJECT_ERASURE_INTERRUPTED','对象删除已中断',409);const target=join(path,name);
+      requireThat(await this.noLinks(target,this.publicationRoot)&&(await lstat(target)).isFile(),'STORAGE_PATH_INVALID','发布文件含无效引用',503);
+      await unlink(target);if(name==='payload'||name.startsWith('payload.upload_'))removed++;
+    }
+    await rmdir(path);return removed;
+  }
+  async exists(key:string):Promise<boolean>{
+    return await this.noLinks(this.bundle(key),this.publicationRoot)||await this.noLinks(inside(this.root,validObjectKey(key)));
+  }
+  private async noLinks(path: string,storageRoot=this.root): Promise<boolean> {
     let cursor = this.cfg.projectRoot;
-    for (const part of relative(this.cfg.projectRoot, inside(this.root, path)).split(sep).filter(Boolean)) {
+    for (const part of relative(this.cfg.projectRoot, inside(storageRoot, path)).split(sep).filter(Boolean)) {
       cursor = resolve(cursor, part);
       try { requireThat(!(await lstat(cursor)).isSymbolicLink(), 'STORAGE_PATH_REPARSE', '存储删除路径含链接或重解析点', 503); }
       catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false; throw error; }
@@ -53,12 +111,17 @@ export class LocalStorage implements ObjectStorage {
         if (await this.noLinks(target)) { requireThat((await lstat(target)).isFile(), 'STORAGE_PATH_INVALID', '对象删除目标不是普通文件', 503); await unlink(target); removed++; }
       }
     }
-    requireThat(!await this.noLinks(path), 'OBJECT_ERASURE_UNVERIFIED', '删除后的对象仍然存在', 503);
+    const digest=sha256(key);
+    if(await this.noLinks(this.publicationRoot,this.publicationRoot))for(const name of await readdir(this.publicationRoot)){
+      if(name===digest||name.startsWith(`${digest}.upload_`)&&name.endsWith('.tmp'))removed+=await this.eraseBundle(join(this.publicationRoot,name),signal);
+    }
+    requireThat(!await this.noLinks(path)&&!await this.noLinks(this.bundle(key),this.publicationRoot), 'OBJECT_ERASURE_UNVERIFIED', '删除后的对象仍然存在', 503);
     return { driver: 'local', current_absent: true, all_versions_absent: true, versions_removed: removed, request_ids: [] };
   }
 }
 /** OSS Signature V1 signed server-side requests. No bucket/public ACL operation. */
 export class OssStorage implements ObjectStorage {
+  get publicationProtocol():typeof PUBLICATION_PROTOCOL{return PUBLICATION_PROTOCOL;}
   constructor(private cfg: Config, private http: typeof fetch = fetch) {
     if (!cfg.storage.endpoint.startsWith('https://') || !cfg.storage.bucket || !cfg.storage.keyId || !cfg.storage.secret) throw new Error('OSS configuration incomplete');
     requireThat(http === fetch || cfg.env === 'test', 'TEST_PORT_FORBIDDEN', '存储替身只能用于显式测试环境', 500);
@@ -71,15 +134,17 @@ export class OssStorage implements ObjectStorage {
     const signature=createHmac('sha1',secret).update(`GET\n\n\n${expires}\n/${bucket}/${key}`).digest('base64');
     url.searchParams.set('OSSAccessKeyId',keyId);url.searchParams.set('Expires',String(expires));url.searchParams.set('Signature',signature);return url.href;
   }
-  private async request(method: string, key: string, body?: Buffer, mime = '', query: Record<string, string> = {}, signal?: AbortSignal): Promise<Response> {
+  private async request(method: string, key: string, body?: Buffer, mime = '', query: Record<string, string> = {}, signal?: AbortSignal,extraHeaders:Record<string,string>={}): Promise<Response> {
     if (key) validObjectKey(key); else requireThat(query.versions === '', 'INVALID_OBJECT_KEY', '不允许未指定对象的存储操作', 500);
     const { bucket, endpoint, keyId, secret } = this.cfg.storage; const date = new Date().toUTCString();
     const url = new URL(endpoint); url.hostname = `${bucket}.${url.hostname}`; url.pathname = `/${key}`;
     for (const [name, value] of Object.entries(query)) url.searchParams.set(name, value);
     const signed = Object.keys(query).filter(name => name === 'versions' || name === 'versionId').sort().map(name => query[name] ? `${name}=${query[name]}` : name).join('&');
-    const canonical = `${method}\n\n${mime}\n${date}\n/${bucket}/${key}${signed ? `?${signed}` : ''}`;
+    requireThat(Object.keys(extraHeaders).every(name=>['x-oss-meta-ypcc-publication','x-oss-forbid-overwrite'].includes(name)),'STORAGE_HEADER_INVALID','存储发布头无效',503);
+    const metadata=Object.keys(extraHeaders).sort().map(name=>`${name}:${extraHeaders[name]}\n`).join('');
+    const canonical = `${method}\n\n${mime}\n${date}\n${metadata}/${bucket}/${key}${signed ? `?${signed}` : ''}`;
     const signature = createHmac('sha1', secret).update(canonical).digest('base64');
-    const headers: Record<string, string> = { Date: date, Authorization: `OSS ${keyId}:${signature}` };
+    const headers: Record<string, string> = { Date: date, Authorization: `OSS ${keyId}:${signature}`, ...extraHeaders };
     if (mime) headers['Content-Type'] = mime;
     const timeout = AbortSignal.timeout(30000);
     const response = await this.http(url, { method, headers, ...(body ? { body: new Uint8Array(body) } : {}), signal: signal ? AbortSignal.any([signal, timeout]) : timeout, redirect: 'error' });
@@ -87,8 +152,25 @@ export class OssStorage implements ObjectStorage {
     return response;
   }
   async put(key: string, bytes: Buffer, mime: string): Promise<void> { await this.request('PUT', key, bytes, mime); }
+  async putRecorded(key:string,bytes:Buffer,mime:string,identity:ObjectWriteIdentity):Promise<void>{
+    const proof=publicationProof(key,identity);requireThat(sha256(bytes)===proof.sha256,'OBJECT_PUBLICATION_PROOF_MISMATCH','原写入字节摘要不匹配',503);
+    await this.request('PUT',key,bytes,mime,{},undefined,{'x-oss-meta-ypcc-publication':Buffer.from(JSON.stringify(proof)).toString('base64url'),'x-oss-forbid-overwrite':'true'});
+  }
+  async inspectPublication(key:string,identity:ObjectWriteIdentity,maxBytes:number):Promise<ObjectPublicationProof>{
+    const response=await this.request('GET',key);
+    try {
+      const encoded=response.headers.get('x-oss-meta-ypcc-publication')??'';
+      requireThat(response.status===200&&encoded.length>0&&encoded.length<=1024,'OBJECT_PUBLICATION_UNVERIFIED','对象未返回原写入证明',503);
+      const raw=Buffer.from(encoded,'base64url');requireThat(raw.toString('base64url')===encoded,'OBJECT_PUBLICATION_UNVERIFIED','原写入证明编码无效',503);
+      const proof=checkPublication(JSON.parse(raw.toString('utf8')),key,identity);
+      requireThat(sha256(await this.responseBytes(response,maxBytes))===identity.sha256,'PRIVATE_OBJECT_HASH_MISMATCH','原发布字节与登记不符',503);return proof;
+    }finally{await response.body?.cancel().catch(()=>{});}
+  }
   async get(key: string, maxBytes = 2_000_000_000): Promise<Buffer> {
-    const response = await this.request('GET', key); const parts: Buffer[] = []; let size = 0;
+    return this.responseBytes(await this.request('GET',key),maxBytes);
+  }
+  private async responseBytes(response:Response,maxBytes:number):Promise<Buffer>{
+    const parts: Buffer[] = []; let size = 0;
     if (!response.body) throw new AppError('STORAGE_EMPTY', '文件读取失败', 503);
     const reader = response.body.getReader();
     try { while (true) { const { value, done } = await reader.read(); if (done) break; size += value.byteLength; if (size > maxBytes) { await reader.cancel(); throw new AppError('OBJECT_TOO_LARGE', '文件超过允许大小', 413); } parts.push(Buffer.from(value)); } } finally { reader.releaseLock(); }

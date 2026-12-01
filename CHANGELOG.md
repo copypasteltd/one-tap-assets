@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-01 — Durability, privacy progress and album lifecycle / 持续构建第一批
+
+- 新增原子发布证明协议及041前向迁移，恢复原进程死亡后的已发布WRITING；旧协议/发布前未知继续保守阻断，不重PUT。 / Added original-publication proof recovery without replaying uncertain writes.
+- 隐私页原意图先持久化、丢回执同键恢复、查询原删除状态；相册明确再存增加新attempt，临时文件受控路径/30MB单项/100MB总预留，complete前不删。 / Persisted privacy requests, explicit resave and native-complete-gated temporary cleanup.
+- 56相关单元、20原生存储、45生成预览消费者及4相册API通过；类型及四目标构建通过，新增.mjs夹具纳入源码摘要。完整范围/失败来源见[本批证据](docs/verification/lifecycle-progress-2026-12-01.json)。 / Focused validation only; all earlier failed attempts remain recorded.
+- 没有全面测试、真机/浏览器或真实OSS/模型/支付验收；原生测试库已正常停止、数据保留，HTTP-only与禁虚拟化/禁子代理不变。 / No device/provider/financial/deployment certification or sales enablement.
+
 ## 2026-12-01 — Numbered unfinished-work ledger / 编号未完成台账
 
 - 新增[完整进度待办](docs/实施/未完成内容与代码缺口及进度待办-2026-12-01.md)及同名JSON：58需求/20工作包、30已知代码边界、14外部/14验收/6文档任务和23执行待办；区分条件扩展、外部接入与真正源码缺口。 / Added a complete numbered maintenance ledger, not an exhaustive bug audit or product acceptance.

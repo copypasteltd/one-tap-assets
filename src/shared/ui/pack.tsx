@@ -56,6 +56,10 @@ function PackContents({pack,buyer,reload}:{pack:DTO<'Deliverables'>;buyer:string
       {items.map(item=>{const original=pack.items.find(i=>i.deliverable_id===item.id)!;const number=media.filter(i=>i.kind===item.kind).findIndex(i=>i.deliverable_id===item.id)+1;
         return <View className='save-row album-save-row' key={item.id}><View className='album-save-info'><Text>{item.kind==='image'?'图片':'短片'} {number} · {states[item.state]}</Text>
           {item.error&&errors[item.error]&&<Text className='secondary'>{errors[item.error]}</Text>}</View>
+          {item.state==='SAVED'&&<Button className='filter' disabled={action.busy} onClick={()=>void action.run(async()=>{
+            const answer=await Taro.showModal({title:'再存一份到相册？',content:`这份${item.kind==='image'?'图片':'短片'}已经收到保存成功回调。继续将额外保存一份，可能在相册中出现重复文件。`,confirmText:'确认再存',cancelText:'不再保存'});
+            scope();if(answer.confirm){setPaused(false);await openQueue().run({deliverableIds:[item.id],repeatSavedIds:[item.id]});}
+          })}>再存一份</Button>}
           {item.state==='FAILED'&&<Button className='filter' disabled={action.busy} onClick={()=>save({deliverableIds:[item.id]})}>重试这项</Button>}
           {item.state==='UNKNOWN'&&<Button className='filter' disabled={action.busy} onClick={()=>void action.run(async()=>{
             const answer=await Taro.showModal({title:'先查看手机相册',content:`请核对${original.kind==='image'?'图片':'短片'} ${number}。已经保存时请不要重试；仅在确认相册中没有它时继续，以免重复。`,confirmText:'确认未保存',cancelText:'暂不重试'});

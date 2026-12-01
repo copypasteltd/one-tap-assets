@@ -23,6 +23,9 @@ const order:DTO<'Order'>={order_id:'demo_order',quote_id:'demo_quote',channel:'a
   payable_until:expires,job_id:'demo_job',refund_id:null,delivery_expires_at:expires,created_at:created};
 const orderScenario=new URLSearchParams(location.search).get('scenario')==='order-actions';
 const albumScenario=new URLSearchParams(location.search).get('scenario')==='album-save';
+const privacyScenario=new URLSearchParams(location.search).get('scenario')==='privacy-progress';
+const privacyTrace={posts:[] as {key:string;request:unknown}[],queries:0};const privacyRequests=new Map<string,DTO<'PrivacyDeletion'>>();let privacyAckLost=false;
+if(privacyScenario)Object.assign(window,{__YPCC_PRIVACY_REPLAY__:privacyTrace});
 const supportScenario=new URLSearchParams(location.search).get('scenario')==='support';
 const supportTrace={operations:[] as string[],posts:[] as {key:string;body:unknown}[],uploads:0};
 if(supportScenario)Object.assign(window,{__YPCC_SUPPORT_REPLAY__:supportTrace});
@@ -67,6 +70,7 @@ function response(operation:string,path:string,body:any,key=''):unknown{
     case 'getPresetDraft':if(!creativeScenario||!creativeDraft||path.split('/').at(-1)!==creativeDraft.draft_id)throw new Error('Synthetic draft not found');return creativeDraft;
     case 'createPresetDraft':if(!creativeScenario)throw new Error('Synthetic creator scenario only');creativeDraft={draft_id:'demo_creative_draft',revision:0,config:structuredClone(body.config),publication_id:null,updated_at:created};return creativeDraft;
     case 'updatePresetDraft':if(!creativeScenario||!creativeDraft||body.expected_revision!==creativeDraft.revision)throw new Error('Synthetic revision conflict');creativeDraft={...creativeDraft,revision:creativeDraft.revision+1,config:structuredClone(body.config)};return creativeDraft;
+    case 'requestPrivacyDeletion':case 'getPrivacyDeletion':throw new Error('Privacy replay handled by original intent');
     case 'createPlatformSession':return session;
     case 'listProducts':return {items:[product],next_cursor:null};
     case 'getProduct':return product;
@@ -150,6 +154,16 @@ const transport:Transport=async request=>{
   const url=new URL(request.url),path=url.pathname.replace(/^\/v1\/p01/,'');
   const found=Object.entries(endpoints).find(([,e])=>e.method===request.method&&new RegExp(`^${e.path.replace(/\{[^}]+\}/g,'[^/]+')}$`).test(path));
   if(!found)return {status:404,headers:{},data:{error:{code:'PREVIEW_ONLY',message:'该操作不在浏览器演示范围内'}}};
+  if(privacyScenario&&found[0]==='requestPrivacyDeletion'){
+    const key=request.headers['Idempotency-Key']!,body=JSON.parse(String(request.body));privacyTrace.posts.push({key,request:body});
+    let deletion=privacyRequests.get(key);if(!deletion){deletion={deletion_id:'deletion_'+String(privacyRequests.size+1).repeat(32),state:'REQUESTED',created_at:new Date().toISOString(),retained_categories:['必要的交易与授权审计'],limitations:['手机相册由用户自行删除','供应商副本与备份仍需独立核验']};privacyRequests.set(key,deletion);}
+    if(!privacyAckLost){privacyAckLost=true;throw new Error('Synthetic original deletion ACK lost');}
+    return {status:200,headers:{},data:{data:structuredClone(deletion)}};
+  }
+  if(privacyScenario&&found[0]==='getPrivacyDeletion'){
+    const deletion=[...privacyRequests.values()].find(d=>d.deletion_id===path.split('/').at(-1));if(!deletion)return {status:404,headers:{},data:{code:'NOT_FOUND',message:'合成原请求不存在'}};
+    privacyTrace.queries++;deletion.state=privacyTrace.queries===1?'PROCESSING':'PARTIAL_BLOCKED';return {status:200,headers:{},data:{data:structuredClone(deletion)}};
+  }
   if(albumScenario)albumTrace.operations.push(found[0]);
   if(supportScenario)supportTrace.operations.push(found[0]);
   if(supportScenario&&found[0]==='createSupportTicket'){

@@ -10,7 +10,7 @@ async function sourceFiles():Promise<FileHash[]> {
   async function walk(dir:string):Promise<void>{
     for(const item of (await readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){
       const path=join(dir,item.name);if(item.isDirectory())await walk(path);
-      else if(/\.(?:ts|tsx|cjs|js|css|html|sql|json|py|ps1)$/.test(item.name))found.push({path:relative(root,path).replaceAll('\\','/'),sha256:sha256(await readFile(path))});
+      else if(/\.(?:ts|tsx|cjs|mjs|js|css|html|sql|json|py|ps1)$/.test(item.name))found.push({path:relative(root,path).replaceAll('\\','/'),sha256:sha256(await readFile(path))});
     }
   }
   for(const dir of ['src','tests','scripts'])await walk(resolve(dir));

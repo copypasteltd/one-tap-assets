@@ -6,7 +6,7 @@ import {type PageName} from '../shared/ui/base';
 import {attachPreview,previewHost} from './fixtures';
 import './preview.css';
 configureHost(previewHost);attachPreview(client());
-const scenes:[PageName,string][]=[['home','拍照制作'],['catalog','方案社区'],['photos','照片选择'],['analysis','商品档案'],['preset','方案详情'],['confirm','素材清单'],['order','订单回放'],['pack','领取素材'],['library','我的素材'],['creator','作者工作台']];
+const scenes:[PageName,string][]=[['home','拍照制作'],['catalog','方案社区'],['photos','照片选择'],['analysis','商品档案'],['preset','方案详情'],['confirm','素材清单'],['order','订单回放'],['pack','领取素材'],['library','我的素材'],['creator','作者工作台'],['settings','账户与隐私']];
 const route=(page:PageName)=>`/pages/${page}/index?preset_id=minimal-clean&version=3.1.0&plan_id=demo_plan&order_id=demo_order`;
 function App(){
   const [hash,setHash]=useState(location.hash),[toast,setToast]=useState('');

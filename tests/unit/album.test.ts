@@ -107,3 +107,18 @@ it('merges late original success after reopening instead of repeating a stale UN
   resume.release();await running;await reopened.run({deliverableIds:['image-1'],confirmedMissingIds:['image-1']});
   expect(f.calls).toEqual(['image-1']);expect(reopened.items[0]!.state).toBe('SAVED');
 });
+it('saves one explicitly confirmed successful item again while default resume still skips it',async()=>{
+  const f=fixture(),queue=new AlbumQueue(f.client,f.pack);await queue.run({kind:'image'});
+  await queue.run({deliverableIds:['image-1'],repeatSavedIds:['image-1']});
+  expect(f.calls).toEqual(['image-1','image-1']);expect(queue.items[0]).toMatchObject({state:'SAVED',attempt:2});
+  await queue.run({kind:'image'});expect(f.calls).toHaveLength(2);
+  await expect(queue.run({repeatSavedIds:['image-1']})).rejects.toMatchObject({code:'SAVE_REPEAT_INVALID'});
+  await expect(queue.run({deliverableIds:['video-1'],repeatSavedIds:['video-1']})).rejects.toMatchObject({code:'SAVE_REPEAT_INVALID'});
+});
+it('does not let an older successful attempt cancel an explicitly confirmed later save',async()=>{
+  const f=fixture(),queue=new AlbumQueue(f.client,f.pack);await queue.run({kind:'image'});
+  const key='ypcc:alipay:buyer-1:album:order-1:1',old=structuredClone(f.records.get(key));
+  const download=f.client.host.download;f.client.host.download=async link=>{f.records.set(key,old);return download(link);};
+  await queue.run({deliverableIds:['image-1'],repeatSavedIds:['image-1']});
+  expect(f.calls).toEqual(['image-1','image-1']);expect(queue.items[0]).toMatchObject({state:'SAVED',attempt:2});
+});

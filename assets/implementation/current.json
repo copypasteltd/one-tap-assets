@@ -3,7 +3,7 @@
   "requirements_version": "3.1",
   "development_contract_version": "1.1",
   "status": "IN_PROGRESS",
-  "checked_at": "2026-10-30T19:25:20.253Z",
+  "checked_at": "2026-12-01T13:30:25.590Z",
   "full_product_verified": false,
   "production_admitted": false,
   "cloud_deployed": false,
@@ -23,8 +23,8 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 8356,
-      "log_path": "runtime/delivery-builds/2026-10-30T19-14-31-976Z-c63e29b8/typecheck.log",
+      "elapsed_ms": 12566,
+      "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/typecheck.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
@@ -40,29 +40,29 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 1401,
-      "log_path": "runtime/delivery-builds/2026-10-30T19-14-31-976Z-c63e29b8/server.log",
+      "elapsed_ms": 4820,
+      "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/server.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "task": "exec",
-      "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-10-30T19-14-31-976Z-c63e29b8\\runtime\\build\\preview",
+      "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T13-27-23-438Z-a827feac\\runtime\\build\\preview",
       "argv": [
         "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
         "build",
         "--config",
         "src/preview/vite.config.ts",
         "--outDir",
-        "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-10-30T19-14-31-976Z-c63e29b8\\runtime\\build\\preview"
+        "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T13-27-23-438Z-a827feac\\runtime\\build\\preview"
       ],
       "shell": false,
       "status": "PASS",
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 20911,
-      "log_path": "runtime/delivery-builds/2026-10-30T19-14-31-976Z-c63e29b8/preview.log",
-      "log_sha256": "05ff54846b03dc62f68947a21429150ae89905fecf4c3674da9739614fa57a59"
+      "elapsed_ms": 6822,
+      "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/preview.log",
+      "log_sha256": "0dec0c00c39dd6021e4ab5ffaa40ba0cc5e4ebf39d2f67c18afc45e3aaa371f5"
     },
     {
       "task": "build:alipay",
@@ -76,9 +76,9 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 360000,
-      "elapsed_ms": 322062,
-      "log_path": "runtime/delivery-builds/2026-10-30T19-14-31-976Z-c63e29b8/alipay.log",
-      "log_sha256": "27381f74f6368629472fe6ed43e9e460189fd0342fb1a12918124aaf507398e6"
+      "elapsed_ms": 136781,
+      "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/alipay.log",
+      "log_sha256": "a2369a62f0b71790a4e8e9fe3e7d8048f67007d25ce897aa078ffeafbec015e5"
     },
     {
       "task": "build:douyin",
@@ -92,30 +92,14 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 360000,
-      "elapsed_ms": 19469,
-      "log_path": "runtime/delivery-builds/2026-10-30T19-14-31-976Z-c63e29b8/douyin.log",
-      "log_sha256": "c7afc56c851f8e71f35ce21a8d68a15500c0dee8591e1e426551d830a379327d"
-    },
-    {
-      "task": "typecheck",
-      "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
-      "argv": [
-        "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
-        "--noEmit"
-      ],
-      "shell": false,
-      "status": "PASS",
-      "exit_code": 0,
-      "signal": null,
-      "timeout_ms": 180000,
-      "elapsed_ms": 56990,
-      "log_path": "runtime/delivery-builds/2026-10-30T19-14-31-976Z-c63e29b8/typecheck-recorder-e1147c4e.log",
-      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "elapsed_ms": 12939,
+      "log_path": "runtime/delivery-builds/2026-12-01T13-27-23-438Z-a827feac/douyin.log",
+      "log_sha256": "85713c5ece5e82e508b1b694ebc9f67d0d6307ce6d019c42cc2c9d5d1f4a5e54"
     }
   ],
   "suites": [],
-  "source_files": 559,
-  "source_set_hash": "e1147c4ee0703939dadf40d932c1c1696c2b3de00798bda496fb84d8e73ecd92",
+  "source_files": 605,
+  "source_set_hash": "599e298fcf8d78b5d700901622defbc17d5de1d274ce87ecd4d6843b897d6a74",
   "files": [
     {
       "path": "src/api/adapters/alipay.ts",
@@ -127,11 +111,11 @@
     },
     {
       "path": "src/api/app.ts",
-      "sha256": "20fa4b70e59e32d7c0fac43e9484823da332debd69b1f84dfa612dfd25324c7d"
+      "sha256": "e4c9594499a13a653b01fd73baa215fe2ca48b82b281866460ef2d48cc09cf16"
     },
     {
       "path": "src/api/config.ts",
-      "sha256": "e0eb4764c904545225a77db1f7e161e8dcd2a0216c3e94288ee8510f07622a60"
+      "sha256": "a18e842529d77a1da5c5715abe55463e2a363a15e03b7c31e9f2f4cf58eea352"
     },
     {
       "path": "src/api/db/migrate.ts",
@@ -296,6 +280,10 @@
     {
       "path": "src/api/db/migrations/040_plus_preset_authoring.sql",
       "sha256": "2ede1f47c0a077cb355e8b0622e6a5e983d86beef3032d46e8dbc07ddc5fc380"
+    },
+    {
+      "path": "src/api/db/migrations/041_object_publication_proof.sql",
+      "sha256": "23e31ae1f86dde9896e0cf1173bc0bfd6ee7a21b0bd84d5043997e36689159a1"
     },
     {
       "path": "src/api/db/pool.ts",
@@ -495,11 +483,15 @@
     },
     {
       "path": "src/api/storage/private-objects.ts",
-      "sha256": "0cf184b6566bf21aad4aaa4c9870d2dd5ef24704301e481ff873fa480f5297a9"
+      "sha256": "40dcdddcae3398382277324c07fdbe5f5cbbe39e538955d2a42464ba1e5054b7"
+    },
+    {
+      "path": "src/api/storage/publication.ts",
+      "sha256": "899d5a2ec0d2d627bc5ed519ecef747b457d039610db1f7904a666dbd56b9857"
     },
     {
       "path": "src/api/storage/storage.ts",
-      "sha256": "769e99fbc18d27b5943bac5856275234ecf456d2311074cafc2de86ed30e1188"
+      "sha256": "bdd1d765d1198aca041cb8cb99eee06c319bdba3eb1b4e3aff3f149b62e18f71"
     },
     {
       "path": "src/mini-alipay/app.config.ts",
@@ -519,7 +511,7 @@
     },
     {
       "path": "src/mini-alipay/host.ts",
-      "sha256": "b63b64ebd9314ae32f3fab3d08e60e2406471d7736ca9a5d1cb4741eda4e96ec"
+      "sha256": "a92f24c9a1c6dca5e35652ba3c722be2800ca81e686a80bcc37723a84a25564a"
     },
     {
       "path": "src/mini-alipay/package.json",
@@ -611,7 +603,7 @@
     },
     {
       "path": "src/mini-douyin/host.ts",
-      "sha256": "e538caa932a38387f1952b4b39f7c569677a8674166c678a97e2e0c1155d65b8"
+      "sha256": "fcf3a4248f993d94d1b420a52fc415bdbc80d97d48658d0aedbbb33dd09f95ce"
     },
     {
       "path": "src/mini-douyin/package.json",
@@ -686,12 +678,16 @@
       "sha256": "49e3e68b7f5c45d2e924b5515b491bb76b17632d3e42e42e61b6dd014bd1cca2"
     },
     {
+      "path": "src/ops/agent-doctor.ts",
+      "sha256": "0cd9870abaa135a34413e0490e2725ff70f5d56021b1b762d601d70ba009ebb2"
+    },
+    {
       "path": "src/preview/components.tsx",
       "sha256": "0c9b7d5030788806a5dc85daac6c4208045403a51f5e2f0f872135fad68fbe0a"
     },
     {
       "path": "src/preview/fixtures.ts",
-      "sha256": "6ca17e9638abc520abf20c3ef3ba9bc454b0c374d54dc68f41c2e394361bfbd8"
+      "sha256": "70675d714b91c43516cb6dacc0228316d81298def13822a6ac7bd0e284ada41c"
     },
     {
       "path": "src/preview/index.html",
@@ -699,7 +695,7 @@
     },
     {
       "path": "src/preview/main.tsx",
-      "sha256": "4bb337ccb4652b6c1342501a05839755a9c566c207900c3364dc41bad8478407"
+      "sha256": "bbad6be0b15bca0f5c2b23010fbb1f9a5dc57e7c5bc3d326225254f58e259c77"
     },
     {
       "path": "src/preview/metrics-insights.tsx",
@@ -767,11 +763,15 @@
     },
     {
       "path": "src/shared/client/album.ts",
-      "sha256": "be72be7c4214a4617e2986f5a323e1b2e87f7a255d57cfa1b3904e6a14e0d3df"
+      "sha256": "8176a5a08590e9d5ccef318570ec0345cebc2532766e3db86d8f2018cf05d768"
     },
     {
       "path": "src/shared/client/api.ts",
       "sha256": "c881a86cba25bf101b69092f89b2d6e233fc9e5328d116fa0faae7f70ad9479c"
+    },
+    {
+      "path": "src/shared/client/browser-clipboard.ts",
+      "sha256": "dcecd31763560d72feacf2a8469f98339de4a493a92a23c1336b10fab8a0115f"
     },
     {
       "path": "src/shared/client/drafts.ts",
@@ -802,6 +802,10 @@
       "sha256": "4a55f14857548d316fe7fa1adf2775615a1c8e964069e8ac72bbb70cff2c1201"
     },
     {
+      "path": "src/shared/client/privacy-deletion.ts",
+      "sha256": "075d43a4044ba4eb8bf35ffd6771d8f7087a0c77590c10eb2bed2a2438283099"
+    },
+    {
       "path": "src/shared/client/profile-correction.ts",
       "sha256": "0fdd3cf8d0a16e5b6dcce4dd4dd600f150f0460b3acd9a23019ba232515a5490"
     },
@@ -814,8 +818,12 @@
       "sha256": "e2cf0e58f0fcf0c8c4b4ecef472b6ecd75889f75f0e73fbd80fcf1388595dd2c"
     },
     {
+      "path": "src/shared/client/request-key.ts",
+      "sha256": "24c39de6ca3a8770cd0b7cea59239cba3f0fb3d8a11a7abf6b28e4a705d677d7"
+    },
+    {
       "path": "src/shared/client/review-desk.ts",
-      "sha256": "2226f5920c9e90d29881db49df88ef5d83010d44acc9a291e1abbdfc93af63fa"
+      "sha256": "d049338376f70960adb69065b4227b50b65a5b932ee3f28102d1725eefa88725"
     },
     {
       "path": "src/shared/client/revisions.ts",
@@ -831,7 +839,7 @@
     },
     {
       "path": "src/shared/client/support-desk.ts",
-      "sha256": "8cf51040ebd4105184b030983203c7c2bc7846687f97dd26ff7ddb20e6143da6"
+      "sha256": "19290b04bff62b39e83515304557818e7caa30603d5f8a16fbf21cd22a30862c"
     },
     {
       "path": "src/shared/client/support.ts",
@@ -894,8 +902,12 @@
       "sha256": "0176927841d681de59994721d549b901e3966f28e994256c7699edd6a47c895c"
     },
     {
+      "path": "src/shared/domain/role-gateway.ts",
+      "sha256": "8623ff6176bedcdd403ae4888d6d9ad5301163285d4ff6e69e44f3e7597f020f"
+    },
+    {
       "path": "src/shared/platform/album-save.ts",
-      "sha256": "92f3c671f5e7ceedc5943753ee18684523316415be2fedbfa641b5613ab19774"
+      "sha256": "1afb2b672e9c5027fbcf418df40384a6f371a187677808e027c1ab032b5a1694"
     },
     {
       "path": "src/shared/platform/payments.ts",
@@ -903,15 +915,23 @@
     },
     {
       "path": "src/shared/platform/ports.ts",
-      "sha256": "1c0a28a61257ea14bf15b654bea154d33f11d4b056532196fa3dc12d6ac9d4b2"
+      "sha256": "e0399b2fa700069b057b3abf0001e897e4786ce2cd5501b7c667815d2a1d3220"
     },
     {
       "path": "src/shared/platform/taro-host.ts",
-      "sha256": "2b850ca49e782a8825c4a43418016ecb7c31d361d8f0b2ad02f000bf9a66a513"
+      "sha256": "782fa2f5413ed1af4747da0399fcd6833fd64f3aed3d615766c0d5a9190a56fc"
+    },
+    {
+      "path": "src/shared/platform/temporary-media.ts",
+      "sha256": "3fe144779ec982a977cf9638813fa1af5516a08eeec9e8e5126aaf108ad24bec"
+    },
+    {
+      "path": "src/shared/platform/temporary-native.ts",
+      "sha256": "4d1335259272a85a2a473d56fb726b40f5c7a87886f8f8b3a3da165912f26b42"
     },
     {
       "path": "src/shared/ui/account-bindings.tsx",
-      "sha256": "d12a04acdbb629ea66a487ce69b742218740d940fad32a4f233dd33b414130f7"
+      "sha256": "1f2f1c5c7d6f64dc7154ff4246634c19e6340cc0f38e14c945c9ab5e903db707"
     },
     {
       "path": "src/shared/ui/analysis.tsx",
@@ -943,11 +963,11 @@
     },
     {
       "path": "src/shared/ui/pack.tsx",
-      "sha256": "af0b30426caa04bf25c2eac1d920c499e810f69985425c0774aa12be5a68a31d"
+      "sha256": "e6053f3658e62c9e7e286be56798a60bb3f454407765555d527e368a50a66ec5"
     },
     {
       "path": "src/shared/ui/pages.tsx",
-      "sha256": "dead6fc774f90d530012a7a1664a6337c948a95e7953d8e84e68f0f9e50e7383"
+      "sha256": "70d51d4201b9e169139fd9eb99182797ec2109ea2e488caa288a329f2efcdad0"
     },
     {
       "path": "src/shared/ui/photos.tsx",
@@ -1003,7 +1023,7 @@
     },
     {
       "path": "src/web/batch-workspace.tsx",
-      "sha256": "76097d97f7d9d145dcda4feed8719e011ad53a7635870e85f1fc508023d0010b"
+      "sha256": "9c154277a0d1a6580ea4d6c835eff804ca4c1cd186a4b209abf4c12ad81e14b7"
     },
     {
       "path": "src/web/client.ts",
@@ -1011,7 +1031,7 @@
     },
     {
       "path": "src/web/main.tsx",
-      "sha256": "fce6bcb34eaba9c45064c4e0e1786b19125e1de5812ca8737612a6d1a68d7967"
+      "sha256": "c675a0e6063e9426609147a6ae8861435555c72cb3142659e352d682758a302a"
     },
     {
       "path": "src/web/plus.css",
@@ -1023,11 +1043,11 @@
     },
     {
       "path": "src/web/preset-workspace.tsx",
-      "sha256": "49f0a08621b6f22e3ef6b21fee56d8786670a33799372452dc9d6a3950a61fc3"
+      "sha256": "86f4e214ffc6ab6fe1d1c260c3aecb2e5d34ec9ec309cdf89708e09d47615ead"
     },
     {
       "path": "src/web/private-preview.tsx",
-      "sha256": "7d866b7323025c9394892db6c5334dfb5ebd92519a708c5a037eef0070047c21"
+      "sha256": "ff0c2d1a5795919e4d025824d7aa0c2d1aa5cfd689af962da417fb18d5280885"
     },
     {
       "path": "src/web/render-panel.tsx",
@@ -1039,7 +1059,7 @@
     },
     {
       "path": "src/web/video-workspace.tsx",
-      "sha256": "ca6296fb1342c089fb8d426d3eeffb0c2e26ef6ae002c38dd33a1fe0efa8cf05"
+      "sha256": "450b5799c7ad5fa8a118055e955c16e1443625d2cead4d8bfdfd0ed7afdd9f52"
     },
     {
       "path": "src/worker/analysis/profile.ts",
@@ -1095,7 +1115,7 @@
     },
     {
       "path": "src/worker/codex/launcher.ts",
-      "sha256": "a880b6a27fe1245c3b5a5d47704d4fc2f566ce98fb56294e00f4bbcc4b40d38c"
+      "sha256": "a6063599381657707e248c54fdb44f02a71f5538277482b417b903b09d28913a"
     },
     {
       "path": "src/worker/codex/media-stage.ts",
@@ -1115,7 +1135,7 @@
     },
     {
       "path": "src/worker/codex/runtime.ts",
-      "sha256": "3fe98c0ec9d3d058bf1845b16ecf40fcecd88bdb1f8308b39ee2eb0a5747e0c7"
+      "sha256": "fc6413c14907ea7706f882044a0e94fe3164b5b178b62ddde66d5653c7044780"
     },
     {
       "path": "src/worker/codex/skills.ts",
@@ -1543,7 +1563,7 @@
     },
     {
       "path": "src/worker/tool-gateway/mcp-main.ts",
-      "sha256": "279b716d007a4c0120e8614a8f1442809b1e9440539540e0267ddd05ec38b7a2"
+      "sha256": "432e7a185920f91330529af443286d4aaa51d1c571dcf4884e42b09d3e5efc9b"
     },
     {
       "path": "src/worker/tool-gateway/policy.ts",
@@ -1580,6 +1600,14 @@
     {
       "path": "tests/fixtures/codex-role.cjs",
       "sha256": "e6bcd34ac29e9fa4be34f72c8c9b45e3f8ceae10716a8f07de34e7d42523aefb"
+    },
+    {
+      "path": "tests/fixtures/native-agent-probe.c",
+      "sha256": "9cfbc7a5ed09cce7f5b217ec7d053c9889290d260b343fb3d78a7b726c50a177"
+    },
+    {
+      "path": "tests/fixtures/object-write-crash.mjs",
+      "sha256": "f1900d6aff931dfdfc6eefc393357ba2d05ded28888e8ac0d792cd7a141ebd36"
     },
     {
       "path": "tests/helpers/audio.ts",
@@ -1831,7 +1859,7 @@
     },
     {
       "path": "tests/integration/private-object-recovery.test.ts",
-      "sha256": "864df6eca9f691f3c5dbd1887a585137ef8a0648e8f65be2728d43ba13d91197"
+      "sha256": "f52c4eadde2be24cc1be1218b1825db06d4c949dfe4570208425242efbbe4237"
     },
     {
       "path": "tests/integration/profile-correction.test.ts",
@@ -1907,11 +1935,11 @@
     },
     {
       "path": "tests/unit/album-save.test.ts",
-      "sha256": "8012ead9ba5c426498150b22947b4e56675a2413f4f9c9f215966a1df3829a7c"
+      "sha256": "a0cb5d64b43d7ed65e4ad175acf7b211ea67f659144be7eab68d30e9e16b5de5"
     },
     {
       "path": "tests/unit/album.test.ts",
-      "sha256": "7970a5e37793184ebff63d1a8c177ceea5c6b7ccbc3e4346e69d61cc4610beea"
+      "sha256": "034cfe212d83e42a3f1c5438e98cf1ef2e8c1c0249cce9e0eb5b811e27d356be"
     },
     {
       "path": "tests/unit/client-payment.test.ts",
@@ -1939,7 +1967,11 @@
     },
     {
       "path": "tests/unit/delivery-build-selection.test.ts",
-      "sha256": "a75081c1a6c54e506a635ba6af67513ccdae59611b905d53b27667f53c3230f2"
+      "sha256": "89562e9fe83b8965664b47d1dc61e7edee1fcae1feb4a3d7cd324367ac07985c"
+    },
+    {
+      "path": "tests/unit/delivery-component-inventory.test.ts",
+      "sha256": "20f80369e85acb7dd76e8bb773d82d2620416a1fc04dd4124569236c65e3cced"
     },
     {
       "path": "tests/unit/disclosure.test.ts",
@@ -1948,6 +1980,10 @@
     {
       "path": "tests/unit/draft-selection.test.ts",
       "sha256": "f58ffb8f5a3c6b8f2015ecfaa6edd066ea40b2997a894c561c50d6b08a6b0d4b"
+    },
+    {
+      "path": "tests/unit/http-transport.test.ts",
+      "sha256": "36bfcc3923b6cc64b76e8a3a58ada3c6f81b3d2c4defee8725db5666a349c639"
     },
     {
       "path": "tests/unit/image-text-revision.test.ts",
@@ -1962,6 +1998,10 @@
       "sha256": "c0823631a5c4c25e419e59f8803253dfd989915225ee28b5d688147d704b0516"
     },
     {
+      "path": "tests/unit/mcp-loopback.test.ts",
+      "sha256": "2c82ecd0364231213812f465c4f525b3e5134e709f6a4abf726d2e013de730e7"
+    },
+    {
       "path": "tests/unit/metrics-client.test.ts",
       "sha256": "a9383c311a2bbe9b17b57cdb3cd161d5c262aeaaa8656441e4a347c803d89ba7"
     },
@@ -1970,8 +2010,16 @@
       "sha256": "58062484354a3dfb4d01424d9927a60e68fef69c611fc0b00ceb020b841e9dc6"
     },
     {
+      "path": "tests/unit/native-executable.test.ts",
+      "sha256": "bb6d5a0a8c7cf8c48cd63ccd0ab56a951c9b93b1dd2b5ec3fd705ffcbe70898f"
+    },
+    {
       "path": "tests/unit/native-review-audio.test.ts",
       "sha256": "ab1d1040e32313ca0787ec97e8fea72eac95da9ebda5c7d84ef6063a6bb6cfd9"
+    },
+    {
+      "path": "tests/unit/object-publication.test.ts",
+      "sha256": "0745e34b3c7e7560386d9a236ba7a157317d283ba782d2656b3c26b902338b8b"
     },
     {
       "path": "tests/unit/order-actions.test.ts",
@@ -1996,6 +2044,10 @@
     {
       "path": "tests/unit/plus-image.test.ts",
       "sha256": "d3db3192def0e12f53f4987151654421e00297125f99d2174d0d21269e969204"
+    },
+    {
+      "path": "tests/unit/privacy-deletion.test.ts",
+      "sha256": "cada84fa652d5307afa23798606ff6944924aff0ee48eae4dd0f122ada2e6e20"
     },
     {
       "path": "tests/unit/product-insights-client.test.ts",
@@ -2030,6 +2082,10 @@
       "sha256": "bc4c55b8f0de65c1815deecbfc3b900a80255b0b0cdbca6e80da7dae96d5d181"
     },
     {
+      "path": "tests/unit/role-gateway.test.ts",
+      "sha256": "f0945e14e5160ccf30217d56b390f5c71e611e79eb116f5787aa81c912eeaed0"
+    },
+    {
       "path": "tests/unit/speech-channel.test.ts",
       "sha256": "e1915a87059b63299e59df93e4553dc429d296e6a5991e0d78016eff8851b6ef"
     },
@@ -2044,6 +2100,14 @@
     {
       "path": "tests/unit/support.test.ts",
       "sha256": "61df1dafe3ee4b11102a175f173b0541b801bffc37f6b02c7cba4314a86f5452"
+    },
+    {
+      "path": "tests/unit/temporary-media.test.ts",
+      "sha256": "703e55e5661253a7e2054c6b962ff437434ae1174df84b88e8ea7e587f043379"
+    },
+    {
+      "path": "tests/unit/temporary-native.test.ts",
+      "sha256": "17fd295696e9a515d93584f353480762d559f569662b346f3985df45d5ff4f5e"
     },
     {
       "path": "tests/unit/usage-feedback.test.ts",
@@ -2106,6 +2170,10 @@
       "sha256": "961fc70c5ca4dc8a0020b02b745cfdec54b4442d6ee0c096409744f485c64ecf"
     },
     {
+      "path": "scripts/提取仓库方案.mjs",
+      "sha256": "ac5063f8d4a3e545c23755201465b7e3cd2c633a8e725e8fac625bcf79de01c8"
+    },
+    {
       "path": "scripts/account_binding_contracts.py",
       "sha256": "bee5faacfa1c2a691edeca25dc0821df092fffcb4e1d73cb67789aa2a7ca479e"
     },
@@ -2123,7 +2191,7 @@
     },
     {
       "path": "scripts/build-server.ts",
-      "sha256": "b0e361a202514e7a97a123d3b24f7cf8e4a1a5e510035b0f5c74139fbd01413a"
+      "sha256": "45f0c3fac16b4de300b2ff14b98c935e4cd18db3208928ae56ea3896eca53374"
     },
     {
       "path": "scripts/check-recommendations-mount.ts",
@@ -2135,11 +2203,15 @@
     },
     {
       "path": "scripts/delivery/build.ts",
-      "sha256": "0d4d5d3e544a73e1123d7e4feaa13e60b1c5b228258823127e29a707e2518c82"
+      "sha256": "09ae9a379fde0d854bee084d70d99502e03f7e8cd7b870b4371808f8d3e859bc"
     },
     {
       "path": "scripts/delivery/common.ts",
-      "sha256": "16f4130dad96dd0ec0dca1ac6656392c6224a807be0f9783210de4db410ab811"
+      "sha256": "c977880995ecaef3ff6f50ea6647f2c8078e7af519ac8e48720475fb69b7f366"
+    },
+    {
+      "path": "scripts/delivery/components.ts",
+      "sha256": "0f575ae1d68e72778c7ec3dfccf95933b3a7179b4b45f1c1b1102f2c91379a78"
     },
     {
       "path": "scripts/delivery/doctor.ts",
@@ -2155,7 +2227,7 @@
     },
     {
       "path": "scripts/delivery/package.ts",
-      "sha256": "8453cd903b61a40bd6ec9e43e3462e349a0cdf006273943c4d8804c425f458b1"
+      "sha256": "04e803e1e9b0653d2a4584f1433e26db90bfaf31867095f490f3bfee4e0ffbf7"
     },
     {
       "path": "scripts/delivery/readiness.ts",
@@ -2163,7 +2235,7 @@
     },
     {
       "path": "scripts/delivery/resolve-build.ts",
-      "sha256": "7d8a3edfbfb4e9a7d1490e2de0994fb408a839fc877f3cd5f534db34a4466833"
+      "sha256": "36322e4d9357361d63ec42b35f989be38540fa8f08df72f0368b521b1b5cf0e1"
     },
     {
       "path": "scripts/delivery/serve-preview.ts",
@@ -2172,6 +2244,26 @@
     {
       "path": "scripts/delivery/start.ts",
       "sha256": "a1cd4b3c67c9937a7bdd00c73193c1ffd4a297a2be36ec646cfbaedc4ef11a01"
+    },
+    {
+      "path": "scripts/design/build-citrus-brand.py",
+      "sha256": "9d99107d1e8f0459e3a630537beee4cdc10ada64089235ddcf48e277e53bb1b7"
+    },
+    {
+      "path": "scripts/design/create-citrus-brand-guide.py",
+      "sha256": "e66889c59d9758d35c0295d3ac69675d99cce8f1f82bed915dc92c37931f4b8a"
+    },
+    {
+      "path": "scripts/design/finalize-citrus-brand.py",
+      "sha256": "fd2b716ce73404cae9097e5b1156c3b1d58ce0c64b86a7e0e2763818ebe55b87"
+    },
+    {
+      "path": "scripts/design/finalize-logo-candidates.py",
+      "sha256": "a480ba056971ac2157a335851edffcc5fdcbb7eb4a0b72c5380898571192cdbc"
+    },
+    {
+      "path": "scripts/design/package-logo-candidates.py",
+      "sha256": "652948508e959115d03ea85e860aa8e122bce28b5bf90a07466bea9cb6ba3e8e"
     },
     {
       "path": "scripts/dev-setup.ts",
@@ -2200,6 +2292,22 @@
     {
       "path": "scripts/mini-config.cjs",
       "sha256": "91412d283b43d56da5df97fdfc42e36836dd06e1bbbf503512ff7fa38113413f"
+    },
+    {
+      "path": "scripts/ops/install-codex-native.py",
+      "sha256": "f0f5cc2d74451d69d6f937310ab18fe15893f738436991623802babe7c8a003c"
+    },
+    {
+      "path": "scripts/ops/install-native-agent.py",
+      "sha256": "261a0f5ec342d34748e8906c9826e8354795e6744f5849d3c14ba43c5f083375"
+    },
+    {
+      "path": "scripts/ops/probe-codex-protocol.py",
+      "sha256": "66fcb388e173101d0bc186af186387af28f9d5bb50c1e3a6f7837cad84a0d8ec"
+    },
+    {
+      "path": "scripts/ops/probe-native-agent.py",
+      "sha256": "e23d19e249cf6ae088294ed692579ea4daaee29ddd6ecf8509d03d06b4598591"
     },
     {
       "path": "scripts/plus_contracts.py",
@@ -2323,15 +2431,75 @@
     },
     {
       "path": "scripts/verify-implementation.ts",
-      "sha256": "9884d074ae31c0b3449070817a2bdd727a2940f32374716f50b362e7e6fb1075"
+      "sha256": "7f0640af48bcbd8a1d4972b7dbeb07bb9a7d8c0d03fd4250b500966d14468ab1"
     },
     {
       "path": "scripts/verify-publication.ts",
       "sha256": "69d83410f8b4902f69ee2760e538c6daf3383b5bfa656e790171bab65e10313e"
     },
     {
+      "path": "deploy/linux/bin/agent-broker.py",
+      "sha256": "73289bbf435159e6483c2e7f5380e057401c8d90b3d4113c497e4cd8e9b1be7b"
+    },
+    {
+      "path": "deploy/linux/bin/agent-env-exec.c",
+      "sha256": "de613a2d4a1a2ea2a40c2183c4e50b51894344ec45636403110d582e1ed213ae"
+    },
+    {
+      "path": "deploy/linux/bin/agent-launcher",
+      "sha256": "965434af25c287449489db4173bd3cf67d05a3df4d441c2b5fa85143ef713b11"
+    },
+    {
+      "path": "deploy/linux/bin/backup",
+      "sha256": "292f4bed4c18528aaace3d9f54edea917f8cf466503ede9cf63c61a1db37a0fc"
+    },
+    {
+      "path": "deploy/linux/healthcheck.sh",
+      "sha256": "b0ecab07d771de4208cef61fcb66e46231e67ac2ab3e70ea14f7d8969ae7fcae"
+    },
+    {
+      "path": "deploy/linux/install-config.sh",
+      "sha256": "a860e8d9037a03410cd50fd176f3c3fd7dedbff29d8d7875a7ced79d9d1eee23"
+    },
+    {
+      "path": "deploy/linux/nginx/one-tap-assets.conf",
+      "sha256": "be8946a25d26c3668c3c1c672ff526564163d1853fdafce29d47f554c344b91e"
+    },
+    {
+      "path": "deploy/linux/systemd/one-tap-assets-agent-broker.service",
+      "sha256": "2f3300ad3142a2d127d59a5f19f62ed1cc49ff051f9077a2cccf92053d9f48ee"
+    },
+    {
+      "path": "deploy/linux/systemd/one-tap-assets-api.service",
+      "sha256": "1b940ba738bfc058c0d2990865c012d5de12af496ab112b9400f0bcea9d20f58"
+    },
+    {
+      "path": "deploy/linux/systemd/one-tap-assets-backup.service",
+      "sha256": "8bcf499d6f5789709ab7e42c52ee97b760da2800b1209ea0e864377a8a632ed1"
+    },
+    {
+      "path": "deploy/linux/systemd/one-tap-assets-backup.timer",
+      "sha256": "29db5a81088f79068fe26b55ffdc85b60935cffc8e2bf09abdd5d0cbb83d4fb7"
+    },
+    {
+      "path": "deploy/linux/systemd/one-tap-assets-db.service",
+      "sha256": "1653545b027a3d21c7b91e7661fe4c802930030508e61af0ea24955596177a57"
+    },
+    {
+      "path": "deploy/linux/systemd/one-tap-assets-media-maintenance.service",
+      "sha256": "a9272893a16306d5a0c28a646706fc9323e179f579bc6fa0b389a9d4d87696d3"
+    },
+    {
+      "path": "deploy/linux/systemd/one-tap-assets-reaper.service",
+      "sha256": "ffea148612c40edc96c2ae3ac50bd9a52a3f1101b20f33dc46ae46df35752302"
+    },
+    {
+      "path": "deploy/linux/systemd/one-tap-assets-worker.service",
+      "sha256": "4bf07cec8ab2c17e7fe446bff26d1a940c1f0da0ce0626b6be45ed5416cd64dd"
+    },
+    {
       "path": "package.json",
-      "sha256": "50fee4498d2f97c5f635a1fdd39899f6dcfc380c22bdcfde6e96257f629705b6"
+      "sha256": "81c2f7899555250c0b4fc6697e34b2d8d3115c6da99a50fecd7e3053b46e28d4"
     },
     {
       "path": "pnpm-lock.yaml",
@@ -3394,7 +3562,7 @@
   "current_browser_checks_executed": true,
   "delivery_selected_builds_passed": true,
   "latest_evidence": "docs/verification/video-range-source.json",
-  "delivery_build_id": "2026-10-30T19-14-31-976Z-c63e29b8",
+  "delivery_build_id": "2026-12-01T13-27-23-438Z-a827feac",
   "delivery_all_builds_passed": true,
   "focused_functional_evidence": "docs/verification/final-closure-source.json",
   "retained_application_evidence": {

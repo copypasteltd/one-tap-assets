@@ -5,6 +5,8 @@ import type { HostPort, LocalPhoto } from './ports';
 import { ClientError } from '../client/api';
 import { digest } from '../client/sha256';
 import {validatePhotos} from '../client/photo-selection';
+import {TemporaryMedia} from './temporary-media';
+import {nativeTemporaryDriver} from './temporary-native';
 
 export function taroHost(native: Pick<HostPort, 'platform' | 'login' | 'pay' | 'save'>): HostPort {
   const transport: HostPort['transport'] = async input => {
@@ -16,7 +18,22 @@ export function taroHost(native: Pick<HostPort, 'platform' | 'login' | 'pay' | '
       headers: Object.fromEntries(Object.entries(result.header ?? {}).map(([k, v]) => [k.toLowerCase(), String(v)])) }; }
     finally { input.signal?.removeEventListener('abort', abort); }
   };
+  const localStore:HostPort['storage']={
+    get:<T,>(key:string):T|null=>{const value:unknown=Taro.getStorageSync(key);return value===''||value===undefined?null:value as T;},
+    set:<T,>(key:string,value:T):void=>Taro.setStorageSync(key,value),remove:(key:string):void=>Taro.removeStorageSync(key),
+  };
+  let files:TemporaryMedia|undefined;const temporary=()=>files??=new TemporaryMedia(localStore,nativeTemporaryDriver(),native.platform);
+  const cleanup=(path:string)=>{void temporary().release(path).catch(()=>{});};
   return { ...native, transport,
+    async save(path,kind,onComplete){
+      temporary().pin(path);let completed=false;
+      try{return await native.save(path,kind,()=>{completed=true;try{temporary().complete(path);}finally{cleanup(path);onComplete?.();}});}
+      catch(error){
+        if(!completed&&error instanceof ClientError&&['HOST_ALBUM_UNAVAILABLE','ALBUM_CALLBACK_PENDING'].includes(error.code)){temporary().complete(path);cleanup(path);}
+        throw error;
+      }
+    },
+    async releaseTemporary(path){await temporary().release(path);},
     observeVisibility(nodeId, onRatio) {
       let observer: Taro.IntersectionObserver | undefined, stopped = false;
       // The card mounts after recognition, once the page has already become ready.
@@ -30,10 +47,7 @@ export function taroHost(native: Pick<HostPort, 'platform' | 'login' | 'pay' | '
         } catch { observer?.disconnect(); observer = undefined; }
       });
       return () => { stopped = true; observer?.disconnect(); };
-    }, storage: {
-    get: <T,>(key: string): T | null => { const value: unknown = Taro.getStorageSync(key); return value === '' || value === undefined ? null : value as T; },
-    set: <T,>(key: string, value: T): void => Taro.setStorageSync(key, value), remove: (key: string): void => Taro.removeStorageSync(key),
-  },
+    }, storage:localStore,
   async choosePhotos(options) {
     const count=options?.source==='camera'?1:options?.count??5;
     if(!Number.isInteger(count)||count<1||count>5)throw new ClientError('PHOTO_COUNT','本次最多选择5张照片');
@@ -73,7 +87,7 @@ export function taroHost(native: Pick<HostPort, 'platform' | 'login' | 'pay' | '
   },
   async download(link) {
     if (!/^https:\/\//.test(link.url) || Date.parse(link.expires_at) <= Date.now()) throw new ClientError('LINK_EXPIRED', '领取链接已过期，请重新领取');
-    const result = await Taro.downloadFile({ url: link.url }); if (result.statusCode !== 200) throw new ClientError('DOWNLOAD_FAILED', '下载未完成，请重新领取', result.statusCode, true); return result.tempFilePath;
+    return temporary().download(link.url);
   },
   async copy(text) { await Taro.setClipboardData({ data: text }); },
   };

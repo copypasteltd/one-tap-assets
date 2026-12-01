@@ -34,3 +34,8 @@ it('uses the same filePath contract for Douyin and does not expose raw callback 
   const api:NativeAlbumApi={saveVideoToPhotosAlbum:o=>{expect(o.filePath).toBe('local-original.mp4');o.fail({errNo:123,errMsg:'synthetic private payload'});o.complete();}};
   await expect(saveNativeAlbum(api,'douyin','local-original.mp4','video')).rejects.toMatchObject({code:'ALBUM_SAVE_FAILED',message:'这份素材未保存成功，可从原素材包重试'});
 });
+it('releases temporary ownership only once after actual complete, even when UNKNOWN already returned',async()=>{
+  vi.useFakeTimers();let callbacks!:AlbumCallbacks,completions=0;const api:NativeAlbumApi={saveImageToPhotosAlbum:o=>{callbacks=o;}};
+  const pending=saveNativeAlbum(api,'alipay','managed-temp.png','image',()=>{completions++;});await vi.advanceTimersByTimeAsync(ALBUM_CALLBACK_TIMEOUT_MS);
+  expect(await pending).toBe('UNKNOWN');expect(completions).toBe(0);callbacks.success();callbacks.complete();callbacks.complete();expect(completions).toBe(1);
+});
