@@ -1,7 +1,7 @@
 import {storage} from '../../api/storage/storage.js';
 import { bundleForSource } from '../codex/skills.js';
 import type pg from 'pg';
-import {readEarlyQcSource,verifyEarlyQcBytes} from '../repair/early-qc.js';
+import {readEarlyQcSource,verifyEarlyQcBytes,earlyQcNeedsSourceCheck} from '../repair/early-qc.js';
 import type {Db} from '../../api/db/pool.js';
 import type {Config} from '../../api/config.js';
 import type {DTO} from '../../shared/contracts/types.js';
@@ -57,7 +57,7 @@ export class RepairPlanningService{
   async handle(lease:StageLease,signal:AbortSignal):Promise<StageCommit>{
     requireThat(lease.scope_type==='ORDER'&&lease.stage_name==='REPAIR_PLAN'&&lease.attempt===2,'REPAIR_STAGE_BINDING_INVALID','不是本单修复准备阶段',409);
     const context=await executionContext(this.pool,lease.tenant_id,lease.scope_id,lease.input_hash,lease.id);
-    if(context.repair?.source_kind==='TECHNICAL_QC'&&context.snapshot.engine!=='PHOTO_LAYOUT'){
+    if(context.repair?.source_kind==='TECHNICAL_QC'&&earlyQcNeedsSourceCheck(context)){
       const proof=await readEarlyQcSource(this.pool,context,context.repair.source_stage_id!,context.repair.source_packet_hash);
       await verifyEarlyQcBytes(this.pool,storage(this.cfg),context,proof,this.cfg);
     }

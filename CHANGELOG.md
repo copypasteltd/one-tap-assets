@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — Plus image technical-QC reconstruction / 持续构建第六批
+
+- 新增047前向迁移和Plus v3技术证明，原图v1/生成v2用途保持，001—046原字节保留。完整父素材binding/settings与原字节冻结，不增加采购权限。 / Add route-specific proof without upgrading historical authority.
+- 同单唯一重建保持原裁切/规格/文案/价格/合同/费用/截止，新QC及最终双独立复核；规划/媒体/QC/发布重验父来源，继承AI标识不丢失，父清单保持。 / No new payment or provider submission.
+- 19相关单元/33原生专项、类型及四目标构建PASS；046→047隔离升级保留旧v1/v2，实际SQL/触发器检查通过。[准确证据](docs/verification/plus-technical-progress-2026-12-02.json)保留最初HTTP断言和Buffer类型诊断，初版未执行SQL构造错误单独说明。 / Keep failures and distinguish draft diagnostics from executions.
+- C03仍部分：Plus视频、有声/字幕/缺文件槽位/解码/上游未完成检查点等继续；真实服务/付款/许可/真机、C04/C05/C06/C07及完整58验收不关闭。无UI/浏览器/部署/启售。 / No full-product or production-admission claim.
+
 ## 2026-12-02 — Silent generated technical-QC rebuild / 持续构建第五批
 
 - 新增046前向迁移、生成技术v2原证明及全部原已结算参考/图片/视频来源绑定，原图v1兼容、001—045原字节保留。 / Freeze original generated provenance without upgrading historical photo proofs.

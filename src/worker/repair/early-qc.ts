@@ -2,7 +2,8 @@ import type pg from 'pg';
 import type {Config} from '../../api/config.js';
 import {generatedOutputs,checkGeneratedSources,type GenerationSource} from '../generation/outputs.js';
 import type {ReferenceApproval} from '../generation/reference-approval.js';
-import {checkReceiptSlots} from '../media/photo-pipeline.js';
+import {checkReceiptSlots,inspectImage} from '../media/photo-pipeline.js';
+import {verifyPlusRenderSource} from '../../api/modules/plus-render-source.js';
 import type {Db} from '../../api/db/pool.js';
 import {transaction} from '../../api/db/pool.js';
 import {hash,sha256} from '../../api/lib/crypto.js';
@@ -13,18 +14,22 @@ import {TechnicalMediaDefect} from '../media/technical-defect.js';
 import {assertLease,type StageLease} from '../queue/leases.js';
 import type {DTO} from '../../shared/contracts/types.js';
 import type {ObjectStorage} from '../../api/storage/storage.js';
-import {plusRenderBinding} from '../../shared/domain/plus-render.js';
+import {plusRenderBinding,PLUS_RENDER_PIXELS,type PlusRenderBinding} from '../../shared/domain/plus-render.js';
 import {plusVideoBinding} from '../../shared/domain/plus-video.js';
 export interface EarlyQcGeneratedSource {production_stage_id:string;approval:ReferenceApproval;sources:GenerationSource[]}
+export interface EarlyQcPlusImageSource {binding_hash:string;source_order_id:string;source_manifest_id:string;source_artifact_id:string;source_sha256:string;source_bytes:number;settings_hash:string}
+function plusImageProof(b:PlusRenderBinding):EarlyQcPlusImageSource{return {binding_hash:hash(b),source_order_id:b.source_order_id,source_manifest_id:b.source_manifest_id,
+ source_artifact_id:b.source_artifact_id,source_sha256:b.source_sha256,source_bytes:b.source_bytes,settings_hash:b.settings_hash};}
+export function earlyQcNeedsSourceCheck(c:ExecutionContext):boolean{return c.snapshot.engine!=='PHOTO_LAYOUT'||!!plusRenderBinding(c.contract.source);}
 export interface EarlyQcProof {
- version:'YPCC-EARLY-QC-1'|'YPCC-EARLY-QC-2';kind:'TECHNICAL_QC';order_id:string;snapshot_hash:string;stage_id:string;fencing_token:string;
+ version:'YPCC-EARLY-QC-1'|'YPCC-EARLY-QC-2'|'YPCC-EARLY-QC-3';kind:'TECHNICAL_QC';order_id:string;snapshot_hash:string;stage_id:string;fencing_token:string;
  production_id:string;production_hash:string;post_id:string;post_hash:string;
  phase:'PRODUCTION'|'POST';artifact_id:string;artifact_sha256:string;code:'MEDIA_CONTRACT_FAILED'|'MEDIA_COPY_MISMATCH';
  target_slot_ids:string[];outputs:{phase:string;slot_id:string;artifact_id:string;sha256:string}[];
- findings:DTO<'ReviewReport'>['findings'];generated?:EarlyQcGeneratedSource;
+ findings:DTO<'ReviewReport'>['findings'];generated?:EarlyQcGeneratedSource;plus_image?:EarlyQcPlusImageSource;
 }
 export function earlyQcRoute(context:ExecutionContext):boolean{return ['PHOTO_LAYOUT','PER_SHOT_AI','REFERENCE_FILM'].includes(context.snapshot.engine)&&context.snapshot.audio_policy.speech_mode==='NONE'
- &&!context.snapshot.audio_policy.music_license_ids.length&&!plusRenderBinding(context.contract.source)&&!plusVideoBinding(context.contract.source);}
+ &&!context.snapshot.audio_policy.music_license_ids.length&&!plusVideoBinding(context.contract.source);}
 export function earlyQcProof(context:ExecutionContext,lease:StageLease,production:MediaReceipt,post:MediaReceipt,error:TechnicalMediaDefect,generated?:EarlyQcGeneratedSource):EarlyQcProof {
  requireThat(earlyQcRoute(context)&&!context.repair&&lease.attempt===1&&lease.stage_name==='QC'&&lease.scope_type==='ORDER'
   &&lease.scope_id===context.orderId&&lease.tenant_id===context.tenantId&&lease.input_hash===context.snapshotHash
@@ -36,7 +41,8 @@ export function earlyQcProof(context:ExecutionContext,lease:StageLease,productio
  const source=(error.phase==='PRODUCTION'?production:post).artifacts.find(a=>a.id===error.artifactId&&a.slot_id===error.slotId);
  requireThat(source&&source.spec.phase===error.phase&&context.snapshot.outputs.some(s=>s.slot_id===error.slotId)
   &&(error.code==='MEDIA_COPY_MISMATCH'?source.spec.kind==='copy':source.spec.kind!=='copy'),'EARLY_QC_SOURCE_INVALID','技术缺陷无法定位原素材',409);
- return {version:generated?'YPCC-EARLY-QC-2':'YPCC-EARLY-QC-1',...(generated?{generated}:{}),kind:'TECHNICAL_QC',order_id:context.orderId,snapshot_hash:context.snapshotHash,stage_id:lease.id,
+ const plus=plusRenderBinding(context.contract.source);
+ return {version:plus?'YPCC-EARLY-QC-3':generated?'YPCC-EARLY-QC-2':'YPCC-EARLY-QC-1',...(plus?{plus_image:plusImageProof(plus)}:{}),...(generated?{generated}:{}),kind:'TECHNICAL_QC',order_id:context.orderId,snapshot_hash:context.snapshotHash,stage_id:lease.id,
   fencing_token:lease.fencing_token,production_id:production.operation_id,production_hash:hash(production),post_id:post.operation_id,post_hash:hash(post),
   phase:error.phase,artifact_id:source.id,artifact_sha256:source.sha256,code:error.code as EarlyQcProof['code'],target_slot_ids:[source.slot_id],
   outputs:[production,post].flatMap(r=>r.artifacts.map(a=>({phase:r.phase,slot_id:a.slot_id,artifact_id:a.id,sha256:a.sha256}))),
@@ -59,7 +65,16 @@ export async function recordEarlyQcDefect(pool:pg.Pool,cfg:Config,store:ObjectSt
  });
 }
 export async function verifyEarlyQcBytes(db:Db,store:ObjectStorage,context:ExecutionContext,proof:EarlyQcProof,cfg?:Config):Promise<void>{
- const material=await readProofMaterial(db,context,proof);
+ const material=await readProofMaterial(db,context,proof),plus=plusRenderBinding(context.contract.source);
+ if(plus){
+  requireThat(proof.version==='YPCC-EARLY-QC-3'&&!proof.generated&&hash(proof.plus_image)===hash(plusImageProof(plus)),
+   'EARLY_QC_PLUS_SOURCE_CHANGED','进阶技术重建不能改变原素材或已付编辑设置',409);
+  await verifyPlusRenderSource(db,context.tenantId,context.ownerId,plus);
+  const source=await store.get(plus.source_object_key,30_000_000);
+  requireThat(source.length===plus.source_bytes&&sha256(source)===plus.source_sha256,'PLUS_SOURCE_BYTES_CHANGED','进阶技术重建的原素材字节已变化',503);
+  const actual=await inspectImage(source,PLUS_RENDER_PIXELS);
+  requireThat(actual.width===plus.source_width&&actual.height===plus.source_height,'PLUS_SOURCE_BYTES_CHANGED','进阶技术重建原素材实际尺寸不一致',503);
+ }
  if(context.snapshot.engine!=='PHOTO_LAYOUT'){
   requireThat(cfg&&proof.version==='YPCC-EARLY-QC-2'&&proof.generated,'EARLY_QC_SOURCE_INVALID','生成式技术重建缺少原来源证明或核验配置',409);
   requireThat(hash(proof.generated)===hash(await generatedQcSource(db,cfg,store,material)),
@@ -98,7 +113,9 @@ export async function readEarlyQcSource(db:Db,context:ExecutionContext,stageId:s
   AND scope_type='ORDER' AND scope_id=$3 AND input_hash=$4 AND stage_name='QC' AND attempt=1 AND state='FAILED'`,[context.tenantId,stageId,context.orderId,context.snapshotHash])).rows;
  const row=rows[0],record=row?.private.early_qc_defect,proof=record?.proof;
  requireThat(rows.length===1&&proof&&record?.hash===hash(proof)&&(!hashExpected||record.hash===hashExpected)
-  &&(context.snapshot.engine==='PHOTO_LAYOUT'?proof.version==='YPCC-EARLY-QC-1'&&!proof.generated:proof.version==='YPCC-EARLY-QC-2'&&!!proof.generated)
+  &&(plusRenderBinding(context.contract.source)?proof.version==='YPCC-EARLY-QC-3'&&!!proof.plus_image&&!proof.generated
+    :context.snapshot.engine==='PHOTO_LAYOUT'?proof.version==='YPCC-EARLY-QC-1'&&!proof.generated&&!proof.plus_image
+    :proof.version==='YPCC-EARLY-QC-2'&&!!proof.generated&&!proof.plus_image)
   &&proof.kind==='TECHNICAL_QC'&&proof.order_id===context.orderId&&proof.snapshot_hash===context.snapshotHash&&proof.stage_id===stageId&&/^[0-9]{1,20}$/.test(proof.fencing_token)&&BigInt(proof.fencing_token)<=BigInt(row!.fencing_token)
   &&proof.target_slot_ids.length===1&&proof.findings.length===1&&['MEDIA_CONTRACT_FAILED','MEDIA_COPY_MISMATCH'].includes(proof.code),
   'EARLY_QC_SOURCE_INVALID','技术早期修复缺少原失败阶段的冻结证明',409);

@@ -1,5 +1,10 @@
 import {it,expect} from 'vitest';
 import sharp from 'sharp';
+import {earlyQcProof,earlyQcRoute,earlyQcNeedsSourceCheck} from '../../src/worker/repair/early-qc';
+import {TechnicalMediaDefect} from '../../src/worker/media/technical-defect';
+import type {ExecutionContext} from '../../src/worker/compiler/order-context';
+import type {StageLease} from '../../src/worker/queue/leases';
+import type {MediaReceipt,PrivateArtifact} from '../../src/worker/media/artifacts';
 import {variant,rawProfile} from '../helpers/fixtures';
 import {hash,addSeconds,id} from '../../src/api/lib/crypto';
 import {config} from '../../src/api/config';
@@ -42,4 +47,22 @@ it('preserves a verifiable visible AI mark on a 2160 by 3840 edited image',async
 it('rejects overflowing edited text before payment rather than trimming the request',async()=>{
   const i=input(256,256),font=await loadProductionFont(process.cwd());i.plan.copy='蓝色商品'.repeat(40);
   await expect(preparePlusLayoutText({...i,font})).rejects.toMatchObject({code:'LAYOUT_TEXT_OVERFLOW'});
+});
+
+it.each([false,true])('freezes Plus image settings and parent identity as v3 without generation purchase authority, inherited AI=%s',ai=>{
+ const i=input(1080,1440,ai),binding=i.source.creative_components.plus_render as PlusRenderBinding;
+ const context={tenantId:'synthetic-tenant',orderId:'synthetic-plus-order',snapshotHash:'a'.repeat(64),
+  contract:{source:i.source,creative:i.plan},snapshot:{engine:'PHOTO_LAYOUT',audio_policy:{speech_mode:'NONE',music_license_ids:[]},outputs:[{slot_id:'plus-image',kind:'image'}]}} as unknown as ExecutionContext;
+ const lease={id:'synthetic-qc',tenant_id:context.tenantId,scope_type:'ORDER',scope_id:context.orderId,stage_name:'QC',attempt:1,input_hash:context.snapshotHash,fencing_token:'1'} as StageLease;
+ const a={id:'synthetic-candidate',slot_id:'plus-image',sha256:'b'.repeat(64),spec:{kind:'image',phase:'PRODUCTION'}} as PrivateArtifact;
+ const production:MediaReceipt={version:'YPCC-MEDIA-1',phase:'PRODUCTION',operation_id:'production',snapshot_hash:context.snapshotHash,input_hash:'c'.repeat(64),artifacts:[a]};
+ const post={...production,phase:'POST' as const,operation_id:'post'};
+ const error=new TechnicalMediaDefect(a.id,a.slot_id,'PRODUCTION','MEDIA_CONTRACT_FAILED');
+ const proof=earlyQcProof(context,lease,production,post,error);
+ expect(earlyQcRoute(context)).toBe(true);expect(earlyQcNeedsSourceCheck(context)).toBe(true);expect(proof.version).toBe('YPCC-EARLY-QC-3');expect(proof.generated).toBeUndefined();
+ expect(proof.plus_image).toMatchObject({binding_hash:hash(binding),source_order_id:binding.source_order_id,source_manifest_id:binding.source_manifest_id,source_artifact_id:binding.source_artifact_id,settings_hash:hash(binding.settings),source_sha256:binding.source_sha256});
+ expect(()=>earlyQcProof(context,{...lease,attempt:2},production,post,error)).toThrowError(expect.objectContaining({code:'EARLY_QC_NOT_REPAIRABLE'}));
+ expect(()=>earlyQcProof(context,lease,production,post,new TechnicalMediaDefect(a.id,a.slot_id,'PRODUCTION','AI_DISCLOSURE_PROOF_INVALID'))).toThrowError(expect.objectContaining({code:'EARLY_QC_NOT_REPAIRABLE'}));
+ const changed=structuredClone(context);(changed.contract.source.creative_components.plus_render as PlusRenderBinding).settings.crop.x=.4;
+ expect(()=>earlyQcProof(changed,lease,production,post,error)).toThrowError(expect.objectContaining({code:'PLUS_RENDER_BINDING_INVALID'}));
 });

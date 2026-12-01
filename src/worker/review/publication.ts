@@ -20,7 +20,7 @@ import { PhotoMediaPipeline } from '../media/photo-pipeline.js';
 import {GeneratedMediaPipeline} from '../media/generated-pipeline.js';
 import {NativeOrderMediaPipeline} from '../media/native-order-pipeline.js';
 import {generatedOutputs} from '../generation/outputs.js';
-import {readEarlyQcSource,verifyEarlyQcBytes} from '../repair/early-qc.js';
+import {readEarlyQcSource,verifyEarlyQcBytes,earlyQcNeedsSourceCheck} from '../repair/early-qc.js';
 import { assertLease, PendingExternal, type StageLease } from '../queue/leases.js';
 import type { StageCommit } from '../runtime.js';
 import { currentReviewPacket, packetImages } from './context.js';
@@ -35,7 +35,7 @@ export class PublicationService {
   constructor(private pool: pg.Pool, private cfg: Config, private store: ObjectStorage) {}
   private async ready(db: Db, context: ExecutionContext, lockResources = false): Promise<{packet:DTO<'ReviewPacket'>;nativeListening:ListeningEvidence|null}> {
     requireAudioReviewAdmission(context);
-    if(context.repair?.source_kind==='TECHNICAL_QC'&&context.snapshot.engine!=='PHOTO_LAYOUT'){
+    if(context.repair?.source_kind==='TECHNICAL_QC'&&earlyQcNeedsSourceCheck(context)){
       const original=await readEarlyQcSource(db,context,context.repair.source_stage_id!,context.repair.source_packet_hash);
       await verifyEarlyQcBytes(db,this.store,context,original,this.cfg);
     }

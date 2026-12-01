@@ -1,6 +1,6 @@
 import { bundleForSource } from './skills.js';
 import type pg from 'pg';
-import {readEarlyQcSource,verifyEarlyQcBytes} from '../repair/early-qc.js';
+import {readEarlyQcSource,verifyEarlyQcBytes,earlyQcNeedsSourceCheck} from '../repair/early-qc.js';
 import type { Config } from '../../api/config.js';
 import { hash } from '../../api/lib/crypto.js';
 import { requireThat } from '../../api/lib/errors.js';
@@ -34,7 +34,7 @@ export class MediaStageService {
       'MEDIA_STAGE_INVALID', '媒体执行阶段无效', 500);
     const phase = lease.stage_name as MediaPhase;
     const context = await executionContext(this.pool, lease.tenant_id, lease.scope_id, lease.input_hash,lease.id);
-    if(context.repair?.source_kind==='TECHNICAL_QC'&&context.snapshot.engine!=='PHOTO_LAYOUT'){
+    if(context.repair?.source_kind==='TECHNICAL_QC'&&earlyQcNeedsSourceCheck(context)){
       const proof=await readEarlyQcSource(this.pool,context,context.repair.source_stage_id!,context.repair.source_packet_hash);
       await verifyEarlyQcBytes(this.pool,this.testPorts?.store??storage(this.cfg),context,proof,this.cfg);
     }

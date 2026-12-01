@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-01T17:32:55.848Z",
+  "migration": "046_TO_047",
+  "checks": [
+    "46-to-47 keeps original v1/v2 proofs/stages exact with all fields and timestamps; repeated migrate is idempotent",
+    "new Plus v3 accepted only as original live QC update",
+    "INSERT cannot carry a premanufactured v1/v2/v3 proof",
+    "expired lease and second-attempt QC cannot manufacture first proof"
+  ],
+  "authority": "native PostgreSQL triggers; synthetic minimal database-only control proof, not complete application/semantic authority",
+  "existing_development_or_production_schema_migrated": false
+}

@@ -1,0 +1,7 @@
+{
+  "status": "INVALID_DRAFT_NOT_EXECUTED",
+  "subject": "047 initial in-memory SQL construction",
+  "observation": "Readback detected repeated SQL suffix and unterminated digest regex strings before a migration run. JavaScript replacement interpreted dollar-apostrophe in replacement text as its special suffix token.",
+  "fix": "Regenerated unpublished 047 from read published 046 using a replacement callback returning literal SQL. Then native application migration and an independent 046-to-047 upgrade passed.",
+  "coverage": "No initial SQL execution or full initial source snapshot/log claimed. This is a diagnostic note from readback, not native execution evidence."
+}
