@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-01T10:00:59.765Z",
+  "scope": "LOCAL_INSPECTION_AND_DELIVERY_INVENTORY_REPAIR",
+  "base_commit": "31e9802",
+  "initial_read_only_inspection": {
+    "checked_at": "2026-12-01T09:37:47.688Z",
+    "old_delivery": {
+      "id": "2026-10-30T19-14-31-976Z-c63e29b8",
+      "checked_at": "2026-10-30T19:25:20.253Z",
+      "checked": 605,
+      "changed_count": 20,
+      "missing_count": 0,
+      "changed_samples": [
+        "src/api/app.ts",
+        "src/api/config.ts",
+        "src/preview/fixtures.ts",
+        "src/shared/client/review-desk.ts",
+        "src/shared/client/support-desk.ts",
+        "src/web/batch-workspace.tsx",
+        "src/web/main.tsx",
+        "src/web/preset-workspace.tsx",
+        "src/web/private-preview.tsx",
+        "src/web/video-workspace.tsx",
+        "src/worker/codex/launcher.ts",
+        "src/worker/codex/runtime.ts"
+      ],
+      "missing_samples": []
+    },
+    "november6_patch": {
+      "evidence_date": "2026-11-05T21:58:02.268892+00:00",
+      "checked": 27,
+      "changed_count": 0,
+      "missing_count": 0,
+      "changed_samples": [],
+      "missing_samples": []
+    },
+    "build_selection": {
+      "server": {
+        "status": "REJECTED",
+        "reason": "Build/source checksum mismatch: src/api/app.ts; run delivery:build again"
+      },
+      "preview": {
+        "status": "REJECTED",
+        "reason": "Build/source checksum mismatch: src/api/app.ts; run delivery:build again"
+      },
+      "alipay": {
+        "status": "REJECTED",
+        "reason": "Build/source checksum mismatch: src/api/app.ts; run delivery:build again"
+      },
+      "douyin": {
+        "status": "REJECTED",
+        "reason": "Build/source checksum mismatch: src/api/app.ts; run delivery:build again"
+      }
+    },
+    "local_configuration": {
+      "valid": true,
+      "environment": "development",
+      "storage_driver": "local",
+      "database_loopback": true,
+      "flags": {
+        "generation": false,
+        "codex": false,
+        "payments": false,
+        "community": false
+      },
+      "budgets": {
+        "vision_daily": 0,
+        "codex_order": 0,
+        "codex_daily": 0
+      },
+      "missing_configuration_names": [
+        "PROVIDER_API_KEY",
+        "VISION_MODEL_ID",
+        "IMAGE_MODEL_ID",
+        "VIDEO_MODEL_ID",
+        "CODEX_SERVICE_API_KEY",
+        "CODEX_MODEL_ID",
+        "CODEX_RUNTIME_ADMISSION_PATH",
+        "ALIPAY_APP_ID",
+        "DOUYIN_APP_ID"
+      ]
+    }
+  },
+  "repair": {
+    "defect": "Server collection omitted the ops directory required by resolveLocalBuild; compiler output existed but the server component became MISSING_OUTPUT.",
+    "component_roots": [
+      "api",
+      "worker",
+      "ops"
+    ],
+    "source_files": [
+      {
+        "path": "scripts/delivery/build.ts",
+        "sha256": "09ae9a379fde0d854bee084d70d99502e03f7e8cd7b870b4371808f8d3e859bc"
+      },
+      {
+        "path": "scripts/delivery/components.ts",
+        "sha256": "0f575ae1d68e72778c7ec3dfccf95933b3a7179b4b45f1c1b1102f2c91379a78"
+      },
+      {
+        "path": "tests/unit/delivery-component-inventory.test.ts",
+        "sha256": "20f80369e85acb7dd76e8bb773d82d2620416a1fc04dd4124569236c65e3cced"
+      },
+      {
+        "path": "tests/unit/delivery-build-selection.test.ts",
+        "sha256": "89562e9fe83b8965664b47d1dc61e7edee1fcae1feb4a3d7cd324367ac07985c"
+      },
+      {
+        "path": "tests/unit/native-executable.test.ts",
+        "sha256": "bb6d5a0a8c7cf8c48cd63ccd0ab56a951c9b93b1dd2b5ec3fd705ffcbe70898f"
+      },
+      {
+        "path": "tests/unit/role-gateway.test.ts",
+        "sha256": "f0945e14e5160ccf30217d56b390f5c71e611e79eb116f5787aa81c912eeaed0"
+      }
+    ]
+  },
+  "checks": {
+    "typecheck": {
+      "status": "PASS",
+      "command": "runtime/tools/node/node.exe node_modules/typescript/bin/tsc --noEmit",
+      "exit_code": 0,
+      "source": "Observed completed job bash-9c0975f07c6547c5; source and test files unchanged since execution"
+    },
+    "focused_tests": {
+      "status": "PASS",
+      "files": 4,
+      "tests": 12,
+      "failed": 0,
+      "report_path": "runtime/checks/2026-12-01/focused-tests-fixed.json",
+      "report_sha256": "cb07a46f07946c2edc9d5004ecc4049f0fa7be62329b78d74f10bd82077a9226"
+    },
+    "independent_build": {
+      "status": "PASS",
+      "checked_at": "2026-12-01T09:54:22.855Z",
+      "source_set_hash": "9e9bfdc139efcc608c8c1105e1dab287b3dc61b94a531d28852f9fcd9ae4f725",
+      "source_unchanged": true,
+      "checks": [
+        {
+          "task": "build:server",
+          "status": "PASS",
+          "exit_code": 0,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1068,
+          "log_path": "runtime/checks/2026-12-01/build-2026-12-01T09-54-04-629Z-246f55/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "status": "PASS",
+          "exit_code": 0,
+          "timeout_ms": 180000,
+          "elapsed_ms": 9744,
+          "log_path": "runtime/checks/2026-12-01/build-2026-12-01T09-54-04-629Z-246f55/preview.log",
+          "log_sha256": "ff142fb18716256e340a74d0b66f3da49d82574e04eb6e17927330df60cd8fe4"
+        }
+      ],
+      "inventory_probe": {
+        "actual_ops_output_exists": true,
+        "existing_builder_folders": [
+          "api",
+          "worker"
+        ],
+        "ops_in_existing_builder_inventory": false,
+        "required_ops": "ops/agent-doctor.js",
+        "corrected_ops_in_inventory": true,
+        "corrected_file_count": 14,
+        "corrected_ops_source_map": true
+      }
+    },
+    "publication": {
+      "status": "FAIL_EXISTING_HISTORICAL_EVIDENCE",
+      "exit_code": 1,
+      "reason": "Stale disclosure capture source: src/worker/compiler/disclosure.ts",
+      "log_path": "runtime/checks/2026-12-01/publication.log",
+      "historical_evidence_unchanged": true,
+      "initial_attempt": "Started before the promoted evidence-writing job completed; failed on its not-yet-created report link. Retried once after evidence completion; final failure is the historical disclosure hash mismatch.",
+      "sales_or_product_admission_changed": false
+    }
+  },
+  "historical_records_not_rewritten": [
+    "docs/delivery/current.json",
+    "docs/delivery/package.json",
+    "assets/implementation/current.json",
+    "docs/verification/native-agent-source-2026-11-06.json"
+  ],
+  "not_run": [
+    "Full test suite",
+    "Native mini-program builds",
+    "Payment or model provider calls",
+    "Live database checks",
+    "Server status/deployment",
+    "Browser/device testing",
+    "New complete delivery archive"
+  ],
+  "initial_diagnostic_script_error": "Temporary runtime-only diagnostic initially had an invalid newline literal; fixed before successful inspection; no application file or business operation was executed by that failure.",
+  "full_suite_executed": false,
+  "full_product_verified": false,
+  "production_admitted": false,
+  "sales_enabled": false
+}

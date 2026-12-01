@@ -3,6 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {resolve} from 'node:path';
 import {createRequire} from 'node:module';
 import {command,directory,inventory,json,local,sha,snapshot} from './common.js';
+import {collectComponentFiles,deliveryComponents} from './components.js';
 import {apiBase} from '../../src/shared/client/api.js';
 import alipayConfig from '../../src/mini-alipay/app.config.js';
 import douyinConfig from '../../src/mini-douyin/app.config.js';
@@ -35,10 +36,10 @@ if(process.argv.includes('--smoke')){
 }
 const after=await snapshot();if(JSON.stringify(before)!==JSON.stringify(after))throw new Error('Source or contract changed during focused delivery checks');
 const components:{name:string;status:string;files:Awaited<ReturnType<typeof inventory>>;artifact_validation?:unknown}[]=[];
-const groups=[['server','build:server',['api','worker']],['preview','exec',['preview']],['alipay','build:alipay',['mini-alipay']],['douyin','build:douyin',['mini-douyin']]] as const;
-for(const [name,task,folders] of groups){
-  const check=checks.find(c=>'task' in c&&c.task===task);const files:Awaited<ReturnType<typeof inventory>>=[];
-  if(check?.status==='PASS')for(const folder of folders)files.push(...await inventory(`${out}/${folder}`));
+for(const component of deliveryComponents){
+  const {name,task}=component;
+  const check=checks.find(c=>'task' in c&&c.task===task);
+  const files=check?.status==='PASS'?await collectComponentFiles(out,component):[];
   const required=name==='server'?['api/main.js','worker/main.js','ops/agent-doctor.js','worker/tool-gateway/mcp-main.js','worker/lifecycle/reaper-main.js','worker/lifecycle/media-maintenance-main.js','worker/lifecycle/privacy-journal-main.js']
     :name==='preview'?['preview/index.html','preview/support.html','preview/review.html','preview/metrics.html','preview/plus.html']:[`${name==='alipay'?'mini-alipay':'mini-douyin'}/app.json`,`${name==='alipay'?'mini-alipay':'mini-douyin'}/app.js`];
   let status=check?.status==='PASS'&&required.some(path=>!files.some(f=>f.path===`${out}/${path}`))?'MISSING_OUTPUT':check?.status??'NOT_RUN';

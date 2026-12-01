@@ -1,5 +1,16 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-01 · 本地检查与交付清单 / Local inspection and delivery inventory
+
+| 编号 | 本轮内容 | 边界 |
+| --- | --- | --- |
+| I01 | 本地Git、源码/交付摘要与脱敏配置核对 | 旧完整清单不匹配；11月6日增量源码证据在修复前匹配，不等于真实服务可用 |
+| I02 | 服务端组件收集修复 | 将 `ops/agent-doctor.js` 和source map纳入；原版本、许可、预算和收费开关不变 |
+| I03 | 交付选择与产物收集回归 | 实际组件收集器＋合成隔离目录；不调用模型、支付、数据库或浏览器 |
+| I04 | 独立类型/服务端/网页检查 | 仅本地原生构建；不改旧完整交付指针，不借用旧小程序产物 |
+
+[本轮范围、实际结果与来源摘要](../verification/local-inspection-2026-12-01.json)。模型/价格预算、业务Skill完整交付、平台身份/支付/存储及四组真机仍待。完整包重新构建、历史媒体来源校验和58项验收另行处理；此前记录保留其原时点。 / Scoped local checks do not enable sales or certify providers, devices, deployment or complete acceptance.
+
 ## 2026-11-06 · 原生Agent代码修复 / Native Agent repairs
 
 | 编号 | 本轮已实现 | 核验 |

@@ -1,5 +1,7 @@
 # 源码交付与快速启动 / Source delivery and quick start
 
+**2026-12-01 检查提示 / Inspection note:** 当前完整交付指针仍保留10月30日来源，与后续源码有摘要差异，不能直接复用为最新源码包。服务端组件漏收 `ops/` 的脚本错误已修复；诊断入口及source map随下一次实际构建收集。独立检查产物不是新的完整交付包，不能据此声称双小程序或生产已通过。详见[本轮记录](../verification/local-inspection-2026-12-01.json)。The old full-delivery record is intentionally retained and remains stale; the collector repair does not refresh that record or certify all targets.
+
 **2026-10-31 部署更新 / Deployment update:** native LAN service is available at `http://192.168.31.20:38480/`. [实际部署与运维](../deployment/HTTP内网部署与运维-2026-10-31.md) · [配置快照](../../deploy/linux/README.md) · [16 项服务端核对](../verification/http-lan-server.json) · [8 项跨 LAN HTTP 核对](../verification/http-lan-client.json)。以下包清单保持其原打包时点和验证范围，不代表生产准入；新部署状态由 LAN 回执说明。
 
 

@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 2026-12-01 — Local inspection and delivery inventory / 本地检查与交付清单
+
+- 实测旧完整清单605项中20项摘要已变化，四目标被现有选择器拒绝；修复前11月6日增量证据27项源码摘要全部相符。历史记录保持，不重写为当轮通过。 / The prior full manifest is stale; the original patch source evidence matched at inspection time. Historical records remain unchanged.
+- 修复服务端构建收集漏掉 `ops/` 的错误，将组件目录定义与实际收集放入共用模块，纳入诊断入口及source map。新增三项回归，涵盖选择器完整读取、缺目录拒绝和网页产物隔离。 / Include the diagnostic and map in the server component and exercise the real collector in three regression cases.
+- 类型、专项及独立构建结果见[本轮证据](docs/verification/local-inspection-2026-12-01.json)。旧交付指针不覆盖，不发新版完整包；小程序构建、全面测试、真实模型/付款、真机和服务器在线状态未重验。 / Focused checks only; no full-package refresh, paid service, host-device or live-server certification.
+
 ## 2026-11-06 — Native Agent code repairs / 原生Agent代码修复
 
 - 修复Ubuntu被Windows `.exe`条件阻断和内部角色网关强制HTTPS的问题；只许本机回环HTTP传递短期权限，外部模型出口保留原校验。 / Added Linux-native execution checks and private loopback HTTP transport.
