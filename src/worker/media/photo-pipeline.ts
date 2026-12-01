@@ -129,7 +129,7 @@ export class PhotoMediaPipeline {
       }
       requireThat(hash(actual) === hash(artifact.spec.inspection), 'MEDIA_INSPECTION_MISMATCH', '实际文件与原媒体检测记录不一致', 503);
       }catch(error){
-        if(error instanceof AppError&&['MEDIA_CONTRACT_FAILED','MEDIA_COPY_MISMATCH'].includes(error.code))
+        if(error instanceof AppError&&['MEDIA_CONTRACT_FAILED','MEDIA_COPY_MISMATCH','PLUS_VIDEO_SPEC_INVALID'].includes(error.code))
           throw new TechnicalMediaDefect(artifact.id,artifact.slot_id,receipt.phase,error.code);
         throw error;
       }

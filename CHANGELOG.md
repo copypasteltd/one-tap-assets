@@ -1,5 +1,13 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — Plus silent-video technical rebuild and exact AI cover provenance / 持续构建第七批
+
+- 048前向迁移冻结v4原视频/选段/字幕/声音权限，原图v1/生成v2/Plus图v3保持；001—047原字节不改。仅确定技术QC失败、原单唯一额度，不新增生成/ASR/听音。 / Silent reconstruction never grants preserved source-audio rights.
+- 原完整内容/父权益/已付设置/预算/次数/截止不改，原字节/解码反复核验，新文件/QC/双独立复核交付；撤权/篡改/UNKNOWN/无额度/轮次耗尽拒绝。 / Existing paid scope remains immutable.
+- 修复YUV420奇数区域crop对齐取整，exact=1精确读取原冻结像素；视频仍全帧及原阈值，普通PNG仍精确RGBA。Plus视频执行器1.1.0将AI封面绑定最终MP4全帧证明与真实首帧，伪造封面/旧绑定拒绝。 / No relaxed general image validator.
+- 28相关单元、47原生专项、类型/四目标/047→048隔离复演PASS；[准确证据](docs/verification/plus-video-technical-progress-2026-12-02.json)保留初始AI帧数、POST旧摘要失败和原生对照，不重标失败。 / Separate real files/protocols from synthetic semantics/payment/isolation.
+- C03仍部分，有声/缺文件槽位/解码标识来源失败/上游未完成及C04/C05/C06/C07继续，完整58/真实服务/真机未关闭。无UI/浏览器/部署/启售。 / No full-product or production-admission claim.
+
 ## 2026-12-02 — Plus image technical-QC reconstruction / 持续构建第六批
 
 - 新增047前向迁移和Plus v3技术证明，原图v1/生成v2用途保持，001—046原字节保留。完整父素材binding/settings与原字节冻结，不增加采购权限。 / Add route-specific proof without upgrading historical authority.

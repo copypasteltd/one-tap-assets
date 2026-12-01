@@ -1,4 +1,4 @@
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import sharp from 'sharp';
 import type {VariantSource} from '../../api/modules/catalog.js';
@@ -11,10 +11,10 @@ import {rasterLayoutText,wrapLayoutText,type TextRaster} from './text-layout.js'
 import {STYLES} from './layout.js';
 import {plusVideoBinding,plusVideoNeedsListening,PLUS_VIDEO_VERSION,PLUS_VIDEO_PIXELS} from '../../shared/domain/plus-video.js';
 import {requireThat} from '../../api/lib/errors.js';
-import {sha256} from '../../api/lib/crypto.js';
+import {hash,sha256,id} from '../../api/lib/crypto.js';
 import {nativeCommand,inspectVideo,type MediaInspection} from './native.js';
 import {PhotoMediaPipeline,assertMediaAlive,inspectImage} from './photo-pipeline.js';
-import {disclosureRaster,markDisclosureImage,inspectDisclosure} from './disclosure.js';
+import {disclosureRaster,markDisclosureImage,inspectDisclosure,type AiDisclosureProof} from './disclosure.js';
 import type {ExecutionContext} from '../compiler/order-context.js';
 import type {MediaOperation,MediaReceipt,PrivateArtifact} from './artifacts.js';
 import type {ToolScope} from '../tool-gateway/http.js';
@@ -22,7 +22,7 @@ import type {ToolScope} from '../tool-gateway/http.js';
 import {preparePlusVideoText} from './plus-video-layout.js';
 
 export class PlusVideoMediaPipeline extends PhotoMediaPipeline{
-  protected override version():string{return PLUS_VIDEO_VERSION;}
+  protected override version():string{return 'YPCC-PLUS-VIDEO-1.1.0';}
   protected override pixelLimit():number{return PLUS_VIDEO_PIXELS;}
   protected override assertRoute(c:ExecutionContext):void{requireThat(!!plusVideoBinding(c.contract.source)&&c.snapshot.engine==='PHOTO_LAYOUT'
     &&c.snapshot.audio_policy.speech_mode==='NONE','PLUS_VIDEO_ROUTE_INVALID','视频编辑只执行已冻结的原片选段，不购买新视频或配音',503);}
@@ -39,12 +39,35 @@ export class PlusVideoMediaPipeline extends PhotoMediaPipeline{
   override async verify(c:ExecutionContext,receipt:MediaReceipt,directory:string,signal:AbortSignal,selected?:ReadonlySet<string>):Promise<void>{
     await super.verify(c,receipt,directory,signal,selected);
     const policy=frozenAiDisclosure(c.contract);if(!policy)return;
-    for(const a of receipt.artifacts){if(selected&&!selected.has(a.id)||a.spec.kind==='copy')continue;
-      const bytes=await this.store.get(a.object_key,a.spec.kind==='video'?512000000:30000000),b=plusVideoBinding(c.contract.source)!;
-      const proof=await inspectDisclosure(this.cfg,policy,bytes,{kind:a.spec.kind,width:b.settings.canvas.width,height:b.settings.canvas.height,
-        frames:a.spec.kind==='video'?c.snapshot.timeline.target_frames:1,directory:join(directory,'disclosure-'+a.id),deadline_at:c.snapshot.deadline_at,signal});
-      requireThat(a.spec.ai_disclosure&&JSON.stringify(a.spec.ai_disclosure)===JSON.stringify(proof),'AI_DISCLOSURE_PROOF_INVALID','视频编辑未完整保留AI来源标识',503);
-    }
+    if(selected&&!receipt.artifacts.some(a=>selected.has(a.id)&&a.spec.kind!=='copy'))return;
+    const video=receipt.artifacts.find(a=>a.spec.kind==='video'),cover=receipt.artifacts.find(a=>a.spec.kind==='image');
+    requireThat(video&&cover,'PLUS_VIDEO_COVER_SOURCE_MISSING','视频AI封面必须绑定完整原视频和首帧',503);
+    const bytes=await this.store.get(video.object_key,512000000),coverBytes=await this.store.get(cover.object_key,30000000),b=plusVideoBinding(c.contract.source)!;
+    requireThat(sha256(bytes)===video.sha256&&sha256(coverBytes)===cover.sha256,'ARTIFACT_HASH_MISMATCH','视频或首帧封面字节与清单不一致',503);
+    const proof=await inspectDisclosure(this.cfg,policy,bytes,{kind:'video',width:b.settings.canvas.width,height:b.settings.canvas.height,
+      frames:c.snapshot.timeline.target_frames,directory:join(directory,'disclosure-'+video.id),deadline_at:c.snapshot.deadline_at,signal});
+    requireThat(video.spec.ai_disclosure&&hash(video.spec.ai_disclosure)===hash(proof),'AI_DISCLOSURE_PROOF_INVALID','视频缺少完整逐帧AI标识证明',503);
+    const coverProof=await this.coverProof(c,bytes,coverBytes,proof,directory,signal);
+    requireThat(cover.spec.ai_disclosure&&hash(cover.spec.ai_disclosure)===hash(coverProof),'AI_DISCLOSURE_PROOF_INVALID','封面缺少实际视频首帧标识绑定',503);
+  }
+  /** Only a byte/pixel-exact first frame of an entirely verified video may use
+   * the video's encoded-pixel bound. Ordinary PNG checks stay exact RGBA. */
+  private async coverProof(c:ExecutionContext,video:Buffer,cover:Buffer,proof:AiDisclosureProof,directory:string,signal:AbortSignal):Promise<AiDisclosureProof>{
+    assertMediaAlive(c,signal);
+    const root=join(directory,id('cover-check'));await mkdir(root,{recursive:true});
+    try{const input=join(root,'video.mp4'),output=join(root,'first.png');await writeFile(input,video,{flag:'wx'});
+    await nativeCommand(this.cfg,process.env.FFMPEG_PATH?.trim()||'ffmpeg',['-v','error','-xerror','-nostdin','-threads','2','-protocol_whitelist','file,pipe','-i',input,
+      '-frames:v','1','-threads','1',output],{cwd:root,timeoutMs:Math.max(1,Math.min(30000,Date.parse(c.snapshot.deadline_at)-Date.now())),signal});
+    const meta=await sharp(cover,{limitInputPixels:PLUS_VIDEO_PIXELS,failOn:'warning'}).metadata(),b=plusVideoBinding(c.contract.source)!;
+    requireThat(meta.width===b.settings.canvas.width&&meta.height===b.settings.canvas.height,'PLUS_VIDEO_COVER_CHANGED','首帧封面尺寸与原视频不一致',503);
+    const actual=await sharp(cover,{limitInputPixels:PLUS_VIDEO_PIXELS,failOn:'warning'}).ensureAlpha().raw().toBuffer(),first=await sharp(await readFile(output)).ensureAlpha().raw().toBuffer();
+    requireThat(actual.equals(first)&&proof.contract_hash===hash(frozenAiDisclosure(c.contract))&&proof.output_sha256===sha256(video)
+      &&proof.frames_checked===c.snapshot.timeline.target_frames,'PLUS_VIDEO_COVER_CHANGED','AI封面不是已逐帧核验视频的精确实际首帧',503);
+    const pixels=await sharp(cover).extract(proof.region).ensureAlpha().raw().toBuffer();
+    assertMediaAlive(c,signal);
+    return {...proof,output_sha256:sha256(cover),frames_checked:1,pixels_sha256:sha256(pixels),
+      video_first_frame:{version:'YPCC-VIDEO-FIRST-FRAME-1',video_sha256:sha256(video),video_disclosure_hash:hash(proof),frame_index:0}};
+    }finally{await rm(root,{recursive:true,force:true});}
   }
   protected override async produce(c:ExecutionContext,operation:MediaOperation,directory:string,signal:AbortSignal,_scope:ToolScope):Promise<PrivateArtifact[]>{
     const b=plusVideoBinding(c.contract.source)!,font=await loadProductionFont(this.cfg.projectRoot),policy=frozenAiDisclosure(c.contract);
@@ -83,8 +106,7 @@ export class PlusVideoMediaPipeline extends PhotoMediaPipeline{
       ['-hide_banner','-loglevel','error','-nostdin','-threads','2','-protocol_whitelist','file,pipe','-i',output,'-frames:v','1','-threads','1',coverPath],
       {cwd:directory,timeoutMs:30000,signal});
     const cover=await readFile(coverPath),coverSpec=this.spec(c,'PRODUCTION','image',await inspectImage(cover,PLUS_VIDEO_PIXELS),[b.source_artifact_id]);
-    if(policy)coverSpec.ai_disclosure=await inspectDisclosure(this.cfg,policy,cover,{kind:'image',width:layout.width,height:layout.height,frames:1,
-      directory:join(directory,'cover-disclosure'),deadline_at:c.snapshot.deadline_at,signal});
+    if(policy)coverSpec.ai_disclosure=await this.coverProof(c,bytes,cover,spec.ai_disclosure!,directory,signal);
     return [await this.artifact(c,operation,'plus-video',bytes,spec),await this.artifact(c,operation,'plus-video-cover',cover,coverSpec)];
   }
   protected override async post(c:ExecutionContext,operation:MediaOperation,source:MediaReceipt,directory:string,signal:AbortSignal,_scope:ToolScope):Promise<PrivateArtifact[]>{
@@ -99,8 +121,18 @@ export class PlusVideoMediaPipeline extends PhotoMediaPipeline{
           '-map','0:v:0','-map','0:a:0?','-map_metadata','-1','-map_chapters','-1','-c','copy','-movflags','+faststart',output],{cwd:directory,timeoutMs:60000,signal});
         bytes=await readFile(output);inspection=await this.videoInspection(c,output,signal);}
       const spec=this.spec(c,'POST',slot.kind,inspection,original.spec.source_asset_ids,[original.id]);
-      if(original.spec.ai_disclosure)spec.ai_disclosure=original.spec.ai_disclosure;
+      if(original.spec.ai_disclosure){const policy=frozenAiDisclosure(c.contract)!;
+        spec.ai_disclosure=slot.kind==='video'?await inspectDisclosure(this.cfg,policy,bytes,{kind:'video',width:slot.width!,height:slot.height!,
+          frames:c.snapshot.timeline.target_frames,directory:join(directory,'post-disclosure'),deadline_at:c.snapshot.deadline_at,signal}):original.spec.ai_disclosure;
+      }
       artifacts.push(await this.artifact(c,operation,slot.slot_id,bytes,spec));
-    }return artifacts;
+    }
+    const video=artifacts.find(a=>a.spec.kind==='video'),cover=artifacts.find(a=>a.spec.kind==='image');
+    if(video?.spec.ai_disclosure&&cover){
+      const bytes=await this.store.get(video.object_key,512000000),coverBytes=await this.store.get(cover.object_key,30000000);
+      requireThat(sha256(bytes)===video.sha256&&sha256(coverBytes)===cover.sha256,'ARTIFACT_HASH_MISMATCH','后期视频或首帧封面字节已变化',503);
+      cover.spec.ai_disclosure=await this.coverProof(c,bytes,coverBytes,video.spec.ai_disclosure,directory,signal);
+    }
+    return artifacts;
   }
 }

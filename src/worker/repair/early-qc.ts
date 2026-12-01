@@ -1,4 +1,8 @@
 import type pg from 'pg';
+import {mkdir,writeFile,rm} from 'node:fs/promises';
+import {join} from 'node:path';
+import {inside} from '../../api/config.js';
+import {inspectVideo,nativeCommand} from '../media/native.js';
 import type {Config} from '../../api/config.js';
 import {generatedOutputs,checkGeneratedSources,type GenerationSource} from '../generation/outputs.js';
 import type {ReferenceApproval} from '../generation/reference-approval.js';
@@ -6,7 +10,7 @@ import {checkReceiptSlots,inspectImage} from '../media/photo-pipeline.js';
 import {verifyPlusRenderSource} from '../../api/modules/plus-render-source.js';
 import type {Db} from '../../api/db/pool.js';
 import {transaction} from '../../api/db/pool.js';
-import {hash,sha256} from '../../api/lib/crypto.js';
+import {hash,sha256,id} from '../../api/lib/crypto.js';
 import {requireThat} from '../../api/lib/errors.js';
 import type {ExecutionContext} from '../compiler/order-context.js';
 import {receiptFromArtifacts,type MediaReceipt,type MediaOperation} from '../media/artifacts.js';
@@ -15,34 +19,38 @@ import {assertLease,type StageLease} from '../queue/leases.js';
 import type {DTO} from '../../shared/contracts/types.js';
 import type {ObjectStorage} from '../../api/storage/storage.js';
 import {plusRenderBinding,PLUS_RENDER_PIXELS,type PlusRenderBinding} from '../../shared/domain/plus-render.js';
-import {plusVideoBinding} from '../../shared/domain/plus-video.js';
+import {plusVideoBinding,plusVideoNeedsListening,type PlusVideoBinding} from '../../shared/domain/plus-video.js';
 export interface EarlyQcGeneratedSource {production_stage_id:string;approval:ReferenceApproval;sources:GenerationSource[]}
 export interface EarlyQcPlusImageSource {binding_hash:string;source_order_id:string;source_manifest_id:string;source_artifact_id:string;source_sha256:string;source_bytes:number;settings_hash:string}
 function plusImageProof(b:PlusRenderBinding):EarlyQcPlusImageSource{return {binding_hash:hash(b),source_order_id:b.source_order_id,source_manifest_id:b.source_manifest_id,
  source_artifact_id:b.source_artifact_id,source_sha256:b.source_sha256,source_bytes:b.source_bytes,settings_hash:b.settings_hash};}
-export function earlyQcNeedsSourceCheck(c:ExecutionContext):boolean{return c.snapshot.engine!=='PHOTO_LAYOUT'||!!plusRenderBinding(c.contract.source);}
+export interface EarlyQcPlusVideoSource extends EarlyQcPlusImageSource {source_frames:number;source_inspection_hash:string;trim_hash:string;captions_hash:string;audio_mode:'MUTE'|'PRESERVE';source_has_audio:boolean;requires_listening:false}
+function plusVideoProof(b:PlusVideoBinding):EarlyQcPlusVideoSource{return {binding_hash:hash(b),source_order_id:b.source_order_id,source_manifest_id:b.source_manifest_id,
+ source_artifact_id:b.source_artifact_id,source_sha256:b.source_sha256,source_bytes:b.source_bytes,settings_hash:b.settings_hash,source_frames:b.source_frames,source_inspection_hash:b.source_inspection_hash,
+ trim_hash:hash(b.settings.trim),captions_hash:hash(b.settings.captions),audio_mode:b.settings.audio_mode,source_has_audio:b.source_has_audio,requires_listening:false};}
+export function earlyQcNeedsSourceCheck(c:ExecutionContext):boolean{return c.snapshot.engine!=='PHOTO_LAYOUT'||!!plusRenderBinding(c.contract.source)||!!plusVideoBinding(c.contract.source);}
 export interface EarlyQcProof {
- version:'YPCC-EARLY-QC-1'|'YPCC-EARLY-QC-2'|'YPCC-EARLY-QC-3';kind:'TECHNICAL_QC';order_id:string;snapshot_hash:string;stage_id:string;fencing_token:string;
+ version:'YPCC-EARLY-QC-1'|'YPCC-EARLY-QC-2'|'YPCC-EARLY-QC-3'|'YPCC-EARLY-QC-4';kind:'TECHNICAL_QC';order_id:string;snapshot_hash:string;stage_id:string;fencing_token:string;
  production_id:string;production_hash:string;post_id:string;post_hash:string;
- phase:'PRODUCTION'|'POST';artifact_id:string;artifact_sha256:string;code:'MEDIA_CONTRACT_FAILED'|'MEDIA_COPY_MISMATCH';
+ phase:'PRODUCTION'|'POST';artifact_id:string;artifact_sha256:string;code:'MEDIA_CONTRACT_FAILED'|'MEDIA_COPY_MISMATCH'|'PLUS_VIDEO_SPEC_INVALID';
  target_slot_ids:string[];outputs:{phase:string;slot_id:string;artifact_id:string;sha256:string}[];
- findings:DTO<'ReviewReport'>['findings'];generated?:EarlyQcGeneratedSource;plus_image?:EarlyQcPlusImageSource;
+ findings:DTO<'ReviewReport'>['findings'];generated?:EarlyQcGeneratedSource;plus_image?:EarlyQcPlusImageSource;plus_video?:EarlyQcPlusVideoSource;
 }
 export function earlyQcRoute(context:ExecutionContext):boolean{return ['PHOTO_LAYOUT','PER_SHOT_AI','REFERENCE_FILM'].includes(context.snapshot.engine)&&context.snapshot.audio_policy.speech_mode==='NONE'
- &&!context.snapshot.audio_policy.music_license_ids.length&&!plusVideoBinding(context.contract.source);}
+ &&!context.snapshot.audio_policy.music_license_ids.length&&!plusVideoNeedsListening(context.contract.source);}
 export function earlyQcProof(context:ExecutionContext,lease:StageLease,production:MediaReceipt,post:MediaReceipt,error:TechnicalMediaDefect,generated?:EarlyQcGeneratedSource):EarlyQcProof {
  requireThat(earlyQcRoute(context)&&!context.repair&&lease.attempt===1&&lease.stage_name==='QC'&&lease.scope_type==='ORDER'
   &&lease.scope_id===context.orderId&&lease.tenant_id===context.tenantId&&lease.input_hash===context.snapshotHash
   &&production.phase==='PRODUCTION'&&post.phase==='POST'&&production.snapshot_hash===context.snapshotHash&&post.snapshot_hash===context.snapshotHash
   &&['PRODUCTION','POST'].includes(error.phase)
-  &&['MEDIA_CONTRACT_FAILED','MEDIA_COPY_MISMATCH'].includes(error.code),'EARLY_QC_NOT_REPAIRABLE','当前缺陷不属于原单可修复技术检查',409);
+  &&(['MEDIA_CONTRACT_FAILED','MEDIA_COPY_MISMATCH'].includes(error.code)||error.code==='PLUS_VIDEO_SPEC_INVALID'&&!!plusVideoBinding(context.contract.source)),'EARLY_QC_NOT_REPAIRABLE','当前缺陷不属于原单可修复技术检查',409);
  requireThat(context.snapshot.engine==='PHOTO_LAYOUT'?!generated:!!generated?.production_stage_id&&generated.sources.length>0,
   'EARLY_QC_SOURCE_INVALID','生成式技术重建必须绑定原参考和全部已结算节点',409);
  const source=(error.phase==='PRODUCTION'?production:post).artifacts.find(a=>a.id===error.artifactId&&a.slot_id===error.slotId);
  requireThat(source&&source.spec.phase===error.phase&&context.snapshot.outputs.some(s=>s.slot_id===error.slotId)
-  &&(error.code==='MEDIA_COPY_MISMATCH'?source.spec.kind==='copy':source.spec.kind!=='copy'),'EARLY_QC_SOURCE_INVALID','技术缺陷无法定位原素材',409);
- const plus=plusRenderBinding(context.contract.source);
- return {version:plus?'YPCC-EARLY-QC-3':generated?'YPCC-EARLY-QC-2':'YPCC-EARLY-QC-1',...(plus?{plus_image:plusImageProof(plus)}:{}),...(generated?{generated}:{}),kind:'TECHNICAL_QC',order_id:context.orderId,snapshot_hash:context.snapshotHash,stage_id:lease.id,
+  &&(error.code==='MEDIA_COPY_MISMATCH'?source.spec.kind==='copy':error.code==='PLUS_VIDEO_SPEC_INVALID'?source.spec.kind==='video':source.spec.kind!=='copy'),'EARLY_QC_SOURCE_INVALID','技术缺陷无法定位原素材',409);
+ const plus=plusRenderBinding(context.contract.source),video=plusVideoBinding(context.contract.source);
+ return {version:video?'YPCC-EARLY-QC-4':plus?'YPCC-EARLY-QC-3':generated?'YPCC-EARLY-QC-2':'YPCC-EARLY-QC-1',...(video?{plus_video:plusVideoProof(video)}:{}),...(plus?{plus_image:plusImageProof(plus)}:{}),...(generated?{generated}:{}),kind:'TECHNICAL_QC',order_id:context.orderId,snapshot_hash:context.snapshotHash,stage_id:lease.id,
   fencing_token:lease.fencing_token,production_id:production.operation_id,production_hash:hash(production),post_id:post.operation_id,post_hash:hash(post),
   phase:error.phase,artifact_id:source.id,artifact_sha256:source.sha256,code:error.code as EarlyQcProof['code'],target_slot_ids:[source.slot_id],
   outputs:[production,post].flatMap(r=>r.artifacts.map(a=>({phase:r.phase,slot_id:a.slot_id,artifact_id:a.id,sha256:a.sha256}))),
@@ -65,9 +73,17 @@ export async function recordEarlyQcDefect(pool:pg.Pool,cfg:Config,store:ObjectSt
  });
 }
 export async function verifyEarlyQcBytes(db:Db,store:ObjectStorage,context:ExecutionContext,proof:EarlyQcProof,cfg?:Config):Promise<void>{
- const material=await readProofMaterial(db,context,proof),plus=plusRenderBinding(context.contract.source);
+ const material=await readProofMaterial(db,context,proof),plus=plusRenderBinding(context.contract.source),video=plusVideoBinding(context.contract.source);
+ if(video){
+  requireThat(cfg&&earlyQcRoute(context)&&proof.version==='YPCC-EARLY-QC-4'&&!proof.generated&&!proof.plus_image&&hash(proof.plus_video)===hash(plusVideoProof(video)),
+   'EARLY_QC_PLUS_SOURCE_CHANGED','无声视频技术重建不能改变原选段、字幕、声音选择或来源',409);
+  await verifyPlusRenderSource(db,context.tenantId,context.ownerId,video);
+  const bytes=await store.get(video.source_object_key,512_000_000);
+  requireThat(bytes.length===video.source_bytes&&sha256(bytes)===video.source_sha256,'PLUS_SOURCE_BYTES_CHANGED','原视频字节与技术证明不一致',503);
+  await verifyPlusVideoBytes(cfg,context,bytes,video);
+ }
  if(plus){
-  requireThat(proof.version==='YPCC-EARLY-QC-3'&&!proof.generated&&hash(proof.plus_image)===hash(plusImageProof(plus)),
+  requireThat(proof.version==='YPCC-EARLY-QC-3'&&!proof.generated&&!proof.plus_video&&hash(proof.plus_image)===hash(plusImageProof(plus)),
    'EARLY_QC_PLUS_SOURCE_CHANGED','进阶技术重建不能改变原素材或已付编辑设置',409);
   await verifyPlusRenderSource(db,context.tenantId,context.ownerId,plus);
   const source=await store.get(plus.source_object_key,30_000_000);
@@ -84,7 +100,9 @@ export async function verifyEarlyQcBytes(db:Db,store:ObjectStorage,context:Execu
   WHERE tenant_id=$1 AND order_id=$2 AND media_operation_id=ANY($3)`,[context.tenantId,context.orderId,[proof.production_id,proof.post_id]])).rows;
  requireThat(rows.length===proof.outputs.length,'EARLY_QC_SOURCE_CHANGED','原技术素材清单已变化',409);
  for(const row of rows){const bytes=await store.get(row.object_key,row.spec_json.kind==='video'?512_000_000:30_000_000);
-  requireThat(sha256(bytes)===row.sha256,'EARLY_QC_SOURCE_CHANGED','原技术素材已变化，不能用修复掩盖',503);}
+  requireThat(sha256(bytes)===row.sha256,'EARLY_QC_SOURCE_CHANGED','原技术素材已变化，不能用修复掩盖',503);
+  if(video&&row.spec_json.kind==='video')await verifyPlusVideoBytes(cfg!,context,bytes);
+ }
 }
 async function originalQcMaterial(db:Db,context:ExecutionContext,productionId:string,postId:string,stageId:string){
  const {repair:_repair,...base}=context;const original={...base,contract:{...base.contract,creative:context.repair?.original_plan??base.contract.creative}};
@@ -113,11 +131,13 @@ export async function readEarlyQcSource(db:Db,context:ExecutionContext,stageId:s
   AND scope_type='ORDER' AND scope_id=$3 AND input_hash=$4 AND stage_name='QC' AND attempt=1 AND state='FAILED'`,[context.tenantId,stageId,context.orderId,context.snapshotHash])).rows;
  const row=rows[0],record=row?.private.early_qc_defect,proof=record?.proof;
  requireThat(rows.length===1&&proof&&record?.hash===hash(proof)&&(!hashExpected||record.hash===hashExpected)
-  &&(plusRenderBinding(context.contract.source)?proof.version==='YPCC-EARLY-QC-3'&&!!proof.plus_image&&!proof.generated
-    :context.snapshot.engine==='PHOTO_LAYOUT'?proof.version==='YPCC-EARLY-QC-1'&&!proof.generated&&!proof.plus_image
-    :proof.version==='YPCC-EARLY-QC-2'&&!!proof.generated&&!proof.plus_image)
+  &&(plusVideoBinding(context.contract.source)?proof.version==='YPCC-EARLY-QC-4'&&!!proof.plus_video&&!proof.plus_image&&!proof.generated
+    :plusRenderBinding(context.contract.source)?proof.version==='YPCC-EARLY-QC-3'&&!!proof.plus_image&&!proof.generated&&!proof.plus_video
+    :context.snapshot.engine==='PHOTO_LAYOUT'?proof.version==='YPCC-EARLY-QC-1'&&!proof.generated&&!proof.plus_image&&!proof.plus_video
+    :proof.version==='YPCC-EARLY-QC-2'&&!!proof.generated&&!proof.plus_image&&!proof.plus_video)
   &&proof.kind==='TECHNICAL_QC'&&proof.order_id===context.orderId&&proof.snapshot_hash===context.snapshotHash&&proof.stage_id===stageId&&/^[0-9]{1,20}$/.test(proof.fencing_token)&&BigInt(proof.fencing_token)<=BigInt(row!.fencing_token)
-  &&proof.target_slot_ids.length===1&&proof.findings.length===1&&['MEDIA_CONTRACT_FAILED','MEDIA_COPY_MISMATCH'].includes(proof.code),
+  &&proof.target_slot_ids.length===1&&proof.findings.length===1&&(['MEDIA_CONTRACT_FAILED','MEDIA_COPY_MISMATCH'].includes(proof.code)
+    ||proof.code==='PLUS_VIDEO_SPEC_INVALID'&&proof.version==='YPCC-EARLY-QC-4'&&!!plusVideoBinding(context.contract.source)),
   'EARLY_QC_SOURCE_INVALID','技术早期修复缺少原失败阶段的冻结证明',409);
  await readProofMaterial(db,context,proof);return proof;
 }
@@ -135,4 +155,21 @@ async function generatedQcSource(db:Db,cfg:Config,store:ObjectStorage,material:A
   [original.tenantId,original.orderId,production.operation.stage_run_id,sources.map(s=>s.submission_id)])).rowCount===sources.length,
   'EARLY_QC_GENERATION_UNSETTLED','技术重建必须复用全部原首轮已结算生成节点',409);
  return {production_stage_id:production.operation.stage_run_id,approval:generated.approval,sources};
+}
+
+/** A decodable original is required; unreadable files are not a reconstruction permit. */
+async function verifyPlusVideoBytes(cfg:Config,c:ExecutionContext,bytes:Buffer,source?:PlusVideoBinding):Promise<void>{
+ const remaining=Date.parse(c.snapshot.deadline_at)-Date.now();
+ requireThat(remaining>0,'ORDER_DEADLINE_EXCEEDED','原单制作期限已结束',409);
+ const signal=AbortSignal.timeout(Math.max(1,Math.min(150000,remaining)));
+ const directory=inside(cfg.runtimeRoot,'early-video-proof/'+id('check'));await mkdir(directory,{recursive:true});
+ try{const path=join(directory,'original.mp4');await writeFile(path,bytes,{flag:'wx'});
+  const actual=await inspectVideo(cfg,path,signal);
+  if(source)requireThat(hash(actual)===source.source_inspection_hash,'PLUS_VIDEO_SOURCE_CHANGED','原视频实际检测与已付选段证明不一致',503);
+  const timeout=Math.max(1,Math.min(120000,Date.parse(c.snapshot.deadline_at)-Date.now()));
+  requireThat(Date.parse(c.snapshot.deadline_at)>Date.now(),'ORDER_DEADLINE_EXCEEDED','原单制作期限已结束',409);
+  await nativeCommand(cfg,process.env.FFMPEG_PATH?.trim()||'ffmpeg',['-hide_banner','-loglevel','error','-xerror','-nostdin','-threads','2','-protocol_whitelist','file,pipe','-i',path,
+   '-map','0:v:0','-map','0:a:0?','-f','null','-'],{cwd:directory,timeoutMs:timeout,signal});
+  requireThat(!signal.aborted&&Date.parse(c.snapshot.deadline_at)>Date.now(),'ORDER_DEADLINE_EXCEEDED','原单制作期限已结束',409);
+ }finally{await rm(directory,{recursive:true,force:true});}
 }

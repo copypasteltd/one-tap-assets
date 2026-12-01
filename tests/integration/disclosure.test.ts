@@ -62,3 +62,17 @@ it('honors the original cancellation and deadline before creating a native proce
   }
   expect(await readdir(root)).toEqual(before);
 });
+
+it('keeps odd Plus-video crop geometry exact and still rejects one missing mark between samples',async()=>{
+ const policy={...c.ai_disclosure_contract!,rendering_profile:'PLUS_VIDEO_V1' as const},raster=await disclosureRaster(cfg,policy,640,960);
+ expect(raster).toMatchObject({left:19,top:19,width:133,height:43});const mark=join(root,'odd-mark.png');await writeFile(mark,raster.png,{flag:'wx'});
+ for(const missing of [false,true]){const path=join(root,missing?'odd-one-missing.mp4':'odd-valid.mp4');
+  await nativeCommand(cfg,process.env.FFMPEG_PATH?.trim()||'ffmpeg',['-v','error','-nostdin','-n','-filter_complex_threads','1',
+   '-f','lavfi','-i','color=c=0x8AC5E2:s=640x960:r=30:d=1','-i',mark,
+   '-filter_complex',`[0:v][1:v]overlay=${raster.left}:${raster.top}:eof_action=repeat:format=auto${missing?":enable='not(eq(n,15))'":''}[out]`,
+   '-map','[out]','-an','-frames:v','30','-c:v','libx264','-threads','2','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',path],{cwd:root,timeoutMs:30000});
+  const result=inspectDisclosure(cfg,policy,await readFile(path),{...options('video',640,960),frames:30});
+  if(missing)await expect(result).rejects.toMatchObject({code:'AI_DISCLOSURE_PIXELS_MISSING'});
+  else expect(await result).toMatchObject({frames_checked:30,region:{left:19,top:19,width:133,height:43},output_sha256:sha256(await readFile(path))});
+ }
+});

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-01T18:44:08.236Z",
+  "migration": "047_TO_048",
+  "checks": [
+    "Original v1/v2/v3 stage rows/bytes/timestamps retained; repeated migration idempotent",
+    "New silent video v4 permitted only through original live QC update",
+    "Original proof/binding mutation and INSERT-forged proof refused",
+    "Preserved real source audio, expired lease and second-attempt proof refused"
+  ],
+  "authority": "Native PostgreSQL triggers; synthetic minimal database-only proof controls, not semantic/application proof",
+  "development_main_schema_or_production_migrated": false
+}

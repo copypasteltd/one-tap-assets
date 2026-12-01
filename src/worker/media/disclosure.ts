@@ -14,6 +14,7 @@ export interface AiDisclosureProof {
   version:'YPCC-VISIBLE-AI-PIXELS-1';contract_hash:string;output_sha256:string;raster_sha256:string;
   region:{left:number;top:number;width:number;height:number};frames_checked:number;
   pixels_sha256:string;max_mean_abs_error:number;min_foreground_match:number;
+  video_first_frame?:{version:'YPCC-VIDEO-FIRST-FRAME-1';video_sha256:string;video_disclosure_hash:string;frame_index:0};
 }
 export async function disclosureRaster(cfg:Config,policy:AiDisclosureContract,width:number,height:number):Promise<DisclosureRaster>{
   const plus=(policy.rendering_profile==='PLUS_IMAGE_V1'||policy.rendering_profile==='PLUS_VIDEO_V1');
@@ -56,7 +57,7 @@ export async function inspectDisclosure(cfg:Config,policy:AiDisclosureContract,b
       const output=join(directory,'crop.gray'),size=width*height*frames;
       requireThat(size<=96_000_000,'AI_DISCLOSURE_CAPACITY_UNAVAILABLE','完整标识像素超出处理容量',422);
       await nativeCommand(cfg,process.env.FFMPEG_PATH?.trim()||'ffmpeg',['-v','error','-xerror','-nostdin','-n','-threads','2','-filter_threads','1',
-        '-protocol_whitelist','file,pipe','-i',join(directory,'input.mp4'),'-map','0:v:0','-an','-vf',`crop=${width}:${height}:${left}:${top},format=gray`,
+        '-protocol_whitelist','file,pipe','-i',join(directory,'input.mp4'),'-map','0:v:0','-an','-vf',`crop=${width}:${height}:${left}:${top}:exact=1,format=gray`,
         '-fps_mode','passthrough','-frames:v',String(frames+1),'-pix_fmt','gray','-f','rawvideo',output],
       {cwd:directory,timeoutMs:Math.max(1,Math.min(120000,Date.parse(options.deadline_at)-Date.now())),signal:options.signal});
       requireThat((await stat(output)).size===size,'AI_DISCLOSURE_FRAME_COUNT_INVALID','标识检查没有覆盖恰好全部实际帧',422);

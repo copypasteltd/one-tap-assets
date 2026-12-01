@@ -21,7 +21,7 @@ export class RepairCoordinator{
   constructor(private cfg:Config){}
   /** Called after failStage fences the original QC, before stopping its order. */
   async afterStageFailure(db:Db,lease:StageLease,code:string):Promise<boolean>{
-    if(lease.scope_type!=='ORDER'||lease.attempt!==1||!(lease.stage_name==='QC'&&['MEDIA_CONTRACT_FAILED','MEDIA_COPY_MISMATCH'].includes(code)
+    if(lease.scope_type!=='ORDER'||lease.attempt!==1||!(lease.stage_name==='QC'&&['MEDIA_CONTRACT_FAILED','MEDIA_COPY_MISMATCH','PLUS_VIDEO_SPEC_INVALID'].includes(code)
       ||lease.stage_name==='PRODUCTION'&&code==='REFERENCE_IDENTITY_REJECTED'))return false;
     await db.query('SAVEPOINT prepare_early_qc_repair');
     try{

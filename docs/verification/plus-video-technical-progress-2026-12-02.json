@@ -1,0 +1,478 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-01T19:23:41.460Z",
+  "scope": "PLUS_SILENT_VIDEO_DETERMINATE_TECHNICAL_QC_REBUILD_AND_EXACT_ENCODED_FIRST_FRAME_AI_PROVENANCE",
+  "base_commit": "56db547f5c5b4e12fc4a67d70a1f2024bc66d0a7",
+  "source_set_hash": "f0791cbd7df96e05b80fe014951d58c408cee40b4a2d83bc7faaed85b642e52f",
+  "source_files_total": 628,
+  "source_files": [
+    {
+      "path": "src/api/db/migrations/048_plus_silent_video_technical_qc.sql",
+      "sha256": "133c59b4bdd69f8a80d55bcb372861e7deede12478f13cc8b58e35704cac15b8"
+    },
+    {
+      "path": "src/worker/media/disclosure.ts",
+      "sha256": "2eac1d02f7fe00e60d5ea286cb3b2655d76d17e637f9e279bd0f9dbbe9e27957"
+    },
+    {
+      "path": "src/worker/media/photo-pipeline.ts",
+      "sha256": "c65ad43f249672f7395c035eaa232456df6d971896eb37904c9ebafd1bacf748"
+    },
+    {
+      "path": "src/worker/media/plus-video.ts",
+      "sha256": "15e5f559414cfc1d42d97166dd5cadb9ecb719be4bb8975dd050f1693ce3690c"
+    },
+    {
+      "path": "src/worker/repair/coordinator.ts",
+      "sha256": "23e353f149a8711e7adcbe9284fa133cdcef3e47444b75b6d339a6e52d7bf058"
+    },
+    {
+      "path": "src/worker/repair/early-qc.ts",
+      "sha256": "6d60808932ea37c38b418b47cd5ef3529e8ab8a8cdc374c28957840f3282fd68"
+    },
+    {
+      "path": "tests/helpers/plus-video.ts",
+      "sha256": "569f4e252ef2e887612c1bdc74b3f33759d1eb177b0c1b140fbf1eccbc61884a"
+    },
+    {
+      "path": "tests/integration/disclosure.test.ts",
+      "sha256": "ea792748084399cb66ba007c0be3c5a5bf7a8bc70a33ca55acc7a768cb7e1567"
+    },
+    {
+      "path": "tests/integration/plus-video-technical-repair.test.ts",
+      "sha256": "0e901f62166d7fd39bf771adbcbcda19f08368b3cac928143aa1733aec80baf0"
+    },
+    {
+      "path": "tests/unit/plus-video-technical.test.ts",
+      "sha256": "52347f5d5ec468fb2592761541c4ef608fa21f02b33ba78acf595dd4487176b4"
+    }
+  ],
+  "build_id": "2026-12-01T18-50-30-085Z-9d5ff67d",
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/plus-video-technical-2026-12-02/unit-final.json",
+      "sha256": "a757c226e8805c99a51a789505c0d56334104c36a7a8bdb5859dc99a9088ac4e",
+      "start_time": 1796151028290,
+      "success": true,
+      "tests": 28,
+      "passed": 28,
+      "failed": 0,
+      "pending": 0
+    },
+    "native": {
+      "name": "native-final",
+      "path": "docs/verification/plus-video-technical-2026-12-02/native-final.json",
+      "sha256": "29f460c70d0165b6f2972255f74cef2ac5a204dc9bfed3b5f0dfe55a68227eea",
+      "start_time": 1796151028306,
+      "success": true,
+      "tests": 47,
+      "passed": 47,
+      "failed": 0,
+      "pending": 0
+    },
+    "types": "PASS",
+    "build": {
+      "status": "PASS",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 71,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 22,
+            "project_configuration": "mini.project.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        },
+        {
+          "name": "douyin",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 70,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 21,
+            "project_configuration": "project.config.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 18094,
+          "log_path": "runtime/delivery-builds/2026-12-01T18-50-30-085Z-9d5ff67d/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 3082,
+          "log_path": "runtime/delivery-builds/2026-12-01T18-50-30-085Z-9d5ff67d/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T18-50-30-085Z-9d5ff67d\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T18-50-30-085Z-9d5ff67d\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 12850,
+          "log_path": "runtime/delivery-builds/2026-12-01T18-50-30-085Z-9d5ff67d/preview.log",
+          "log_sha256": "9fe6f60fcb1a5ba46b35983f5a01e8eab4f92763590a1ad1a61938d35488ab27"
+        },
+        {
+          "task": "build:alipay",
+          "command": "node scripts/build-mini.cjs alipay",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "alipay"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 205910,
+          "log_path": "runtime/delivery-builds/2026-12-01T18-50-30-085Z-9d5ff67d/alipay.log",
+          "log_sha256": "a71b916cf6598857e7eaf73149d46ccf0f026e5e444d2415c547f7c3277660fb"
+        },
+        {
+          "task": "build:douyin",
+          "command": "node scripts/build-mini.cjs tt",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "tt"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 22992,
+          "log_path": "runtime/delivery-builds/2026-12-01T18-50-30-085Z-9d5ff67d/douyin.log",
+          "log_sha256": "daf39d8648a973dfbf77dd6352a8cd22f318aa325f45112786251f2d7d82f71b"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/plus-video-technical-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/plus-video-technical-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/plus-video-technical-2026-12-02/build-exec.log.txt",
+          "sha256": "9fe6f60fcb1a5ba46b35983f5a01e8eab4f92763590a1ad1a61938d35488ab27",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/plus-video-technical-2026-12-02/build-build-alipay.log.txt",
+          "sha256": "a71b916cf6598857e7eaf73149d46ccf0f026e5e444d2415c547f7c3277660fb",
+          "task": "build:alipay",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/plus-video-technical-2026-12-02/build-build-douyin.log.txt",
+          "sha256": "daf39d8648a973dfbf77dd6352a8cd22f318aa325f45112786251f2d7d82f71b",
+          "task": "build:douyin",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/plus-video-technical-2026-12-02/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/plus-video-technical-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/plus-video-technical-2026-12-02/types-attempt3.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/plus-video-technical-2026-12-02/types-attempt4.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/plus-video-technical-2026-12-02/types-attempt5.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/plus-video-technical-2026-12-02/types-attempt6.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_payment_or_model_network": false
+  },
+  "implementation": {
+    "C03": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: Plus silent-video determinate post-production technical QC reconstruction added. v4 binds owned original video, decoded inspection, complete sold settings/range/captions/audio choice; true preserved audio remains ineligible.",
+    "T07": "PARTIAL: photo/silent-generated/Plus-image/silent-Plus-video technical QC and silent early-reference subsets implemented. True source audio/native/caption semantics/missing/decode/upstream failure branches and real acceptance remain open."
+  },
+  "migration": {
+    "added": "048_plus_silent_video_technical_qc.sql",
+    "published_migrations_unchanged": 47,
+    "independent_replay": {
+      "path": "docs/verification/plus-video-technical-2026-12-02/migration-final.json",
+      "sha256": "8419de8b4457bf44967b001496fde8746e8acb599c472e5d0533c9662640c4dd",
+      "status": "PASS"
+    },
+    "only_isolated_test_schemas_migrated": true,
+    "development_main_schema_or_production_migrated": false
+  },
+  "diagnostics": {
+    "odd_crop_probe": {
+      "path": "docs/verification/plus-video-technical-2026-12-02/odd-crop-native-probe.json",
+      "sha256": "a99b2e159c83d84bf757ddfd34c9d9f3089eae7d9182da5205cc281a635eed8b",
+      "status": "OBSERVED_NATIVE_CONTRAST"
+    },
+    "probe_source": {
+      "path": "docs/verification/plus-video-technical-2026-12-02/odd-crop-native-probe.mjs.txt",
+      "sha256": "90ef05e408781ad376d7322c9dd2755f97246b1e044a2141d608425ffd7d810d"
+    },
+    "observed_region": {
+      "width": 133,
+      "height": 43,
+      "left": 19,
+      "top": 19
+    },
+    "default_crop_bytes": 166320,
+    "exact_crop_bytes": 171570,
+    "expected_30_frame_bytes": 171570,
+    "disclosure_thresholds_unchanged": {
+      "max_mean_abs_error": 12,
+      "min_foreground_match": 0.94
+    },
+    "all_frames_required": true,
+    "ordinary_png_rgba_exact": true
+  },
+  "asserted_boundaries": [
+    "Only complete original succeeded production/post checkpoints and whitelisted typed determinate technical-QC errors qualify. PLUS_VIDEO_SPEC_INVALID is route-limited and targets a video; missing/decode/hash/disclosure/provenance errors never infer permission.",
+    "v4 freezes parent order/manifest/artifact, original source bytes/size/inspection/frame count, complete Plus binding/settings, trim/caption hashes and audio choice. Preserved actual source audio is not eligible. Original photo/generated/Plus image v1/v2/v3 are not upgraded.",
+    "Owned paid delivered parent scope/contract/manifest/expiry/revocation and actual source SHA/size/inspection/full decode are revalidated; all original candidate bytes and decodability remain required. Original absolute deadline bounds video proof native work.",
+    "Repair grants generation_nodes=[] and a single original-order round with sold content/crop/canvas/captions/audio/price/budget/call/token/tool/deadline unchanged. No new provider/ASR/listening purchase, no UNKNOWN release.",
+    "New CONTENT preserves complete original plan; local output bytes change only through new media operations, then full QC and fresh independent final FACTS/STYLE reports. Selected-source frames/caption script/actual first-frame cover stay part of evidence.",
+    "Source changes after authorization block planning before role launch; source changes after new final reviews block the publication transaction. Exact original bytes permit only retry of the same authorized transaction.",
+    "FFmpeg crop exact=1 preserves frozen odd raster geometry. Complete actual frame count and the original encoded-pixel thresholds remain; 450-frame and odd-geometry cases reject a single missing mark. Ordinary independent PNG exact opaque RGBA validation is unchanged.",
+    "AI video covers must match the entire actual first frame of a fully frame-verified video, not merely its mark. Proof explicitly binds final video SHA, video disclosure hash and frame 0. POST remux recomputes final video proof and cover binding.",
+    "Forged cover pixels outside the mark, even with changed in-memory SHA/inspection, and stale video bindings are rejected; test does not mutate persisted immutable rows to create the forged control.",
+    "Renderer 1.1.0 is separate from frozen contract version. Old media operation input mismatch is still refused rather than repurchased/rekeyed or relabelled as current evidence.",
+    "048 preserves old proof/stage/job/snapshot/deadline immutability, audited privacy redaction and existing INSERT denial; isolated 047-to-048 retains all v1/v2/v3 row fields/timestamps and rejects preserved actual audio, expired/attempt2/forged proofs."
+  ],
+  "attempts": [
+    {
+      "name": "positive-intermediate",
+      "path": "docs/verification/plus-video-technical-2026-12-02/positive-intermediate.json",
+      "sha256": "7e6f8bd2b09efc033386599bf87ca97a1f48d7a3358d013533ea959c714dc821",
+      "start_time": 1796147811202,
+      "success": true,
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "negative-intermediate",
+      "path": "docs/verification/plus-video-technical-2026-12-02/negative-intermediate.json",
+      "sha256": "6bf63fdc98b25331434a2fc2c54837428b97f48a33dc45c4b5049f45fb663160",
+      "start_time": 1796148078151,
+      "success": true,
+      "tests": 10,
+      "passed": 8,
+      "failed": 0,
+      "pending": 2
+    },
+    {
+      "name": "ai-initial-failure",
+      "path": "docs/verification/plus-video-technical-2026-12-02/ai-initial-failure.json",
+      "sha256": "af16d8e3a13b0047702de23ba81fa7cb40e569151c6b3c6261347a64e3441cca",
+      "start_time": 1796148160217,
+      "success": false,
+      "tests": 11,
+      "passed": 0,
+      "failed": 1,
+      "pending": 10
+    },
+    {
+      "name": "ai-failure-diagnostic",
+      "path": "docs/verification/plus-video-technical-2026-12-02/ai-failure-diagnostic.json",
+      "sha256": "4df5068f142cfb8cd8ecedb4c811eacd49afad1949a1d936e43ca8b7aaaefbb1",
+      "start_time": 1796148353635,
+      "success": false,
+      "tests": 11,
+      "passed": 0,
+      "failed": 1,
+      "pending": 10
+    },
+    {
+      "name": "ai-intermediate",
+      "path": "docs/verification/plus-video-technical-2026-12-02/ai-intermediate.json",
+      "sha256": "87656ac2954fde00f1fdbfd674bb202b1a859654bfb56593651ae8996f6b1870",
+      "start_time": 1796148642303,
+      "success": true,
+      "tests": 11,
+      "passed": 1,
+      "failed": 0,
+      "pending": 10
+    },
+    {
+      "name": "cover-binding-failure",
+      "path": "docs/verification/plus-video-technical-2026-12-02/cover-binding-failure.json",
+      "sha256": "7e0e698aa08f225f920bd382df52010f89a4b5fa3eefc9da5e33b465386ee445",
+      "start_time": 1796150630343,
+      "success": false,
+      "tests": 11,
+      "passed": 0,
+      "failed": 1,
+      "pending": 10
+    },
+    {
+      "name": "cover-binding-intermediate",
+      "path": "docs/verification/plus-video-technical-2026-12-02/cover-binding-intermediate.json",
+      "sha256": "f0db70a4dd63320ea39e8af7d70c8aa9ac6aa4cb95ac18a6973601d0d2af1fe9",
+      "start_time": 1796150787891,
+      "success": true,
+      "tests": 11,
+      "passed": 1,
+      "failed": 0,
+      "pending": 10
+    },
+    {
+      "name": "unit-intermediate",
+      "path": "docs/verification/plus-video-technical-2026-12-02/unit-intermediate.json",
+      "sha256": "02ba86384af8b55c62b7d7c54bd9aba232dd5c6a1f856491e66d12e4c478fa1a",
+      "start_time": 1796150526382,
+      "success": true,
+      "tests": 28,
+      "passed": 28,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "disclosure-intermediate",
+      "path": "docs/verification/plus-video-technical-2026-12-02/disclosure-intermediate.json",
+      "sha256": "259b795964279dbadc5a21ae44e2f75058389886ccaf7b142062ca589f125a9d",
+      "start_time": 1796150526317,
+      "success": true,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "pending": 0
+    }
+  ],
+  "attempt_source_authority": "Reports retain executed scope and prior source timing; only final native/unit and current build bind the frozen candidate. Intermediate failures/PASS are not promoted to final validation, and full interim source snapshots are not claimed.",
+  "failure_history": [
+    "Inherited-AI video first failed at PRODUCTION with AI_DISCLOSURE_FRAME_COUNT_INVALID. Native contrast established YUV420 default crop rounded the 133x43 odd region, returning 166320 instead of 171570 bytes across 30 frames; exact=1 restored the full frozen geometry without threshold/frame-count relaxation.",
+    "An encoded actual first-frame PNG cannot pass an uncompressed-raster exact PNG assertion. Replaced this unsupported claim with full video frame checks plus complete cover-to-actual-first-frame pixel equality and an explicit source-video proof binding. Ordinary PNG verification remains exact.",
+    "After explicit source-video binding was added, the strict POST verifier rejected the copied old production video hash (AI_DISCLOSURE_PROOF_INVALID). Fixed by recomputing final remuxed video proof and cover binding; failure report preserved.",
+    "Session continuation found prior job registry empty and native PG stopped; checked before starting one owned foreground PG. No assumption that former background processes remained alive."
+  ],
+  "test_authority": {
+    "actual": [
+      "native PostgreSQL isolated schemas and immutable trigger migration replay",
+      "actual MP4/PNG/FFmpeg source and output inspection/full decode",
+      "actual trim/crop/timed captions/no-audio and exact first-frame PNG",
+      "native loopback HTTPS/stdio MCP/role processes",
+      "cost grant/unknown preservation/final publication refusal",
+      "native crop byte-length contrast and full 450/30-frame visible-mark checks"
+    ],
+    "synthetic": [
+      "product/owner/licence/payment and original delivered parent metadata",
+      "provider inference response usage and semantic verdicts",
+      "OS isolation identities",
+      "upstream faulty producer/checker spy limited to tests",
+      "forged in-memory cover controls (not persisted mutable authority)"
+    ],
+    "not_claimed": [
+      "real source audio or native speech repair acceptance",
+      "true identity/semantic/model quality",
+      "real financial/payment/rights/OSS or OS-isolation admission",
+      "browser/host-device acceptance or full 58 requirements",
+      "production deployment or sales enablement"
+    ]
+  },
+  "resources": {
+    "database": "owned foreground postgres normal fast stop after final relevant runs; existing development data preserved",
+    "browser_tabs": 0,
+    "services": "test pools/consumers/roles/HTTP listeners closed; no app deployment"
+  },
+  "limitations": [
+    "No preserved-actual-audio early technical repair; native/ASR/listening limits are not expanded. Plus captions are manually authored timing data, not ASR or new semantic-correction authority.",
+    "Requires complete first-pass production/post checkpoints, all original materials/financial authority and decodable source/candidates. Missing-file/slot, arbitrary decode/provenance/disclosure failures and incomplete upstream operations remain ineligible.",
+    "All parent authority must stay valid; original rights/bytes cannot be replaced or repurchased on missing evidence. No old order allowance is enlarged.",
+    "General AI cover image tolerance is not added: only exact whole-frame provenance from a fully verified current video qualifies. Old renderer/proofs may remain conservatively blocked without new evidence.",
+    "Real model/payment/licence/OS roles/host devices and complete 58-case acceptance remain separate gates. Production/sales/cloud flags remain false."
+  ],
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

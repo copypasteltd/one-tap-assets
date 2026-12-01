@@ -13,8 +13,8 @@ import type {DTO} from '../../src/shared/contracts/types';
 
 /** Real native media/HTTPS/PG/MCP; identities, payment and positive listening
  * verdicts are synthetic control fixtures, never production admission. */
-export async function plusVideoFixture(options:{sourceFrames?:number;sourceWidth?:number;sourceHeight?:number}={}){
-  const f=await plusRenderFixture();
+export async function plusVideoFixture(options:{sourceFrames?:number;sourceWidth?:number;sourceHeight?:number;sourceHasAudio?:boolean;technicalRepair?:boolean;repairAllowance?:boolean;inheritsAi?:boolean}={}){
+  const f=await plusRenderFixture(options);
   try{
     const listening=syntheticListeningContract();
     f.cfg.plusVideoRender={enabled:true,priceFen:300,pricingVersion:'SYNTHETIC-VIDEO-1',budgetMicro:10000000,listeningModelVersionId:listening.model_version_id};
@@ -30,7 +30,8 @@ export async function plusVideoFixture(options:{sourceFrames?:number;sourceWidth
     const directory=join(f.cfg.runtimeRoot,'test-plus-video',id('source'));await mkdir(directory,{recursive:true});
     const png=join(directory,'source.png'),path=join(directory,'source.mp4');await writeFile(png,f.png);
     await nativeCommand(f.cfg,process.env.FFMPEG_PATH?.trim()||'ffmpeg',['-hide_banner','-loglevel','error','-nostdin','-threads','2','-loop','1','-framerate','30','-i',png,
-      '-f','lavfi','-i',`sine=frequency=660:sample_rate=48000:duration=${frames/30}`,'-map','0:v:0','-map','1:a:0','-t',String(frames/30),'-frames:v',String(frames),'-vf',`scale=${width}:${height}`,
+      ...(options.sourceHasAudio===false?['-map','0:v:0','-an']:['-f','lavfi','-i',`sine=frequency=660:sample_rate=48000:duration=${frames/30}`,'-map','0:v:0','-map','1:a:0']),
+      '-t',String(frames/30),'-frames:v',String(frames),'-vf',`scale=${width}:${height}`,
       '-c:v','libx264','-threads','2','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ac','2','-movflags','+faststart',path],{cwd:directory,timeoutMs:60000});
     const artifactId=id('artifact'),manifestId=id('manifest');
     const bytes=await readFile(path),inspection=await inspectVideo(f.cfg,path),key=`${f.buyer.principal.tenantId}/synthetic-plus-parent/${artifactId}.mp4`;

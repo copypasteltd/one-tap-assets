@@ -1,0 +1,13 @@
+import {mkdir,writeFile,readFile,stat} from 'node:fs/promises';
+import {loadEnvFile} from 'node:process';
+import {join} from 'node:path';
+import {config} from '../../../src/api/config.ts';
+import {disclosureRaster} from '../../../src/worker/media/disclosure.ts';
+import {nativeCommand} from '../../../src/worker/media/native.ts';
+import {FONT_BINDING} from '../../../src/worker/media/font.ts';
+loadEnvFile('.env.local');const cfg=config({env:'test',devMode:true}),dir=join(cfg.runtimeRoot,'checks/2026-12-02/odd-mark-probe');await mkdir(dir,{recursive:true});
+const policy={version:'YPCC-VISIBLE-AI-1',text:'AI 生成',placement:'TOP_LEFT',coverage:'ALL_IMAGES_ALL_VIDEO_FRAMES',font:FONT_BINDING,source_policy_hash:'a'.repeat(64),plan_hash:'b'.repeat(64),geometry:{reference_width:1080,margin:32,width:224,height:72,font_size:30},colors:{background:'#263B32',foreground:'#FFFAEE'},rendering_profile:'PLUS_VIDEO_V1'};
+const r=await disclosureRaster(cfg,policy,640,960),image=join(dir,'mark.png'),video=join(dir,'video.mp4');await writeFile(image,r.png);
+await nativeCommand(cfg,process.env.FFMPEG_PATH||'ffmpeg',['-v','error','-nostdin','-y','-filter_complex_threads','1','-f','lavfi','-i','color=c=blue:s=640x960:r=30:d=1','-i',image,'-filter_complex',`[0:v][1:v]overlay=${r.left}:${r.top}:eof_action=repeat:format=auto[out]`,'-map','[out]','-frames:v','30','-an','-c:v','libx264','-threads','2','-crf','20','-pix_fmt','yuv420p',video],{cwd:dir,timeoutMs:30000});
+const results=[];for(const exact of [false,true]){const out=join(dir,exact?'exact.gray':'default.gray');await nativeCommand(cfg,process.env.FFMPEG_PATH||'ffmpeg',['-v','error','-nostdin','-y','-filter_threads','1','-i',video,'-vf',`crop=${r.width}:${r.height}:${r.left}:${r.top}${exact?':exact=1':''},format=gray`,'-an','-frames:v','30','-f','rawvideo',out],{cwd:dir,timeoutMs:30000});results.push({exact,bytes:(await stat(out)).size,expected:r.width*r.height*30});}
+const report={status:'OBSERVED',region:{width:r.width,height:r.height,left:r.left,top:r.top},results};await writeFile(join(dir,'result.json'),JSON.stringify(report,null,2)+'\n');console.log(report);
