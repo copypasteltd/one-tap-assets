@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — Silent generated technical-QC rebuild / 持续构建第五批
+
+- 新增046前向迁移、生成技术v2原证明及全部原已结算参考/图片/视频来源绑定，原图v1兼容、001—045原字节保留。 / Freeze original generated provenance without upgrading historical photo proofs.
+- 原单一次重建，完整内容计划/预算/截止保持，generation_nodes为空、无新增生成采购；新参考身份/实际文件/QC/最终双复核交付，并在规划/媒体/QC/发布重验原证明和字节。 / Local technical reconstruction is not a new purchase permission or semantic PASS.
+- 14相关单元/50原生专项/类型/四目标构建通过；045→046隔离迁移复演通过；[准确结果](docs/verification/generated-technical-progress-2026-12-02.json)保留最初统计断言和类型截断诊断，不删旧二十用例/不放宽断言。 / Preserve exact failures and all preexisting case bodies.
+- C03仍部分：有声/Plus/缺文件或槽位/解码/字幕及未完成制作后期继续，真实模型/付款/许可/真机、C05/C06/C07和完整58验收不升级；无UI/浏览器/部署/启售。 / No full-product or production-admission claim.
+
 ## 2026-12-02 — Financial restore evidence gate / 持续构建第四批
 
 - 新增045前向迁移、独立恢复批次签名历史、本地33表有界核验、独立核验者/批准者Ed25519双签及不可变完成证明；001—044不改。 / Add restore epochs, financial inventory and independently pinned dual-signed completion without rewriting old ledgers.

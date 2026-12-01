@@ -56,7 +56,7 @@ export async function authorizeRepairCosts(db: Db, cfg: Config, request: RepairC
   const early=request.sourceStageId?await readEarlyRepairSource(db,context,request.sourceStageId):null;
   requireThat(!early||(preparationIds.length===1&&(early.kind==='TECHNICAL_QC'?nodes.length===0:hash(nodes)===hash(early.generation_nodes))),
     'EARLY_REPAIR_NODES_INVALID','早期修复节点必须严格等于原失败证明',409);
-  if(early?.kind==='TECHNICAL_QC')await verifyEarlyQcBytes(db,storage(cfg),context,early);
+  if(early?.kind==='TECHNICAL_QC')await verifyEarlyQcBytes(db,storage(cfg),context,early,cfg);
   if(early?.kind==='REFERENCE_IDENTITY')await verifyEarlyReferenceSource(db,cfg,storage(cfg),context,early);
   const binding = { order_id: request.orderId, snapshot_hash: context.snapshotHash, source_packet_id: request.sourcePacketId,
     ...(early?{source_stage_id:request.sourceStageId,source_hash:hash(early)}:{}),

@@ -30,7 +30,7 @@ import {PlusVideoMediaPipeline} from '../media/plus-video.js';
 import {plusVideoQc,verifyPlusVideoEvidence} from './plus-video.js';
 
 import {TechnicalMediaDefect} from '../media/technical-defect.js';
-import {earlyQcRoute,recordEarlyQcDefect,readEarlyQcSource} from '../repair/early-qc.js';
+import {earlyQcRoute,recordEarlyQcDefect,readEarlyQcSource,verifyEarlyQcBytes} from '../repair/early-qc.js';
 import {readEarlyReferenceSource,verifyEarlyReferenceSource} from '../repair/early-reference.js';
 import {referenceMaterial} from '../generation/reference-material.js';
 
@@ -112,6 +112,7 @@ export class QualityControlService {
         'REPAIR_REFERENCE_UNCHANGED','问题参考需要原节点的新实际字节和新独立核验',422);
     }else if(context.repair){
       const early=context.repair.source_stage_id?await readEarlyQcSource(this.pool,context,context.repair.source_stage_id,context.repair.source_packet_hash):null;
+      if(early)await verifyEarlyQcBytes(this.pool,this.store,context,early,this.cfg);
       const source=early?null:(await this.pool.query<{data:DTO<'ReviewPacket'>}>(
         "SELECT data FROM review_packets WHERE tenant_id=$1 AND id=$2 AND state='FAILED'",
         [context.tenantId,context.repair.source_packet_id])).rows[0]?.data;
@@ -200,6 +201,10 @@ export class QualityControlService {
         await lockMediaOwner(db,context.tenantId,context.ownerId);
         await executionContext(db, context.tenantId, context.orderId, context.snapshotHash,lease.id);
         await verifyResourceLicenses(db, context.snapshot.resource_versions);
+        if(context.repair?.source_kind==='TECHNICAL_QC'&&context.snapshot.engine!=='PHOTO_LAYOUT'){
+          const original=await readEarlyQcSource(db,context,context.repair.source_stage_id!,context.repair.source_packet_hash);
+          await verifyEarlyQcBytes(db,this.store,context,original,this.cfg);
+        }
         if(audio){
           await nativeQcResources(db,this.store,context);
           await nativeQcWrites(db,context,[...production.receipt.artifacts,...post.receipt.artifacts,...evidence,
@@ -242,7 +247,7 @@ export class QualityControlService {
       };
     } catch(error){
       if(error instanceof TechnicalMediaDefect&&earlyQcRoute(context)&&!context.repair&&lease.attempt===1)
-        await recordEarlyQcDefect(this.pool,this.store,context,lease,production.receipt,post.receipt,error);
+        await recordEarlyQcDefect(this.pool,this.cfg,this.store,context,lease,production.receipt,post.receipt,error);
       throw error;
     } finally { await rm(directory, { recursive: true, force: true }); }
   }

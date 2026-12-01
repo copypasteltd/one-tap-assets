@@ -1,0 +1,9 @@
+{
+  "status": "FAIL_BEFORE_DATABASE_WORK",
+  "attempt": "initial migration verifier invocation",
+  "diagnostic": "SyntaxError: missing ) after argument list",
+  "location": "runtime/checks/2026-12-02/check-generated-technical-migration.mjs:28",
+  "reason": "Nested SQL interval literal used single quotes inside a single-quoted JavaScript string.",
+  "fix": "Use double quotes for the JavaScript SQL string; no SQL validation or application guard changed.",
+  "authority": "Tool output preserved in session. No initial full source snapshot or raw log file was saved; this is a diagnostic note, not a replay artifact."
+}

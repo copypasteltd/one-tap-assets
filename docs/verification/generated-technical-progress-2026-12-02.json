@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-01T17:17:42.516Z",
+  "scope": "SILENT_GENERATED_POST_PRODUCTION_TECHNICAL_QC_REBUILD_WITHOUT_GENERATION_REPURCHASE",
+  "base_commit": "828da8e15be0e04ccc790db327b6c2ffefdd2e12",
+  "source_set_hash": "0d440e8aa8e56fba03f67b8f39f30400c240dc5824b4f21281c1ade2a7981678",
+  "source_files_total": 623,
+  "source_files": [
+    {
+      "path": "src/api/db/migrations/046_generated_technical_qc_proof.sql",
+      "sha256": "6d8a6d65b493aa7d4d7c5389baf5a533e0cd2acfddca69a81c6735218aeefe55"
+    },
+    {
+      "path": "src/worker/codex/media-stage.ts",
+      "sha256": "b57004a14b71c14103aa3e858237ad1c297faf87d567faf816791fc0209b868c"
+    },
+    {
+      "path": "src/worker/repair/cost-authorization.ts",
+      "sha256": "368881962954e3695dd3cafa206e9b068533738a77d26adf8861151db2a44321"
+    },
+    {
+      "path": "src/worker/repair/early-qc.ts",
+      "sha256": "e844dd30eab9c3824e8f297055af9a5bb79898dd8603b072099b31b8f7bd4425"
+    },
+    {
+      "path": "src/worker/repair/planning.ts",
+      "sha256": "5f02ecdbd7a0a1c9f12edd2cffec592fac9c1723954da710d5de121008e38738"
+    },
+    {
+      "path": "src/worker/review/publication.ts",
+      "sha256": "51a0dd6d11198c8f8b31f7edde04d9e780712c234db49b55ade12e4e9e3ba024"
+    },
+    {
+      "path": "src/worker/review/qc.ts",
+      "sha256": "5ed55934c5c14c729995f8b3d14df8a7ac6b67630ec119efe89ea9ebaa4fe52f"
+    },
+    {
+      "path": "tests/integration/generated-production.test.ts",
+      "sha256": "0b25f66e760e076dd6784abd58479d466be23ec6761ef6df05aa639cb7f418b9"
+    },
+    {
+      "path": "tests/unit/early-qc.test.ts",
+      "sha256": "ef22f7a7c0018e7221714eda303e33fe02aae87495d988f7b9fdf55427ba2498"
+    }
+  ],
+  "build_id": "2026-12-01T17-01-17-714Z-3f748218",
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/generated-technical-2026-12-02/unit-final.json",
+      "sha256": "8d7af003bb69ccc2dc2a03c54b5562e4fad366b72120f33a50590dbcfcb619c8",
+      "start_time": 1796144477365,
+      "success": true,
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "pending": 0
+    },
+    "native": {
+      "name": "native-final",
+      "path": "docs/verification/generated-technical-2026-12-02/native-final.json",
+      "sha256": "980b29733f71fda1dedfa2e33328c530f540a080b051be56dc5a81b41c6fed9f",
+      "start_time": 1796144477380,
+      "success": true,
+      "tests": 50,
+      "passed": 50,
+      "failed": 0,
+      "pending": 0
+    },
+    "types": "PASS",
+    "build": {
+      "status": "PASS",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 71,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 22,
+            "project_configuration": "mini.project.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        },
+        {
+          "name": "douyin",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 70,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 21,
+            "project_configuration": "project.config.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 12013,
+          "log_path": "runtime/delivery-builds/2026-12-01T17-01-17-714Z-3f748218/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1714,
+          "log_path": "runtime/delivery-builds/2026-12-01T17-01-17-714Z-3f748218/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T17-01-17-714Z-3f748218\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T17-01-17-714Z-3f748218\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 2520,
+          "log_path": "runtime/delivery-builds/2026-12-01T17-01-17-714Z-3f748218/preview.log",
+          "log_sha256": "d22463a713286753fb158c27dd8b93d6d5bcac803d981f8a59294684c6cd4674"
+        },
+        {
+          "task": "build:alipay",
+          "command": "node scripts/build-mini.cjs alipay",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "alipay"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 12441,
+          "log_path": "runtime/delivery-builds/2026-12-01T17-01-17-714Z-3f748218/alipay.log",
+          "log_sha256": "49ae5566997061ea981e2b888b836b2a890e0b57b18daaac2ac28a883e2f8d35"
+        },
+        {
+          "task": "build:douyin",
+          "command": "node scripts/build-mini.cjs tt",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "tt"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 11751,
+          "log_path": "runtime/delivery-builds/2026-12-01T17-01-17-714Z-3f748218/douyin.log",
+          "log_sha256": "c2d2b189a7e565b342063941159f99f3bbfb656ac1edb27ec8be28884e30c40e"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/generated-technical-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/generated-technical-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/generated-technical-2026-12-02/build-exec.log.txt",
+          "sha256": "d22463a713286753fb158c27dd8b93d6d5bcac803d981f8a59294684c6cd4674",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/generated-technical-2026-12-02/build-build-alipay.log.txt",
+          "sha256": "49ae5566997061ea981e2b888b836b2a890e0b57b18daaac2ac28a883e2f8d35",
+          "task": "build:alipay",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/generated-technical-2026-12-02/build-build-douyin.log.txt",
+          "sha256": "c2d2b189a7e565b342063941159f99f3bbfb656ac1edb27ec8be28884e30c40e",
+          "task": "build:douyin",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/generated-technical-2026-12-02/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/generated-technical-2026-12-02/types-attempt2.log.txt",
+          "sha256": "a586bc4cc689dcc1adb3066661c6c48ebe83c71c7611d48822e8e62f37fc8db2",
+          "task": "independent-typecheck",
+          "status": "FAIL"
+        },
+        {
+          "path": "docs/verification/generated-technical-2026-12-02/types-attempt3.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/generated-technical-2026-12-02/types-final.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_payment_or_model_network": false
+  },
+  "implementation": {
+    "C03": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: original silent photo and both silent generated routes can rebuild determinate post-production technical-QC candidates once. Generated v2 proof freezes original approval/sources and authorizes zero new generation nodes.",
+    "T07": "PARTIAL: silent photo technical QC, both silent generated technical QC and determinate early silent reference repair subsets implemented; native/Plus/missing-file/decode/caption/other technical failure branches and true acceptance remain open."
+  },
+  "migration": {
+    "independent_replay": {
+      "path": "docs/verification/generated-technical-2026-12-02/migration-final.json",
+      "sha256": "bed1e58fe82569a913ed1faff26887624060ad3ac516a90036a6756f467dfd1c",
+      "status": "PASS"
+    },
+    "initial_diagnostic": {
+      "path": "docs/verification/generated-technical-2026-12-02/migration-initial-diagnostic.json",
+      "sha256": "0d877393fbed3520ac91b664251ad25fb43c1c0dc6b3c367937ac348f7949278"
+    },
+    "added": "046_generated_technical_qc_proof.sql",
+    "published_migrations_unchanged": 45,
+    "only_isolated_test_schemas_migrated": true,
+    "development_main_schema_or_production_migrated": false
+  },
+  "asserted_boundaries": [
+    "Only original ORDER QC attempt1 with complete SUCCEEDED production/post receipts can freeze a white-listed typed technical failure. Missing/unreadable/tampered/unknown authority is not a repair permit.",
+    "Original photo proofs stay v1. Silent generated proofs are v2 and include the original successful production stage, complete original reference approval and exact reference/image/video submission IDs, operation keys and byte SHA256 values.",
+    "Full generated inputs, settled FIRST_PASS reservations, frozen models/request hashes, private-object registrations and actual reference/image/video bytes are checked at proof creation, grant authorization, repair-role preflight, new QC preflight/commit and publication preflight/commit.",
+    "Technical repair grants generation_nodes=[] and preserves the complete sold plan, original budget, repair ceiling, call/token/tool limits and absolute deadline. Existing gateway reuse reads only original settled inputs; no new supplier submission or generation reservation is permitted.",
+    "The repair has a new CONTENT planning run, fresh independent reference approval using original frames, new local production/post files, new QC, new independent FACTS/STYLE reports and transactional delivery. Technical proof is not a semantic PASS or fabricated ReviewPacket.",
+    "The located target must have different actual candidate bytes. Whole-pack local rerender does not authorize altering content or repurchasing unaffected sources.",
+    "Old QC lease takeover retains the original frozen proof and no supplier repurchase; stale lease cannot fail/commit the current generation.",
+    "Mutation of the original failed candidate after fresh final reviews blocks publication; restoring exact original bytes permits the original authorized transaction, not a second purchase.",
+    "Unknown cost, generated/candidate byte change, no pre-sold repair allowance, exhausted round and post-grant generated byte changes refuse new repair or role start; unknown original cost stays UNKNOWN.",
+    "046 preserves existing proof/binding immutability and audited privacy redaction, adds v2 admission to the original live update and rejects INSERT carrying early proof. 001-045 bytes are unchanged."
+  ],
+  "attempts": [
+    {
+      "name": "positive-initial",
+      "path": "docs/verification/generated-technical-2026-12-02/positive-initial.json",
+      "sha256": "c349ea3e3a8e6387b7efec1cdbe4e653fef36d9feac761708e98df79a53a3242",
+      "start_time": 1796144002927,
+      "success": false,
+      "tests": 22,
+      "passed": 0,
+      "failed": 1,
+      "pending": 20
+    },
+    {
+      "name": "focused-intermediate",
+      "path": "docs/verification/generated-technical-2026-12-02/focused-intermediate.json",
+      "sha256": "79d390f041b2736818cd8daeba355b7e17dfdcada77d90693192cf5fe6d4aff6",
+      "start_time": 1796144153046,
+      "success": true,
+      "tests": 28,
+      "passed": 8,
+      "failed": 0,
+      "pending": 20
+    },
+    {
+      "name": "unit-initial",
+      "path": "docs/verification/generated-technical-2026-12-02/unit-initial.json",
+      "sha256": "8ab8f50a86a5974ffb6fba24aec6e93be4fc7443979a5b88507cf5efeffc8b4f",
+      "start_time": 1796144085410,
+      "success": true,
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "unit-proof-extension",
+      "path": "docs/verification/generated-technical-2026-12-02/unit-proof-extension.json",
+      "sha256": "2792399ac57c203ded53b79a4d0754970bfb78ca0160a3fa4c0541f6569f348a",
+      "start_time": 1796144259816,
+      "success": true,
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "pending": 0
+    }
+  ],
+  "attempt_source_authority": "Initial/intermediate test reports retain their executed scope. Source edits followed them; only final native/unit and current build are current evidence. No full historical source snapshot for the interim diagnostics is claimed.",
+  "failure_history": [
+    "Initial generated copy repair reached fresh QC/final consensus but test selected authorization.stage_ids[0] as the production stage even though grant IDs are sorted. Fixed the fixture to join actual PRODUCTION stages; all delivery/identity/budget assertions retained.",
+    "Appending negative tests via a tool-read reconstruction lost the truncated tail of a long test file. TypeScript caught missing closing braces. Restored all omitted positive delivery assertions and changed to literal targeted edits; original preexisting 20 cases retained. Raw type diagnostic is retained.",
+    "The first unit invocation named a nonexistent optional file; Vitest executed the two real specified files (12 tests), not that missing file. Later final invocation lists only real files (14 tests).",
+    "A new blank line at EOF was fixed before the final unit/build run; no business guard or timeout was relaxed."
+  ],
+  "test_authority": {
+    "actual": [
+      "native PostgreSQL isolated schemas and immutable triggers",
+      "actual malformed copy and wrong-dimension PNG through normal artifact writes",
+      "Sharp PNG and FFmpeg MP4/frames",
+      "HTTPS loopback, stdio MCP and native role test processes",
+      "cost reservations, lease takeover and transactional publication"
+    ],
+    "synthetic": [
+      "upstream faulty technical checker/producer spies limited to test fixture",
+      "product/identity/semantic verdicts",
+      "provider generation and inference HTTP response usage",
+      "payment and licence facts",
+      "OS isolation identities"
+    ],
+    "not_claimed": [
+      "live model quality or paid supplier acceptance",
+      "real payment/refund or OSS durability",
+      "all official variants or full product acceptance",
+      "device/platform-host acceptance",
+      "UI/browser validation or deployment"
+    ]
+  },
+  "resources": {
+    "database": "owned foreground postgres normal fast stop; existing development data preserved",
+    "browser_tabs": 0,
+    "services": "test role processes, HTTP listeners, consumers and pools closed; no app deployment"
+  },
+  "limitations": [
+    "The existing technical whitelist covers determinate contract dimensions/encoding-frame-count failures and copy mismatch after complete source/byte checks. Does not repair missing files, missing slots, arbitrary decode errors, inspection/digest/provenance or disclosure proof failures.",
+    "PRODUCTION/POST failures before full success still do not qualify for this early-QC proof. Native audio/subtitles, Plus image/video, external materials and other failure branches remain open.",
+    "Original generated material must remain available and settled; if revoked, tampered, unreadable or fee-unknown, no repurchase is inferred. New local rerender need not change unrelated provider inputs.",
+    "Real provider, payment, rights, role isolation, host devices and the complete 58-case acceptance remain separate gates. No paid/sales/production flags enabled."
+  ],
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

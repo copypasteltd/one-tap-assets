@@ -4,7 +4,7 @@ import {mkdir,rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {PhotoMediaPipeline,PHOTO_PIPELINE_VERSION,inspectImage} from '../../src/worker/media/photo-pipeline';
 import {TechnicalMediaDefect} from '../../src/worker/media/technical-defect';
-import {earlyQcProof,earlyQcRoute} from '../../src/worker/repair/early-qc';
+import {earlyQcProof,earlyQcRoute,type EarlyQcGeneratedSource} from '../../src/worker/repair/early-qc';
 import type {ExecutionContext} from '../../src/worker/compiler/order-context';
 import type {MediaReceipt,PrivateArtifact} from '../../src/worker/media/artifacts';
 import type {StageLease} from '../../src/worker/queue/leases';
@@ -45,6 +45,24 @@ it('does not classify byte corruption, unsupported route or second attempt as ea
  const error=new TechnicalMediaDefect('asset','image','PRODUCTION','ARTIFACT_HASH_MISMATCH');
  expect(()=>earlyQcProof(f.context,f.lease,receipt,post,error)).toThrowError(expect.objectContaining({code:'EARLY_QC_NOT_REPAIRABLE'}));
  expect(()=>earlyQcProof(f.context,{...f.lease,attempt:2},receipt,post,new TechnicalMediaDefect('asset','image','PRODUCTION','MEDIA_CONTRACT_FAILED'))).toThrow();
- expect(earlyQcRoute({...f.context,snapshot:{...f.context.snapshot,engine:'PER_SHOT_AI'}})).toBe(false);
+ expect(earlyQcRoute({...f.context,snapshot:{...f.context.snapshot,engine:'PER_SHOT_AI'}})).toBe(true);
+  expect(earlyQcRoute({...f.context,snapshot:{...f.context.snapshot,audio_policy:{...f.context.snapshot.audio_policy,speech_mode:'NATIVE_ZH'}}})).toBe(false);
  expect(earlyQcRoute({...f.context,snapshot:{...f.context.snapshot,audio_policy:{...f.context.snapshot.audio_policy,music_license_ids:['other']}}})).toBe(false);
+});
+
+it.each(['PER_SHOT_AI','REFERENCE_FILM'] as const)('requires explicit frozen generated provenance for the silent %s technical proof',engine=>{
+ const f=fixture(),context={...f.context,snapshot:{...f.context.snapshot,engine}};
+ const artifact={id:'original-asset',slot_id:'image',sha256:'e'.repeat(64),spec:{phase:'PRODUCTION',kind:'image'}} as PrivateArtifact;
+ const production=f.receipt(artifact),post={...production,phase:'POST' as const,operation_id:'original-post'};
+ const error=new TechnicalMediaDefect(artifact.id,artifact.slot_id,'PRODUCTION','MEDIA_CONTRACT_FAILED');
+ expect(()=>earlyQcProof(context,f.lease,production,post,error)).toThrowError(expect.objectContaining({code:'EARLY_QC_SOURCE_INVALID'}));
+ const generated:EarlyQcGeneratedSource={production_stage_id:'original-production-stage',approval:{run_id:'original-reference-run',packet_hash:'1'.repeat(64),report_hash:'2'.repeat(64),
+  frames:[{asset_id:'original-reference',sha256:'3'.repeat(64),operation_key:'reference:film'}]},
+  sources:[{submission_id:'original-reference',sha256:'3'.repeat(64),operation_key:'reference:film'},{submission_id:'original-video',sha256:'4'.repeat(64),operation_key:'film:original'}]};
+ const proof=earlyQcProof(context,f.lease,production,post,error,generated);
+ expect(proof.version).toBe('YPCC-EARLY-QC-2');expect(proof.generated).toEqual(generated);expect(proof.target_slot_ids).toEqual(['image']);
+ expect(()=>earlyQcProof(f.context,f.lease,production,post,error,generated)).toThrowError(expect.objectContaining({code:'EARLY_QC_SOURCE_INVALID'}));
+ expect(()=>earlyQcProof(context,{...f.lease,attempt:2},production,post,error,generated)).toThrowError(expect.objectContaining({code:'EARLY_QC_NOT_REPAIRABLE'}));
+ expect(()=>earlyQcProof(context,f.lease,production,post,new TechnicalMediaDefect(artifact.id,artifact.slot_id,'PRODUCTION','MEDIA_INSPECTION_MISMATCH'),generated))
+  .toThrowError(expect.objectContaining({code:'EARLY_QC_NOT_REPAIRABLE'}));
 });

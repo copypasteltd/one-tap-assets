@@ -1,4 +1,4 @@
-import {beforeAll,afterAll,afterEach,it,expect} from 'vitest';
+import {beforeAll,afterAll,afterEach,it,expect,vi} from 'vitest';
 import {mkdir,readFile,rm,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import type {FastifyInstance} from 'fastify';
@@ -27,7 +27,10 @@ import {ArkClient} from '../../src/worker/providers/ark.js';
 import {GenerationGateway} from '../../src/worker/generation/gateway.js';
 import {validateGenerationExecution} from '../../src/worker/generation/contracts.js';
 import {executionContext} from '../../src/worker/compiler/order-context.js';
-import {operationArtifacts} from '../../src/worker/media/artifacts.js';
+import {operationArtifacts,type PrivateArtifact} from '../../src/worker/media/artifacts.js';
+import {PhotoMediaPipeline,inspectImage} from '../../src/worker/media/photo-pipeline.js';
+import {readEarlyQcSource} from '../../src/worker/repair/early-qc.js';
+import {disclosureRaster,markDisclosureImage} from '../../src/worker/media/disclosure.js';
 import {nativeCommand,inspectVideo} from '../../src/worker/media/native.js';
 import {CodexRuntimeAdapter} from '../../src/worker/codex/runtime.js';
 import {MediaStageService} from '../../src/worker/codex/media-stage.js';
@@ -70,6 +73,7 @@ beforeAll(async()=>{
     '-an','-c','copy',join(root,'repaired-film.mp4')],{cwd:root,timeoutMs:30000});clips.set('repaired-film',await readFile(join(root,'repaired-film.mp4')));
 });
 afterEach(async()=>{
+  vi.restoreAllMocks();
   for(const a of active.splice(0)){a.controller.abort();await a.task;await a.app.close();}
   await db.pool.query("UPDATE stage_runs SET state='CANCELLED' WHERE state NOT IN ('SUCCEEDED','FAILED')");
 });
@@ -463,3 +467,104 @@ it.each(['PER_SHOT_AI','REFERENCE_FILM'] as const)('preserves both silent-genera
   const denied=await f.app.inject({method:'POST',url,headers:user(),payload:{kind:'COVER',manifest_revision:3,cover_deliverable_id:original.items.filter(i=>i.kind==='image')[0]!.deliverable_id}});
   expect(denied.statusCode,denied.body).toBe(422);expect(denied.json().code).toBe('REVISION_ALLOWANCE_USED');
 });
+
+async function technicalFailure(engine:Engine,kind:'copy'|'image'='copy',allowance=true){
+ const f=await setup(engine,{repair:allowance}),signal=f.controller.signal,coordinator=new RepairCoordinator(f.cfg);
+ await insert(db.pool,'payments',{id:id('payment'),tenant_id:f.p.tenantId,order_id:f.orderId,provider:'alipay',merchant_id:'synthetic-technical',state:'CONFIRMED',amount_fen:100,intent_key:id('synthetic-payment'),data:{}});
+ let parent=(await db.pool.query("SELECT id FROM stage_runs WHERE job_id=$1 AND stage_name='POST'",[f.lease.job_id])).rows[0].id;
+ for(const name of ['QC','REVIEW_FACTS','REVIEW_STYLE','DELIVER'])parent=await enqueueStage(db.pool,{tenantId:f.p.tenantId,scopeType:'ORDER',scopeId:f.orderId,
+  name,inputHash:f.snapshotHash,deadlineAt:f.snapshot.deadline_at,jobId:f.lease.job_id!,dependencies:[parent]});
+ await finish(f.lease,()=>f.service.handle(f.lease,signal));
+ // Simulate an upstream technical checker defect. Real malformed copy/wrong-size
+ // marked PNG is produced and persisted through normal immutable artifact ports.
+ const proto=PhotoMediaPipeline.prototype as unknown as {post(...args:any[]):Promise<PrivateArtifact[]>;artifact(...args:any[]):Promise<PrivateArtifact>};
+ const original=proto.post,checker=vi.spyOn(PhotoMediaPipeline.prototype,'verify').mockResolvedValue(undefined);
+ const faulty=vi.spyOn(proto,'post').mockImplementation(async function(this:typeof proto,...args:any[]){
+  const artifacts=await original.apply(this,args),target=artifacts.find(a=>a.spec.kind===kind)!;let bytes:Buffer;
+  if(kind==='copy')bytes=Buffer.from('Synthetic upstream wrong copy');
+  else{const slot=f.snapshot.outputs.find(s=>s.slot_id===target.slot_id)!;bytes=await sharp(await f.store.get(target.object_key,30000000)).resize(slot.width!-2,slot.height!).png().toBuffer();
+   bytes=await markDisclosureImage(bytes,await disclosureRaster(f.cfg,f.contract.ai_disclosure_contract!,slot.width!-2,slot.height!));}
+  const spec={...target.spec,inspection:kind==='copy'?{kind:'copy' as const,bytes:bytes.length,encoding:'utf-8' as const}:await inspectImage(bytes)};
+  const changed=await this.artifact(args[0],args[1],target.slot_id,bytes,spec,args[4]);return artifacts.map(a=>a.id===target.id?changed:a);
+ });
+ const post=(await claimStage(db.pool,id('technical_post'),['POST']))!;
+ try{await finish(post,()=>f.service.handle(post,signal));}finally{faulty.mockRestore();checker.mockRestore();}
+ const qc=(await claimStage(db.pool,id('technical_qc'),['QC']))!,quality=new QualityControlService(db.pool,f.cfg,f.store);
+ await expect(withFixtureLease(db.pool,qc,s=>quality.handle(qc,s),signal)).rejects.toMatchObject({code:kind==='copy'?'MEDIA_COPY_MISMATCH':'MEDIA_CONTRACT_FAILED'});
+ const record=(await db.pool.query('SELECT private FROM stage_runs WHERE id=$1',[qc.id])).rows[0].private.early_qc_defect;
+ expect(record.proof.version).toBe('YPCC-EARLY-QC-2');expect(record.proof.generated.sources.length).toBeGreaterThan(0);
+ return {...f,signal,coordinator,qc,quality,record,kind};
+}
+it.each([{engine:'PER_SHOT_AI' as const,kind:'copy' as const},{engine:'REFERENCE_FILM' as const,kind:'image' as const}])(
+ 'rebuilds an early silent $engine technical $kind failure without buying generation nodes',async({engine,kind})=>{
+ const f=await technicalFailure(engine,kind),calls=f.calls.filter(c=>c.method==='POST').length;
+ expect((await db.pool.query('SELECT id FROM review_packets WHERE order_id=$1',[f.orderId])).rowCount).toBe(0);
+ await expect(db.pool.query("UPDATE stage_runs SET private=private-'early_qc_defect' WHERE id=$1",[f.qc.id])).rejects.toThrow('immutable');
+ let failed=f.qc;
+ if(engine==='PER_SHOT_AI'){
+  await db.pool.query("UPDATE stage_runs SET lease_expires_at=now()-interval '1 second' WHERE id=$1",[f.qc.id]);
+  await expect(failStage(db.pool,f.qc,'MEDIA_COPY_MISMATCH',(tx,l,c)=>f.coordinator.afterStageFailure(tx,l,c))).rejects.toMatchObject({code:'LEASE_LOST'});
+  failed=(await claimStage(db.pool,id('technical_takeover'),['QC']))!;expect(failed.id).toBe(f.qc.id);
+  await expect(withFixtureLease(db.pool,failed,s=>f.quality.handle(failed,s),f.signal)).rejects.toMatchObject({code:'MEDIA_COPY_MISMATCH'});
+  expect((await db.pool.query('SELECT private FROM stage_runs WHERE id=$1',[failed.id])).rows[0].private.early_qc_defect.hash).toBe(f.record.hash);
+  expect(f.calls.filter(c=>c.method==='POST')).toHaveLength(calls);
+ }
+ await failStage(db.pool,failed,kind==='copy'?'MEDIA_COPY_MISMATCH':'MEDIA_CONTRACT_FAILED',(tx,l,c)=>f.coordinator.afterStageFailure(tx,l,c));
+ const source=await readEarlyQcSource(db.pool,await executionContext(db.pool,f.p.tenantId,f.orderId,f.snapshotHash),f.qc.id);
+ expect(source.generated!.approval).toEqual(f.record.proof.generated.approval);
+ const grant=(await db.pool.query('SELECT * FROM repair_cost_authorizations WHERE order_id=$1',[f.orderId])).rows[0];expect(grant.generation_nodes).toEqual([]);
+ expect(grant.source_stage_id).toBe(f.qc.id);expect(await claimStage(db.pool,id('blocked'),['DELIVER'])).toBeNull();
+ const planning=new RepairPlanningService(db.pool,f.cfg,f.executor),review=new ReviewStageService(db.pool,f.cfg,f.executor);
+ for(const name of ['REPAIR_PLAN','PRODUCTION','POST','QC','REVIEW_FACTS','REVIEW_STYLE']){
+  const lease=(await claimStage(db.pool,id('technical_repair'),[name]))!;expect(lease.attempt).toBe(2);
+  await finish(lease,()=>name==='REPAIR_PLAN'?planning.handle(lease,f.signal):name==='QC'?f.quality.handle(lease,f.signal)
+   :name.startsWith('REVIEW_')?review.handle(lease,f.signal):f.service.handle(lease,f.signal),f.coordinator);
+  expect(f.calls.filter(c=>c.method==='POST')).toHaveLength(calls);
+ }
+ const deliver=(await claimStage(db.pool,id('technical_delivery'),['DELIVER']))!,context=await executionContext(db.pool,f.p.tenantId,f.orderId,f.snapshotHash,deliver.id);
+ expect(hash(context.contract.creative)).toBe(hash(f.contract.creative));expect(context.repair!.generation_nodes).toEqual([]);
+ const packet=await currentReviewPacket(db.pool,context);expect(packet.state).toBe('PASSED');expect(packet.reports).toHaveLength(2);
+ for(const target of source.target_slot_ids)expect(packet.outputs.find(o=>o.slot_id===target)!.sha256).not.toBe(source.artifact_sha256);
+ expect((await db.pool.query('SELECT id FROM provider_submissions WHERE order_id=$1 AND stage_run_id<>$2',[f.orderId,f.lease.id])).rowCount).toBe(0);
+ const references=(await db.pool.query(`SELECT r.id FROM agent_runs r JOIN stage_runs s ON s.tenant_id=r.tenant_id AND s.id=r.private->>'stage_run_id'
+  WHERE s.job_id=$1 AND s.stage_name='PRODUCTION' AND r.private->'review_input'->>'purpose'='REFERENCE_IDENTITY'`,[f.lease.job_id])).rows;expect(references).toHaveLength(2);
+ const publisher=new PublicationService(db.pool,f.cfg,f.store),commit=await withFixtureLease(db.pool,deliver,s=>publisher.handle(deliver,s),f.signal);
+ if(engine==='PER_SHOT_AI'){
+  const original=(await db.pool.query('SELECT object_key FROM artifacts WHERE id=$1',[source.artifact_id])).rows[0],originalBytes=await f.store.get(original.object_key,30000000);
+  await f.store.put(original.object_key,Buffer.from('Synthetic changed after new final reviews'),'text/plain');
+  await expect(completeStage(db.pool,deliver,commit)).rejects.toMatchObject({code:'EARLY_QC_SOURCE_CHANGED'});
+  expect((await db.pool.query('SELECT id FROM delivery_manifests WHERE order_id=$1',[f.orderId])).rowCount).toBe(0);
+  await f.store.put(original.object_key,originalBytes,'text/plain');
+ }
+ await completeStage(db.pool,deliver,commit);expect(f.calls.filter(c=>c.method==='POST')).toHaveLength(calls);
+ const order=(await db.pool.query('SELECT fulfillment_state,private,budget_micro,deadline_at FROM orders WHERE id=$1',[f.orderId])).rows[0];
+ expect(order.fulfillment_state).toBe('DELIVERED');expect(hash(order.private.contract)).toBe(hash(f.contract));expect(Number(order.budget_micro)).toBe(f.contract.budget_micro);expect(order.deadline_at.toISOString()).toBe(f.snapshot.deadline_at);
+ expect((await db.pool.query("SELECT id FROM budget_reservations WHERE order_id=$1 AND purpose='REPAIR' AND submission_id IS NOT NULL",[f.orderId])).rowCount).toBe(0);
+},180000);
+
+it.each(['UNKNOWN_COST','GENERATED_BYTES_CHANGED','CANDIDATE_BYTES_CHANGED','NO_ALLOWANCE','EXHAUSTED'] as const)(
+ 'keeps generated technical repair blocked without a new purchase under %s',async mode=>{
+ const f=await technicalFailure('PER_SHOT_AI','copy',mode!=='NO_ALLOWANCE'),calls=f.calls.filter(c=>c.method==='POST').length;
+ if(mode==='UNKNOWN_COST')await insert(db.pool,'budget_reservations',{id:id('reserve'),tenant_id:f.p.tenantId,order_id:f.orderId,intent_key:id('unknown'),amount_micro:1,currency:'CNY',rate_snapshot:{},state:'UNKNOWN'});
+ if(mode==='GENERATED_BYTES_CHANGED'){const row=(await db.pool.query("SELECT private FROM provider_submissions WHERE order_id=$1 AND operation_key LIKE 'image:%' LIMIT 1",[f.orderId])).rows[0];
+  await f.store.put(row.private.output.object_key,Buffer.from('Synthetic changed generated bytes'),'image/png');}
+ if(mode==='CANDIDATE_BYTES_CHANGED'){const row=(await db.pool.query('SELECT object_key FROM artifacts WHERE id=$1',[f.record.proof.artifact_id])).rows[0];await f.store.put(row.object_key,Buffer.from('Synthetic changed candidate bytes'),'text/plain');}
+ if(mode==='EXHAUSTED')await db.pool.query('UPDATE render_jobs SET repair_rounds=1 WHERE order_id=$1',[f.orderId]);
+ await failStage(db.pool,f.qc,'MEDIA_COPY_MISMATCH',(tx,l,c)=>f.coordinator.afterStageFailure(tx,l,c));
+ expect(f.calls.filter(c=>c.method==='POST')).toHaveLength(calls);
+ expect((await db.pool.query('SELECT id FROM repair_cost_authorizations WHERE order_id=$1',[f.orderId])).rowCount).toBe(0);
+ expect((await db.pool.query('SELECT id FROM stage_runs WHERE job_id=$1 AND attempt=2',[f.lease.job_id])).rowCount).toBe(0);
+ expect((await db.pool.query('SELECT repair_rounds FROM render_jobs WHERE order_id=$1',[f.orderId])).rows[0].repair_rounds).toBe(mode==='EXHAUSTED'?1:0);
+ expect((await db.pool.query('SELECT id FROM refunds WHERE order_id=$1',[f.orderId])).rowCount).toBe(1);
+ if(mode==='UNKNOWN_COST')expect((await db.pool.query("SELECT id FROM budget_reservations WHERE order_id=$1 AND state='UNKNOWN'",[f.orderId])).rowCount).toBe(1);
+},120000);
+it('revalidates original generated bytes before starting the technical repair planning role',async()=>{
+ const f=await technicalFailure('PER_SHOT_AI'),calls=f.calls.filter(c=>c.method==='POST').length;
+ await failStage(db.pool,f.qc,'MEDIA_COPY_MISMATCH',(tx,l,c)=>f.coordinator.afterStageFailure(tx,l,c));
+ const prep=(await claimStage(db.pool,id('technical_plan'),['REPAIR_PLAN']))!,launches=f.launcher.launches;
+ const source=(await db.pool.query("SELECT private FROM provider_submissions WHERE order_id=$1 AND operation_key LIKE 'image:%' LIMIT 1",[f.orderId])).rows[0];
+ await f.store.put(source.private.output.object_key,Buffer.from('Synthetic changed after grant'),'image/png');
+ await expect(withFixtureLease(db.pool,prep,s=>new RepairPlanningService(db.pool,f.cfg,f.executor).handle(prep,s),f.signal)).rejects.toThrow();
+ expect(f.launcher.launches).toBe(launches);expect(f.calls.filter(c=>c.method==='POST')).toHaveLength(calls);
+ expect((await db.pool.query('SELECT id FROM delivery_manifests WHERE order_id=$1',[f.orderId])).rowCount).toBe(0);
+},120000);
