@@ -1,0 +1,3990 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-12-01",
+  "base_commit": "510f7f6",
+  "scope": "MANUAL_STATIC_PROGRESS_AND_GAP_INVENTORY_NOT_FULL_AUDIT",
+  "limitations": [
+    "按58项主需求、20工作包与活动源码模块盘点，不声称发现全部潜在bug。",
+    "项目禁止子代理，未运行技能所述逐需求独立代理/反证流程；逐项验收状态仍未关闭。",
+    "CONFIRMED_BOUNDARY为源码可直接看到的限制；SCOPED_ABSENCE是限定src/scripts及接口目录未找到完整接线，不证明其他名称或外部系统绝对不存在。",
+    "CONDITIONAL_EXTENSION是当前子集与更广目标之间差距，须先核实际合同；不可强行称全部P0缺陷。",
+    "无真实模型、付款、数据库、服务器在线或真机测试；引用上轮检查和历史实测必须保留时点。"
+  ],
+  "code_gaps": [
+    {
+      "id": "C01",
+      "title": "小程序HTTP入口与当前HTTP-only部署不兼容",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0决策阻断",
+      "requirements": [
+        "P01-F01",
+        "P01-F02",
+        "P01-F08",
+        "P01-F11",
+        "P01-F22",
+        "P01-F23"
+      ],
+      "current": "API基址仅接受HTTPS或显式本机HTTP；宿主上传/下载又独立强制HTTPS。当前内网服务为LAN HTTP。",
+      "todo": "冻结允许的载体/协议和域名方案；依决定完成安全传输与宿主能力适配，不直接放宽到任意明文地址、不擅自加HTTPS。",
+      "exit": "两宿主批准路径完成登录、上传、付款和领取；HTTP内网演示与正式端能力分开。",
+      "evidence": [
+        "src/shared/client/api.ts#L14-L21",
+        "src/shared/platform/taro-host.ts#L63-L76",
+        "AGENTS.md#L9"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T01"
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "首次初始化脚本仍创建HTTPS配置",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F49",
+        "P01-F50"
+      ],
+      "current": "旧dev-setup创建证书并写PUBLIC_BASE_URL=https及TLS路径，与现行HTTP-only约束不一致。",
+      "todo": "将初始化分成明确的原生数据库准备与获准Web协议配置；保留旧文件、不覆盖已有私密配置；同步所有快速启动入口。",
+      "exit": "干净项目目录演练不隐式创建/启用被禁止的HTTPS配置；已有环境不被重置。",
+      "evidence": [
+        "scripts/dev-setup.ts#L8-L14",
+        "START-HERE.md#L38-L70"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T02"
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "技术QC失败未进入有界候选修复链",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F09",
+        "P01-F10",
+        "P01-F46",
+        "P01-F55"
+      ],
+      "current": "RepairCoordinator仅在REVIEW_STYLE成功提交且双报告为完整FAILED时触发；QC直接抛错进入failStage→stopScope。 失败仍会按已有stopScope原单请求退款，不是缺少失败退款。",
+      "todo": "区分可修复技术缺陷与不可修复/未知/权限失败，为前者封存失败证据并原子接入同单唯一修复轮。",
+      "exit": "缺图、编码/字幕/规格技术缺陷有一次合法候选；不可修复/UNKNOWN仍阻断；不延长预算截止。",
+      "evidence": [
+        "src/worker/repair/coordinator.ts#L21-L34",
+        "src/worker/runtime.ts#L100-L112",
+        "src/worker/queue/leases.ts#L110-L124",
+        "src/worker/lifecycle/termination.ts#L44-L68"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T07"
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "参考帧拒绝后缺少视频购买前的受限修复编排",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F09",
+        "P01-F34",
+        "P01-F36",
+        "P01-F43",
+        "P01-F46"
+      ],
+      "current": "参考身份非PASS直接抛REFERENCE_IDENTITY_REJECTED；当前新候选修复从最终双复核开始，不覆盖这条早期拒绝路径。",
+      "todo": "为可定位参考缺陷冻结受影响节点/原失败报告，保留已成功节点，纳入原一次修复额度后重新核验再决定是否购买视频。",
+      "exit": "错误参考不会购买视频，也不会只能通过重建订单重新收费；新参考和新报告可追溯。",
+      "evidence": [
+        "src/worker/generation/reference-service.ts#L58-L63",
+        "src/worker/repair/coordinator.ts#L21-L56"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T07"
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "交付后平台事实性素材错误纠错仅能做轻量变更",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F12",
+        "P01-F16"
+      ],
+      "current": "平台纠错复用createRevision；请求只支持封面、清单展示顺序、配套文案和受限图片加字，不重新生成商品画面或纠正实际错台词。",
+      "todo": "独立定义平台责任的媒体/声音纠错与原单退款分支；不当作用户新需求收费，不复活原制作环境或增加旧合同额度。",
+      "exit": "商品变形/错误台词/规格缺陷有合同允许的真正修复或明确原单退款；用户修改机会不减少。",
+      "evidence": [
+        "src/api/modules/support-desk.ts#L14-L30",
+        "src/worker/revisions/context.ts#L29-L56",
+        "src/worker/revisions/media.ts#L42-L60"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T08"
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "对象WRITING状态崩溃后的保守恢复",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F15",
+        "P01-F43",
+        "P01-F56"
+      ],
+      "current": "对账器只选UNKNOWN且有SHA的写入；注释明确不处理WRITING。进程在catch前死亡可能保留WRITING。",
+      "todo": "增加独立写入所有权/代次/超时和原对象核对；仅证明原写入结束后再转移，缺字节/费用未知不能重PUT或伪成功。",
+      "exit": "注入PUT前、中、后进程死亡，均可查询原对象并恢复或明确隔离清理，不永久悬挂。",
+      "evidence": [
+        "src/api/storage/private-objects.ts#L118-L149",
+        "src/worker/lifecycle/media-maintenance-main.ts#L34-L41"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T12"
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "恢复后财务核验与解锁流程未实现",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F08",
+        "P01-F13",
+        "P01-F15",
+        "P01-F43",
+        "P01-F50",
+        "P01-F56"
+      ],
+      "current": "删除日志重放强制financial_recovery_required=true；只允许全付费开关关闭的非生产预览，源码未找到独立核验解除实现。",
+      "todo": "实现备份点后原支付/退款/推理/生成/费用及outbox恢复、差异审批与不可变完成证明；禁止直接改布尔值解锁。",
+      "exit": "恢复演练资金/用量/履约对齐才可解除；未知原请求维持冻结，无双扣/超退/失单。",
+      "evidence": [
+        "src/worker/lifecycle/privacy-restore.ts#L50-L95",
+        "src/api/privacy/journal.ts#L128-L132"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T12"
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "隐私删除进度与重进恢复UI未接线",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F15",
+        "P01-F16"
+      ],
+      "current": "设置页仅setDeletion并显示已受理；虽有getPrivacyDeletion接口，活动UI未调用/持久恢复该请求。",
+      "todo": "保存本人删除请求安全ID，接入原请求查询、处理中/失败/部分完成/完成文字状态和重进恢复。",
+      "exit": "退出再进入仍能看到原删除结果；未真实清理不显示完成，不重建新的删除请求代替恢复。",
+      "evidence": [
+        "src/shared/ui/pages.tsx#L81-L87",
+        "src/api/routes/business.ts#L123-L124"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T13"
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "手机临时下载文件回收和容量治理未实现",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F11",
+        "P01-F22",
+        "P01-F23"
+      ],
+      "current": "HostPort仅download/save，无释放临时文件接口；AlbumQueue单项保存后未清理下载文件，也未执行100MB/单媒体30MB预算。",
+      "todo": "扩展宿主临时文件句柄与受控删除；增加单文件/总临时容量、后台暂停和异常清理；不删用户相册。",
+      "exit": "整包/多次重试后本次临时副本可回收；低盘/超限准确提示，成功相册文件保留。",
+      "evidence": [
+        "src/shared/platform/ports.ts#L6-L14",
+        "src/shared/platform/taro-host.ts#L74-L76",
+        "src/shared/client/album.ts#L78-L102",
+        "docs/03-架构数据与接口.md#L165-L167"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T13"
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "已确认保存项缺少用户明确再存一份",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F22"
+      ],
+      "current": "AlbumQueue对SAVED始终continue；confirmedMissingIds只改变UNKNOWN处理，无明确强制再存已成功项入口。",
+      "todo": "增加独立明确确认的再存请求/尝试，不破坏默认跳过成功项及迟到成功单调合并。",
+      "exit": "默认不重复；用户主动再存指定一项时仅该项再执行一次并独立记录。",
+      "evidence": [
+        "src/shared/client/album.ts#L6-L7",
+        "src/shared/client/album.ts#L80-L94",
+        "docs/02-功能需求与用户流程.md#L143-L147"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T13"
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "识别准确率/真自助/人工完整成本指标仍为null",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F17",
+        "P01-F50"
+      ],
+      "current": "productInsights明确返回accuracy=null、automatic_success_ratio=null、review_support_micro=null和complete_cost_micro=null；运营交付比不是无人工自动完成率。",
+      "todo": "接独立标准答案与评测版本、人工介入标记、审核/客服时间成本和失败分摊；保留未知而非填0。",
+      "exit": "能分别报告准确率/覆盖、无人代做完成率及完整成本；内测/外部流量不冒充真实有效客户。",
+      "evidence": [
+        "src/api/modules/product-insights.ts#L101-L108",
+        "src/api/modules/metrics.ts#L23-L25",
+        "src/api/modules/metrics.ts#L50-L56"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T14"
+      ]
+    },
+    {
+      "id": "C12",
+      "title": "订单全链路追踪查询仅覆盖审计事件",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F50"
+      ],
+      "current": "readRedactedOrderTrace只取audit_events target=order最多100行且next_cursor=null，未聚合镜头、stage、供应商任务、费用/退款/清理。",
+      "todo": "建立脱敏关联查询和有界分页，串联原计划/节点/请求/账务/发布/回收；保持不输出私密报文。",
+      "exit": "从一个故障订单定位每阶段及受影响版本；超过100事件仍可继续查询。",
+      "evidence": [
+        "src/api/routes/management.ts#L183-L185",
+        "src/worker/observability.ts#L14-L46"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T14"
+      ]
+    },
+    {
+      "id": "C13",
+      "title": "正式准入证据的聚合/校验/导入生产工具缺口",
+      "kind": "SCOPED_ABSENCE",
+      "priority": "P0",
+      "requirements": [
+        "P01-F04",
+        "P01-F27",
+        "P01-F42",
+        "P01-F47",
+        "P01-F52",
+        "P01-F58"
+      ],
+      "current": "管理接口读取FULL_ADMISSION_SET及signed_verified计数；在src/scripts未找到创建并独立验签这一完整证据集合的生产入口。",
+      "todo": "建立原始执行证据→质量/成本汇总→独立签名核验→幂等导入/撤销工具，不依赖手写passed和计数。",
+      "exit": "伪签/错源码模型/漏失败/不足30次/过期被拒；实际证据来源可追溯再上架。",
+      "evidence": [
+        "src/api/routes/management.ts#L143-L152",
+        "src/worker/codex/admission.ts#L7-L22"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T15"
+      ]
+    },
+    {
+      "id": "C14",
+      "title": "人物/场景锁及多格参考映射只是部分实现",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0部分范围",
+      "requirements": [
+        "P01-F34",
+        "P01-F36",
+        "P01-F38",
+        "P01-F39"
+      ],
+      "current": "商品IdentityLock和参考逐锚点核验已有；CreativePlan仅一个人物/声音ID与scene文本，参考整片只有reference:film，未见独立场景锁/格图裁切映射生产接线。",
+      "todo": "补冻结人物外观服装/场景/参考资源与镜头映射，按变体需要做独立帧或可选多格索引/有效像素检查；九格不是所有订单必需。",
+      "exit": "人物与商品实际参考都进入额度及哈希；错格/裁掉头或标签/场景漂移按规格拒绝。",
+      "evidence": [
+        "src/worker/compiler/plan.ts#L10-L19",
+        "src/worker/audio/contract.ts#L18-L34",
+        "src/worker/generation/reference-material.ts#L23-L26",
+        "src/worker/generation/requests.ts#L34-L53"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T09"
+      ]
+    },
+    {
+      "id": "C15",
+      "title": "逐镜混合素材策略未贯通",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0部分范围",
+      "requirements": [
+        "P01-F37"
+      ],
+      "current": "PER_SHOT_AI为每个creative.shots构造videoRequest；Shot无每镜引擎/素材来源策略，尚非合同允许的原图动效＋AI场景＋原生人物混合节点。",
+      "todo": "扩展不可变逐镜策略及费用/依赖图，分别调度已准入执行器并统一来源/QC；不静默换路线。",
+      "exit": "同合同混合方案每镜来源明确、成功节点可复用、前镜变更只失效依赖节点。",
+      "evidence": [
+        "src/worker/compiler/plan.ts#L10-L18",
+        "src/worker/media/generated-pipeline.ts#L80-L90"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T09"
+      ]
+    },
+    {
+      "id": "C16",
+      "title": "转场重叠与复杂运镜/Look组合仍为受限子集",
+      "kind": "CONDITIONAL_EXTENSION",
+      "priority": "条件/不是默认P0阻断",
+      "requirements": [
+        "P01-F32",
+        "P01-F35",
+        "P01-F37"
+      ],
+      "current": "Shot camera仅HOLD/PUSH/PAN，overlap_frames固定0，验证明确拒绝重叠。研究目录22种运镜/14Look不等于执行能力。",
+      "todo": "仅在实际发布方案承诺交叠/额外运镜时补版本化schema、时间轴、渲染和QC；先逐变体核对，勿要求把391来源全部实现。",
+      "exit": "已发布合同仅使用当前可执行语义；扩大范围须新变体新证据，不改旧单。",
+      "evidence": [
+        "src/worker/compiler/plan.ts#L10-L13",
+        "src/worker/compiler/plan.ts#L29-L32",
+        "src/worker/compiler/plan.ts#L73-L79"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T10"
+      ]
+    },
+    {
+      "id": "C17",
+      "title": "无对白配乐/动作声与非原生TTS等声音路线未接入",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0若合同承诺声音",
+      "requirements": [
+        "P01-F28",
+        "P01-F37",
+        "P01-F40",
+        "P01-F48"
+      ],
+      "current": "speech=none的合同拒绝music_asset_version和action_sound_required；中文原生合同也不允许动作声或第二次TTS。许可BGM只在既有原生声音路径处理。",
+      "todo": "按售卖规格补无对白音乐/动作声及独立语音路线的合同/许可/费用/制作/听音；无明确需求不扩大到任意TTS。",
+      "exit": "承诺声音的变体实际有对应音轨与同步证据；无音乐不冒充ASMR，静音合同保持独立。",
+      "evidence": [
+        "src/worker/audio/contract.ts#L79-L95",
+        "src/worker/media/photo-pipeline.ts#L54-L56"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T10"
+      ]
+    },
+    {
+      "id": "C18",
+      "title": "核心视频规格与供应商能力是固定子集",
+      "kind": "CONDITIONAL_EXTENSION",
+      "priority": "条件扩展",
+      "requirements": [
+        "P01-F10",
+        "P01-F19",
+        "P01-F33",
+        "P01-F37",
+        "P01-F39",
+        "P01-F42"
+      ],
+      "current": "普通生成校验强制1080×1920/30fps；生成协议固定ARK_IMAGE/ARK_VIDEO。Plus视频已有独立尺寸逻辑，不能混称核心任意比例/任意供应商。",
+      "todo": "只有目标官方/社区合同需要横版、多比例或其他供应商时补能力路由与验收；否则准确声明支持子集。",
+      "exit": "每份被销售的输出规格实际可满足；不插值/裁短/换供应商冒充原生能力。",
+      "evidence": [
+        "src/worker/generation/contracts.ts#L21-L25",
+        "src/worker/generation/contracts.ts#L67-L72",
+        "src/worker/media/generated-pipeline.ts#L121-L128"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T10"
+      ]
+    },
+    {
+      "id": "C19",
+      "title": "按主体变化/高风险区域补采样尚无独立实现",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0质量门槛",
+      "requirements": [
+        "P01-F41",
+        "P01-F55"
+      ],
+      "current": "已有每秒、分镜边界、末帧、scene>0.25取帧；未见商品主体变化/标识风险区域驱动的独立采样器。",
+      "todo": "补风险区域与主体变化采样及版本/容量预算；完整解码不等于每帧语义审核，AI标识逐帧也不等于商品保真逐帧。",
+      "exit": "中段换包装/小标签变形负例稳定阻断；采样证据完整且不超冻结视觉费用。",
+      "evidence": [
+        "src/worker/review/evidence.ts#L13-L38",
+        "docs/02-功能需求与用户流程.md#L259-L263"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T11"
+      ]
+    },
+    {
+      "id": "C20",
+      "title": "生成式/额外资源/Plus本人效果预览未开放",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P1可选体验",
+      "requirements": [
+        "P01-F06",
+        "P01-F18"
+      ],
+      "current": "本人预览只准PHOTO_LAYOUT、固定风格和单字体资源，Plus路径主动拒绝。",
+      "todo": "根据明确的可选预览范围补独立预算/标识/期限与执行器；不作为正常已购制作和领取的强制关卡。",
+      "exit": "预览与原照片/档案/计划同版且标非最终；失败不扩大旧订单成本。",
+      "evidence": [
+        "src/api/modules/plans.ts#L73-L89",
+        "src/worker/previews/service.ts#L26"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T21"
+      ]
+    },
+    {
+      "id": "C21",
+      "title": "Plus多轨/视频批量/自动转写等深化未实现",
+      "kind": "SCOPED_ABSENCE",
+      "priority": "P1",
+      "requirements": [
+        "P01-F18"
+      ],
+      "current": "已实现单图编辑、2—10件图片批量、单原片选段/裁切/手工字幕、预设编排；当前视频绑定一原片、单trim及40条不重叠字幕。",
+      "todo": "冻结多轨/视频批量/自动转写和高级编辑各自合同，再补UI/API/任务与逐件费用/恢复；不是重写已有Plus。",
+      "exit": "新能力有独立版本/价格/来源与失败隔离；手写字幕不标自动ASR。",
+      "evidence": [
+        "src/shared/domain/plus-video.ts#L17-L31",
+        "src/web/video-workspace.tsx#L51-L67",
+        "README.md#L31-L45"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T21"
+      ]
+    },
+    {
+      "id": "C22",
+      "title": "多语言讲解与字幕版本未实现",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P1",
+      "requirements": [
+        "P01-F44"
+      ],
+      "current": "Snapshot声音仅NONE/NATIVE_ZH，language仅zh-CN/null；人物声音合同固定中文。",
+      "todo": "补语言维度的模型/声音/字体/分词时长、费用、报价版本和可懂度/口型评测；不只替换文本。",
+      "exit": "每语言独立整包/字幕/语音/费用证据，不影响旧中文单。",
+      "evidence": [
+        "src/worker/compiler/snapshot.ts#L27-L28",
+        "src/worker/audio/contract.ts#L18-L35"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T22"
+      ]
+    },
+    {
+      "id": "C23",
+      "title": "同商品A/B开头成组交付未实现",
+      "kind": "SCOPED_ABSENCE",
+      "priority": "P1",
+      "requirements": [
+        "P01-F45"
+      ],
+      "current": "无已登记A/B成组接口/领域控制器；一般图片批量不能代替固定变量的多个开头版本。",
+      "todo": "补对照变量、组/子单版本、共同/独立费用、组完整性与独立保存。",
+      "exit": "固定商品与规格，只改声明变量；少一版不整组成功，不编造投放效果。",
+      "evidence": [
+        "src/api/routes/business.ts#L36-L155",
+        "src/worker/compiler/plan.ts#L14-L19"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T22"
+      ]
+    },
+    {
+      "id": "C24",
+      "title": "授权外部发布集成未实现",
+      "kind": "SCOPED_ABSENCE",
+      "priority": "P2",
+      "requirements": [
+        "P01-F20"
+      ],
+      "current": "当前终点为签名领取/相册；未找到外部账号授权、发帖/上架适配和发布回执控制器。",
+      "todo": "按平台单独定义授权、内容确认、幂等发布、撤销/过期、审核拒绝恢复。",
+      "exit": "无授权不发布；保存成功不写已上架或已发平台。",
+      "evidence": [
+        "src/api/routes/business.ts#L104-L124",
+        "docs/02-功能需求与用户流程.md#L131-L135"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T23"
+      ]
+    },
+    {
+      "id": "C25",
+      "title": "试衣/房改/ASMR/事实测评高级方案未实现",
+      "kind": "SCOPED_ABSENCE",
+      "priority": "P2条件能力",
+      "requirements": [
+        "P01-F48"
+      ],
+      "current": "活动运行时未找到对应专用输入、几何/同步声音或事实材料管线；现有普通生成器不能认定满足。",
+      "todo": "每类分别补输入、权利、能力、预算及独立验收；普通拍商品流程不强加房间/人物素材。",
+      "exit": "缺资料/能力保持禁售；AI画面不当真实测试结果。",
+      "evidence": [
+        "src/worker/audio/contract.ts#L79-L95",
+        "src/api/routes/business.ts#L36-L155",
+        "docs/02-功能需求与用户流程.md#L301-L305"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T23"
+      ]
+    },
+    {
+      "id": "C26",
+      "title": "内部运营全功能工作台仍不完整",
+      "kind": "SCOPED_ABSENCE",
+      "priority": "P0运营/P1界面深化",
+      "requirements": [
+        "P01-F14",
+        "P01-F16",
+        "P01-F42",
+        "P01-F50"
+      ],
+      "current": "已有客服、发布审核、指标界面与38管理接口；未形成模型/费率/Skill准入、资源、退款对账、精确停售/回滚的全功能安全工作台。",
+      "todo": "在已存在管理权限/API上补必要操作视图、前后对照、原键恢复和审计；不另建第二套账或绕审批。",
+      "exit": "运营无手改数据库可完成获准操作；模型停售不误停其他版本，未知资金不能强制结清。",
+      "evidence": [
+        "src/api/routes/management.ts#L47-L60",
+        "src/api/routes/management.ts#L130-L168",
+        "src/preview/review-main.tsx#L35"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T14"
+      ]
+    },
+    {
+      "id": "C27",
+      "title": "举报/申诉附件与完整工单协作是受限范围",
+      "kind": "CONDITIONAL_EXTENSION",
+      "priority": "待冻结/非全部P0阻断",
+      "requirements": [
+        "P01-F16",
+        "P01-F31"
+      ],
+      "current": "举报/申诉页面仅message；客服已有接单/回复/解决/关闭，但没有完整转派及多轮不可变通信时间线。",
+      "todo": "先确认冻结合同是否要求附件/多轮/转派；需要时补租户授权上传、内容到期、历史消息与并发审核。",
+      "exit": "基础举报不因附件未做被误称不存在；扩展不复活已删除正文或长期授权。",
+      "evidence": [
+        "src/shared/ui/community.tsx#L155-L174",
+        "src/api/modules/support-desk.ts#L85-L103"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T14"
+      ]
+    },
+    {
+      "id": "C28",
+      "title": "正式柚子小导品牌素材尚未完整接入页面",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P1应用物料",
+      "requirements": [
+        "P01-F18",
+        "P01-F23"
+      ],
+      "current": "品牌资产已定稿；小程序头仍文字、Plus仍“一”占位标记，README明确品牌应用另行实施。",
+      "todo": "按固定C页面基线接06品牌，逐版位导出/宿主包体和显示验证，不覆盖原候选和定稿。",
+      "exit": "双端/Plus/落地页所用版本一致；不重新选型或破坏冻结稿。",
+      "evidence": [
+        "src/shared/ui/pages.tsx#L89-L92",
+        "src/web/main.tsx#L62",
+        "README.md#L11"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T21"
+      ]
+    },
+    {
+      "id": "C29",
+      "title": "文案模型失败后的可信规则回退未贯通",
+      "kind": "CONFIRMED_BOUNDARY",
+      "priority": "P0",
+      "requirements": [
+        "P01-F05",
+        "P01-F35",
+        "P01-F51"
+      ],
+      "current": "basePlan能生成规则建议，但ContentPlanningService必须取得Codex成功run及持久结果；执行失败无可信平台回退分支，PLAN失败进入failStage。",
+      "todo": "明确只在已有有效视觉档案、原路线和许可内可回退的文本失败类别；用可信平台身份生成/校验/封存回退计划，不伪造Codex成功证据或跳过四阶段要求。",
+      "exit": "注入已识别后文案模型确定失败，合法规则计划可按披露继续；视觉故障/UNKNOWN/越权不回退，旧预算和合同保持。",
+      "evidence": [
+        "src/worker/compiler/plan.ts#L38-L63",
+        "src/worker/codex/planning.ts#L39-L68",
+        "src/worker/queue/leases.ts#L117-L124",
+        "docs/04-计费交易与运营.md#L43-L47"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T06"
+      ]
+    },
+    {
+      "id": "C30",
+      "title": "非人民币平台计价单位未建模",
+      "kind": "CONDITIONAL_EXTENSION",
+      "priority": "条件／抖音渠道准入",
+      "requirements": [
+        "P01-F07",
+        "P01-F08",
+        "P01-F23"
+      ],
+      "current": "Quote、Order、ledger_entries固定currency=CNY/amount_fen；抖音payload验证也仅接受CNY。协议字段配置不等于支持钻石等独立单位。",
+      "todo": "先确认获准SKU/OS是否确为人民币产品；若为其他单位，补独立Price/Order/支付金额和退款累计/账簿合同，不做隐式换算。",
+      "exit": "对应获准原单位端到端核验，人民币路径不被误称不存在；未适配单位保持关闭。",
+      "evidence": [
+        "src/api/modules/commerce.ts#L115-L116",
+        "src/api/modules/commerce.ts#L144-L166",
+        "src/shared/platform/payments.ts#L10-L14",
+        "src/worker/payments/reconcile.ts#L87-L96"
+      ],
+      "status": "OPEN",
+      "tasks": [
+        "T16"
+      ]
+    }
+  ],
+  "external": [
+    {
+      "id": "E01",
+      "title": "真实专用模型和服务凭据",
+      "todo": "视觉/图片/视频/Codex/ASR/独立听音地址、模型ID、地域及专用凭据；不借个人登录。",
+      "owner": "服务负责人",
+      "exit": "真实响应与脱敏调用证明；密钥不进仓库。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E02",
+      "title": "真实价格与预算",
+      "todo": "按模型/变体冻结费率、token/参考/缓存计费上界、免费识别/计划/样例和售后修复保留。",
+      "owner": "产品＋财务＋模型工程",
+      "exit": "真实含失败成本报告后定价，不把0预算改大当准入。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E03",
+      "title": "19 Skill/14 Bundle与Codex真实业务准入",
+      "todo": "已有文件/版本/协议探针；仍缺四阶段、参考审查、最终双复核、修复及释放的真实run。",
+      "owner": "Agent工程＋独立验收",
+      "exit": "原生受限身份下完整真实订单证据及有效准入文件。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E04",
+      "title": "支付宝主体/应用/商户及赛事认可",
+      "todo": "真实AppID、商户、收款产品/类目、登录/付款/查单/回调/退款与赛事统计路径。",
+      "owner": "业务＋支付工程",
+      "exit": "合规真实交易和原路到账；普通小程序收款不自动认定赛事AI付。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E05",
+      "title": "抖音主体/交易商品/OS规则",
+      "todo": "获准商品/钻石或原单位、订单同步、iOS规则、签名、回调、查单与售后。 当前源码只适配CNY，钻石等不得靠配置字段冒充已支持。",
+      "owner": "业务＋支付工程",
+      "exit": "对应App/SKU/宿主/OS证据；未获准端关闭收费、不外跳。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E06",
+      "title": "四组宿主与文件权限能力",
+      "todo": "支付宝/抖音×iOS/Android最低宿主/基础库、拍照/播放/上传/下载/保存、前后台。",
+      "owner": "客户端＋QA",
+      "exit": "真实机型和构建记录；H5/IDE/模拟API不替代。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E07",
+      "title": "真实OSS/私有持久存储",
+      "todo": "桶/版本/权限/签名与供应商读取白名单、永久删除及生产配置。",
+      "owner": "存储运维",
+      "exit": "真实写读/撤权/多版本删除/异常恢复证据。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E08",
+      "title": "人物声音音乐字体及样例许可",
+      "todo": "商品/肖像/声音/商标、ORDER与SAMPLE各用途、音乐字节、过期撤销和上游AGPL/OFL义务。",
+      "owner": "内容＋法务/业务",
+      "exit": "逐资源版本有效许可；样例许可不授权收费订单。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E09",
+      "title": "模型能力及四生成变体",
+      "todo": "实际参考图数/时长/比例/原声/中文/费用/输出取回与隐私留存，单镜/连续多镜分别。",
+      "owner": "模型工程＋产品",
+      "exit": "锁定实际模型/版本的正负例，不按名称假定。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E10",
+      "title": "生产隔离与真实进程清理",
+      "todo": "11月6日真实Linux15隔离检查/官方协议已存在；仍缺业务Skill真实负载、双租户并发、重启恢复释放。",
+      "owner": "Agent工程＋运维",
+      "exit": "不能再列Linux执行器完全缺失；补真实业务而非合成ELF证据。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E11",
+      "title": "正式服务域名与HTTP-only/宿主约束决策",
+      "todo": "当前内网HTTP仅演示可用；正式端要求独立确认，禁止本任务擅自加证书或弱化传输。",
+      "owner": "用户/业务＋客户端",
+      "exit": "批准的可实施端/域名/回调/隐私方案，解决C01/C02。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E12",
+      "title": "生产隐私/留存/备份责任",
+      "todo": "供应商副本/WAL/备份/异地删除日志与适用交易凭据期限；实际处理方告知。",
+      "owner": "隐私＋业务＋运维",
+      "exit": "可控副本有删除证据，不可控保留明确披露，恢复不复活已删内容。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E13",
+      "title": "正式运行与容量/值守",
+      "todo": "内网部署有历史回执但未本轮在线核验；生产负载/异机恢复/告警接收人/可用性未证明。",
+      "owner": "运维＋QA",
+      "exit": "部署审批后容量及恢复报告；健康接口不代表产品ready。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    },
+    {
+      "id": "E14",
+      "title": "真实客户/社区/商业效果",
+      "todo": "至少5名目标商家自助、两作者两买家、真实有效付费与去重反馈。",
+      "owner": "产品运营",
+      "exit": "无代操作/虚假交易/刷量；不预测转化或获奖。",
+      "status": "PENDING_EXTERNAL_OR_EVIDENCE"
+    }
+  ],
+  "validation": [
+    {
+      "id": "V01",
+      "title": "官方10套/14变体整包基准",
+      "todo": "每变体≥30次，共≥420次；含失败、修复与成本，自动完整交付目标≥90%。",
+      "requirements": "F04/F19/F27/F37/F46/F47/F58",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V02",
+      "title": "独立视觉标注集",
+      "todo": "≥100组照片组，其中≥30未知/低质/冲突/诱导；精确≥95%、提取覆盖≥80%、品类≥90%。",
+      "requirements": "F03/F25/F26/F34",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V03",
+      "title": "商品/内容高危集",
+      "todo": "≥100组独立高危反例发布集0放行；正例误拒≤10%，阈值随模型版本。",
+      "requirements": "F34/F36/F41/F55",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V04",
+      "title": "真实中文音轨/字幕/口型",
+      "todo": "关键事实/数字全一致、非关键字幕字符错误率目标≤5%；实际音轨听辨/口型阈值，单镜和多镜分开。",
+      "requirements": "F38/F39/F40/F41",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V05",
+      "title": "Agent40组故障专项",
+      "todo": "至少40组，注入/越权、角色/旧报告、UNKNOWN、预算截止、升级、崩溃和释放，每类不少于5例。",
+      "requirements": "F51/F52/F53/F54/F55/F56/F57/F58",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V06",
+      "title": "真实支付退款与竞态",
+      "todo": "两平台原合同付款/查单/20重复通知、迟到到账、退款UNKNOWN/累计上限、跨租户/渠道。",
+      "requirements": "F08/F13/F23/F43",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V07",
+      "title": "四组真机保存与输入",
+      "todo": "完整拍照→登录/上传→播放→领取/逐项相册；部分失败只续失败、后台/拒权/低盘/未知/再存。",
+      "requirements": "F01/F02/F11/F22/F23/F24",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V08",
+      "title": "社区完整联调",
+      "todo": "两作者两买家创建/样例/退回/发布/收藏/用同款/派生/举报/暂停/撤销；真实权利与隔离。",
+      "requirements": "F28/F29/F30/F31",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V09",
+      "title": "原生崩溃/恢复及清理稳定性",
+      "todo": "原ACK落库/下载/后期/QC/发布/进程树各断点、真实费用/期限及新候选，历史0xc0000374/超时根因另证。",
+      "requirements": "F09/F43/F46/F53/F56/F57",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V10",
+      "title": "隐私与灾备/财务恢复",
+      "todo": "原生备份/WAL/对象版本/异地删除日志/资金恢复/迟到结果；测RPO/RTO，不只看备份存在。",
+      "requirements": "F15/F50/F56/F57",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V11",
+      "title": "容量/性能/成本/可用性",
+      "todo": "三路线p50/p95/硬截止、并发/排队/CPU内存临时盘、总成本含人工与失败；共用C-N04/05/06等适用指标。",
+      "requirements": "F17/F46/F50/F58",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V12",
+      "title": "商家自助/可访问性/品牌显示",
+      "todo": "至少5商家无口头代操作完成；窄屏/焦点/长字/字体/权限与正式品牌各宿主。",
+      "requirements": "F06/F16/F18/F21/F23/F28",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V13",
+      "title": "源码快照与当前全面回归",
+      "todo": "上轮仅12定向＋类型/服务端/网页；没有当前全套原生集成/双小程序新构建通过证明。按变更风险执行，不无意义反复整套。",
+      "requirements": "全部58项；P1/P2独立",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    },
+    {
+      "id": "V14",
+      "title": "获准发布/停售/回滚演练",
+      "todo": "当前发布校验FAIL历史来源；完整包重建、渠道审核、资源/模型精确停售、在途兼容和回滚。",
+      "requirements": "F04/F14/F30/F42/F49/F50",
+      "status": "NOT_CLOSED",
+      "evidence": "docs/05-验收测试与实施计划.md#L7-L115"
+    }
+  ],
+  "documentation": [
+    {
+      "id": "D01",
+      "title": "完整交付指针/包过期",
+      "current": "上轮605项20变；新修复又使旧源码快照不同。独立构建不等于更新完整包。",
+      "todo": "按当前源码生成新build/package并保留旧记录，不手改摘要。",
+      "status": "OPEN"
+    },
+    {
+      "id": "D02",
+      "title": "发布校验历史标识媒体来源失配",
+      "current": "原verify-publication在disclosure源码SHA处FAIL；不允许改成PASS。",
+      "todo": "先核现有媒体和对应源码，再真实复录/另版来源并保留历史。",
+      "status": "OPEN"
+    },
+    {
+      "id": "D03",
+      "title": "需求/实现/README新旧段落并存",
+      "current": "旧“无源码/原生隔离/有声修复/Plus未做”等不再是当前缺口；current指针也旧。",
+      "todo": "增加当前台账入口；冻结档不改字节，历史段落留时点，不把已实现重新算待写。",
+      "status": "OPEN"
+    },
+    {
+      "id": "D04",
+      "title": "58需求/20工作包缺少实时收口台账",
+      "current": "冻结work-packages全DESIGN、验收未关闭；缺少本轮可追踪owner/依赖/证据。",
+      "todo": "以本次JSON和Markdown为进度工作副本，不改唯一F/T编号及合同。",
+      "status": "OPEN"
+    },
+    {
+      "id": "D05",
+      "title": "测试证据及许可/依赖快照需新发布复核",
+      "current": "本轮读到102个非空test文件，无显式skip/todo；历史空测试/全套FAIL不代表当前仍空，也不代表已修全部。",
+      "todo": "保留原失败、按最新代码重新绑定专项和发布证据，补SBOM/许可审查。",
+      "status": "OPEN"
+    },
+    {
+      "id": "D06",
+      "title": "品牌定稿与产品应用两类版本未统一",
+      "current": "06柚子小导v1.0已定稿，C页面风格保持；正式后台物料/页面应用未全做。",
+      "todo": "按C28排应用版位，不重选、不覆盖定稿。",
+      "status": "OPEN"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "P01-F01",
+      "current": "双端宿主登录交换、本人会话/订单/草稿恢复及主动绑定已有。",
+      "remaining": "真实AppID登录、宿主会话/异常与协议路径；不再列为无登录源码。",
+      "refs": [
+        "C01",
+        "E04",
+        "E05",
+        "E06",
+        "V07"
+      ],
+      "evidence": [
+        "src/api/modules/identity.ts#L14-L49",
+        "src/api/routes/business.ts#L76-L85"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "小程序身份、作品与草稿",
+      "priority": "P0",
+      "spec_line": 17,
+      "test_id": "P01-T01",
+      "work_packages": [
+        "V3-05",
+        "V3-13"
+      ]
+    },
+    {
+      "id": "P01-F02",
+      "current": "逐张拍照/相册、JPG/PNG实际解码旋转/剥EXIF、归属上传已有。",
+      "remaining": "真机路径/拒权/HEIC明确拒绝体验、HTTP上传冲突；不默认要求实现HEIC转换。",
+      "refs": [
+        "C01",
+        "E06",
+        "V07"
+      ],
+      "evidence": [
+        "src/shared/platform/taro-host.ts#L37-L68",
+        "src/api/modules/assets.ts#L30-L63"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "拍照、相册输入与检查",
+      "priority": "P0",
+      "spec_line": 23,
+      "test_id": "P01-T02",
+      "work_packages": [
+        "V3-05",
+        "V3-13"
+      ]
+    },
+    {
+      "id": "P01-F03",
+      "current": "视觉协议/档案证据/商品锁/轻量纠错及使用流程已有。",
+      "remaining": "真实视觉、阈值/独立标注与可见特征实际进入成品。",
+      "refs": [
+        "E01",
+        "E02",
+        "V02"
+      ],
+      "evidence": [
+        "src/worker/analysis/profile.ts#L23-L45",
+        "src/api/modules/products.ts#L39-L41"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "免填表与自动商品档案",
+      "priority": "P0",
+      "spec_line": 29,
+      "test_id": "P01-T03",
+      "work_packages": [
+        "V3-02",
+        "V3-03"
+      ]
+    },
+    {
+      "id": "P01-F04",
+      "current": "统一版本、目录10/14、schema与禁售/历史快照已有。",
+      "remaining": "14变体真实能力/样例/价格/商业准入与证据导入。",
+      "refs": [
+        "C13",
+        "E08",
+        "E09",
+        "V01"
+      ],
+      "evidence": [
+        "src/api/db/seed.ts#L17-L35",
+        "src/api/routes/management.ts#L143-L159"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "官方与社区共用的版本化预设",
+      "priority": "P0",
+      "spec_line": 35,
+      "test_id": "P01-T04",
+      "work_packages": [
+        "V3-02",
+        "V3-14"
+      ]
+    },
+    {
+      "id": "P01-F05",
+      "current": "档案驱动计划、事实/时轴/商品范围校验和Codex规划已有。",
+      "remaining": "文案失败规则回退、真实自动规划/防注入和三路线效果。",
+      "refs": [
+        "C29",
+        "E03",
+        "V02",
+        "V05"
+      ],
+      "evidence": [
+        "src/worker/compiler/plan.ts#L65-L101",
+        "src/worker/codex/planning.ts#L39-L68"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "基于识别档案的自动制作",
+      "priority": "P0",
+      "spec_line": 41,
+      "test_id": "P01-T05",
+      "work_packages": [
+        "V3-03",
+        "V3-06"
+      ]
+    },
+    {
+      "id": "P01-F06",
+      "current": "同版确认、一键清单与原图本人预览已有。",
+      "remaining": "真实无人工主流程；生成式/Plus预览为可选扩展，不阻塞已有订单。",
+      "refs": [
+        "C20",
+        "E03",
+        "V12"
+      ],
+      "evidence": [
+        "src/api/modules/plans.ts#L73-L100",
+        "src/shared/ui/pages.tsx#L70-L89"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "一键制作与版本一致性",
+      "priority": "P0",
+      "spec_line": 47,
+      "test_id": "P01-T06",
+      "work_packages": [
+        "V3-03",
+        "V3-13"
+      ]
+    },
+    {
+      "id": "P01-F07",
+      "current": "报价冻结、预算/版本/渠道/声音合同和金额校验已有。",
+      "remaining": "实际费率/含失败成本/价格及原生合同准入；不把开发样价作实价。 若获准产品采用非人民币原单位，须先补独立计价/退款合同。",
+      "refs": [
+        "E02",
+        "E03",
+        "E09",
+        "V06",
+        "V11",
+        "C30"
+      ],
+      "evidence": [
+        "src/api/modules/commerce.ts#L43-L69",
+        "src/worker/compiler/snapshot.ts#L48-L75"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "按预设报价与冻结清单",
+      "priority": "P0",
+      "spec_line": 53,
+      "test_id": "P01-T07",
+      "work_packages": [
+        "V3-02",
+        "V3-04"
+      ]
+    },
+    {
+      "id": "P01-F08",
+      "current": "支付宝/抖音适配、验签、查单/晚到账/退款/outbox已有。",
+      "remaining": "真实收款资格/回调/原路退款及备份后财务恢复。 若获准产品采用非人民币原单位，须先补独立计价/退款合同。",
+      "refs": [
+        "C07",
+        "E04",
+        "E05",
+        "V06",
+        "C30"
+      ],
+      "evidence": [
+        "src/api/routes/business.ts#L97-L115",
+        "src/worker/main.ts#L72-L75"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "分平台支付、订单与权益",
+      "priority": "P0",
+      "spec_line": 59,
+      "test_id": "P01-T08",
+      "work_packages": [
+        "V3-11"
+      ]
+    },
+    {
+      "id": "P01-F09",
+      "current": "持久阶段/租约代次、三路线及双复核后一次修复链已有。",
+      "remaining": "技术QC/早期参考拒绝修复覆盖和真实中断/费用稳定性。",
+      "refs": [
+        "C03",
+        "C04",
+        "E03",
+        "V09"
+      ],
+      "evidence": [
+        "src/worker/main.ts#L54-L70",
+        "src/worker/repair/coordinator.ts#L21-L60"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "持久自动生成与恢复",
+      "priority": "P0",
+      "spec_line": 65,
+      "test_id": "P01-T09",
+      "work_packages": [
+        "V3-11"
+      ]
+    },
+    {
+      "id": "P01-F10",
+      "current": "实际文件/QC、来源/音轨、封存包及事务发布已有。",
+      "remaining": "全部目标规格/14变体与真实语义质量，技术缺陷有界修复。",
+      "refs": [
+        "C03",
+        "C18",
+        "E09",
+        "V01",
+        "V04"
+      ],
+      "evidence": [
+        "src/worker/review/qc.ts#L89-L122",
+        "src/worker/generation/contracts.ts#L67-L72"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "按清单验收与原子发布",
+      "priority": "P0",
+      "spec_line": 71,
+      "test_id": "P01-T10",
+      "work_packages": [
+        "V3-06",
+        "V3-10",
+        "V3-12"
+      ]
+    },
+    {
+      "id": "P01-F11",
+      "current": "有序manifest、短链、摘要/权限、7天领取及文案复制已有。",
+      "remaining": "真实存储/宿主领取、临时副本容量与回收；ZIP非P0必需。",
+      "refs": [
+        "C01",
+        "C09",
+        "E07",
+        "V07"
+      ],
+      "evidence": [
+        "src/api/modules/delivery.ts#L19-L46",
+        "src/shared/client/album.ts#L78-L102"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "体系化素材列表与领取权益",
+      "priority": "P0",
+      "spec_line": 77,
+      "test_id": "P01-T11",
+      "work_packages": [
+        "V3-12",
+        "V3-13"
+      ]
+    },
+    {
+      "id": "P01-F12",
+      "current": "封面/展示顺序/文案/28字图片加字、有声/生成式保留媒体售后已有。",
+      "remaining": "真正图片内容、视频字幕/时轴/声音改制及平台事实错误重制/退款，不误列现有修复全无。",
+      "refs": [
+        "C05",
+        "E03",
+        "V09"
+      ],
+      "evidence": [
+        "src/worker/revisions/context.ts#L29-L56",
+        "src/worker/revisions/media.ts#L42-L60"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "可选受限修改与识别纠错",
+      "priority": "P0",
+      "spec_line": 83,
+      "test_id": "P01-T12",
+      "work_packages": [
+        "V3-03",
+        "V3-11",
+        "V3-13"
+      ]
+    },
+    {
+      "id": "P01-F13",
+      "current": "取消/执行竞态、唯一原单退款、迟到到账查询已有。",
+      "remaining": "渠道实际退款到账/异常对账和恢复后资金核验。",
+      "refs": [
+        "C07",
+        "E04",
+        "E05",
+        "V06"
+      ],
+      "evidence": [
+        "src/api/routes/business.ts#L108-L115",
+        "src/worker/payments/reconcile.ts#L1-L30"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "取消、平台失败与退款",
+      "priority": "P0",
+      "spec_line": 89,
+      "test_id": "P01-T13",
+      "work_packages": [
+        "V3-11"
+      ]
+    },
+    {
+      "id": "P01-F14",
+      "current": "官方/社区审核、许可/停售/客服/指标接口与部分管理UI已有。",
+      "remaining": "完整安全运营工作台、实际准入证据生产、真实故障操作。",
+      "refs": [
+        "C13",
+        "C26",
+        "E08",
+        "V08",
+        "V14"
+      ],
+      "evidence": [
+        "src/api/routes/management.ts#L47-L85",
+        "src/api/routes/management.ts#L143-L168"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "预设与识别运营、故障补偿",
+      "priority": "P0",
+      "spec_line": 95,
+      "test_id": "P01-T14",
+      "work_packages": [
+        "V3-16"
+      ]
+    },
+    {
+      "id": "P01-F15",
+      "current": "私有对象/主库脱敏/删除日志/原生恢复门禁及回收已有。",
+      "remaining": "WRITING崩溃、财务恢复、删除进度UI、手机临时副本、OSS/WAL/备份与供应商副本。",
+      "refs": [
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "E07",
+        "E12",
+        "V10"
+      ],
+      "evidence": [
+        "src/api/storage/private-objects.ts#L124-L149",
+        "src/worker/lifecycle/privacy-restore.ts#L75-L95",
+        "src/shared/ui/pages.tsx#L81-L87"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "商品隐私、权限与到期清理",
+      "priority": "P0",
+      "spec_line": 101,
+      "test_id": "P01-T15",
+      "work_packages": [
+        "V3-05",
+        "V3-16"
+      ]
+    },
+    {
+      "id": "P01-F16",
+      "current": "帮助、订单反馈、证明上传、客服接单回复/解决与有限纠错已有。",
+      "remaining": "平台媒体错误处理、删除查询、可选多轮/转派及真实客服授权流程。",
+      "refs": [
+        "C05",
+        "C08",
+        "C26",
+        "C27",
+        "V12"
+      ],
+      "evidence": [
+        "src/api/modules/support-desk.ts#L14-L30",
+        "src/api/modules/support-desk.ts#L85-L118"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "自助帮助与售后",
+      "priority": "P0",
+      "spec_line": 107,
+      "test_id": "P01-T16",
+      "work_packages": [
+        "V3-13",
+        "V3-16"
+      ]
+    },
+    {
+      "id": "P01-F17",
+      "current": "推荐可见/点击、分群漏斗/保存、自愿反馈、费用/社区复用统计已有。",
+      "remaining": "标准答案准确率、真无人介入、审核/客服成本与真实客户资格。",
+      "refs": [
+        "C11",
+        "C12",
+        "E14",
+        "V11"
+      ],
+      "evidence": [
+        "src/api/modules/product-insights.ts#L97-L108",
+        "src/api/modules/metrics.ts#L50-L56"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "识别、自助、社区与成本指标",
+      "priority": "P0",
+      "spec_line": 113,
+      "test_id": "P01-T17",
+      "work_packages": [
+        "V3-15",
+        "V3-16"
+      ]
+    },
+    {
+      "id": "P01-F18",
+      "current": "Plus图像编辑/图片批量/单原片剪辑/手工字幕/社区编排已有。",
+      "remaining": "多轨/视频批量/自动转写、可选预览/品牌应用及真实独立报价交付。",
+      "refs": [
+        "C20",
+        "C21",
+        "C28",
+        "E03",
+        "V12"
+      ],
+      "evidence": [
+        "src/shared/domain/plus-video.ts#L17-L31",
+        "src/web/main.tsx#L62-L66"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "网页Plus进阶编辑与创作",
+      "priority": "P1",
+      "spec_line": 119,
+      "test_id": "P01-T18",
+      "work_packages": []
+    },
+    {
+      "id": "P01-F19",
+      "current": "两生成路线及内部有声整包、ASR/听音/双复核/交付已有。",
+      "remaining": "AI质感/场景/单镜/多镜四变体真实供应商质量与实际成本/授权。",
+      "refs": [
+        "C14",
+        "C15",
+        "E09",
+        "V01",
+        "V04"
+      ],
+      "evidence": [
+        "src/worker/media/generated-pipeline.ts#L80-L110",
+        "src/worker/media/native-order-pipeline.ts#L35-L83"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "核心生成式商品广告服务",
+      "priority": "P0",
+      "spec_line": 125,
+      "test_id": "P01-T19",
+      "work_packages": [
+        "V3-01",
+        "V3-08",
+        "V3-09",
+        "V3-15"
+      ]
+    },
+    {
+      "id": "P01-F20",
+      "current": "仅保留领取/相册终点，无完整外部发布入口。",
+      "remaining": "平台授权、发布/审核/回执/撤销幂等适配全部待独立实现。",
+      "refs": [
+        "C24"
+      ],
+      "evidence": [
+        "src/api/routes/business.ts#L104-L124"
+      ],
+      "source_status": "未找到完整接线/远期",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "授权外部发布",
+      "priority": "P2",
+      "spec_line": 131,
+      "test_id": "P01-T20",
+      "work_packages": []
+    },
+    {
+      "id": "P01-F21",
+      "current": "商品档案过滤推荐、详情/拍摄指引及用户自由选择已有。",
+      "remaining": "实际推荐效果与可用性/未准入反馈、真机首次加载。",
+      "refs": [
+        "E06",
+        "E14",
+        "V02",
+        "V12"
+      ],
+      "evidence": [
+        "src/api/routes/business.ts#L86-L94",
+        "src/shared/ui/recommendations.tsx#L1-L22"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "预设详情、推荐与拍摄指引",
+      "priority": "P0",
+      "spec_line": 137,
+      "test_id": "P01-T21",
+      "work_packages": [
+        "V3-03",
+        "V3-04",
+        "V3-13",
+        "V3-14"
+      ]
+    },
+    {
+      "id": "P01-F22",
+      "current": "分类/整套/单项保存、成功跳过、未知核对/失败续存已有。",
+      "remaining": "四组真机、显式再存一份、临时文件释放/容量及HTTP下载冲突。",
+      "refs": [
+        "C01",
+        "C09",
+        "C10",
+        "E06",
+        "V07"
+      ],
+      "evidence": [
+        "src/shared/client/album.ts#L70-L102",
+        "src/mini-alipay/host.ts#L7-L17",
+        "src/mini-douyin/host.ts#L9-L18"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "用户触发的相册保存队列",
+      "priority": "P0",
+      "spec_line": 143,
+      "test_id": "P01-T22",
+      "work_packages": [
+        "V3-13"
+      ]
+    },
+    {
+      "id": "P01-F23",
+      "current": "双Taro壳、17页面/端和登录/支付/相册适配已有编译记录。",
+      "remaining": "获准域名/原单位/iOS资格、四环境真机与当前完整构建；品牌应用/协议冲突。 若获准产品采用非人民币原单位，须先补独立计价/退款合同。",
+      "refs": [
+        "C01",
+        "C28",
+        "E04",
+        "E05",
+        "E06",
+        "V07",
+        "V14",
+        "C30"
+      ],
+      "evidence": [
+        "src/mini-alipay/host.ts#L1-L17",
+        "src/mini-douyin/host.ts#L1-L18"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "双小程序适配与发布能力",
+      "priority": "P0",
+      "spec_line": 149,
+      "test_id": "P01-T23",
+      "work_packages": [
+        "V3-01",
+        "V3-05",
+        "V3-13",
+        "V3-16"
+      ]
+    },
+    {
+      "id": "P01-F24",
+      "current": "双方主动邀请/第二码确认、解除撤权和Plus来源接续已有。",
+      "remaining": "真实平台身份、跨宿主/相册/过期/回调完整验收，不再列为待写绑定。",
+      "refs": [
+        "E04",
+        "E05",
+        "E06",
+        "V07"
+      ],
+      "evidence": [
+        "src/api/routes/business.ts#L37-L45",
+        "docs/02-功能需求与用户流程.md#L155-L161"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "合法账号绑定与Plus接续",
+      "priority": "P1",
+      "spec_line": 155,
+      "test_id": "P01-T24",
+      "work_packages": []
+    },
+    {
+      "id": "P01-F25",
+      "current": "照片尺寸/多图归属、档案photo_roles/unknown及可用方案检查已有。",
+      "remaining": "真实清晰度/混SKU/缺视角标注与逐变体输入门槛校准。",
+      "refs": [
+        "E09",
+        "V02",
+        "V03"
+      ],
+      "evidence": [
+        "src/worker/analysis/profile.ts#L23-L37",
+        "src/api/routes/business.ts#L91-L94"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "输入充分性与真实内容降级",
+      "priority": "P0",
+      "spec_line": 163,
+      "test_id": "P01-T25",
+      "work_packages": [
+        "V3-03",
+        "V3-15"
+      ]
+    },
+    {
+      "id": "P01-F26",
+      "current": "真实视觉协议、证据/冲突/schema、租户缓存和重试基础已有。",
+      "remaining": "专用服务实际调用、独立字段精确/覆盖和费用上界。",
+      "refs": [
+        "E01",
+        "E02",
+        "V02"
+      ],
+      "evidence": [
+        "src/worker/analysis/profile.ts#L23-L45",
+        "src/worker/providers/vision.ts#L1-L35"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "多模态识别、证据与有界重试",
+      "priority": "P0",
+      "spec_line": 169,
+      "test_id": "P01-T26",
+      "work_packages": [
+        "V3-03",
+        "V3-15"
+      ]
+    },
+    {
+      "id": "P01-F27",
+      "current": "10官方/14变体配置和禁售种子已存在。",
+      "remaining": "每变体30次/总420、授权样例、真实风格/节奏、设备/成本证据齐备再准入。",
+      "refs": [
+        "C13",
+        "E08",
+        "E09",
+        "V01"
+      ],
+      "evidence": [
+        "src/api/db/seed.ts#L17-L35",
+        "docs/05-验收测试与实施计划.md#L9-L13"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "官方10套风格与节奏基线",
+      "priority": "P0",
+      "spec_line": 175,
+      "test_id": "P01-T27",
+      "work_packages": [
+        "V3-06",
+        "V3-15"
+      ]
+    },
+    {
+      "id": "P01-F28",
+      "current": "小程序创作/声明式编译、三路线样例/授权/审核/独立公开副本已有。",
+      "remaining": "真实样例到他人商品复用、广资源/声音路线支持与完整运营/宿主准入。",
+      "refs": [
+        "C13",
+        "C17",
+        "C26",
+        "E08",
+        "V08"
+      ],
+      "evidence": [
+        "src/api/modules/community.ts#L95-L126",
+        "src/shared/ui/creator-workflow.tsx#L14-L35"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "社区创作、样例与审核发布",
+      "priority": "P0",
+      "spec_line": 181,
+      "test_id": "P01-T28",
+      "work_packages": [
+        "V3-14"
+      ]
+    },
+    {
+      "id": "P01-F29",
+      "current": "筛选/收藏/用同款/本人输入隔离接口与UI已有。",
+      "remaining": "真实外部买家跨商品复用、搜索推荐效果和反刷量证据。",
+      "refs": [
+        "E14",
+        "V08"
+      ],
+      "evidence": [
+        "src/api/routes/business.ts#L125-L150",
+        "src/api/modules/product-insights.ts#L86-L90"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "社区发现、收藏与用同款",
+      "priority": "P0",
+      "spec_line": 187,
+      "test_id": "P01-T29",
+      "work_packages": [
+        "V3-14"
+      ]
+    },
+    {
+      "id": "P01-F30",
+      "current": "父版本/许可/署名、普通下架与强制停用已有合同及基础处理。",
+      "remaining": "真实许可变化通知、受影响已售单处理/补偿和完整撤销演练。",
+      "refs": [
+        "E08",
+        "V08",
+        "V14"
+      ],
+      "evidence": [
+        "src/api/modules/community.ts#L249-L289",
+        "src/api/routes/management.ts#L164-L181"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "派生、署名与版本权利",
+      "priority": "P0",
+      "spec_line": 193,
+      "test_id": "P01-T30",
+      "work_packages": [
+        "V3-14"
+      ]
+    },
+    {
+      "id": "P01-F31",
+      "current": "举报/申诉文本、审核处置/审计和隔离基础已有。",
+      "remaining": "实际恶意配置/刷量/许可撤销，完整管理台；附件与转派先冻结范围。",
+      "refs": [
+        "C26",
+        "C27",
+        "E08",
+        "V08"
+      ],
+      "evidence": [
+        "src/shared/ui/community.tsx#L155-L174",
+        "src/api/routes/management.ts#L170-L181"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "社区治理与数据隔离",
+      "priority": "P0",
+      "spec_line": 199,
+      "test_id": "P01-T31",
+      "work_packages": [
+        "V3-14"
+      ]
+    },
+    {
+      "id": "P01-F32",
+      "current": "研究来源目录、可信组件与语义编译、25组件子集已有。",
+      "remaining": "研究语义到执行能力逐项核对；额外运镜/Look仅按要发布的合同实现，不要求391都可售。",
+      "refs": [
+        "C16",
+        "E08",
+        "E09"
+      ],
+      "evidence": [
+        "src/shared/domain/creative-components.ts#L3-L29",
+        "src/api/modules/community.ts#L95-L124"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "方案组件目录与语义规范",
+      "priority": "P0",
+      "spec_line": 205,
+      "test_id": "P01-T32",
+      "work_packages": [
+        "V3-01",
+        "V3-02",
+        "V3-03",
+        "V3-14"
+      ]
+    },
+    {
+      "id": "P01-F33",
+      "current": "来源/方案/变体/订单不可变快照与能力/费用绑定已有。",
+      "remaining": "当前未覆盖语言/混合策略等扩展须新版合同；真实能力/资源版本冻结。",
+      "refs": [
+        "C15",
+        "C18",
+        "C22",
+        "E02",
+        "E09"
+      ],
+      "evidence": [
+        "src/worker/compiler/snapshot.ts#L18-L46",
+        "src/worker/compiler/snapshot.ts#L48-L75"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "方案、执行变体与订单快照",
+      "priority": "P0",
+      "spec_line": 211,
+      "test_id": "P01-T33",
+      "work_packages": [
+        "V3-02",
+        "V3-04",
+        "V3-14"
+      ]
+    },
+    {
+      "id": "P01-F34",
+      "current": "输入商品IdentityLock及原图/参考逐锚点核验已有。",
+      "remaining": "真实高危商品锁评测；早期错误参考修复，人物/场景参考更完整冻结。",
+      "refs": [
+        "C04",
+        "C14",
+        "V02",
+        "V03"
+      ],
+      "evidence": [
+        "src/worker/analysis/profile.ts#L5-L21",
+        "src/worker/generation/reference-material.ts#L37-L91"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "商品身份锁与包装结构约束",
+      "priority": "P0",
+      "spec_line": 217,
+      "test_id": "P01-T34",
+      "work_packages": [
+        "V3-03",
+        "V3-07",
+        "V3-12"
+      ]
+    },
+    {
+      "id": "P01-F35",
+      "current": "证据脚本、整数连续帧、无来源数字/长文本及排版容量校验已有。",
+      "remaining": "文案规则回退；语言时长/复杂转场按目标范围扩展；真实中文台词与时长评测。",
+      "refs": [
+        "C16",
+        "C22",
+        "C29",
+        "V04"
+      ],
+      "evidence": [
+        "src/worker/compiler/plan.ts#L65-L101",
+        "src/worker/compiler/snapshot.ts#L27-L28"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "有证据脚本与精确帧时间轴",
+      "priority": "P0",
+      "spec_line": 223,
+      "test_id": "P01-T35",
+      "work_packages": [
+        "V3-02",
+        "V3-03",
+        "V3-10"
+      ]
+    },
+    {
+      "id": "P01-F36",
+      "current": "独立参考生成、原图/完整帧锚点审查和费用门禁已有。",
+      "remaining": "更完整人物/场景/可选多格映射与有效像素；错误参考购买前的受限修复。",
+      "refs": [
+        "C04",
+        "C14",
+        "E09",
+        "V03"
+      ],
+      "evidence": [
+        "src/worker/generation/reference-material.ts#L23-L91",
+        "src/worker/generation/reference-service.ts#L58-L63"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "人物、场景与分镜参考帧",
+      "priority": "P0",
+      "spec_line": 229,
+      "test_id": "P01-T36",
+      "work_packages": [
+        "V3-07"
+      ]
+    },
+    {
+      "id": "P01-F37",
+      "current": "三路线执行器和原节点/摘要/费用恢复已有。",
+      "remaining": "每镜原图/AI/人声混合策略、按规格额外声音/转场与真实路线质量。",
+      "refs": [
+        "C15",
+        "C16",
+        "C17",
+        "E09",
+        "V01"
+      ],
+      "evidence": [
+        "src/worker/media/generated-pipeline.ts#L80-L90",
+        "src/worker/compiler/plan.ts#L10-L18"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "三条产线与逐镜混合执行",
+      "priority": "P0",
+      "spec_line": 235,
+      "test_id": "P01-T37",
+      "work_packages": [
+        "V3-06",
+        "V3-08",
+        "V3-09"
+      ]
+    },
+    {
+      "id": "P01-F38",
+      "current": "单人物/中文原声合同、实际原声音轨组装/转写/听音/字幕链已有。",
+      "remaining": "人物服装持物参考绑定和真实中文、口型/字幕质量、资源许可准入。",
+      "refs": [
+        "C14",
+        "E08",
+        "E09",
+        "V04"
+      ],
+      "evidence": [
+        "src/worker/audio/contract.ts#L18-L35",
+        "src/worker/media/native-order-pipeline.ts#L44-L83"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "AI单镜商品讲解",
+      "priority": "P0",
+      "spec_line": 241,
+      "test_id": "P01-T38",
+      "work_packages": [
+        "V3-01",
+        "V3-08",
+        "V3-15"
+      ]
+    },
+    {
+      "id": "P01-F39",
+      "current": "REFERENCE_FILM单参考一次整片请求、时间码及保原声后期已有。",
+      "remaining": "真实连续多镜模型/人物商品一致性、时长/参考额度及可选多格映射。",
+      "refs": [
+        "C14",
+        "C18",
+        "E09",
+        "V04"
+      ],
+      "evidence": [
+        "src/worker/generation/requests.ts#L16-L53",
+        "src/worker/media/native-order-pipeline.ts#L52-L83"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "参考图驱动的原生连续多镜",
+      "priority": "P0",
+      "spec_line": 247,
+      "test_id": "P01-T39",
+      "work_packages": [
+        "V3-01",
+        "V3-09",
+        "V3-15"
+      ]
+    },
+    {
+      "id": "P01-F40",
+      "current": "中文原声/一次ASR、四字幕/许可BGM ducking与全帧AI标识已有。",
+      "remaining": "其他声音路线/真实对齐与口型、所选风格均进入成品的真实验收。",
+      "refs": [
+        "C17",
+        "E08",
+        "E09",
+        "V04"
+      ],
+      "evidence": [
+        "src/worker/audio/contract.ts#L79-L118",
+        "src/worker/media/native-audio-post.ts#L22-L50"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "声音、字幕、配乐与后期兑现",
+      "priority": "P0",
+      "spec_line": 253,
+      "test_id": "P01-T40",
+      "work_packages": [
+        "V3-10",
+        "V3-12"
+      ]
+    },
+    {
+      "id": "P01-F41",
+      "current": "每秒/边界/变化取帧、完整封存和双独立审查已有。",
+      "remaining": "主体/风险区域驱动采样、独立高危零放行及误拒/中文音轨检测实证。",
+      "refs": [
+        "C19",
+        "E09",
+        "V03",
+        "V04"
+      ],
+      "evidence": [
+        "src/worker/review/evidence.ts#L13-L55",
+        "src/worker/review/qc.ts#L89-L137"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "跨帧商品、事实与声音质量门槛",
+      "priority": "P0",
+      "spec_line": 259,
+      "test_id": "P01-T41",
+      "work_packages": [
+        "V3-07",
+        "V3-12",
+        "V3-15"
+      ]
+    },
+    {
+      "id": "P01-F42",
+      "current": "版本化模型能力、费率/状态与精确停售、准入门禁已有。",
+      "remaining": "真实模型登记/价格证据生产与独立导入，全功能管理；不把签名布尔值当实际评测。",
+      "refs": [
+        "C13",
+        "C18",
+        "C26",
+        "E02",
+        "E09"
+      ],
+      "evidence": [
+        "src/api/routes/management.ts#L136-L168",
+        "src/worker/generation/contracts.ts#L21-L33"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "模型能力注册与实际模型冻结",
+      "priority": "P0",
+      "spec_line": 265,
+      "test_id": "P01-T42",
+      "work_packages": [
+        "V3-01",
+        "V3-04"
+      ]
+    },
+    {
+      "id": "P01-F43",
+      "current": "原付费意图/回执/任务查询、UNKNOWN费用保护与租约接管已有。",
+      "remaining": "WRITING崩溃/财务备份恢复/早期拒绝路径及真实供应商故障。",
+      "refs": [
+        "C04",
+        "C06",
+        "C07",
+        "V09",
+        "V10"
+      ],
+      "evidence": [
+        "src/api/storage/private-objects.ts#L124-L149",
+        "src/worker/generation/gateway.ts#L1-L35"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "阶段幂等、供应商回执与恢复",
+      "priority": "P0",
+      "spec_line": 271,
+      "test_id": "P01-T43",
+      "work_packages": [
+        "V3-08",
+        "V3-09",
+        "V3-11",
+        "V3-16"
+      ]
+    },
+    {
+      "id": "P01-F44",
+      "current": "运行快照仅中文/无对白，语言扩展未接。",
+      "remaining": "各语言合同、字体/语音/时长/价格与独立验收全部待做。",
+      "refs": [
+        "C22"
+      ],
+      "evidence": [
+        "src/worker/compiler/snapshot.ts#L27-L28"
+      ],
+      "source_status": "未实现目标范围",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "多语言讲解与字幕变体",
+      "priority": "P1",
+      "spec_line": 277,
+      "test_id": "P01-T44",
+      "work_packages": []
+    },
+    {
+      "id": "P01-F45",
+      "current": "已有通用图片批量，不是同商品固定变量A/B组。",
+      "remaining": "A/B组/子版费用/完整交付/保存与验证全部待做。",
+      "refs": [
+        "C23"
+      ],
+      "evidence": [
+        "src/api/routes/business.ts#L55-L61"
+      ],
+      "source_status": "未找到完整接线",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "同商品的A/B开头对照",
+      "priority": "P1",
+      "spec_line": 283,
+      "test_id": "P01-T45",
+      "work_packages": []
+    },
+    {
+      "id": "P01-F46",
+      "current": "同单预算保护、repair/aftercare保留、最多一轮/原截止已有。",
+      "remaining": "QC/参考早期失败覆盖、真实费用/尾延迟/容量和分变体SLO冻结。",
+      "refs": [
+        "C03",
+        "C04",
+        "E02",
+        "V09",
+        "V11"
+      ],
+      "evidence": [
+        "src/worker/repair/coordinator.ts#L36-L60",
+        "src/worker/generation/contracts.ts#L35-L45"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "按执行变体的成本、时限与修复预算",
+      "priority": "P0",
+      "spec_line": 289,
+      "test_id": "P01-T46",
+      "work_packages": [
+        "V3-04",
+        "V3-11"
+      ]
+    },
+    {
+      "id": "P01-F47",
+      "current": "输入输出SHA/来源与权利登记、研究/公开样例域分开已有。",
+      "remaining": "发布证据生产工具、真实授权案例/每变体30次及历史媒体失配纠正。",
+      "refs": [
+        "C13",
+        "D02",
+        "E08",
+        "V01",
+        "V14"
+      ],
+      "evidence": [
+        "src/worker/review/qc.ts#L50-L85",
+        "docs/verification/local-inspection-2026-12-01.json#L172-L180"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "案例资产、来源证据与发布验证",
+      "priority": "P0",
+      "spec_line": 295,
+      "test_id": "P01-T47",
+      "work_packages": [
+        "V3-01",
+        "V3-12",
+        "V3-15"
+      ]
+    },
+    {
+      "id": "P01-F48",
+      "current": "普通生成和中文原声不满足特定高级能力。",
+      "remaining": "试衣/房改/动作声/真实测试资料及专用处理、证据与授权独立实现。",
+      "refs": [
+        "C25"
+      ],
+      "evidence": [
+        "src/worker/audio/contract.ts#L79-L95"
+      ],
+      "source_status": "条件能力未实现",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "条件化高级方案与事实型方案",
+      "priority": "P2",
+      "spec_line": 301,
+      "test_id": "P01-T48",
+      "work_packages": []
+    },
+    {
+      "id": "P01-F49",
+      "current": "API/持久Worker/回收维护均不靠浏览器推进，后台源码已有。",
+      "remaining": "真实模型全链/恢复、HTTP-only初始化与正式宿主协议冲突、生产持久运行。",
+      "refs": [
+        "C01",
+        "C02",
+        "E03",
+        "E13",
+        "V09"
+      ],
+      "evidence": [
+        "src/worker/main.ts#L37-L103",
+        "scripts/dev-setup.ts#L8-L14"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "无浏览器依赖的云端服务化",
+      "priority": "P0",
+      "spec_line": 307,
+      "test_id": "P01-T49",
+      "work_packages": [
+        "V3-11",
+        "V3-13",
+        "V3-16"
+      ]
+    },
+    {
+      "id": "P01-F50",
+      "current": "脱敏日志、基础运营/指标、模型/变体停售与审计已有。",
+      "remaining": "完整订单追踪/真实质量成本指标、财务恢复、告警和管理/回滚全流程。",
+      "refs": [
+        "C07",
+        "C11",
+        "C12",
+        "C26",
+        "E13",
+        "V11",
+        "V14"
+      ],
+      "evidence": [
+        "src/api/routes/management.ts#L183-L199",
+        "src/api/modules/product-insights.ts#L101-L108"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "可观测性、能力停售与版本回滚",
+      "priority": "P0",
+      "spec_line": 313,
+      "test_id": "P01-T50",
+      "work_packages": [
+        "V3-16"
+      ]
+    },
+    {
+      "id": "P01-F51",
+      "current": "PLAN/PRODUCTION/POST/QC及独立角色/MCP执行源码已接。",
+      "remaining": "真实四阶段模型turn、输出/费用工具凭据与无人工媒体交付；规则回退与Codex要求需一致。",
+      "refs": [
+        "C29",
+        "E01",
+        "E03",
+        "V05"
+      ],
+      "evidence": [
+        "src/worker/main.ts#L53-L70",
+        "src/worker/codex/planning.ts#L48-L68"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "四阶段Codex内容服务内核",
+      "priority": "P0",
+      "spec_line": 320,
+      "test_id": "P01-T51",
+      "work_packages": [
+        "CX-01",
+        "CX-03"
+      ]
+    },
+    {
+      "id": "P01-F52",
+      "current": "19 Skill/14 Bundle文件预热、摘要绑定和隔离发现已有。",
+      "remaining": "真实业务Bundle加载/行为/资源/生产签名和升级准入证据；六合成Skill探针不替代。",
+      "refs": [
+        "C13",
+        "E03",
+        "E08",
+        "V05"
+      ],
+      "evidence": [
+        "src/api/db/seed.ts#L33-L35",
+        "src/worker/codex/skills.ts#L1-L25"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "可信Skill预载与风格目标组装",
+      "priority": "P0",
+      "spec_line": 327,
+      "test_id": "P01-T52",
+      "work_packages": [
+        "CX-02"
+      ]
+    },
+    {
+      "id": "P01-F53",
+      "current": "Linux受限账号/AppArmor/出站/清理已补，真实OS15项与协议探针留档。",
+      "remaining": "业务负载/双租户/升级/断线真实模型进程清理与部署准入，不再列执行器完全未实现。",
+      "refs": [
+        "E03",
+        "E10",
+        "V05",
+        "V09"
+      ],
+      "evidence": [
+        "docs/guides/STATUS.md#L18-L35",
+        "docs/verification/native-agent-linux-2026-11-06.json#L1-L20"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "每单隔离实例与角色上下文",
+      "priority": "P0",
+      "spec_line": 334,
+      "test_id": "P01-T53",
+      "work_packages": [
+        "CX-01"
+      ]
+    },
+    {
+      "id": "P01-F54",
+      "current": "受限MCP/推理出口、角色/订单/双代次/原预算意图门禁已有。",
+      "remaining": "真实工具/供应商回执与账单、完整越权/UNKNOWN/并发故障验证。",
+      "refs": [
+        "E01",
+        "E02",
+        "E03",
+        "V05",
+        "V09"
+      ],
+      "evidence": [
+        "src/worker/main.ts#L82-L99",
+        "src/worker/codex/admission.ts#L47-L68"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "Codex受控工具与付费动作授权",
+      "priority": "P0",
+      "spec_line": 341,
+      "test_id": "P01-T54",
+      "work_packages": [
+        "CX-03"
+      ]
+    },
+    {
+      "id": "P01-F55",
+      "current": "新事实/风格上下文、完整封存证据、双报告原子交付和受限修复已有。",
+      "remaining": "真实语义质量/风险采样/中文音轨、技术失败修复覆盖及全新报告实证。",
+      "refs": [
+        "C03",
+        "C19",
+        "E03",
+        "V03",
+        "V04",
+        "V05"
+      ],
+      "evidence": [
+        "src/worker/review/qc.ts#L89-L137",
+        "src/worker/repair/coordinator.ts#L21-L60"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "交付前独立交叉核验",
+      "priority": "P0",
+      "spec_line": 348,
+      "test_id": "P01-T55",
+      "work_packages": [
+        "CX-04"
+      ]
+    },
+    {
+      "id": "P01-F56",
+      "current": "检查点/角色/付费原请求/预算/租约恢复和独立回收已有。",
+      "remaining": "WRITING与备份后财务恢复、真实全阶段中断及历史崩溃/超时根因。",
+      "refs": [
+        "C06",
+        "C07",
+        "E03",
+        "V09",
+        "V10"
+      ],
+      "evidence": [
+        "src/worker/runtime.ts#L92-L120",
+        "src/worker/lifecycle/privacy-restore.ts#L75-L95"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "Codex检查点恢复与总成本约束",
+      "priority": "P0",
+      "spec_line": 355,
+      "test_id": "P01-T56",
+      "work_packages": [
+        "CX-01",
+        "CX-03"
+      ]
+    },
+    {
+      "id": "P01-F57",
+      "current": "事务ReleaseRequested、独立回收/终止/媒体维护与Linux真实清理框架已有。",
+      "remaining": "真实业务进程/迟到回执/耐久成品与完整外部隐私，长期孤儿恢复证明。",
+      "refs": [
+        "C06",
+        "E07",
+        "E10",
+        "E12",
+        "V09",
+        "V10"
+      ],
+      "evidence": [
+        "src/worker/lifecycle/media-maintenance-main.ts#L24-L45",
+        "src/worker/revisions/service.ts#L82-L94"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "原子交付后的实例释放与清理核验",
+      "priority": "P0",
+      "spec_line": 362,
+      "test_id": "P01-T57",
+      "work_packages": [
+        "CX-01",
+        "CX-04"
+      ]
+    },
+    {
+      "id": "P01-F58",
+      "current": "质量/费用/隔离/升级门槛与管理准入字段已设计和局部实现。",
+      "remaining": "独立证据生成导入、420整包、两独立100样本、40Agent、真实成本/释放容量和全52P0验收。",
+      "refs": [
+        "C13",
+        "E02",
+        "E03",
+        "V01",
+        "V02",
+        "V03",
+        "V05",
+        "V11",
+        "V13"
+      ],
+      "evidence": [
+        "src/api/routes/management.ts#L143-L152",
+        "docs/05-验收测试与实施计划.md#L129-L133"
+      ],
+      "source_status": "已有源码/部分验证",
+      "acceptance_status": "OPEN_NOT_FULLY_ACCEPTED",
+      "title": "Codex与Skill版本的质量成本准入",
+      "priority": "P0",
+      "spec_line": 369,
+      "test_id": "P01-T58",
+      "work_packages": [
+        "CX-02",
+        "CX-04"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "冻结HTTP-only与正式宿主协议边界",
+      "priority": "P0",
+      "owner": "业务/用户＋客户端",
+      "status": "决策未定",
+      "refs": [
+        "C01",
+        "E11"
+      ],
+      "dependencies": [],
+      "exit": "书面载体/域名/回调/文件进出批准矩阵；不默认弱化明文或自加证书"
+    },
+    {
+      "id": "T02",
+      "title": "修正原生初始化与文档入口",
+      "priority": "P0",
+      "owner": "工程/运维",
+      "status": "待开发",
+      "refs": [
+        "C02",
+        "D03"
+      ],
+      "dependencies": [
+        "T01"
+      ],
+      "exit": "干净目录不生成禁止协议；不覆盖已有数据库/私密配置"
+    },
+    {
+      "id": "T03",
+      "title": "对齐完整交付/媒体来源与最新快照",
+      "priority": "P0工程",
+      "owner": "工程/QA",
+      "status": "待执行",
+      "refs": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "dependencies": [],
+      "exit": "核旧媒体SHA后真实复录/另版；全目标新构建/包真实状态，不把旧包改标"
+    },
+    {
+      "id": "T04",
+      "title": "接通真实视觉与独立商品标注集",
+      "priority": "P0",
+      "owner": "模型/QA",
+      "status": "待外部条件",
+      "refs": [
+        "E01",
+        "E02",
+        "V02"
+      ],
+      "dependencies": [],
+      "exit": "专用模型/费用/隐私合同；独立100样本质量报告及失败基准"
+    },
+    {
+      "id": "T05",
+      "title": "接通专用Codex业务角色和14Bundle",
+      "priority": "P0",
+      "owner": "Agent工程/QA",
+      "status": "待外部条件",
+      "refs": [
+        "E03",
+        "E10",
+        "V05"
+      ],
+      "dependencies": [
+        "T04"
+      ],
+      "exit": "原受限OS中真实PLAN/制作/POST/QC/双复核/释放证据，非六个合成Skill"
+    },
+    {
+      "id": "T06",
+      "title": "补文案模型确定失败的规则回退",
+      "priority": "P0",
+      "owner": "Worker工程",
+      "status": "待开发",
+      "refs": [
+        "C29"
+      ],
+      "dependencies": [
+        "T04"
+      ],
+      "exit": "保留有效视觉和原合同；未知付费不回退，平台回退证据不假称Codex成功"
+    },
+    {
+      "id": "T07",
+      "title": "补技术QC和早期参考的有界修复",
+      "priority": "P0",
+      "owner": "Worker工程/QA",
+      "status": "待开发",
+      "refs": [
+        "C03",
+        "C04"
+      ],
+      "dependencies": [],
+      "exit": "失败证据、一次修复/原额度/截止，错误参考不购视频；新候选新双报告"
+    },
+    {
+      "id": "T08",
+      "title": "补平台事实性媒体错误纠错与退款",
+      "priority": "P0",
+      "owner": "后端/媒体/客服",
+      "status": "待开发",
+      "refs": [
+        "C05"
+      ],
+      "dependencies": [
+        "T07"
+      ],
+      "exit": "商品变形/错台词有真正修复或原单退款；不占用户机会"
+    },
+    {
+      "id": "T09",
+      "title": "补人物场景参考锁与逐镜混合策略",
+      "priority": "P0部分范围",
+      "owner": "媒体/模型工程",
+      "status": "待开发",
+      "refs": [
+        "C14",
+        "C15"
+      ],
+      "dependencies": [],
+      "exit": "镜头来源/人物场景引用冻结；参考额度/依赖失效/选择性复用"
+    },
+    {
+      "id": "T10",
+      "title": "冻结声音/比例/转场的实际支持矩阵",
+      "priority": "P0规格核对",
+      "owner": "产品/媒体工程",
+      "status": "待决策/开发",
+      "refs": [
+        "C16",
+        "C17",
+        "C18",
+        "E09"
+      ],
+      "dependencies": [
+        "T09"
+      ],
+      "exit": "先核14变体，承诺的音乐/声音/规格均可兑现；条件能力不自动变P0阻断"
+    },
+    {
+      "id": "T11",
+      "title": "补主体/风险区域采样并校准中文质量",
+      "priority": "P0",
+      "owner": "QC/模型/QA",
+      "status": "待开发与数据",
+      "refs": [
+        "C19",
+        "V03",
+        "V04"
+      ],
+      "dependencies": [
+        "T09"
+      ],
+      "exit": "高危100集0放行/误拒与真实中文音轨字幕口型阈值"
+    },
+    {
+      "id": "T12",
+      "title": "补WRITING崩溃恢复与财务备份恢复",
+      "priority": "P0",
+      "owner": "存储/支付/运维",
+      "status": "待开发",
+      "refs": [
+        "C06",
+        "C07"
+      ],
+      "dependencies": [],
+      "exit": "原对象/原费用对账，财务证据后解锁，不直接改布尔值"
+    },
+    {
+      "id": "T13",
+      "title": "补隐私进度与手机临时文件/再存",
+      "priority": "P0",
+      "owner": "客户端/后端",
+      "status": "待开发",
+      "refs": [
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "dependencies": [],
+      "exit": "原删除请求可重进；逐文件容量/回收与明确再存，用户相册不删"
+    },
+    {
+      "id": "T14",
+      "title": "补真实指标/全链trace与必要管理台",
+      "priority": "P0运营",
+      "owner": "后端/运营前端",
+      "status": "部分已做，待补",
+      "refs": [
+        "C11",
+        "C12",
+        "C26",
+        "C27"
+      ],
+      "dependencies": [],
+      "exit": "准确率/人工/完整成本不为null的真实来源；全事件有界分页和管理审计"
+    },
+    {
+      "id": "T15",
+      "title": "补准入证据聚合与独立核验导入",
+      "priority": "P0",
+      "owner": "QA平台/后端",
+      "status": "待开发",
+      "refs": [
+        "C13"
+      ],
+      "dependencies": [],
+      "exit": "运行/数据/模型/版本/签名完整链，伪造passed或signed_verified不可充证"
+    },
+    {
+      "id": "T16",
+      "title": "完成渠道资质及真实付款退款",
+      "priority": "P0",
+      "owner": "业务/支付工程",
+      "status": "待外部条件",
+      "refs": [
+        "E04",
+        "E05",
+        "V06",
+        "C30"
+      ],
+      "dependencies": [
+        "T01"
+      ],
+      "exit": "获准App/SKU/OS原单位，真实验付/查单/重复通知/退款到账"
+    },
+    {
+      "id": "T17",
+      "title": "完成OSS/许可/隐私生产闭环",
+      "priority": "P0",
+      "owner": "内容/存储/运维",
+      "status": "待外部条件",
+      "refs": [
+        "E07",
+        "E08",
+        "E12",
+        "V10"
+      ],
+      "dependencies": [
+        "T12"
+      ],
+      "exit": "授权/副本限制明确，真实多版本删除与异地恢复/财务门禁"
+    },
+    {
+      "id": "T18",
+      "title": "完成三路线四生成变体和官方420整包",
+      "priority": "P0",
+      "owner": "模型/媒体/QA",
+      "status": "待前置",
+      "refs": [
+        "E09",
+        "V01",
+        "V09",
+        "V11"
+      ],
+      "dependencies": [
+        "T04",
+        "T05",
+        "T07",
+        "T09",
+        "T10",
+        "T11",
+        "T15"
+      ],
+      "exit": "14×30含失败成本/修复，原图+四生成变体；真实自动交付/尾延迟"
+    },
+    {
+      "id": "T19",
+      "title": "完成四环境真机与社区自助",
+      "priority": "P0",
+      "owner": "客户端/QA/运营",
+      "status": "待前置",
+      "refs": [
+        "E06",
+        "E14",
+        "V07",
+        "V08",
+        "V12"
+      ],
+      "dependencies": [
+        "T13",
+        "T16",
+        "T17",
+        "T18"
+      ],
+      "exit": "两平台两OS保存；两作者两买家；五商家无代操作"
+    },
+    {
+      "id": "T20",
+      "title": "生产容量/恢复/停售/回滚与52P0收口",
+      "priority": "P0发布",
+      "owner": "运维/QA/负责人",
+      "status": "未关闭",
+      "refs": [
+        "E13",
+        "V13",
+        "V14",
+        "D04"
+      ],
+      "dependencies": [
+        "T14",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "exit": "当前有效证据下52P0＋适用共享指标、原生部署许可和回滚演练；不以Git同步当上线"
+    },
+    {
+      "id": "T21",
+      "title": "Plus预览/多轨/视频批量/自动转写/品牌应用",
+      "priority": "P1",
+      "owner": "Plus/客户端/媒体",
+      "status": "部分已做，扩展待开发",
+      "refs": [
+        "C20",
+        "C21",
+        "C28",
+        "D06"
+      ],
+      "dependencies": [
+        "T05",
+        "T10"
+      ],
+      "exit": "各扩展单独版本/费用/来源；既有图片/单视频/编排不重写为待做"
+    },
+    {
+      "id": "T22",
+      "title": "多语言与A/B组交付",
+      "priority": "P1",
+      "owner": "产品/媒体/QA",
+      "status": "待开发",
+      "refs": [
+        "C22",
+        "C23"
+      ],
+      "dependencies": [
+        "T18"
+      ],
+      "exit": "语言独立语音字体时长；A/B固定变量/组清单/费用/完整性"
+    },
+    {
+      "id": "T23",
+      "title": "授权外部发布与条件高级能力",
+      "priority": "P2",
+      "owner": "平台集成/模型工程",
+      "status": "未启动",
+      "refs": [
+        "C24",
+        "C25"
+      ],
+      "dependencies": [
+        "T20"
+      ],
+      "exit": "逐能力授权、材料、几何/声音或事实证据；无承诺不售"
+    }
+  ],
+  "work_package_progress": [
+    {
+      "id": "V3-01",
+      "current": "真实能力/来源未准入",
+      "refs": [
+        "E08",
+        "E09",
+        "V01",
+        "V03",
+        "V04",
+        "E06"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-02",
+      "current": "schema/不可变版本已实现；扩展合同待做",
+      "refs": [
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C22",
+        "C23",
+        "C24"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-03",
+      "current": "视觉/计划已有，规则回退/真实质量待补",
+      "refs": [
+        "C29",
+        "C14",
+        "E01",
+        "V02"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-04",
+      "current": "模型/报价门禁已有，真实配置/证据工具待补",
+      "refs": [
+        "C13",
+        "E02",
+        "E09"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-05",
+      "current": "身份/私有上传已有，真实宿主和协议冲突待解",
+      "refs": [
+        "C01",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-06",
+      "current": "原图10风格渲染已有，承诺配乐/输入质量待验",
+      "refs": [
+        "C17",
+        "V01",
+        "V02"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-07",
+      "current": "参考逐锚点已有，早期失败修复/场景参考待补",
+      "refs": [
+        "C04",
+        "C14",
+        "V03"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-08",
+      "current": "逐镜生成已有，混合策略/真实成本待补",
+      "refs": [
+        "C15",
+        "C17",
+        "E09",
+        "V01"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-09",
+      "current": "参考整片已有，实际模型/连续性待验",
+      "refs": [
+        "C14",
+        "C18",
+        "E09",
+        "V04"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-10",
+      "current": "中文原声ASR字幕/BGM内核已有，其他声音与真实质量待补",
+      "refs": [
+        "C17",
+        "C21",
+        "V04"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-11",
+      "current": "预算/交易恢复已有，真实渠道与财务恢复待补",
+      "refs": [
+        "C07",
+        "E02",
+        "E04",
+        "E05",
+        "V06",
+        "V09",
+        "C30"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-12",
+      "current": "完整QC/双复核/发布已有，技术修复/风险采样待补",
+      "refs": [
+        "C03",
+        "C19",
+        "V03",
+        "V04"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-13",
+      "current": "17页/端已有，临时文件/删除进度/再存和真机待补",
+      "refs": [
+        "C01",
+        "C08",
+        "C09",
+        "C10",
+        "E06",
+        "V07",
+        "C30"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-14",
+      "current": "社区全链源码已有，真实许可/商业/部分治理待补",
+      "refs": [
+        "C13",
+        "C17",
+        "C26",
+        "C27",
+        "E08",
+        "V08"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-15",
+      "current": "来源与目录已有，420整包/独立数据/准入工具未完成",
+      "refs": [
+        "C13",
+        "V01",
+        "V02",
+        "V03",
+        "V04"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "V3-16",
+      "current": "内网/基础服务已有，当前包/完整trace/财务/生产运维待补",
+      "refs": [
+        "C02",
+        "C06",
+        "C07",
+        "C11",
+        "C12",
+        "C26",
+        "D01",
+        "D02",
+        "E13"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "CX-01",
+      "current": "Linux真隔离/协议已补，真实业务执行/恢复释放待验",
+      "refs": [
+        "E03",
+        "E10",
+        "V05",
+        "V09",
+        "V10"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "CX-02",
+      "current": "19Skill/14Bundle文件已有，真实行为/许可/升级证据待补",
+      "refs": [
+        "C13",
+        "E03",
+        "E08",
+        "V05"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "CX-03",
+      "current": "工具/推理/意图预算已有，真实账单及崩溃恢复待补",
+      "refs": [
+        "C06",
+        "C07",
+        "E01",
+        "E02",
+        "V05",
+        "V09"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    },
+    {
+      "id": "CX-04",
+      "current": "独立双复核已有，真实误检/成本/准入集合待补",
+      "refs": [
+        "C03",
+        "C13",
+        "C19",
+        "V01",
+        "V03",
+        "V04",
+        "V05"
+      ],
+      "status": "IN_PROGRESS_NOT_ACCEPTED"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "G0",
+      "status": "部分源码/历史OS协议通过，实际服务/成本/宿主未闭合",
+      "tasks": [
+        "T01",
+        "T02",
+        "T04",
+        "T05",
+        "T15",
+        "T16",
+        "T17"
+      ]
+    },
+    {
+      "id": "G1",
+      "status": "合成链与实际媒体已具备，真实纵向原型未关闭",
+      "tasks": [
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11"
+      ]
+    },
+    {
+      "id": "G2",
+      "status": "恢复/交易源码已有，真实资金/四真机未关闭",
+      "tasks": [
+        "T12",
+        "T13",
+        "T16",
+        "T19"
+      ]
+    },
+    {
+      "id": "G3",
+      "status": "官方目录/社区源码已有，完整420及真实样本未关闭",
+      "tasks": [
+        "T15",
+        "T18",
+        "T19"
+      ]
+    },
+    {
+      "id": "G4",
+      "status": "不可称完整v3.1或正式收费发布",
+      "tasks": [
+        "T03",
+        "T14",
+        "T17",
+        "T20"
+      ]
+    }
+  ],
+  "summary": {
+    "requirements": 58,
+    "priority": {
+      "P0": 52,
+      "P1": 4,
+      "P2": 2
+    },
+    "code_gaps": 30,
+    "external": 14,
+    "validation": 14,
+    "documentation": 6,
+    "tasks": 23,
+    "work_packages": 20,
+    "full_product_verified": false,
+    "formal_requirement_closures_in_this_report": 0,
+    "completion_percentage": null
+  },
+  "registration": {
+    "checked_at": "2026-12-01T10:42:02.113Z",
+    "scope": "STATIC_REGISTRATION_NOT_BEHAVIORAL_ACCEPTANCE",
+    "requirements": [
+      {
+        "id": "P01-F01",
+        "title": "小程序身份、作品与草稿"
+      },
+      {
+        "id": "P01-F02",
+        "title": "拍照、相册输入与检查"
+      },
+      {
+        "id": "P01-F03",
+        "title": "免填表与自动商品档案"
+      },
+      {
+        "id": "P01-F04",
+        "title": "官方与社区共用的版本化预设"
+      },
+      {
+        "id": "P01-F05",
+        "title": "基于识别档案的自动制作"
+      },
+      {
+        "id": "P01-F06",
+        "title": "一键制作与版本一致性"
+      },
+      {
+        "id": "P01-F07",
+        "title": "按预设报价与冻结清单"
+      },
+      {
+        "id": "P01-F08",
+        "title": "分平台支付、订单与权益"
+      },
+      {
+        "id": "P01-F09",
+        "title": "持久自动生成与恢复"
+      },
+      {
+        "id": "P01-F10",
+        "title": "按清单验收与原子发布"
+      },
+      {
+        "id": "P01-F11",
+        "title": "体系化素材列表与领取权益"
+      },
+      {
+        "id": "P01-F12",
+        "title": "可选受限修改与识别纠错"
+      },
+      {
+        "id": "P01-F13",
+        "title": "取消、平台失败与退款"
+      },
+      {
+        "id": "P01-F14",
+        "title": "预设与识别运营、故障补偿"
+      },
+      {
+        "id": "P01-F15",
+        "title": "商品隐私、权限与到期清理"
+      },
+      {
+        "id": "P01-F16",
+        "title": "自助帮助与售后"
+      },
+      {
+        "id": "P01-F17",
+        "title": "识别、自助、社区与成本指标"
+      },
+      {
+        "id": "P01-F18",
+        "title": "网页Plus进阶编辑与创作"
+      },
+      {
+        "id": "P01-F19",
+        "title": "核心生成式商品广告服务"
+      },
+      {
+        "id": "P01-F20",
+        "title": "授权外部发布"
+      },
+      {
+        "id": "P01-F21",
+        "title": "预设详情、推荐与拍摄指引"
+      },
+      {
+        "id": "P01-F22",
+        "title": "用户触发的相册保存队列"
+      },
+      {
+        "id": "P01-F23",
+        "title": "双小程序适配与发布能力"
+      },
+      {
+        "id": "P01-F24",
+        "title": "合法账号绑定与Plus接续"
+      },
+      {
+        "id": "P01-F25",
+        "title": "输入充分性与真实内容降级"
+      },
+      {
+        "id": "P01-F26",
+        "title": "多模态识别、证据与有界重试"
+      },
+      {
+        "id": "P01-F27",
+        "title": "官方10套风格与节奏基线"
+      },
+      {
+        "id": "P01-F28",
+        "title": "社区创作、样例与审核发布"
+      },
+      {
+        "id": "P01-F29",
+        "title": "社区发现、收藏与用同款"
+      },
+      {
+        "id": "P01-F30",
+        "title": "派生、署名与版本权利"
+      },
+      {
+        "id": "P01-F31",
+        "title": "社区治理与数据隔离"
+      },
+      {
+        "id": "P01-F32",
+        "title": "方案组件目录与语义规范"
+      },
+      {
+        "id": "P01-F33",
+        "title": "方案、执行变体与订单快照"
+      },
+      {
+        "id": "P01-F34",
+        "title": "商品身份锁与包装结构约束"
+      },
+      {
+        "id": "P01-F35",
+        "title": "有证据脚本与精确帧时间轴"
+      },
+      {
+        "id": "P01-F36",
+        "title": "人物、场景与分镜参考帧"
+      },
+      {
+        "id": "P01-F37",
+        "title": "三条产线与逐镜混合执行"
+      },
+      {
+        "id": "P01-F38",
+        "title": "AI单镜商品讲解"
+      },
+      {
+        "id": "P01-F39",
+        "title": "参考图驱动的原生连续多镜"
+      },
+      {
+        "id": "P01-F40",
+        "title": "声音、字幕、配乐与后期兑现"
+      },
+      {
+        "id": "P01-F41",
+        "title": "跨帧商品、事实与声音质量门槛"
+      },
+      {
+        "id": "P01-F42",
+        "title": "模型能力注册与实际模型冻结"
+      },
+      {
+        "id": "P01-F43",
+        "title": "阶段幂等、供应商回执与恢复"
+      },
+      {
+        "id": "P01-F44",
+        "title": "多语言讲解与字幕变体"
+      },
+      {
+        "id": "P01-F45",
+        "title": "同商品的A/B开头对照"
+      },
+      {
+        "id": "P01-F46",
+        "title": "按执行变体的成本、时限与修复预算"
+      },
+      {
+        "id": "P01-F47",
+        "title": "案例资产、来源证据与发布验证"
+      },
+      {
+        "id": "P01-F48",
+        "title": "条件化高级方案与事实型方案"
+      },
+      {
+        "id": "P01-F49",
+        "title": "无浏览器依赖的云端服务化"
+      },
+      {
+        "id": "P01-F50",
+        "title": "可观测性、能力停售与版本回滚"
+      },
+      {
+        "id": "P01-F51",
+        "title": "四阶段Codex内容服务内核"
+      },
+      {
+        "id": "P01-F52",
+        "title": "可信Skill预载与风格目标组装"
+      },
+      {
+        "id": "P01-F53",
+        "title": "每单隔离实例与角色上下文"
+      },
+      {
+        "id": "P01-F54",
+        "title": "Codex受控工具与付费动作授权"
+      },
+      {
+        "id": "P01-F55",
+        "title": "交付前独立交叉核验"
+      },
+      {
+        "id": "P01-F56",
+        "title": "Codex检查点恢复与总成本约束"
+      },
+      {
+        "id": "P01-F57",
+        "title": "原子交付后的实例释放与清理核验"
+      },
+      {
+        "id": "P01-F58",
+        "title": "Codex与Skill版本的质量成本准入"
+      }
+    ],
+    "requirements_count": 58,
+    "business": {
+      "registered": 115,
+      "handler_keys": 113,
+      "special_handlers": [
+        "createPlatformSession",
+        "receivePaymentEvent"
+      ],
+      "missing": []
+    },
+    "management": {
+      "registered": 38,
+      "handler_keys": 38,
+      "missing": []
+    },
+    "packages": [
+      {
+        "id": "V3-01",
+        "name": "能力与来源准入",
+        "dependencies": [],
+        "requirements": [
+          "P01-F19",
+          "P01-F23",
+          "P01-F32",
+          "P01-F38",
+          "P01-F39",
+          "P01-F42",
+          "P01-F47"
+        ],
+        "gate": "G0"
+      },
+      {
+        "id": "V3-02",
+        "name": "schema与版本",
+        "dependencies": [
+          "V3-01"
+        ],
+        "requirements": [
+          "P01-F03",
+          "P01-F04",
+          "P01-F07",
+          "P01-F32",
+          "P01-F33",
+          "P01-F35"
+        ],
+        "gate": "G0"
+      },
+      {
+        "id": "V3-03",
+        "name": "商品与脚本规划",
+        "dependencies": [
+          "V3-02",
+          "V3-05"
+        ],
+        "requirements": [
+          "P01-F03",
+          "P01-F05",
+          "P01-F06",
+          "P01-F12",
+          "P01-F21",
+          "P01-F25",
+          "P01-F26",
+          "P01-F32",
+          "P01-F34",
+          "P01-F35"
+        ],
+        "gate": "G1"
+      },
+      {
+        "id": "V3-04",
+        "name": "模型注册与计划报价",
+        "dependencies": [
+          "V3-01",
+          "V3-02",
+          "V3-03"
+        ],
+        "requirements": [
+          "P01-F07",
+          "P01-F21",
+          "P01-F33",
+          "P01-F42",
+          "P01-F46"
+        ],
+        "gate": "G1"
+      },
+      {
+        "id": "V3-05",
+        "name": "身份与私有资产",
+        "dependencies": [
+          "V3-02"
+        ],
+        "requirements": [
+          "P01-F01",
+          "P01-F02",
+          "P01-F15",
+          "P01-F23"
+        ],
+        "gate": "G0"
+      },
+      {
+        "id": "V3-06",
+        "name": "原图与图包引擎",
+        "dependencies": [
+          "V3-03",
+          "V3-05"
+        ],
+        "requirements": [
+          "P01-F05",
+          "P01-F10",
+          "P01-F27",
+          "P01-F37"
+        ],
+        "gate": "G1"
+      },
+      {
+        "id": "V3-07",
+        "name": "参考帧与锁检查",
+        "dependencies": [
+          "V3-01",
+          "V3-03",
+          "V3-05"
+        ],
+        "requirements": [
+          "P01-F34",
+          "P01-F36",
+          "P01-F41"
+        ],
+        "gate": "G1"
+      },
+      {
+        "id": "V3-08",
+        "name": "逐镜AI引擎",
+        "dependencies": [
+          "V3-04",
+          "V3-07"
+        ],
+        "requirements": [
+          "P01-F19",
+          "P01-F37",
+          "P01-F38",
+          "P01-F43"
+        ],
+        "gate": "G1"
+      },
+      {
+        "id": "V3-09",
+        "name": "原生整片引擎",
+        "dependencies": [
+          "V3-04",
+          "V3-07"
+        ],
+        "requirements": [
+          "P01-F19",
+          "P01-F37",
+          "P01-F39",
+          "P01-F43"
+        ],
+        "gate": "G1"
+      },
+      {
+        "id": "V3-10",
+        "name": "统一后期",
+        "dependencies": [
+          "V3-06",
+          "V3-08",
+          "V3-09"
+        ],
+        "requirements": [
+          "P01-F10",
+          "P01-F35",
+          "P01-F40"
+        ],
+        "gate": "G1"
+      },
+      {
+        "id": "V3-11",
+        "name": "任务预算与交易",
+        "dependencies": [
+          "V3-02",
+          "V3-04",
+          "V3-05"
+        ],
+        "requirements": [
+          "P01-F08",
+          "P01-F09",
+          "P01-F12",
+          "P01-F13",
+          "P01-F43",
+          "P01-F46",
+          "P01-F49"
+        ],
+        "gate": "G2"
+      },
+      {
+        "id": "V3-12",
+        "name": "全包QC与发布",
+        "dependencies": [
+          "V3-03",
+          "V3-06",
+          "V3-07",
+          "V3-08",
+          "V3-09",
+          "V3-10",
+          "V3-11"
+        ],
+        "requirements": [
+          "P01-F10",
+          "P01-F11",
+          "P01-F34",
+          "P01-F40",
+          "P01-F41",
+          "P01-F47"
+        ],
+        "gate": "G1"
+      },
+      {
+        "id": "V3-13",
+        "name": "双小程序轻交互",
+        "dependencies": [
+          "V3-04",
+          "V3-05",
+          "V3-11",
+          "V3-12"
+        ],
+        "requirements": [
+          "P01-F01",
+          "P01-F02",
+          "P01-F06",
+          "P01-F11",
+          "P01-F12",
+          "P01-F16",
+          "P01-F21",
+          "P01-F22",
+          "P01-F23",
+          "P01-F49"
+        ],
+        "gate": "G2"
+      },
+      {
+        "id": "V3-14",
+        "name": "社区发布与治理",
+        "dependencies": [
+          "V3-02",
+          "V3-04",
+          "V3-12",
+          "V3-13"
+        ],
+        "requirements": [
+          "P01-F04",
+          "P01-F21",
+          "P01-F28",
+          "P01-F29",
+          "P01-F30",
+          "P01-F31",
+          "P01-F32",
+          "P01-F33"
+        ],
+        "gate": "G3"
+      },
+      {
+        "id": "V3-15",
+        "name": "样例基准与上架",
+        "dependencies": [
+          "V3-06",
+          "V3-07",
+          "V3-08",
+          "V3-09",
+          "V3-10",
+          "V3-12",
+          "V3-14"
+        ],
+        "requirements": [
+          "P01-F17",
+          "P01-F19",
+          "P01-F25",
+          "P01-F26",
+          "P01-F27",
+          "P01-F38",
+          "P01-F39",
+          "P01-F41",
+          "P01-F47"
+        ],
+        "gate": "G3"
+      },
+      {
+        "id": "V3-16",
+        "name": "观测发布与恢复",
+        "dependencies": [
+          "V3-11",
+          "V3-12",
+          "V3-15"
+        ],
+        "requirements": [
+          "P01-F14",
+          "P01-F15",
+          "P01-F16",
+          "P01-F17",
+          "P01-F23",
+          "P01-F43",
+          "P01-F49",
+          "P01-F50"
+        ],
+        "gate": "G4"
+      },
+      {
+        "id": "CX-01",
+        "name": "Codex原生运行时与每单实例/释放",
+        "dependencies": [],
+        "requirements": [
+          "P01-F51",
+          "P01-F53",
+          "P01-F56",
+          "P01-F57"
+        ],
+        "gate": "G0-CX→G2"
+      },
+      {
+        "id": "CX-02",
+        "name": "可信Skill供应与风格目标冻结",
+        "dependencies": [],
+        "requirements": [
+          "P01-F52",
+          "P01-F58"
+        ],
+        "gate": "G0-CX→G3"
+      },
+      {
+        "id": "CX-03",
+        "name": "受控MCP工具与推理出口预算恢复",
+        "dependencies": [
+          "CX-01",
+          "CX-02"
+        ],
+        "requirements": [
+          "P01-F51",
+          "P01-F54",
+          "P01-F56"
+        ],
+        "gate": "G1→G2"
+      },
+      {
+        "id": "CX-04",
+        "name": "独立双复核与Codex准入评测",
+        "dependencies": [
+          "CX-03"
+        ],
+        "requirements": [
+          "P01-F55",
+          "P01-F57",
+          "P01-F58"
+        ],
+        "gate": "G1→G4"
+      }
+    ]
+  },
+  "reviewed_at": "2026-12-01T11:19:37.447Z",
+  "source_commit": "510f7f6a69e3c8bbb75d5f705e0a246a84ee822e",
+  "evidence_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "d54b5320fc6fbdf6a7b2df64614fe239430251e9bf8dc9747c80cb7a04c021b7"
+    },
+    {
+      "path": "README.md",
+      "sha256": "3b162314106563e4e7f365ca96a155cc40dbcdc707f62396bead7a14bfec146e"
+    },
+    {
+      "path": "START-HERE.md",
+      "sha256": "9909d40a9c740a5156266a0b8f9b6d60dfc36ebbcec9ad7522c7ffdb478b9a22"
+    },
+    {
+      "path": "docs/01-产品需求PRD.md",
+      "sha256": "935ea99c6ea6e20f0516f534a4ebdddeb7eb84395847c535b8f3e5f3672f2a40"
+    },
+    {
+      "path": "docs/02-功能需求与用户流程.md",
+      "sha256": "3f240c4dc1821f8dcbf18f0a7ce552482cfd246df8e816e42e3255cb01e2dc6d"
+    },
+    {
+      "path": "docs/03-架构数据与接口.md",
+      "sha256": "e7cb1e2b4925616c0e8e6b74b22d2e8aba55da2683cb3c6ebeef4069acc76042"
+    },
+    {
+      "path": "docs/04-计费交易与运营.md",
+      "sha256": "b7da3db0cfd38cf150a04fb45e80818435c822e2d890b49cdc626a895c2fb851"
+    },
+    {
+      "path": "docs/05-验收测试与实施计划.md",
+      "sha256": "255c8aa2d9b08219c72f64d70f2fb1ec23caa73ef0b971bb9f6bec874126f987"
+    },
+    {
+      "path": "docs/guides/STATUS.md",
+      "sha256": "6936c2c304b2c0cbc9b8368f028dd77c0ac8c532b71f742510d5b105c9e5e4a5"
+    },
+    {
+      "path": "docs/verification/local-inspection-2026-12-01.json",
+      "sha256": "eb9933114737eaedcb6c722682519cdd53dad8691c915811b3ab474452cb946c"
+    },
+    {
+      "path": "docs/verification/native-agent-linux-2026-11-06.json",
+      "sha256": "bb921fe7840f706668a8b27dbf7707f06b2e2ca64778d0647b49e9cdf941f6c0"
+    },
+    {
+      "path": "scripts/dev-setup.ts",
+      "sha256": "31e8375298c303f4d5af61ed4a2e9b71e476c71cc36de49195a8007c6437ef22"
+    },
+    {
+      "path": "src/api/db/seed.ts",
+      "sha256": "3643668d16d28a3181852e3ba9b309175a6355fdb1a60c9c85360a81b2feb68c"
+    },
+    {
+      "path": "src/api/modules/assets.ts",
+      "sha256": "3bbe0c4f6f97db3f75d9757945a237dd477ddf8a6a1b42cb63b62eaca7b3def3"
+    },
+    {
+      "path": "src/api/modules/commerce.ts",
+      "sha256": "bb4251af68184b173b431959f0a4534d7f91543f54ccf8ebd81f76f92fd6570a"
+    },
+    {
+      "path": "src/api/modules/community.ts",
+      "sha256": "16e793098e3b8c46e734803cb145c6da9076e517341c8c1f675571291e11e19b"
+    },
+    {
+      "path": "src/api/modules/delivery.ts",
+      "sha256": "1fb9aa98fffcdad97833d4da4f42039d4b88bb278ed9bb6aa9cf8bc8a62c7f63"
+    },
+    {
+      "path": "src/api/modules/identity.ts",
+      "sha256": "72086249e184c5fa6c57481d247171846d0f7d6041009089434c5f52d6023fe2"
+    },
+    {
+      "path": "src/api/modules/metrics.ts",
+      "sha256": "e54f8fd834422991c8fdb2d36e1901fbf6db6cafce8f6e7c5bda0abd96971488"
+    },
+    {
+      "path": "src/api/modules/plans.ts",
+      "sha256": "1a092697fad91c04464d5c02ab421c280e8640d910d6ab597de6af02567592cc"
+    },
+    {
+      "path": "src/api/modules/product-insights.ts",
+      "sha256": "6f3bb06719fbd29083fe88b826e2f2cca4449cc81be3f06db0ddf88a10bd2ac8"
+    },
+    {
+      "path": "src/api/modules/products.ts",
+      "sha256": "0cf6af87181e7cd79b3e1110cb072df69d536db4e4a579e7aa68325aee29bcdb"
+    },
+    {
+      "path": "src/api/modules/support-desk.ts",
+      "sha256": "1be31c9f44acd439d7d27500b08fc06436506916c8e84f5028cb5dd780991b88"
+    },
+    {
+      "path": "src/api/privacy/journal.ts",
+      "sha256": "77be478a56de3323ecb85eca2bcba8d27f8463b0cf1837c1c9231bb67c8c0089"
+    },
+    {
+      "path": "src/api/routes/business.ts",
+      "sha256": "777997a1453397c20fc25f69ff0d0cccd77b706b85b0089c9651e471a59fd5ae"
+    },
+    {
+      "path": "src/api/routes/management.ts",
+      "sha256": "6883cb3b936c266df82e09f50242ff2e35820d324fe665f271ed92d57a6e760c"
+    },
+    {
+      "path": "src/api/storage/private-objects.ts",
+      "sha256": "0cf184b6566bf21aad4aaa4c9870d2dd5ef24704301e481ff873fa480f5297a9"
+    },
+    {
+      "path": "src/mini-alipay/host.ts",
+      "sha256": "b63b64ebd9314ae32f3fab3d08e60e2406471d7736ca9a5d1cb4741eda4e96ec"
+    },
+    {
+      "path": "src/mini-douyin/host.ts",
+      "sha256": "e538caa932a38387f1952b4b39f7c569677a8674166c678a97e2e0c1155d65b8"
+    },
+    {
+      "path": "src/preview/review-main.tsx",
+      "sha256": "5231b3e56ac1ab69bd98642b7fe1d60ae285506f2c4bcc958e0b2e6e0761c38e"
+    },
+    {
+      "path": "src/shared/client/album.ts",
+      "sha256": "be72be7c4214a4617e2986f5a323e1b2e87f7a255d57cfa1b3904e6a14e0d3df"
+    },
+    {
+      "path": "src/shared/client/api.ts",
+      "sha256": "c881a86cba25bf101b69092f89b2d6e233fc9e5328d116fa0faae7f70ad9479c"
+    },
+    {
+      "path": "src/shared/domain/creative-components.ts",
+      "sha256": "460785665213a06067d377cf6e637b5f202a6003d52cb006e6a5cba633266b8f"
+    },
+    {
+      "path": "src/shared/domain/plus-video.ts",
+      "sha256": "bd3ef767d3bd6eb981784aedf68be2b42218b74d4d6a0a3fc75c496a57845718"
+    },
+    {
+      "path": "src/shared/platform/payments.ts",
+      "sha256": "742f81bb8224378985b197d4e7c1c36bad36ae5c5bc71b2ff7f4c0b9fa4ec8ac"
+    },
+    {
+      "path": "src/shared/platform/ports.ts",
+      "sha256": "1c0a28a61257ea14bf15b654bea154d33f11d4b056532196fa3dc12d6ac9d4b2"
+    },
+    {
+      "path": "src/shared/platform/taro-host.ts",
+      "sha256": "2b850ca49e782a8825c4a43418016ecb7c31d361d8f0b2ad02f000bf9a66a513"
+    },
+    {
+      "path": "src/shared/ui/community.tsx",
+      "sha256": "2ebe082861242defdbbbb4a30422db8436004750ff92950fa1e43e215ca7b673"
+    },
+    {
+      "path": "src/shared/ui/creator-workflow.tsx",
+      "sha256": "fbe86c8abd9b972b67ca4a3ce38ea0cdbf45353ba58b4f2f9cbf5725a988a84b"
+    },
+    {
+      "path": "src/shared/ui/pages.tsx",
+      "sha256": "dead6fc774f90d530012a7a1664a6337c948a95e7953d8e84e68f0f9e50e7383"
+    },
+    {
+      "path": "src/shared/ui/recommendations.tsx",
+      "sha256": "0e4233be8b7ae9b8f0b1acae588cf6eb7b1d2ec3c2ea0472fae156251bbdb60a"
+    },
+    {
+      "path": "src/web/main.tsx",
+      "sha256": "c675a0e6063e9426609147a6ae8861435555c72cb3142659e352d682758a302a"
+    },
+    {
+      "path": "src/web/video-workspace.tsx",
+      "sha256": "450b5799c7ad5fa8a118055e955c16e1443625d2cead4d8bfdfd0ed7afdd9f52"
+    },
+    {
+      "path": "src/worker/analysis/profile.ts",
+      "sha256": "4709972807192ff00930baf8da79c8c95931991199f5e4d5452c6486ed62d03f"
+    },
+    {
+      "path": "src/worker/audio/contract.ts",
+      "sha256": "fde2ffaef2a2ceea3bc991516306a3ebd9c7d2230bbfe6131d4d1406ca2ce242"
+    },
+    {
+      "path": "src/worker/codex/admission.ts",
+      "sha256": "508048ec1741b1291c4f028d85c3ab0ea494b3cb98bd83739da30042a10aa89e"
+    },
+    {
+      "path": "src/worker/codex/planning.ts",
+      "sha256": "c9b7c81626c1f7ab6ea48de213bf58be903daa55110267fbeea16f05f1d1cdff"
+    },
+    {
+      "path": "src/worker/codex/skills.ts",
+      "sha256": "8e95bb4e2617f10e4fa7c2b3ada0794459b284f1d8ac72d017ecbeac1cea3403"
+    },
+    {
+      "path": "src/worker/compiler/plan.ts",
+      "sha256": "dc1bee5707e89fd9056790fe90d3117622454d41ac9840c677961522b08a9c92"
+    },
+    {
+      "path": "src/worker/compiler/snapshot.ts",
+      "sha256": "113eb4a405ac390616bd83a13e21b12cddf508773b313a2b06aab259a2164113"
+    },
+    {
+      "path": "src/worker/generation/contracts.ts",
+      "sha256": "2afb42f3d38eb1c3c1400504c9f93b5ccbdcd94d664e076b5dbfede4e5302a8b"
+    },
+    {
+      "path": "src/worker/generation/gateway.ts",
+      "sha256": "1d98a5daedd16297015aabe804619a0bd90406ef43f05683dcfb4bc32f60d26e"
+    },
+    {
+      "path": "src/worker/generation/reference-material.ts",
+      "sha256": "a54222ae05411d2bdbd5c13dee4f5bea66c3cb8799dd76b3266e706106a01d45"
+    },
+    {
+      "path": "src/worker/generation/reference-service.ts",
+      "sha256": "46206fb8df39115f812e054ba1481c0a15ebb5a50d1cd9e8f2901a14a3d04aaa"
+    },
+    {
+      "path": "src/worker/generation/requests.ts",
+      "sha256": "bf83dfb51a8bd0717f321d82b6b34cdc8892159afb65d9f3da2d0868d0c59e88"
+    },
+    {
+      "path": "src/worker/lifecycle/media-maintenance-main.ts",
+      "sha256": "ea7b42cc07ca2277d7a3e94df2d6b811f8f845bfd7bf45f055a499995f147228"
+    },
+    {
+      "path": "src/worker/lifecycle/privacy-restore.ts",
+      "sha256": "b328d55381896bd286d0978896bdfe61de4c4d2267493880ee4b240649746602"
+    },
+    {
+      "path": "src/worker/lifecycle/termination.ts",
+      "sha256": "16f4b5563e602907b572300fbebc0e5248eef53ddb2089783681080ad5c763b3"
+    },
+    {
+      "path": "src/worker/main.ts",
+      "sha256": "abd406ecebd17f4aba454910896860f5e5aa39b242fa4888c84550a9f5ed0f9e"
+    },
+    {
+      "path": "src/worker/media/generated-pipeline.ts",
+      "sha256": "8ca537ab18781b0c73a4d5b941a1eca0954985bcfec4830fc6ce50ba4397a1e4"
+    },
+    {
+      "path": "src/worker/media/native-audio-post.ts",
+      "sha256": "8af3878b0067c56e1eb14ddda743502b598acb190f3df26af8eddd38718028cb"
+    },
+    {
+      "path": "src/worker/media/native-order-pipeline.ts",
+      "sha256": "f45d4ba89d71cffacfdfc41006459b07adcd5a98a159a9d407d3e1c269219542"
+    },
+    {
+      "path": "src/worker/media/photo-pipeline.ts",
+      "sha256": "bb0e8099b9b6064275054c8ab2c78c7c6768af677167bfddbbe5cbc50a34cb6b"
+    },
+    {
+      "path": "src/worker/observability.ts",
+      "sha256": "b9e381b654a117a213cb631559b8e53d5a5c09b5a3ece0064b92eb33dccb0b13"
+    },
+    {
+      "path": "src/worker/payments/reconcile.ts",
+      "sha256": "1ae03810f3386ea014c9c5524ba2b9de06f6e5d79d9ca152232e3c4da78b0ae1"
+    },
+    {
+      "path": "src/worker/previews/service.ts",
+      "sha256": "b0297529bda7177bbae41367321da43300a44e59aa2127c1d1479550374f6dbb"
+    },
+    {
+      "path": "src/worker/providers/vision.ts",
+      "sha256": "c3504091314056bb90105cfaf3818a3b13b75eef6a3c627f9c2a42aa6db63e32"
+    },
+    {
+      "path": "src/worker/queue/leases.ts",
+      "sha256": "3da63d2bb7b26fd5078bf3b7557eeeccf901fec7694fc669b8389458b6dfb6e5"
+    },
+    {
+      "path": "src/worker/repair/coordinator.ts",
+      "sha256": "52b456183675fcf6f75488c96e855a3c36c70fff4cc8fcced98be0421d949336"
+    },
+    {
+      "path": "src/worker/review/evidence.ts",
+      "sha256": "bc916e1e0fc06a82a2eca5c33783f01afd5a35d615d3c0f430511dfce157f840"
+    },
+    {
+      "path": "src/worker/review/qc.ts",
+      "sha256": "f5fc16c53b02201bcce43ab3440d17905afc30ad9afe66585ba4ba73cef5b359"
+    },
+    {
+      "path": "src/worker/revisions/context.ts",
+      "sha256": "f0a5d64ae88656e9594c12654dfcc39bdc6142fbfb592b4670e37a228a366881"
+    },
+    {
+      "path": "src/worker/revisions/media.ts",
+      "sha256": "a028e62215518fc0d0505860245dc51552c323aed0128db74b6bc444e7149591"
+    },
+    {
+      "path": "src/worker/revisions/service.ts",
+      "sha256": "5fbf1bee7d26992fed62b351bf65e39b9b05bb3810c8a7d53e6d2768a2da585b"
+    },
+    {
+      "path": "src/worker/runtime.ts",
+      "sha256": "de0e80fbc8a777317a5c01293337f0ef16cc6b095d2ef1e74594f0cbaaa3dc0a"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-01T11:19:38.081Z",
+  "scope": "DOCUMENTATION_LEDGER_STRUCTURE_AND_REFERENCE_CHECKS",
+  "base_commit": "510f7f6a69e3c8bbb75d5f705e0a246a84ee822e",
+  "status": "PASS",
+  "requirement_ids": 58,
+  "code_gaps": 30,
+  "tasks": 23,
+  "work_packages": 20,
+  "broken_files": [],
+  "out_of_range": [],
+  "uncovered": [],
+  "hash_mismatch": [],
+  "markdown_links": 255,
+  "evidence_files_verified": 75,
+  "priority": {
+    "P0": 52,
+    "P1": 4,
+    "P2": 2
+  },
+  "business_registration": {
+    "registered": 115,
+    "ordinary_handlers": 113,
+    "special_routes": 2,
+    "missing": 0
+  },
+  "management_registration": {
+    "registered": 38,
+    "missing": 0
+  },
+  "external_items": 14,
+  "validation_items": 14,
+  "documentation_items": 6,
+  "task_dependencies_acyclic": true,
+  "all_gap_ids_assigned_to_tasks": true,
+  "artifact_files": [
+    {
+      "path": "docs/实施/未完成内容与代码缺口及进度待办-2026-12-01.md",
+      "bytes": 75738,
+      "sha256": "ea89fc0ed4fd3537127a57542cd04cb2cf09327777a65d34125b3c891dd4b8ca"
+    },
+    {
+      "path": "docs/实施/未完成内容与代码缺口及进度待办-2026-12-01.json",
+      "bytes": 124617,
+      "sha256": "41a2f56b423aac4ebbd8e1cad0431f4459259351da38f83b7ee84c1d5825eb4f"
+    }
+  ],
+  "business_source_changed": false,
+  "application_tests_rerun": false,
+  "real_provider_calls": false,
+  "payment_operations": false,
+  "deployment": false,
+  "full_product_verified": false,
+  "production_admitted": false,
+  "limitations": [
+    "按58项主需求、20工作包与活动源码模块盘点，不声称发现全部潜在bug。",
+    "项目禁止子代理，未运行技能所述逐需求独立代理/反证流程；逐项验收状态仍未关闭。",
+    "CONFIRMED_BOUNDARY为源码可直接看到的限制；SCOPED_ABSENCE是限定src/scripts及接口目录未找到完整接线，不证明其他名称或外部系统绝对不存在。",
+    "CONDITIONAL_EXTENSION是当前子集与更广目标之间差距，须先核实际合同；不可强行称全部P0缺陷。",
+    "无真实模型、付款、数据库、服务器在线或真机测试；引用上轮检查和历史实测必须保留时点。"
+  ]
+}

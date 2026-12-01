@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 2026-12-01 — Numbered unfinished-work ledger / 编号未完成台账
+
+- 新增[完整进度待办](docs/实施/未完成内容与代码缺口及进度待办-2026-12-01.md)及同名JSON：58需求/20工作包、30已知代码边界、14外部/14验收/6文档任务和23执行待办；区分条件扩展、外部接入与真正源码缺口。 / Added a complete numbered maintenance ledger, not an exhaustive bug audit or product acceptance.
+- 静态登记核对115业务和38管理接口无遗漏处理器；102份test文件非空。核对不证明接口行为、全套测试或真实支付通过，历史失败和冻结状态均保留。 / Registration and inventory checks do not certify runtime correctness or external capabilities.
+- 本轮仅文档维护与限定静态检索，未修改业务/合同/SQL，未调用模型/支付或部署；覆盖、链接、行号、摘要与依赖另行检查。 / Documentation-only update with scoped coverage/link/hash checks.
+
 ## 2026-12-01 — Local inspection and delivery inventory / 本地检查与交付清单
 
 - 实测旧完整清单605项中20项摘要已变化，四目标被现有选择器拒绝；修复前11月6日增量证据27项源码摘要全部相符。历史记录保持，不重写为当轮通过。 / The prior full manifest is stale; the original patch source evidence matched at inspection time. Historical records remain unchanged.
