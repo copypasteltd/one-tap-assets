@@ -16,6 +16,7 @@ export interface Config {
     speech?:{enabled:boolean;baseUrl:string;apiKey:string;allowedHosts:string[]};
     listening?:{enabled:boolean;baseUrl:string;apiKey:string;allowedHosts:string[]} };
   managementTokens: string;
+  financialRecovery?:{trustPath:string;trustSha256:string};
   plusRender:{enabled:boolean;priceFen:number;pricingVersion:string};
   plusVideoRender:{enabled:boolean;priceFen:number;pricingVersion:string;budgetMicro:number;listeningModelVersionId:string};
   samples: { dailyBudgetMicro: number; costCeilingMicro: number; maxConcurrent: number; deadlineSeconds: number };
@@ -53,6 +54,7 @@ export function config(overrides: Partial<Config> = {}): Config {
       ...(text('ASR_BASE_URL')?{speech:{enabled:enabled('ASR_SERVICE_ENABLED'),baseUrl:text('ASR_BASE_URL'),apiKey:text('ASR_API_KEY'),
         allowedHosts:text('ASR_ALLOWED_HOSTS').split(',').map(s=>s.trim()).filter(Boolean)}}:{}) },
     managementTokens: text('MANAGEMENT_TOKENS_JSON'),
+    financialRecovery:{trustPath:text('FINANCIAL_RECOVERY_TRUST_PATH'),trustSha256:text('FINANCIAL_RECOVERY_TRUST_SHA256')},
     plusRender:{enabled:enabled('PLUS_IMAGE_RENDER_ENABLED'),priceFen:num('PLUS_IMAGE_RENDER_PRICE_FEN',0),pricingVersion:text('PLUS_IMAGE_RENDER_PRICING_VERSION')},
     plusVideoRender:{enabled:enabled('PLUS_VIDEO_RENDER_ENABLED'),priceFen:num('PLUS_VIDEO_RENDER_PRICE_FEN',0),pricingVersion:text('PLUS_VIDEO_RENDER_PRICING_VERSION'),
       budgetMicro:num('PLUS_VIDEO_RENDER_BUDGET_MICRO',0),listeningModelVersionId:text('PLUS_VIDEO_LISTENING_MODEL_VERSION_ID')},

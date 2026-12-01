@@ -50,7 +50,8 @@ export async function bootstrapDeletionJournal(pool: pg.Pool, cfg: Config): Prom
 export async function replayDeletionJournal(pool: pg.Pool, cfg: Config, expectedHeadSha256: string): Promise<{ applied: number; skipped: number }> {
   const journal = new DeletionJournal(cfg); await journal.blockRestore(expectedHeadSha256);
   const snapshot = await journal.snapshot(expectedHeadSha256); let applied = 0; let skipped = 0;
-  await pool.query('UPDATE privacy_journal_state SET initialized=false,financial_recovery_required=true,updated_at=now() WHERE source_id=$1', [journal.sourceId]);
+  const financial=await journal.financialRestore();
+  await pool.query('UPDATE privacy_journal_state SET initialized=false,financial_recovery_required=true,financial_recovery_id=$2,financial_completion_id=NULL,updated_at=now() WHERE source_id=$1', [journal.sourceId,financial?.anchor.recovery_id??null]);
   for (const entry of snapshot.entries) {
     await transaction(pool, async db => {
       const prior = (await db.query<{ entry_sha256: string }>('SELECT entry_sha256 FROM privacy_replay_receipts WHERE source_id=$1 AND sequence=$2', [journal.sourceId, entry.sequence])).rows[0];
@@ -89,8 +90,9 @@ export async function finishPrivacyRestore(pool: pg.Pool, cfg: Config, expectedH
           && Object.entries(media.object_states).every(([state, count]) => state === 'DELETED' || count === 0), 'PRIVACY_RESTORE_CLEANUP_PENDING', '恢复后的受控媒体、费用或主库清理尚未通过', 503);
       }
     }
-    await db.query(`INSERT INTO privacy_journal_state(source_id,head_sha256,sequence,initialized,financial_recovery_required) VALUES($1,$2,$3,true,true)
-      ON CONFLICT(source_id) DO UPDATE SET head_sha256=excluded.head_sha256,sequence=excluded.sequence,initialized=true,financial_recovery_required=true,updated_at=now()`, [journal.sourceId, snapshot.sha256, snapshot.head.sequence]);
+    const financial=await journal.financialRestore();
+    await db.query(`INSERT INTO privacy_journal_state(source_id,head_sha256,sequence,initialized,financial_recovery_required,financial_recovery_id) VALUES($1,$2,$3,true,true,$4)
+      ON CONFLICT(source_id) DO UPDATE SET head_sha256=excluded.head_sha256,sequence=excluded.sequence,initialized=true,financial_recovery_required=true,financial_recovery_id=excluded.financial_recovery_id,financial_completion_id=NULL,updated_at=now()`, [journal.sourceId, snapshot.sha256, snapshot.head.sequence,financial?.anchor.recovery_id??null]);
   });
   await journal.unblockRestore(expectedHeadSha256);
 }

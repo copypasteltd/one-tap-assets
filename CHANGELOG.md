@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — Financial restore evidence gate / 持续构建第四批
+
+- 新增045前向迁移、独立恢复批次签名历史、本地33表有界核验、独立核验者/批准者Ed25519双签及不可变完成证明；001—044不改。 / Add restore epochs, financial inventory and independently pinned dual-signed completion without rewriting old ledgers.
+- 恢复先阻断/隐私重放，未知交易费用/账本差异/活动任务/旧批次证明不解锁；DB完成后锁定重验及独立标记写入，失败保持冻结、原证明重试。 / Crash-safe admission, not an automatic provider reconciliation or certificate-signing service.
+- 7单元、32原生专项、类型及四目标构建PASS；实际PG备份恢复和签名，外部账户/付款/模型/批准身份合成，详见[准确证据](docs/verification/financial-recovery-progress-2026-12-02.json)。outbox夹具、模型计数字段、测试SQL/类型失败保留，不改标。 / Preserve failed attempts and separate local consistency from true account completeness.
+- C07仍部分：真实原交易获取、差异补账、独立主体与完整资金恢复演练待做；无真实付款/模型调用、浏览器/真机/部署或启售。HTTP-only、原生环境和无子代理不变。 / No full-product or production-admission claim.
+
 ## 2026-12-01 — Silent pre-video reference repair subset / 持续构建第三批
 
 - 044前向迁移保护YPCC-EARLY-REFERENCE-1原阶段证明和绑定；完整原报告/图片/费用重验，仅确定FAIL可按原单一次修复，未知/不可读无新权限。 / Immutable original reference-failure proof, not a fabricated publication or identity PASS.

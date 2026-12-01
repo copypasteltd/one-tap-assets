@@ -5,6 +5,7 @@ import type { Config } from '../config.js';
 import { inside } from '../config.js';
 import { AppError, requireThat } from '../lib/errors.js';
 import { hash, hmac, equalSecret, id } from '../lib/crypto.js';
+import {verifyFinancialCertificate} from './financial-proof.js';
 
 export interface DeletionIntent {
   schema_version: '1.0.0'; source_id: string; request_id: string; tenant_id: string; owner_id: string; created_at: string;
@@ -14,6 +15,10 @@ export interface DeletionIntent {
 export interface JournalHead { schema_version: '1.0.0'; source_id: string; key_id: string; sequence: number; entry_sha256: string; signature: string }
 export interface JournalEntry { sequence: number; previous_sha256: string; intent: DeletionIntent; signature: string }
 export interface JournalSnapshot { head: JournalHead; sha256: string; entries: JournalEntry[] }
+export interface FinancialRestoreAnchor {version:'YPCC-FINANCIAL-ANCHOR-1';source_id:string;recovery_id:string;privacy_head_sha256:string;backup_sha256:string;backup_at:string;opened_at:string;sequence:number;previous_anchor_sha256:string}
+export interface FinancialRestoreMarker {anchor:FinancialRestoreAnchor;anchor_sha256:string;completion_id:string|null;certificate_sha256:string|null;signature:string}
+export function financialFlagsOff(cfg:Config):boolean{return !cfg.paymentsEnabled&&!cfg.generationEnabled&&!cfg.codex.enabled&&!cfg.publishingEnabled
+ &&!cfg.plusRender.enabled&&!cfg.plusVideoRender.enabled&&!cfg.provider.speech?.enabled&&!cfg.provider.listening?.enabled;}
 const zero = '0'.repeat(64); const digest = /^[a-f0-9]{64}$/; const identifier = /^[A-Za-z0-9_-]{1,128}$/;
 function exact(value: unknown, keys: string[]): asserts value is Record<string, unknown> {
   requireThat(value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -117,19 +122,112 @@ export class DeletionJournal {
     try { await this.ready(db); }
     catch (error) { throw new AppError(error instanceof AppError ? error.code : 'PRIVACY_JOURNAL_UNAVAILABLE', '服务维护中，请稍后重试', 503, true); }
   }
-  private async ready(db: Db): Promise<void> {
+  async assertPrivacyReady(db:Db):Promise<void>{await this.ready(db,false);}
+  private async ready(db: Db,financial=true): Promise<void> {
     await this.directory();
     try { await lstat(join(this.root, 'restore-block.json')); throw new AppError('PRIVACY_RESTORE_PENDING', '数据恢复正在重放删除标记', 503, true); }
     catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
     const { head, sha256 } = await this.readHead();
-    const row = (await db.query<{ head_sha256: string; sequence: string; initialized: boolean; financial_recovery_required: boolean }>('SELECT * FROM privacy_journal_state WHERE source_id=$1', [this.sourceId])).rows[0];
+    const row = (await db.query<{ head_sha256: string; sequence: string; initialized: boolean; financial_recovery_required: boolean;financial_recovery_id:string|null;financial_completion_id:string|null }>('SELECT * FROM privacy_journal_state WHERE source_id=$1', [this.sourceId])).rows[0];
     requireThat(row?.initialized && row.head_sha256 === sha256 && Number(row.sequence) === head.sequence,
       'PRIVACY_RESTORE_PENDING', '删除日志尚未初始化或恢复数据库需要先重放删除标记', 503);
-    // A DB restore may also have lost paid intents/payment events. Privacy replay
-    // cannot certify their recovery. Only a non-production, all-paid-flags-off
-    // preview is admitted until independent financial recovery is implemented.
-    requireThat(!row.financial_recovery_required || (this.cfg.env !== 'production' && !this.cfg.paymentsEnabled && !this.cfg.generationEnabled && !this.cfg.codex.enabled),
-      'FINANCIAL_RESTORE_PENDING', '服务维护中，请稍后重试', 503);
+    // Privacy replay alone never proves financial recovery. Production/paid
+    // admission also binds the independent restore epoch and dual-signed proof.
+    if(financial)await this.financialReady(db,row);
+  }
+  private checkedFinancialMarker(raw:unknown):FinancialRestoreMarker{
+    exact(raw,['anchor','anchor_sha256','completion_id','certificate_sha256','signature']);
+    exact(raw.anchor,['version','source_id','recovery_id','privacy_head_sha256','backup_sha256','backup_at','opened_at','sequence','previous_anchor_sha256']);
+    const anchor=raw.anchor,{signature,...unsigned}=raw;
+    requireThat(anchor.version==='YPCC-FINANCIAL-ANCHOR-1'&&anchor.source_id===this.sourceId
+      &&typeof anchor.recovery_id==='string'&&/^recovery_[a-f0-9]{32}$/.test(anchor.recovery_id)
+      &&typeof anchor.privacy_head_sha256==='string'&&digest.test(anchor.privacy_head_sha256)
+      &&typeof anchor.backup_sha256==='string'&&digest.test(anchor.backup_sha256)&&anchor.backup_sha256!==zero
+      &&typeof anchor.backup_at==='string'&&Number.isFinite(Date.parse(anchor.backup_at))&&new Date(anchor.backup_at).toISOString()===anchor.backup_at
+      &&typeof anchor.opened_at==='string'&&Number.isFinite(Date.parse(anchor.opened_at))&&new Date(anchor.opened_at).toISOString()===anchor.opened_at
+      &&Date.parse(anchor.backup_at)<=Date.parse(anchor.opened_at)
+      &&Number.isSafeInteger(anchor.sequence)&&Number(anchor.sequence)>0&&Number(anchor.sequence)<=10000
+      &&typeof anchor.previous_anchor_sha256==='string'&&digest.test(anchor.previous_anchor_sha256)
+      &&(anchor.sequence===1?anchor.previous_anchor_sha256===zero:anchor.previous_anchor_sha256!==zero)
+      &&raw.anchor_sha256===hash(anchor)&&typeof signature==='string'&&equalSecret(signature,this.sign(unsigned))
+      &&((raw.completion_id===null&&raw.certificate_sha256===null)||(typeof raw.completion_id==='string'&&/^financial_completion_[a-f0-9]{32}$/.test(raw.completion_id)
+       &&typeof raw.certificate_sha256==='string'&&digest.test(raw.certificate_sha256))),
+      'FINANCIAL_ANCHOR_INVALID','独立财务恢复批次或签名不一致',503);
+    return raw as unknown as FinancialRestoreMarker;
+  }
+  private async financialHistory():Promise<FinancialRestoreMarker[]>{
+    await this.directory();const names=(await readdir(this.root)).filter(n=>/^financial-anchor-recovery_[a-f0-9]{32}[.]json$/.test(n));
+    requireThat(names.length<=10000,'FINANCIAL_HISTORY_LIMIT','恢复历史超过当前核验容量，不按部分记录放行',503);
+    const history:FinancialRestoreMarker[]=[];
+    for(const name of names){const record=this.checkedFinancialMarker(await this.read(name,8192));
+      requireThat(name==='financial-anchor-'+record.anchor.recovery_id+'.json'&&record.completion_id===null&&record.certificate_sha256===null,
+        'FINANCIAL_ANCHOR_INVALID','恢复历史文件名或原始记录不一致',503);history.push(record);}
+    history.sort((a,b)=>a.anchor.sequence-b.anchor.sequence);let previous=zero;
+    for(const [index,record] of history.entries()){
+      requireThat(record.anchor.sequence===index+1&&record.anchor.previous_anchor_sha256===previous,
+        'FINANCIAL_HISTORY_CHANGED','独立恢复历史缺失、分叉或已回滚',503);previous=record.anchor_sha256;
+    }
+    return history;
+  }
+  private async currentFinancialMarker():Promise<FinancialRestoreMarker|null>{
+    try{return this.checkedFinancialMarker(await this.read('financial-restore.json',8192));}
+    catch(error){if((error as NodeJS.ErrnoException).code==='ENOENT')return null;throw error;}
+  }
+  /** Must point at the newest retained recovery, not an old completed marker. */
+  async financialRestore():Promise<FinancialRestoreMarker|null>{
+    const history=await this.financialHistory(),current=await this.currentFinancialMarker(),latest=history.at(-1);
+    if(!latest){requireThat(!current,'FINANCIAL_HISTORY_CHANGED','财务恢复历史缺失',503);return null;}
+    requireThat(current,'FINANCIAL_ANCHOR_MISSING','当前财务恢复标记丢失，仍保持冻结',503);
+    requireThat(current.anchor_sha256===latest.anchor_sha256,'FINANCIAL_HISTORY_CHANGED','当前标记不是最新独立恢复批次',503);return current;
+  }
+  async beginFinancialRestore(expected:string,recoveryId:string,backupSha256:string,backupAt:string):Promise<FinancialRestoreMarker>{
+    requireThat(/^recovery_[a-f0-9]{32}$/.test(recoveryId)&&digest.test(backupSha256)&&backupSha256!==zero&&Number.isFinite(Date.parse(backupAt))&&new Date(backupAt).toISOString()===backupAt&&Date.parse(backupAt)<=Date.now(),
+      'FINANCIAL_ANCHOR_INVALID','恢复需要全新恢复编号及数据库外固定的备份摘要',422);
+    return this.locked(async()=>{await this.snapshot(expected);const history=await this.financialHistory(),prior=await this.currentFinancialMarker(),latest=history.at(-1);
+      if(latest?.anchor.recovery_id===recoveryId){
+        requireThat(latest.anchor.privacy_head_sha256===expected&&latest.anchor.backup_sha256===backupSha256&&latest.anchor.backup_at===backupAt
+          &&(!prior||prior.anchor_sha256!==latest.anchor_sha256||prior.completion_id===null),'FINANCIAL_RECOVERY_REUSED','旧完成编号或原恢复参数不能复用',409);
+        await this.replace('restore-block.json',{source_id:this.sourceId,expected_sha256:expected});
+        if(!prior||prior.anchor_sha256!==latest.anchor_sha256)await this.replace('financial-restore.json',latest);
+        return latest;
+      }
+      requireThat(!history.some(r=>r.anchor.recovery_id===recoveryId),'FINANCIAL_RECOVERY_REUSED','恢复编号已有历史记录',409);
+      requireThat(latest?prior?.anchor_sha256===latest.anchor_sha256:!prior,'FINANCIAL_HISTORY_CHANGED','先恢复原未完成批次，不能另建编号绕过',503);
+      await this.replace('restore-block.json',{source_id:this.sourceId,expected_sha256:expected});
+      const anchor:FinancialRestoreAnchor={version:'YPCC-FINANCIAL-ANCHOR-1',source_id:this.sourceId,recovery_id:recoveryId,
+        privacy_head_sha256:expected,backup_sha256:backupSha256,backup_at:backupAt,opened_at:new Date().toISOString(),
+        sequence:history.length+1,previous_anchor_sha256:latest?.anchor_sha256??zero};
+      const value={anchor,anchor_sha256:hash(anchor),completion_id:null,certificate_sha256:null},marker={...value,signature:this.sign(value)};
+      await this.writeNew('financial-anchor-'+recoveryId+'.json',marker);await this.replace('financial-restore.json',marker);return marker;
+    });
+  }
+  async completeFinancialRestore(anchorSha256:string,completionId:string,certificateSha256:string):Promise<void>{
+    requireThat(digest.test(anchorSha256)&&/^financial_completion_[a-f0-9]{32}$/.test(completionId)&&digest.test(certificateSha256),
+      'FINANCIAL_ANCHOR_INVALID','恢复完成证明标识无效',422);
+    await this.locked(async()=>{const prior=await this.financialRestore();
+      requireThat(prior&&prior.anchor_sha256===anchorSha256&&(!prior.completion_id||prior.completion_id===completionId&&prior.certificate_sha256===certificateSha256),
+        'FINANCIAL_ANCHOR_CHANGED','恢复完成时独立批次已变化',503);
+      const value={anchor:prior.anchor,anchor_sha256:anchorSha256,completion_id:completionId,certificate_sha256:certificateSha256};
+      await this.replace('financial-restore.json',{...value,signature:this.sign(value)});
+    });
+  }
+  private async financialReady(db:Db,row:{financial_recovery_required:boolean;financial_recovery_id?:string|null;financial_completion_id?:string|null}):Promise<void>{
+    const marker=await this.financialRestore(),maintenance=this.cfg.env!=='production'&&financialFlagsOff(this.cfg);
+    if(maintenance)return;
+    requireThat(!row.financial_recovery_required,'FINANCIAL_RESTORE_PENDING','财务恢复仍未核验完成',503);
+    if(!marker){requireThat(!row.financial_recovery_id&&!row.financial_completion_id,'FINANCIAL_ANCHOR_MISSING','独立财务恢复批次丢失',503);return;}
+    requireThat(marker.completion_id&&row.financial_recovery_id===marker.anchor.recovery_id&&row.financial_completion_id===marker.completion_id,
+      'FINANCIAL_RESTORE_PENDING','当前独立恢复批次尚未完成',503);
+    const completion=(await db.query<{anchor_sha256:string;inventory_sha256:string;certificate_sha256:string;trust_sha256:string;certificate:unknown;completed_at:Date}>(
+      'SELECT * FROM financial_recovery_completions WHERE source_id=$1 AND recovery_id=$2 AND id=$3',
+      [this.sourceId,marker.anchor.recovery_id,marker.completion_id])).rows[0];
+    requireThat(completion&&completion.anchor_sha256===marker.anchor_sha256&&completion.certificate_sha256===marker.certificate_sha256,
+      'FINANCIAL_COMPLETION_MISSING','恢复数据库缺少本批独立完成证明',503);
+    const checked=await verifyFinancialCertificate(this.cfg,completion.certificate,{source_id:this.sourceId,recovery_id:marker.anchor.recovery_id,
+      anchor_sha256:marker.anchor_sha256,backup_sha256:marker.anchor.backup_sha256,privacy_head_sha256:marker.anchor.privacy_head_sha256,
+      inventory_sha256:completion.inventory_sha256,opened_at:marker.anchor.opened_at},completion.completed_at.getTime());
+    requireThat(checked.certificate_sha256===completion.certificate_sha256&&checked.trust_sha256===completion.trust_sha256,
+      'FINANCIAL_COMPLETION_CHANGED','财务恢复完成证明或独立公钥摘要已变化',503);
   }
   async initialize(db: Db): Promise<void> {
     await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [`privacy-journal:${this.sourceId}`]);

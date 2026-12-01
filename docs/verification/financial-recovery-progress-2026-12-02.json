@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-01T16:32:11.908Z",
+  "scope": "BOUNDED_LOCAL_FINANCIAL_INVENTORY_AND_DUAL_SIGNED_RESTORE_ADMISSION",
+  "base_commit": "35871cabe4621a7fa04effbf5e04484ce2a6abe8",
+  "source_set_hash": "fe6e2816ecdc9fd0504b94cfcd4a5022d25933c1e1c9ef62d32dffa8349c3d80",
+  "source_files_total": 622,
+  "source_files": [
+    {
+      "path": "src/api/config.ts",
+      "sha256": "6c3c8ca38554e2e40ffef5a351366940c01cdc2bf90559f562af5802f472c8a5"
+    },
+    {
+      "path": "src/api/db/migrations/045_financial_restore_evidence.sql",
+      "sha256": "655a7e158603dd3fad7d34acb19f9304b170592b7f3e4c52835bd9a0b8bc3e5c"
+    },
+    {
+      "path": "src/api/privacy/financial-proof.ts",
+      "sha256": "ef95588236a3355b96f6f2488c301b88369231ddcf6bd43d909a481f0c9a08cf"
+    },
+    {
+      "path": "src/api/privacy/journal.ts",
+      "sha256": "887dbe59da5d11baee776c19915fd0b710dcb8616ca02db0b092ba6945b6ffe6"
+    },
+    {
+      "path": "src/worker/lifecycle/financial-audit.ts",
+      "sha256": "23de9424fdf441c40250b117f5beea0bbdb043b31457e903a78c731f9f0265f9"
+    },
+    {
+      "path": "src/worker/lifecycle/financial-restore.ts",
+      "sha256": "773ad2768d8a0d529890af3e20d729725351a568d21dfdf7826c782257f19554"
+    },
+    {
+      "path": "src/worker/lifecycle/privacy-journal-main.ts",
+      "sha256": "cca0eaf45946c18f03030a5c841065e133bbe552716cc3c6cf3e66a06b09f41f"
+    },
+    {
+      "path": "src/worker/lifecycle/privacy-restore.ts",
+      "sha256": "024076af1124c63508b54cceee83e2bdf184532ede268ec95e599659cce79de1"
+    },
+    {
+      "path": "tests/helpers/financial-recovery.ts",
+      "sha256": "bff050804fec659801db47ac9a6fad0f07e0c1dde242ce1fe455edd9ed670f5a"
+    },
+    {
+      "path": "tests/integration/financial-recovery.test.ts",
+      "sha256": "3457b2beafa36e94fc5cc41aa34f85178019ff801f7e361dd645af84b28bca3f"
+    },
+    {
+      "path": "tests/unit/financial-proof.test.ts",
+      "sha256": "18d6a57799c00c838cb629d8136bc45b53dbcd6b0220f959a7d62cee2e2791ed"
+    }
+  ],
+  "build_id": "2026-12-01T16-26-27-355Z-b942eead",
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/financial-recovery-2026-12-02/unit-final.json",
+      "sha256": "fbc9ebd264e5e08407430f37aa51ef0b41be2ac88ff68fb13eda0e254ce4904e",
+      "start_time": 1796142226786,
+      "success": true,
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "pending": 0
+    },
+    "native": {
+      "name": "native-final",
+      "path": "docs/verification/financial-recovery-2026-12-02/native-final.json",
+      "sha256": "2375bbdec6f5d8bfe3c846c6eda4e9ab65ad5ea48800bdfc1586bda2b3be5c7d",
+      "start_time": 1796142227164,
+      "success": true,
+      "tests": 32,
+      "passed": 32,
+      "failed": 0,
+      "pending": 0
+    },
+    "types": "PASS",
+    "build": {
+      "status": "PASS",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 71,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 22,
+            "project_configuration": "mini.project.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        },
+        {
+          "name": "douyin",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 70,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 21,
+            "project_configuration": "project.config.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 8005,
+          "log_path": "runtime/delivery-builds/2026-12-01T16-26-27-355Z-b942eead/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1199,
+          "log_path": "runtime/delivery-builds/2026-12-01T16-26-27-355Z-b942eead/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T16-26-27-355Z-b942eead\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T16-26-27-355Z-b942eead\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 3904,
+          "log_path": "runtime/delivery-builds/2026-12-01T16-26-27-355Z-b942eead/preview.log",
+          "log_sha256": "ce3a49488e89a77a0f6c2c38be91fb073aeb20f05f55097f1c475b4bc69e17e7"
+        },
+        {
+          "task": "build:alipay",
+          "command": "node scripts/build-mini.cjs alipay",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "alipay"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 83222,
+          "log_path": "runtime/delivery-builds/2026-12-01T16-26-27-355Z-b942eead/alipay.log",
+          "log_sha256": "e3adfbab158cba7be81c90d431a0ececafc6a719bb1e2e864f3267a7c25138d8"
+        },
+        {
+          "task": "build:douyin",
+          "command": "node scripts/build-mini.cjs tt",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "tt"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 10597,
+          "log_path": "runtime/delivery-builds/2026-12-01T16-26-27-355Z-b942eead/douyin.log",
+          "log_sha256": "c3304d75a0af304b46db0d36702c30df3aac4a81b7d417fbde2fc03992994c4c"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/financial-recovery-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/financial-recovery-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/financial-recovery-2026-12-02/build-exec.log.txt",
+          "sha256": "ce3a49488e89a77a0f6c2c38be91fb073aeb20f05f55097f1c475b4bc69e17e7",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/financial-recovery-2026-12-02/build-build-alipay.log.txt",
+          "sha256": "e3adfbab158cba7be81c90d431a0ececafc6a719bb1e2e864f3267a7c25138d8",
+          "task": "build:alipay",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/financial-recovery-2026-12-02/build-build-douyin.log.txt",
+          "sha256": "c3304d75a0af304b46db0d36702c30df3aac4a81b7d417fbde2fc03992994c4c",
+          "task": "build:douyin",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/financial-recovery-2026-12-02/types-attempt1.log.txt",
+          "sha256": "d4e1fbd67be7fe782455a5ce4c703bf8b4b85b74b9165b33ab16117e5d75cabf",
+          "task": "independent-typecheck",
+          "status": "FAIL"
+        },
+        {
+          "path": "docs/verification/financial-recovery-2026-12-02/types-final.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_payment_or_model_network": false
+  },
+  "implementation": {
+    "C07": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: bounded immutable local-inventory audit, independent signed restore history, pinned distinct Ed25519 reconciler/approver certificates and crash-safe admission gate implemented. Live original-request/statement acquisition, missing-row reconciliation, real counterpart identities, production restore/payment/provider verification remain open.",
+    "T12": "PARTIAL: C06 published-write recovery and C07 evidence/admission subsets implemented; prepublication orphan and full financial recovery automation/acceptance remain open."
+  },
+  "migration": {
+    "added": "045_financial_restore_evidence.sql",
+    "published_migrations_unchanged": 44,
+    "only_isolated_schemas_migrated": true,
+    "development_main_schema_and_production_migrated": false
+  },
+  "inventory": {
+    "tables": [
+      "schema_migrations",
+      "orders",
+      "payments",
+      "payment_events",
+      "refunds",
+      "ledger_entries",
+      "budget_reservations",
+      "platform_cost_accounts",
+      "platform_budget_reservations",
+      "revision_budgets",
+      "revision_cost_reservations",
+      "agent_cost_reservations",
+      "repair_cost_authorizations",
+      "resource_licenses",
+      "provider_model_versions",
+      "provider_submissions",
+      "inference_requests",
+      "execution_snapshots",
+      "render_jobs",
+      "stage_runs",
+      "agent_runs",
+      "agent_instances",
+      "agent_capabilities",
+      "agent_tool_intents",
+      "outbox_events",
+      "delivery_manifests",
+      "revision_requests",
+      "private_object_writes",
+      "privacy_replay_receipts",
+      "privacy_journal_receipts",
+      "privacy_redactions",
+      "deletion_markers",
+      "privacy_deletions"
+    ],
+    "max_rows_per_table": 20000,
+    "max_total_rows": 200000,
+    "all_rows_hashed_in_utc_under_share_locks": true,
+    "no_mutating_accounting_port": true,
+    "local_account_minima_checked": true
+  },
+  "asserted_boundaries": [
+    "New external restore ID, backup SHA/time and signed history chain survive DB-only restores. Old completion, missing/current-marker rollback and expired old batch certificate are rejected.",
+    "begin blocks before database changes, privacy replay must finish before inspection and completion. Maintenance only permits nonproduction with all paid/publication/render flags off.",
+    "Local ledger checks cover original payment/refund intents and events, monetary bounds/ledger matching, order/platform/revision reservation balances, provider/inference outcomes, stopped-order refunds, roles/instances/tools/stages/outbox and active capabilities.",
+    "Inventory hashes full row bindings without exposing private payloads. Per-table/total row ceilings fail closed; operator stops API/workers and keeps table locks for consistency.",
+    "Certificate binds exact source, restore anchor, backup, privacy checkpoint, inventory, external account-manifest digest, time window and zero unresolved/missing/deltas. Distinct identities, roles and Ed25519 public keys plus independently pinned trust bytes required.",
+    "Production command verifies only; no production signing or auto-approval port. Ephemeral test signer private keys are not serialized to application configuration.",
+    "Immutable database completion is followed by another locked inventory recheck and durable external marker. Failure leaves paid admission blocked; same proof retry works only on unchanged inventory.",
+    "Readiness revalidates current restore epoch, immutable completion certificate and pinned trust. Historical signature valid at its original completion time does not authorize a later restore."
+  ],
+  "attempts": [
+    {
+      "name": "native-attempt1",
+      "path": "docs/verification/financial-recovery-2026-12-02/native-attempt1.json",
+      "sha256": "483e3f2c19f034ed52091dc9a07a634c0fa354b383696ec8993eb19985b4ac4f",
+      "start_time": 1796141062322,
+      "success": false,
+      "tests": 6,
+      "passed": 5,
+      "failed": 1,
+      "pending": 0
+    },
+    {
+      "name": "native-attempt2",
+      "path": "docs/verification/financial-recovery-2026-12-02/native-attempt2.json",
+      "sha256": "83447adadcd2789d8601347f1fd0fc2482be971062a3bb56b5556a2a0dd599f8",
+      "start_time": 1796141596587,
+      "success": false,
+      "tests": 6,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0
+    },
+    {
+      "name": "native-attempt3",
+      "path": "docs/verification/financial-recovery-2026-12-02/native-attempt3.json",
+      "sha256": "30d8fe1e3e991cf0788b8a99401e3fa7e1b8477276b5d1169a14c503ecdf9fe7",
+      "start_time": 1796141643434,
+      "success": false,
+      "tests": 6,
+      "passed": 5,
+      "failed": 1,
+      "pending": 0
+    },
+    {
+      "name": "native-attempt4",
+      "path": "docs/verification/financial-recovery-2026-12-02/native-attempt4.json",
+      "sha256": "b2fd3a43698450d8f04986bbb2e9512060f81d43d5796c5c76b7556941e7cb5d",
+      "start_time": 1796141847335,
+      "success": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "native-attempt5",
+      "path": "docs/verification/financial-recovery-2026-12-02/native-attempt5.json",
+      "sha256": "65a90534ac4c6083a1d9765c73d1c3449bdf353aa28e0c079704da2ca30b693f",
+      "start_time": 1796141898229,
+      "success": true,
+      "tests": 16,
+      "passed": 16,
+      "failed": 0,
+      "pending": 0
+    }
+  ],
+  "failure_history": [
+    "First outbox fixture used nonexistent event_type/idempotency_key instead of aggregate_type/event_key; product checks unchanged, fixture corrected.",
+    "Initial local model account count selected a nonexistent provider column; corrected to frozen wire/data provider and model bindings, unknown/redacted scope remains explicitly identifiable.",
+    "Outbox fixture initially assumed a preseeded tenant; test now creates its own account/tenant.",
+    "One newly-added test SQL string had unescaped JSON quotes and produced zero tests; changed to a parameterized JSON query, original parse failure retained.",
+    "Missing-trust test initially inferred a required property or set an optional property to undefined under exactOptionalPropertyTypes; typed Config and omitted the field, no product validator relaxation.",
+    "Initial standalone type diagnostics before saved log are in session tool output only; no claim of a complete historical source snapshot."
+  ],
+  "test_authority": {
+    "actual": [
+      "project native PostgreSQL 17 isolated schemas",
+      "actual pg_dump/pg_restore with independent journal not restored",
+      "Ed25519 signature verification with two different ephemeral keys",
+      "bounded file reading and junction rejection",
+      "database immutable triggers and final-marker failure injection"
+    ],
+    "synthetic": [
+      "provider statements and external manifest claims",
+      "payment/refund identities and event hashes",
+      "provider/model inference data and cost assumptions",
+      "reconciler/approver human identities"
+    ],
+    "not_claimed": [
+      "live provider/merchant statement completeness",
+      "automatic missing original-request repair",
+      "real funds restored",
+      "off-host journal durability or hardware power loss",
+      "OS key custody/real two-person approval",
+      "global anti-rollback when independent journal is restored too",
+      "full product acceptance"
+    ]
+  },
+  "resources": {
+    "database": "owned foreground postgres cleanly stopped with pg_ctl fast; existing development data preserved",
+    "task_browser_tabs": 0,
+    "services": "no app/browser deployment started; test pools closed"
+  },
+  "limitations": [
+    "External evidence file validates structure/digest/signatures and local account minima, not the truth/completeness of external statements. Independently authorized reconcilers must acquire and reconcile original provider/merchant records before signing.",
+    "The DB cannot discover intents lost after the backup; signed external coverage is mandatory, no empty local inventory is proof of no external transactions.",
+    "All restore history/journal keys/public-key pins require independent ACL/backup and latest external checkpoint. Restoring all independent state together is not detectable locally.",
+    "Safe point is intentionally quiescent: pending/UNKNOWN amounts, tasks/outbox, unrefunded stopped paid orders or unavailable/redacted authority may remain blocked. No field is altered to force closure.",
+    "The fixed-table audit is consistency checking, not exhaustive accounting or fraud verification; newly introduced ledgers require explicit inventory extension.",
+    "Full native/provider/merchant restore drills and all original accounts need real evidence; this batch does not enable sales, deployment or production admission."
+  ],
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}
