@@ -1,5 +1,13 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — Redacted relational order trace / 持续构建第九批
+
+- 原GET管理trace及support:read_order_trace保持，36类原单/计划/修订来源的固定关系投影，冻结镜头编号/帧号及任务/费用/发布/回收关联；未知/已脱敏来源不补造。 / No new buyer route or management permission.
+- 微秒创建上界/唯一key签名分页、原管理actor/tenant/owner/order/plan绑定、15分钟不续期，跨域/重复/空/未知参数拒绝；每次只读审计不进入自身追踪。 / Current mutable states are observations, not historical events or a cross-page DB snapshot.
+- 固定状态/动作/字段白名单，不回显客户模型台词报文/外部任务/对象路径；精确金额含单位/语义，UNKNOWN不当免费，不改原费用/执行/修复/退款权限。 / Read metadata cannot grant business authority.
+- 049仅24个只读访问索引，原48迁移/原审计微秒字节/前八批证据不变。旧trace契约/生成客户端归档，原schema可选扩展，原最小结构仍合法；版本2事件摘要编号/动作白名单语义明确。
+- 30单元、26原生、类型/四目标及048→049隔离复演PASS；[准确证据](docs/verification/order-trace-progress-2026-12-02.json)保留初类型失败和每次实际范围。 / C12 query scope verified; T14 metrics/full ops and full58/live service/devices remain open. No browser/UI/deployment/sales;049 not applied to main dev/production.
+
 ## 2026-12-02 — HTTP-only native setup / 持续构建第八批
 
 - 新初始化只在配置不存在时发布回环HTTP与随机凭证，不创建证书、不覆盖私密文件；configure/database/all分阶段，PowerShell入口同步。 / Existing legacy HTTPS/incomplete/paid configuration is refused unchanged.

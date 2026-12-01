@@ -142,7 +142,7 @@
       "method": "GET",
       "path": "/orders/{order_id}/trace",
       "operation_id": "readRedactedOrderTrace",
-      "summary": "按需审计读取原单脱敏事件",
+      "summary": "独立管理身份读取原单脱敏关联记录和原审计分页",
       "permission": "support:read_order_trace",
       "request_schema": null,
       "response_schema": "OrderTrace",
@@ -152,7 +152,7 @@
         "P01-F43",
         "P01-F50"
       ],
-      "implementation_status": "DESIGN_NOT_IMPLEMENTED"
+      "implementation_status": "SOURCE_IMPLEMENTED_NOT_PRODUCTION_ADMISSION"
     },
     {
       "method": "POST",

@@ -187,8 +187,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * 按需审计读取原单脱敏事件
-         * @description 管理域独立audience与角色，所有访问/动作审计；产品会话不得提升权限。审批不能覆盖缺失的能力/价格/权利证据。
+         * 独立管理身份读取原单脱敏关联记录和原审计分页
+         * @description 管理域独立audience与角色，所有访问/动作审计；产品会话不得提升权限。审批不能覆盖缺失的能力/价格/权利证据。 追踪版本2只投影固定元数据；记录创建时间不冒充状态历史。创建上界游标固定，状态仍是每页观察值。
          */
         get: operations["readRedactedOrderTrace"];
         put?: never;
@@ -1482,8 +1482,49 @@ export interface components {
                 trace_id: string;
                 /** Format: date-time */
                 occurred_at: string;
+                /** @enum {string} */
+                source?: "PLAN" | "QUOTE" | "ORDER" | "SNAPSHOT" | "SNAPSHOT_SHOT" | "SHOT" | "SCENE" | "REFERENCE" | "JOB" | "REVISION" | "STAGE" | "PROVIDER" | "RESERVATION" | "REVISION_BUDGET" | "REVISION_RESERVATION" | "INFERENCE" | "INSTANCE" | "RUN" | "TOOL" | "MEDIA" | "ARTIFACT" | "QC" | "REVIEW_PACKET" | "REVIEW_REPORT" | "MANIFEST" | "PAYMENT" | "PAYMENT_EVENT" | "REFUND" | "LEDGER" | "REPAIR" | "STORAGE_WRITE" | "ERASURE" | "CLEANUP" | "OUTBOX" | "SUPPORT" | "AUDIT";
+                record_id?: string;
+                relation_ref?: string;
+                parent_ref?: string | null;
+                state?: string | null;
+                phase?: string | null;
+                updated_at?: string | null;
+                /** @enum {string} */
+                time_basis?: "RECORD_CREATED" | "INHERITED_PARENT" | "AUDIT_OCCURRED";
+                attempt?: number | null;
+                amount?: string | null;
+                /** @enum {string} */
+                amount_unit?: "FEN" | "MICRO" | "NONE";
+                amount_basis?: ("ORDER_PRICE" | "QUOTE_PRICE" | "PAYMENT_AMOUNT" | "REFUND_AMOUNT" | "LEDGER_MOVEMENT" | "RESERVED_CEILING" | "REVISION_CEILING" | "RUN_SPENT" | "REPAIR_CEILING") | null;
+                /** @enum {string} */
+                trace_id_origin?: "ORIGINAL_AUDIT" | "RECORD_CORRELATION";
+                shot_id?: string | null;
+                start_frame?: number | null;
+                end_frame?: number | null;
             }[];
             next_cursor: string | null;
+            /** @constant */
+            version?: "YPCC-ORDER-TRACE-2";
+            /** Format: date-time */
+            observed_at?: string;
+            /** Format: date-time */
+            page_started_at?: string;
+            coverage?: {
+                /** @constant */
+                mode: "PERSISTED_RECORDS_AND_ORIGINAL_AUDIT";
+                sources: ("PLAN" | "QUOTE" | "ORDER" | "SNAPSHOT" | "SNAPSHOT_SHOT" | "SHOT" | "SCENE" | "REFERENCE" | "JOB" | "REVISION" | "STAGE" | "PROVIDER" | "RESERVATION" | "REVISION_BUDGET" | "REVISION_RESERVATION" | "INFERENCE" | "INSTANCE" | "RUN" | "TOOL" | "MEDIA" | "ARTIFACT" | "QC" | "REVIEW_PACKET" | "REVIEW_REPORT" | "MANIFEST" | "PAYMENT" | "PAYMENT_EVENT" | "REFUND" | "LEDGER" | "REPAIR" | "STORAGE_WRITE" | "ERASURE" | "CLEANUP" | "OUTBOX" | "SUPPORT" | "AUDIT")[];
+                /** @constant */
+                mutable_states: "OBSERVED_NOW_NOT_HISTORICAL_SNAPSHOT";
+                /** @constant */
+                history_complete: false;
+                /** @constant */
+                pagination: "CREATION_CUTOFF_MICROSECOND_KEYSET";
+                /** @constant */
+                redaction: "FIXED_METADATA_NO_PRIVATE_CONTENT";
+                /** @enum {string} */
+                snapshot_shots?: "AVAILABLE" | "UNAVAILABLE_OR_REDACTED";
+            };
         };
         MetricsSummary: {
             /** Format: date-time */

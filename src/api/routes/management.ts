@@ -24,6 +24,7 @@ import {supportRepairContext,supportRepairImage} from '../modules/support-repair
 import {getPublicationReview,readPublicationReviewMedia,readPublicationRightsEvidence} from '../modules/review-desk.js';
 import {operationalSummary} from '../modules/metrics.js';
 import {productInsights,trafficClassification} from '../modules/product-insights.js';
+import {readOrderTrace} from '../modules/order-trace.js';
 
 interface Endpoint { method: string; path: string; operation_id: string; permission: string; request_schema: SchemaName | null; response_schema: SchemaName }
 interface Context { db: Db; cfg: Config; store:ObjectStorage; admin: ManagementPrincipal; params: Record<string, string>; body: unknown; traceId: string; query: { cursor?: string; limit?: string; state?:string;window_start?:unknown;window_end?:unknown;traffic_group?:unknown } }
@@ -180,10 +181,7 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
     }
     return action(c, row.id, 'REPORT_DECISION', 'COMPLETED');
   },
-  readRedactedOrderTrace: async c => {
-    await record(c.db, 'orders', c.params.order_id!); const rows = await c.db.query<{ id: string; action: string; trace_id: string; occurred_at: Date }>('SELECT id,action,trace_id,occurred_at FROM audit_events WHERE target=$1 ORDER BY occurred_at DESC,id DESC LIMIT 100', [c.params.order_id]);
-    return { order_id: c.params.order_id!, events: rows.rows.map(r => ({ event_id: r.id, kind: r.action, trace_id: r.trace_id, occurred_at: r.occurred_at.toISOString() })), next_cursor: null } satisfies DTO<'OrderTrace'>;
-  },
+  readRedactedOrderTrace: async c => readOrderTrace(c.db,c.cfg,c.admin,c.params.order_id,c.query,c.traceId),
   requestPlatformErrorRepair: async c => {
     return requestSupportRepair(c.db,c.admin,c.params.order_id!,validate('PlatformErrorRepairRequest',c.body));
   },

@@ -1,0 +1,487 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-01T21:59:29.737Z",
+  "scope": "INDEPENDENT_MANAGEMENT_ORDER_REDACTED_RELATIONAL_TRACE_MICROSECOND_KEYSET",
+  "base_commit": "d1c44c6af43e1c9382f82d9bbd275f600c6b0663",
+  "source_set_hash": "d839ccd6ee3068788b817f22a0c5a8c3994aaa19f12ad364c4b74cf4bb0728eb",
+  "source_files_total": 642,
+  "source_files": [
+    {
+      "path": "src/api/db/migrations/049_redacted_order_trace_indexes.sql",
+      "sha256": "73b97761f69047da0d9587ddd8bdba561cf4ccaceb615c9fe9e357a228a3bfa1"
+    },
+    {
+      "path": "src/api/modules/order-trace-cursor.ts",
+      "sha256": "b62c5705ecedfe2dfea6912fc8238b1ae17c61f4b5200e5b75381900c17c84a0"
+    },
+    {
+      "path": "src/api/modules/order-trace-query.ts",
+      "sha256": "8314e83b5bad666a0fda7031326f18594e1ea5c216b0609b6c856c919638ce85"
+    },
+    {
+      "path": "src/api/modules/order-trace-values.ts",
+      "sha256": "13d844a001e3383cdb285de49711613c789f380d372688e417a5e229231d0289"
+    },
+    {
+      "path": "src/api/modules/order-trace.ts",
+      "sha256": "0af84454fd84cb6f85e44838cb7cde2cf12f4f3ad37b882f3111e536b89b511b"
+    },
+    {
+      "path": "src/api/routes/management.ts",
+      "sha256": "dbb51a1f6a25dbc57aea67bf90e504e896b94bd5ed8618ff7ef4b6caf4da6234"
+    },
+    {
+      "path": "src/shared/contracts/api.generated.ts",
+      "sha256": "3cfb41f87cb718e65cf1715262ed9c52f740663e4610e4f67f9de975877c1f8e"
+    },
+    {
+      "path": "src/shared/contracts/management.generated.ts",
+      "sha256": "3efc9bf5b5114a7c292d977ca1a94d334475f53c07325c5d9f637ca6e35ed151"
+    },
+    {
+      "path": "tests/helpers/order-trace.ts",
+      "sha256": "6ee648e2e1249eaa292ecdcdc1d38f39cbe984971f36e143b9a8ab7eded49d2a"
+    },
+    {
+      "path": "tests/integration/order-trace.test.ts",
+      "sha256": "8c42df8dfcf49c14d95790861999248c279efff64d4b1ceb90b015aeeac16eae"
+    },
+    {
+      "path": "tests/unit/order-trace.test.ts",
+      "sha256": "5e9bf80969a9519b4b39d041fe4bea96f34581c6ac45bdd8a0ccadf0c54a860d"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "63b80e8b830a3b35d37cf18f00d329a874b490591252c8115c3f645b2474f595"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "54365d2713f3efe84ef2bb7f8485574ca9e1559f627bc7d73b776537ac0faf14"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "b6655960c4658826e00a320697d5e490a8b4f61ca393da87630428152127c6b7"
+    }
+  ],
+  "build_id": "2026-12-01T21-53-55-260Z-95589051",
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/order-trace-2026-12-02/unit-final.json",
+      "sha256": "6384133525b7d2f03fa3cc4f32ff8a09a73345785671996db113915e2f18d562",
+      "start_time": 1796161933432,
+      "success": true,
+      "tests": 30,
+      "passed": 30,
+      "failed": 0,
+      "pending": 0
+    },
+    "native": {
+      "name": "native-final",
+      "path": "docs/verification/order-trace-2026-12-02/native-final.json",
+      "sha256": "162849380a3dd1045351c9e4602b1964e3f8d258f2060294711b3901df07a392",
+      "start_time": 1796161933438,
+      "success": true,
+      "tests": 26,
+      "passed": 26,
+      "failed": 0,
+      "pending": 0
+    },
+    "types": "PASS",
+    "build": {
+      "status": "PASS",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 71,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 22,
+            "project_configuration": "mini.project.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        },
+        {
+          "name": "douyin",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 70,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 21,
+            "project_configuration": "project.config.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 10147,
+          "log_path": "runtime/delivery-builds/2026-12-01T21-53-55-260Z-95589051/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1468,
+          "log_path": "runtime/delivery-builds/2026-12-01T21-53-55-260Z-95589051/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T21-53-55-260Z-95589051\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T21-53-55-260Z-95589051\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 5858,
+          "log_path": "runtime/delivery-builds/2026-12-01T21-53-55-260Z-95589051/preview.log",
+          "log_sha256": "e1b049519c79bde388cefd0e2b417fffbbbb98306ce04a7a576eb0635eb359b9"
+        },
+        {
+          "task": "build:alipay",
+          "command": "node scripts/build-mini.cjs alipay",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "alipay"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 156617,
+          "log_path": "runtime/delivery-builds/2026-12-01T21-53-55-260Z-95589051/alipay.log",
+          "log_sha256": "479caedb05c08e2b89ca5b300fc77b33047b5b169568006bf5fe842b89087118"
+        },
+        {
+          "task": "build:douyin",
+          "command": "node scripts/build-mini.cjs tt",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "tt"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 14145,
+          "log_path": "runtime/delivery-builds/2026-12-01T21-53-55-260Z-95589051/douyin.log",
+          "log_sha256": "d7400f0b46327f96d787e563fd9a7338b0a2f701568a3d8771559d047f5bce42"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/order-trace-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/order-trace-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/order-trace-2026-12-02/build-exec.log.txt",
+          "sha256": "e1b049519c79bde388cefd0e2b417fffbbbb98306ce04a7a576eb0635eb359b9",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/order-trace-2026-12-02/build-build-alipay.log.txt",
+          "sha256": "479caedb05c08e2b89ca5b300fc77b33047b5b169568006bf5fe842b89087118",
+          "task": "build:alipay",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/order-trace-2026-12-02/build-build-douyin.log.txt",
+          "sha256": "d7400f0b46327f96d787e563fd9a7338b0a2f701568a3d8771559d047f5bce42",
+          "task": "build:douyin",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/order-trace-2026-12-02/types-attempt1.log.txt",
+          "sha256": "bad6e9bbcac96214c0f71b83bf52ae8db3d490c5cddde98b0ac7e788ef111a69",
+          "task": "independent-typecheck",
+          "status": "FAIL_AMOUNT_BASIS_TOO_WIDE"
+        },
+        {
+          "path": "docs/verification/order-trace-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/order-trace-2026-12-02/types-attempt3.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/order-trace-2026-12-02/types-attempt4.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/order-trace-2026-12-02/types-final.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/order-trace-2026-12-02/migration-final.json",
+          "sha256": "9790c3af2109955b8e5fce47b026ff4ebf099d24f2d552ba62bbb0c941a27e3e",
+          "task": "048_TO_049_NATIVE_UPGRADE",
+          "status": "PASS"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C12": "IMPLEMENTED_FOCUSED_VERIFIED_LOCAL_SCOPE: independent management read joins 36 fixed sources for the original order/plan/revision, excludes private bodies and foreign scope, exact microsecond creation cutoff and signed actor/order-bound pagination, each read audited. Records are observed state, not a complete historical transition log.",
+    "T14": "PARTIAL: C12 redacted relational trace implemented and focused verified. C11 real accuracy/manual intervention/full costs and C26/C27 further operating workflows remain open."
+  },
+  "migration": {
+    "added": "049_redacted_order_trace_indexes.sql",
+    "published_migrations_unchanged": 48,
+    "indexes_added": 24,
+    "independent_replay": {
+      "path": "docs/verification/order-trace-2026-12-02/migration-final.json",
+      "sha256": "9790c3af2109955b8e5fce47b026ff4ebf099d24f2d552ba62bbb0c941a27e3e",
+      "task": "048_TO_049_NATIVE_UPGRADE",
+      "status": "PASS"
+    },
+    "only_isolated_test_schemas_migrated": true,
+    "main_development_schema_or_production_migrated": false
+  },
+  "contracts": {
+    "originals_archived": "docs/verification/history/order-trace-2026-12-02/index.json",
+    "existing_schema_only": "OrderTrace",
+    "existing_route": "GET /v1/internal/p01/orders/{order_id}/trace",
+    "required_permission": "support:read_order_trace",
+    "new_schema_count": 0,
+    "new_route_count": 0,
+    "new_management_permission_count": 0,
+    "old_minimal_trace_payload_still_valid": true,
+    "additive_generated_metadata": true,
+    "semantic_version": "YPCC-ORDER-TRACE-2",
+    "event_identity_change": "version2 event_id is a source-qualified digest; original audit ID is record_id. Unknown raw audit actions become UNRECOGNIZED; not byte-for-byte old event semantics.",
+    "all_other_contract_schemas_routes_and_permissions_equal": true,
+    "original_newline_style_preserved": true
+  },
+  "asserted_boundaries": [
+    "Same independent management permission; buyer tokens cannot escalate and other management permissions get 403. Each successful page is no-store/no-referrer and appends a minimal fixed ORDER_TRACE_READ audit, excluded from its own traversal.",
+    "Exactly selected original order tenant/owner/quote/plan relations scope all subsequent stages (ORDER/PLAN/REVISION), original/plan/revision instances, run/tool/inference, money, review/publication, object writes/erasure and cleanup. No request-selected tables, SQL identifiers, tenant or source filters.",
+    "Real frozen snapshot shots (1..100) expose only validated ID/start/end frame metadata, never spoken text or prompt/evidence content; legacy relational shot/scene/reference rows appear only when stored. Missing/redacted snapshot explicitly UNAVAILABLE; malformed/oversized/invalid timing/ID fails closed without rewriting immutable records.",
+    "Provider operation keys never leave the service; local submission/phase/parent-stage and exact matched frozen shot ID provide bounded node correlation. External task IDs, merchant refs, private object paths, native process/role refs, request/response/receipt/customer content excluded.",
+    "Fixed state/phase/audit-action whitelists suppress free-form values, explicit UNRECOGNIZED instead of trusting JSON. Source-qualified relation digests and original audit trace vs record correlation are distinguished, not impersonated as authority.",
+    "Bigint amounts serialize as exact decimal strings with FEN/MICRO and price/payment/refund/ledger/reservation/ceiling/spend basis. A reserved ceiling is not settled actual cost; UNKNOWN remains UNKNOWN, no 0/free/repurchase inference. Different source projections are not a complete-cost total.",
+    "Each source returns at most page_size+1 followed by a global limit; page size strictly 1..100, default20. PostgreSQL microseconds remain 6 digits, same-microsecond keys are unique source-qualified digests. 137 microsecond audit records beyond the old100 cut are fully traversed without duplicates.",
+    "HMAC cursor bound to version, management actor, tenant, owner, original order and plan plus first creation cutoff;15-minute original expiry not extended. Foreign-order/tenant/actor, tamper, duplicate/empty/unknown parameters or invalid dates/limits rejected before source query.",
+    "Creation upper bound prevents newly created rows and read audits extending a walk indefinitely. Current mutable state deliberately remains current: coverage says OBSERVED_NOW_NOT_HISTORICAL_SNAPSHOT and history_complete=false. No DB snapshot persists across pages, and late/backdated inserts/privacy erasure can affect continuation.",
+    "049 adds24 indexes only; 048-to-049 retains original audit microsecond bytes and prior migration hashes/times, repeated migrate idempotent. No sold inputs/budget/UNKNOWN/permissions or historical rows relabelled. Existing48 migrations unchanged; no main-dev/prod migration.",
+    "Contract archive preserves original OpenAPI/endpoints/generated clients and prior delivery. Existing OrderTrace optional fields and original trace operation description only; business APIs/other schemas/management permissions unchanged.",
+    "Reading trace never starts providers, changes fees/refunds, grants repair or revives execution. Actual DB/API/projection tests do not establish real money, media quality, isolation, device acceptance or full product completion."
+  ],
+  "coverage": {
+    "version": "YPCC-ORDER-TRACE-2",
+    "source_count": 36,
+    "sources": [
+      "PLAN",
+      "QUOTE",
+      "ORDER",
+      "SNAPSHOT",
+      "SNAPSHOT_SHOT",
+      "SHOT",
+      "SCENE",
+      "REFERENCE",
+      "JOB",
+      "REVISION",
+      "STAGE",
+      "PROVIDER",
+      "RESERVATION",
+      "REVISION_BUDGET",
+      "REVISION_RESERVATION",
+      "INFERENCE",
+      "INSTANCE",
+      "RUN",
+      "TOOL",
+      "MEDIA",
+      "ARTIFACT",
+      "QC",
+      "REVIEW_PACKET",
+      "REVIEW_REPORT",
+      "MANIFEST",
+      "PAYMENT",
+      "PAYMENT_EVENT",
+      "REFUND",
+      "LEDGER",
+      "REPAIR",
+      "STORAGE_WRITE",
+      "ERASURE",
+      "CLEANUP",
+      "OUTBOX",
+      "SUPPORT",
+      "AUDIT"
+    ],
+    "page_size_default": 20,
+    "page_size_max": 100,
+    "per_source_candidate_max": 101,
+    "global_response_max": 100,
+    "cursor_lifetime_seconds": 900,
+    "history_complete": false,
+    "mutable_states": "OBSERVED_NOW_NOT_HISTORICAL_SNAPSHOT",
+    "scope_time_basis": "creation cutoff, inherited plan/snapshot time for records without independent creation timestamps",
+    "limits": [
+      "No complete historical transitions are reconstructed",
+      "Not a transactionally frozen multi-page snapshot",
+      "Late/backdated commits or redaction may change continuation",
+      "No arbitrary ancestor-order traversal or production-scale capacity assertion",
+      "No genuine accuracy or full human/support-cost measurement from these projections"
+    ]
+  },
+  "attempts": [
+    {
+      "name": "unit-attempt1",
+      "path": "docs/verification/order-trace-2026-12-02/unit-attempt1.json",
+      "sha256": "476fe43359adf0d580d5dfad0c76fc4282596929c184270ec72f4c69e40fa665",
+      "start_time": 1796161585554,
+      "success": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "native-attempt1",
+      "path": "docs/verification/order-trace-2026-12-02/native-attempt1.json",
+      "sha256": "a1573965ca7fcf716e99be2d16ad65e909ab6cf47bd811f1e1a51245cd898c8b",
+      "start_time": 1796161360185,
+      "success": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "native-attempt2",
+      "path": "docs/verification/order-trace-2026-12-02/native-attempt2.json",
+      "sha256": "c8302553244c0f41e58e186f053a9878b10e6b1ab907cb4ec0103e9c2e9da2c1",
+      "start_time": 1796161689319,
+      "success": true,
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "native-attempt3",
+      "path": "docs/verification/order-trace-2026-12-02/native-attempt3.json",
+      "sha256": "62d1e822688e76862a91635cdc2f9c36fe7e18e274818a0a8136a43afa3ad1a8",
+      "start_time": 1796161852801,
+      "success": true,
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "pending": 0
+    }
+  ],
+  "attempt_source_authority": "Final unit/native and current source/build bind the final candidate; earlier reports retain actual attempted scope/time and are not promoted to final coverage. Full intermediate source snapshots are not claimed.",
+  "failure_history": [
+    "First independent typecheck failed because amount_basis was declared as a broad string instead of the generated literal metadata union. Corrected to exact generated event type without relaxing contracts; original diagnostics retained.",
+    "Tool-side source construction syntax rejections occurred before execution/writes in those calls; they are not application test outcomes and no unretained intermediate snapshot is invented. All executed native trace suites have their original reports."
+  ],
+  "test_authority": {
+    "actual": [
+      "native PostgreSQL isolated schemas, API route authorization/response validation",
+      "36-source relational metadata projections including deliberately cross-tenant generic targets",
+      "microsecond/beyond100 pagination, actor/order-bound signed cursor refusals",
+      "48-to-49 native index upgrade and byte-preserving original audit/migration checks",
+      "exact bigint serialization and private sentinel exclusion",
+      "existing support/metrics/repair-budget regressions"
+    ],
+    "synthetic": [
+      "local product/user/order/role/refund/payment/provider metadata in isolated test schemas",
+      "private sentinel strings and forged cursor/identity controls",
+      "huge bigint reservation is a projection test, not a real order budget purchase",
+      "synthetic PASS/QC/delivery metadata not semantic acceptance of generated media"
+    ],
+    "not_claimed": [
+      "real financial settlement/providers/quality or native-role OS isolation",
+      "complete historical request/state trace reconstruction",
+      "production scale/performance, full ops GUI or measured manual/complete cost",
+      "browser/host devices/cloud/full58 acceptance"
+    ]
+  },
+  "resources": {
+    "database": "owned foreground postgres normal fast stop after tests; previous development data preserved;049 only isolated schemas",
+    "services": "isolated app/pools closed, no app deployment or persistent services",
+    "browser_tabs": 0
+  },
+  "limitations": [
+    "Only source-qualified fixed operational metadata is exposed. Trace permission remains broad management order-read authority, not a new per-tenant management entitlement policy.",
+    "A syntactically valid platform local record ID is displayed; private external task IDs/provider refs/URLs/content never selected. Invalid record IDs degrade to digest.",
+    "Source query result bounds and existing SQL timeout do not certify production-scale query plans, archival retention or malicious authorized-reader quota defenses.",
+    "Historical audit IDs/kinds change representation under explicit version2; compatibility is additive payload shape, not unchanged event identity or arbitrary-action passthrough.",
+    "Current mutations/late commits/redaction mean no absolute snapshot completeness. Finishing pages only exhausts this scoped metadata view.",
+    "C11 metrics, complete C26/C27 operating workflows, true external gates, full58/product/prod/cloud remain open; no enabled paid flags."
+  ],
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

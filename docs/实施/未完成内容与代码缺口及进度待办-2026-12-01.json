@@ -295,10 +295,12 @@
         "src/api/routes/management.ts#L183-L185",
         "src/worker/observability.ts#L14-L46"
       ],
-      "status": "OPEN",
+      "status": "IMPLEMENTED_FOCUSED_VERIFIED_LOCAL_SCOPE",
       "tasks": [
         "T14"
-      ]
+      ],
+      "progress_evidence": "docs/verification/order-trace-progress-2026-12-02.json",
+      "remaining_after_update": "36类原单/plan/revision固定关系脱敏元数据查询及微秒有界分页已定向验证；不是完整历史状态日志或跨页数据库快照。生产规模/保留期/真实运营验收仍待，迟提交/回填/隐私删除可能改变继续页，不据分页结束声称历史完整。"
     },
     {
       "id": "C13",
@@ -2629,7 +2631,7 @@
       "title": "补真实指标/全链trace与必要管理台",
       "priority": "P0运营",
       "owner": "后端/运营前端",
-      "status": "部分已做，待补",
+      "status": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED",
       "refs": [
         "C11",
         "C12",
@@ -2637,7 +2639,9 @@
         "C27"
       ],
       "dependencies": [],
-      "exit": "准确率/人工/完整成本不为null的真实来源；全事件有界分页和管理审计"
+      "exit": "准确率/人工/完整成本不为null的真实来源；全事件有界分页和管理审计",
+      "progress_evidence": "docs/verification/order-trace-progress-2026-12-02.json",
+      "remaining_after_update": "C12脱敏固定关系查询分页已有；C11真实准确率/人工介入/审核客服完整成本、C26全运营台与C27深化仍待，完整F14/F16/F43/F50及生产运营验收未关闭。"
     },
     {
       "id": "T15",
@@ -3114,7 +3118,7 @@
     "full_product_verified": false,
     "formal_requirement_closures_in_this_report": 0,
     "completion_percentage": null,
-    "last_progress_update": "HTTP_ONLY_NATIVE_SETUP_8"
+    "last_progress_update": "REDACTED_ORDER_TRACE_9"
   },
   "registration": {
     "checked_at": "2026-12-01T10:42:02.113Z",
@@ -4143,6 +4147,24 @@
       "closed_local_tasks": [
         "T02"
       ],
+      "formal_requirement_closures": 0,
+      "full_product_verified": false
+    },
+    {
+      "at": "2026-12-02",
+      "batch": "REDACTED_ORDER_TRACE_9",
+      "base_commit": "d1c44c6",
+      "evidence": "docs/verification/order-trace-progress-2026-12-02.json",
+      "build_id": "2026-12-01T21-53-55-260Z-95589051",
+      "updates": {
+        "C12": "IMPLEMENTED_FOCUSED_VERIFIED_LOCAL_SCOPE: independent management read joins 36 fixed sources for the original order/plan/revision, excludes private bodies and foreign scope, exact microsecond creation cutoff and signed actor/order-bound pagination, each read audited. Records are observed state, not a complete historical transition log.",
+        "T14": "PARTIAL: C12 redacted relational trace implemented and focused verified. C11 real accuracy/manual intervention/full costs and C26/C27 further operating workflows remain open."
+      },
+      "unit_passed": 30,
+      "native_passed": 26,
+      "all_four_builds_passed": true,
+      "local_query_sources": 36,
+      "migration": "048_TO_049_PASS",
       "formal_requirement_closures": 0,
       "full_product_verified": false
     }

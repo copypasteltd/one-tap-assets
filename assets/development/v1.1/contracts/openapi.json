@@ -11671,6 +11671,16 @@
           }
         ],
         "responses": {
+          "200": {
+            "description": "已持久化受理，可按资源ID查询",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicationResponse"
+                }
+              }
+            }
+          },
           "400": {
             "description": "业务/鉴权错误，具体code及恢复语义见接口文档",
             "content": {
@@ -11767,16 +11777,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "200": {
-            "description": "已持久化受理，可按资源ID查询",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PublicationResponse"
                 }
               }
             }
@@ -22005,6 +22005,205 @@
                   "format": "date-time",
                   "maxLength": 40,
                   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|\\+00:00)$"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "PLAN",
+                    "QUOTE",
+                    "ORDER",
+                    "SNAPSHOT",
+                    "SNAPSHOT_SHOT",
+                    "SHOT",
+                    "SCENE",
+                    "REFERENCE",
+                    "JOB",
+                    "REVISION",
+                    "STAGE",
+                    "PROVIDER",
+                    "RESERVATION",
+                    "REVISION_BUDGET",
+                    "REVISION_RESERVATION",
+                    "INFERENCE",
+                    "INSTANCE",
+                    "RUN",
+                    "TOOL",
+                    "MEDIA",
+                    "ARTIFACT",
+                    "QC",
+                    "REVIEW_PACKET",
+                    "REVIEW_REPORT",
+                    "MANIFEST",
+                    "PAYMENT",
+                    "PAYMENT_EVENT",
+                    "REFUND",
+                    "LEDGER",
+                    "REPAIR",
+                    "STORAGE_WRITE",
+                    "ERASURE",
+                    "CLEANUP",
+                    "OUTBOX",
+                    "SUPPORT",
+                    "AUDIT"
+                  ]
+                },
+                "record_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "relation_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "parent_ref": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "state": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "phase": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "updated_at": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time",
+                      "maxLength": 40,
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|\\+00:00)$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "time_basis": {
+                  "type": "string",
+                  "enum": [
+                    "RECORD_CREATED",
+                    "INHERITED_PARENT",
+                    "AUDIT_OCCURRED"
+                  ]
+                },
+                "attempt": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "amount": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^(?:0|[1-9][0-9]{0,18})$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "amount_unit": {
+                  "type": "string",
+                  "enum": [
+                    "FEN",
+                    "MICRO",
+                    "NONE"
+                  ]
+                },
+                "amount_basis": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "ORDER_PRICE",
+                        "QUOTE_PRICE",
+                        "PAYMENT_AMOUNT",
+                        "REFUND_AMOUNT",
+                        "LEDGER_MOVEMENT",
+                        "RESERVED_CEILING",
+                        "REVISION_CEILING",
+                        "RUN_SPENT",
+                        "REPAIR_CEILING"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "trace_id_origin": {
+                  "type": "string",
+                  "enum": [
+                    "ORIGINAL_AUDIT",
+                    "RECORD_CORRELATION"
+                  ]
+                },
+                "shot_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "start_frame": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "end_frame": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -22029,6 +22228,110 @@
                 "type": "null"
               }
             ]
+          },
+          "version": {
+            "type": "string",
+            "const": "YPCC-ORDER-TRACE-2"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 40,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|\\+00:00)$"
+          },
+          "page_started_at": {
+            "type": "string",
+            "format": "date-time",
+            "maxLength": 40,
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?(?:Z|\\+00:00)$"
+          },
+          "coverage": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "const": "PERSISTED_RECORDS_AND_ORIGINAL_AUDIT"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "PLAN",
+                    "QUOTE",
+                    "ORDER",
+                    "SNAPSHOT",
+                    "SNAPSHOT_SHOT",
+                    "SHOT",
+                    "SCENE",
+                    "REFERENCE",
+                    "JOB",
+                    "REVISION",
+                    "STAGE",
+                    "PROVIDER",
+                    "RESERVATION",
+                    "REVISION_BUDGET",
+                    "REVISION_RESERVATION",
+                    "INFERENCE",
+                    "INSTANCE",
+                    "RUN",
+                    "TOOL",
+                    "MEDIA",
+                    "ARTIFACT",
+                    "QC",
+                    "REVIEW_PACKET",
+                    "REVIEW_REPORT",
+                    "MANIFEST",
+                    "PAYMENT",
+                    "PAYMENT_EVENT",
+                    "REFUND",
+                    "LEDGER",
+                    "REPAIR",
+                    "STORAGE_WRITE",
+                    "ERASURE",
+                    "CLEANUP",
+                    "OUTBOX",
+                    "SUPPORT",
+                    "AUDIT"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 36,
+                "uniqueItems": true
+              },
+              "mutable_states": {
+                "type": "string",
+                "const": "OBSERVED_NOW_NOT_HISTORICAL_SNAPSHOT"
+              },
+              "history_complete": {
+                "type": "boolean",
+                "const": false
+              },
+              "pagination": {
+                "type": "string",
+                "const": "CREATION_CUTOFF_MICROSECOND_KEYSET"
+              },
+              "redaction": {
+                "type": "string",
+                "const": "FIXED_METADATA_NO_PRIVATE_CONTENT"
+              },
+              "snapshot_shots": {
+                "type": "string",
+                "enum": [
+                  "AVAILABLE",
+                  "UNAVAILABLE_OR_REDACTED"
+                ]
+              }
+            },
+            "required": [
+              "mode",
+              "sources",
+              "mutable_states",
+              "history_complete",
+              "pagination",
+              "redaction"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

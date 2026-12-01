@@ -1,0 +1,25 @@
+-- Read-only order trace access paths. No historical row or contract rewrite.
+CREATE INDEX order_trace_audit_target ON audit_events(target,occurred_at DESC,id DESC);
+CREATE INDEX order_trace_stage_scope ON stage_runs(tenant_id,scope_type,scope_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_provider_stage ON provider_submissions(tenant_id,stage_run_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_budget_order ON budget_reservations(tenant_id,order_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_jobs_order ON render_jobs(tenant_id,order_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_instances_order ON agent_instances(tenant_id,order_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_instances_platform ON agent_instances(tenant_id,preview_session_id,created_at DESC,id DESC) WHERE order_id IS NULL;
+CREATE INDEX order_trace_runs_created ON agent_runs(tenant_id,instance_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_inference_run ON inference_requests(tenant_id,run_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_tool_run ON agent_tool_intents(tenant_id,run_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_media_order ON media_operations(tenant_id,order_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_artifact_order ON artifacts(tenant_id,order_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_qc_order ON qc_decisions(tenant_id,order_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_packets_order ON review_packets(tenant_id,order_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_reports_packet ON review_reports(tenant_id,packet_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_ledger_order ON ledger_entries(tenant_id,order_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_payment_events ON payment_events(payment_id,verified_at DESC,id DESC);
+CREATE INDEX order_trace_revisions_order ON revision_requests(tenant_id,order_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_revision_reservation ON revision_cost_reservations(tenant_id,revision_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_storage_order ON private_object_writes(tenant_id,order_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_erasure_object ON object_erasure_receipts(tenant_id,object_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_cleanup_instance ON cleanup_receipts(tenant_id,instance_id,verified_at DESC,id DESC);
+CREATE INDEX order_trace_outbox_aggregate ON outbox_events(tenant_id,aggregate_id,created_at DESC,id DESC);
+CREATE INDEX order_trace_support_order ON support_tickets(tenant_id,order_id,created_at DESC,id DESC);
