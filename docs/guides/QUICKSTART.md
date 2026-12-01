@@ -28,7 +28,7 @@
 .\scripts\run.ps1 exec tsx scripts/dev-setup.ts
 ```
 
-首次执行自动生成`.env.local`、`runtime/tls/`证书及随机密码，启动`127.0.0.1:55432`的原生PostgreSQL，创建UTF-8应用库并运行迁移/种子。不要先把空`.env.example`覆盖成`.env.local`，初始化器只在文件不存在时生成凭证；已有配置应自行确认匹配的本地数据库。不要输出或提交随机凭证。
+首次执行仅在配置不存在时一次性发布回环HTTP配置与随机凭证，不创建`runtime/tls/`或证书。可用`--phase=configure`单独准备Web配置、`--phase=database`单独准备原生库，默认all。新库SCRAM认证、回环55432、UTF-8应用库/迁移/种子；本轮启动的集群完成后正常停止、原数据保留。旧配置只读校验、原字节保留；HTTPS/TLS、付费开关、远程库、不完整/重复字段或不匹配目录拒绝。没有配置但已有库也拒绝重生密码；先核对/备份旧集群，再显式`--allow-existing-database`接纳，绝不重置密码/库或清锁。不要先复制空模板，不输出或提交凭证。
 
 在生成文件中配置以下非凭证示例，替换为项目内实际路径：
 
@@ -45,7 +45,7 @@ CODEX_SERVICE_ENABLED=false
 .\scripts\run.ps1 dev:api
 ```
 
-API默认`https://localhost:3100`；证书仅用于本地开发，不是生产域名证书。未准入的功能应保持阻断；此时可检查路由和开发数据，不会自动成为付费制作服务。具体业务/管理契约分别在`assets/development/v1.1/contracts/`中，生成客户端位于`src/shared/contracts/`。
+新配置API默认`http://127.0.0.1:3100`。推荐`setup-local.ps1`构建后使用`run.ps1 local:start`统一启动；它对准备好的所属本机库按需启动，验证实际HTTP就绪，退出时只停止自己启动的集群并保留数据。数据库已停止时，单独`dev:api`并不会自动启动数据库；`doctor`如实报告未连通，不应据此重置配置。付费/生成/发布/听音全部关闭，不是可售服务。业务/管理契约在`assets/development/v1.1/contracts/`，生成客户端位于`src/shared/contracts/`。
 
 ## 3. 独立Worker与维护
 
@@ -71,14 +71,14 @@ API默认`https://localhost:3100`；证书仅用于本地开发，不是生产�
 ## 4. 双小程序构建与真实联调
 
 ```powershell
-$env:TARO_APP_API_BASE = 'https://your-admitted-api.example'
+# C01协议/载体决策未完成：此处只编译检查，不能据此启用HTTPS或连接真机。
 .\scripts\run.ps1 build:alipay
 .\scripts\run.ps1 build:douyin
 ```
 
-输出`runtime/build/mini-alipay/`和`runtime/build/mini-douyin/`，在支付宝/抖音官方开发者工具中导入。真实联调需要应用/商户权限、可信HTTPS域名与白名单、回调、宿主登录/上传/支付/相册权限。抖音支付还需要核验后的`TARO_APP_DOUYIN_TRADE_CONTRACT`，不能由示例合同替代。不要把商户/供应商密钥写入`TARO_APP_*`。
+成功产物可在官方开发者工具导入，但C01仍阻断正式宿主：宿主的HTTPS传输要求与本项目对外HTTP-only尚无已确认兼容方案。不擅自增加HTTPS、放宽任意HTTP地址或将编译当真机通过。应用/商户、登录/上传/支付/相册权限及抖音已核验交易合同仍须独立准入。不要把私密值写入`TARO_APP_*`。
 
-本地自签证书和127.0.0.1不直接构成手机可访问的正式后端。网页Plus和管理Web尚未实现，因此没有`dev:web`；`dev:preview`是有标识的共享页面回放。
+回环HTTP不是手机可用正式后端，既有LAN HTTP不因本轮初始化变更。实际Plus及管理页面由API同源`/plus/`、`/ops/`提供；`dev:preview`是独立的合成共享页面回放，不发起真实付款或模型调用。
 
 ## 5. 检查与录制
 

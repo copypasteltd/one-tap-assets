@@ -1,0 +1,14 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+import {join} from 'node:path';
+import pg from 'pg';
+import {readLocalSetup,setupDigest} from '../../../scripts/setup/local-config.ts';
+const root=process.cwd(),settings=await readLocalSetup({projectRoot:root,envFile:'runtime/tests/native-http-setup/0c383e26-9bf6-4a6b-8e4f-7a603d3d4fe9/.env.local'}),data=join(settings.runtimeRoot,'postgres/data'),binary=join(root,'runtime/tools/pgsql/bin/pg_ctl.exe');
+const rows=[];for(let round=0;round<5;round++){
+ const launch=spawnSync(binary,['-D',data,'-l',join(settings.runtimeRoot,'postgres/server.log'),'-o','-p '+settings.postgresPort+' -h 127.0.0.1','-w','-t','30','start'],{cwd:root,windowsHide:true,stdio:'ignore',timeout:45000});if(launch.status!==0)throw new Error('Diagnostic start failed');
+ const url=new URL(settings.databaseUrl);url.pathname='/postgres';const pool=new pg.Pool({connectionString:url.toString(),max:1,connectionTimeoutMillis:5000});
+ try{const before=await readFile(join(data,'postmaster.pid')),parts=before.toString('latin1').split(/\r?\n/),row=(await pool.query("SELECT extract(epoch from pg_postmaster_start_time())::text AS started,encode(pg_read_binary_file('postmaster.pid',0,16384),'hex') AS raw_pid,current_setting('port') AS port")).rows[0],after=await readFile(join(data,'postmaster.pid'));
+  rows.push({round,local_pid_seconds:Number(parts[2]),server_start_seconds:Number(row.started),difference_seconds:Number(row.started)-Number(parts[2]),port_matches:Number(row.port)===settings.postgresPort,server_pid_file_equals_local:before.equals(Buffer.from(row.raw_pid,'hex')),local_pid_stable:before.equals(after),pid_file_sha256:setupDigest(before)});
+ }finally{await pool.end();const stop=spawnSync(binary,['-D',data,'-m','fast','-w','-t','30','stop'],{cwd:root,windowsHide:true,stdio:'ignore',timeout:45000});if(stop.status!==0)throw new Error('Diagnostic stop failed');}
+}
+const output={status:'OBSERVED_NATIVE',rows,credentials_printed:false,database_data_preserved:true,stopped:true};await writeFile('runtime/checks/2026-12-02/http-setup-native-identity-probe.json',JSON.stringify(output,null,2)+'\n',{flag:'wx'});console.log(output);

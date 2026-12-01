@@ -30,7 +30,7 @@ export function inside(root: string, target: string): string {
 }
 export function config(overrides: Partial<Config> = {}): Config {
   const root = process.cwd();
-  if (existsSync(resolve(root, '.env.local')) && process.env.APP_ENV !== 'test') loadEnvFile(resolve(root, '.env.local'));
+  if (existsSync(resolve(root, '.env.local')) && process.env.APP_ENV !== 'test' && !process.env.YPCC_LOCAL_ENV_FILE) loadEnvFile(resolve(root, '.env.local'));
   const env = process.env.APP_ENV ?? 'development';
   if (!['development', 'test', 'production'].includes(env)) throw new Error('Invalid APP_ENV');
   const num = (key: string, fallback: number): number => { const value = process.env[key]; const v = value?.trim() ? Number(value) : fallback; if (!Number.isSafeInteger(v) || v < 0) throw new Error(`Invalid ${key}`); return v; };
@@ -42,7 +42,7 @@ export function config(overrides: Partial<Config> = {}): Config {
     runtimeRoot: inside(root, text('RUNTIME_ROOT', 'runtime')), databaseUrl: text('DATABASE_URL'), dbTls: text('DB_TLS_MODE') === 'verify-full',
     storage: { driver: text('STORAGE_DRIVER', 'local') as 'local' | 'oss', endpoint: text('STORAGE_ENDPOINT'), bucket: text('STORAGE_BUCKET'), region: text('STORAGE_REGION'), keyId: text('STORAGE_ACCESS_KEY_ID'), secret: text('STORAGE_ACCESS_KEY_SECRET') },
     signingKey: text('SIGNING_KEY'), devMode: env !== 'production' && enabled('DEV_MODE'), logLevel: text('LOG_LEVEL', 'info'),
-    webOrigins: text('WEB_ORIGINS', 'https://localhost:5173').split(',').filter(Boolean), tlsCert: text('TLS_CERT_PATH'), tlsKey: text('TLS_KEY_PATH'),
+    webOrigins: text('WEB_ORIGINS', 'http://127.0.0.1:3100,http://localhost:3100').split(',').filter(Boolean), tlsCert: text('TLS_CERT_PATH'), tlsKey: text('TLS_KEY_PATH'),
     paymentsEnabled: enabled('PAYMENTS_ENABLED'), generationEnabled: enabled('PROVIDER_GENERATION_ENABLED'), publishingEnabled: enabled('COMMUNITY_PUBLISHING_ENABLED'),
     alipay: { appId: text('ALIPAY_APP_ID'), privateKey: text('ALIPAY_APP_PRIVATE_KEY'), publicKey: text('ALIPAY_PLATFORM_PUBLIC_KEY'), merchantId: text('ALIPAY_MERCHANT_ID'), gateway: text('ALIPAY_GATEWAY', 'https://openapi.alipay.com/gateway.do') },
     douyin: { appId: text('DOUYIN_APP_ID'), secret: text('DOUYIN_APP_SECRET'), merchantId: text('DOUYIN_MERCHANT_ID'), paymentKey: text('DOUYIN_PAYMENT_VERIFY_KEY'), privateKey: text('DOUYIN_APP_PRIVATE_KEY'), keyVersion: text('DOUYIN_KEY_VERSION'), tradeContractPath: text('DOUYIN_TRADE_CONTRACT_PATH'), salt: text('DOUYIN_PAYMENT_SALT'), gateway: text('DOUYIN_PAYMENT_GATEWAY', 'https://open.douyin.com') },
@@ -65,7 +65,7 @@ export function config(overrides: Partial<Config> = {}): Config {
     ...overrides,
   };
   if (process.env.CODEX_GATEWAY_ORIGIN && !overrides.codex) result.codex.gatewayOrigin = process.env.CODEX_GATEWAY_ORIGIN;
-  if (!result.databaseUrl) throw new Error('DATABASE_URL is required; run scripts/dev-setup.ps1');
+  if (!result.databaseUrl) throw new Error('DATABASE_URL is required; run scripts/setup-local.ps1');
   if (result.signingKey.length < 32) throw new Error('SIGNING_KEY must be at least 32 characters');
   let publicUrl: URL;
   try { publicUrl = new URL(result.publicBaseUrl); } catch { throw new Error('PUBLIC_BASE_URL must be a valid HTTP or HTTPS URL'); }

@@ -1,10 +1,12 @@
 import {spawn,type ChildProcess} from 'node:child_process';
 import './local-env.js';
-import {readFile} from 'node:fs/promises';
-import {get} from 'node:https';
+import {loopbackHttpOrigin,readLocalSetup,setupAssert} from '../setup/local-config.js';
+import {localDatabaseSession} from '../setup/native-database.js';
+import {probeLocalHttp} from './local-http.js';
 import {get as getHttp} from 'node:http';
 import {setTimeout as delay} from 'node:timers/promises';
 import {config} from '../../src/api/config.js';
+import {financialFlagsOff} from '../../src/api/privacy/journal.js';
 import {createPool} from '../../src/api/db/pool.js';
 import {migrate} from '../../src/api/db/migrate.js';
 import {checked} from './common.js';
@@ -15,7 +17,10 @@ const selected=await resolveLocalBuild(previewOnly?'preview':'server',{explicitR
 const build=selected.root;
 console.log(JSON.stringify({event:'local_build_selected',...selected}));
 const cfg=previewOnly?null:config();
-if(cfg&&(cfg.env!=='development'||!['localhost','127.0.0.1','::1'].includes(cfg.host)))throw new Error('local:start requires a loopback development configuration');
+if(cfg)loopbackHttpOrigin(cfg);
+const localSettings=cfg?await readLocalSetup({projectRoot:process.cwd(),envFile:process.env.YPCC_LOCAL_ENV_FILE??'.env.local'}):null;
+if(cfg&&localSettings)setupAssert(cfg.databaseUrl===localSettings.databaseUrl&&cfg.runtimeRoot===localSettings.runtimeRoot&&cfg.publicBaseUrl===localSettings.httpOrigin&&cfg.port===localSettings.httpPort&&cfg.devMode&&financialFlagsOff(cfg),'LOCAL_SETUP_PROCESS_CONFIG_MISMATCH');
+let database:Awaited<ReturnType<typeof localDatabaseSession>>|undefined;
 const files=previewOnly?['scripts/delivery/serve-preview.ts']:['api/main.js','worker/main.js','worker/lifecycle/reaper-main.js','worker/lifecycle/media-maintenance-main.js'];
 for(const path of files)await checked(previewOnly?path:`${build}/${path}`);
 const children:ChildProcess[]=[];let stopping=false,failed=false;const servicesReady=new Set<string>();
@@ -41,17 +46,17 @@ try{
     })});if(!ready)throw new Error('Built preview did not become ready');
   }
   else{
+    database=await localDatabaseSession(localSettings!);
     const pool=createPool(cfg!);try{await migrate(pool);}finally{await pool.end();}
     for(const file of files)launch(file,[`${build}/${file}`],{YPCC_BUILD_ROOT:build});
-    const ca=cfg!.tlsCert?await readFile(cfg!.tlsCert):undefined;
-    const origin=new URL(cfg!.publicBaseUrl);if(!['localhost','127.0.0.1','[::1]'].includes(origin.hostname)||origin.username||origin.password||origin.search||origin.hash||origin.pathname!=='/')throw new Error('Local health checks require a loopback origin without credentials');
+
     const ready=await waitForLocalReady({timeoutMs:45000,stopped:()=>stopping,probe:async remaining=>{
-      const apiReady=await new Promise<boolean>(done=>{const request=get(new URL('/readyz',origin),{...(ca?{ca}:{}),signal:AbortSignal.timeout(remaining)},response=>{response.resume();done(response.statusCode===200);});request.once('error',()=>done(false));});
+      const apiReady=await probeLocalHttp(cfg!,remaining);
       return apiReady&&Object.keys(readyEvent).every(name=>servicesReady.has(name));
     }});
     if(!ready)throw new Error('Local API, Worker, reaper or media maintenance did not become ready; inspect startup output and run doctor');
     console.log(JSON.stringify({event:'local_stack_ready',api:cfg!.publicBaseUrl,plus:new URL('/plus/',cfg!.publicBaseUrl).href,build_id:selected.build_id,build_root:build,hashes_verified:selected.hashes_verified,ready_services:files,payments_enabled:cfg!.paymentsEnabled,generation_enabled:cfg!.generationEnabled,codex_enabled:cfg!.codex.enabled}));
   }
   if(once)await stop();else while(!stopping)await delay(500);
-}finally{await stop();}
+}finally{try{await stop();}finally{await database?.stop();}}
 if(failed)process.exitCode=1;

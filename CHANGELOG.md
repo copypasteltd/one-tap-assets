@@ -1,5 +1,13 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — HTTP-only native setup / 持续构建第八批
+
+- 新初始化只在配置不存在时发布回环HTTP与随机凭证，不创建证书、不覆盖私密文件；configure/database/all分阶段，PowerShell入口同步。 / Existing legacy HTTPS/incomplete/paid configuration is refused unchanged.
+- 原生SCRAM/UTF8应用库准备、原48迁移/10预设14变体保持；旧未标记集群明确接纳、实例精确服务器/本机PID/目录/端口与锁门禁，正常只停本轮启动的实例，数据/原密码保持。 / No reset, lock clearing or unrelated-process shutdown.
+- 当前产物local:start使用HTTP就绪，API/Worker/回收器/维护器实际就绪退出，doctor将正常已准备停库识别为STOPPED。 / Privacy/financial gates and all paid flags remain unchanged.
+- 32单元、6原生检查、当前记录构建启动/doctor及类型/四目标PASS；[证据](docs/verification/http-setup-progress-2026-12-02.json)分开保留类型、管道、22021、时间字段、解析失败及中断构建。 / Exact native PID proof replaces an invalid clock-source comparison, not widened tolerance.
+- C02/T02只按本地范围收口；C01宿主HTTPS与对外HTTP-only载体决策、D03其他入口、真实服务/OS隔离/真机/完整58验收继续。 / No production/main-dev migration, UI, browser, deployment or sales.
+
 ## 2026-12-02 — Plus silent-video technical rebuild and exact AI cover provenance / 持续构建第七批
 
 - 048前向迁移冻结v4原视频/选段/字幕/声音权限，原图v1/生成v2/Plus图v3保持；001—047原字节不改。仅确定技术QC失败、原单唯一额度，不新增生成/ASR/听音。 / Silent reconstruction never grants preserved source-audio rights.

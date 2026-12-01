@@ -39,9 +39,9 @@ Extract on Windows, enter the `one-tap-assets` directory, then run:
 .\scripts\run.ps1 doctor
 ```
 
-初始化脚本安装项目内的Node 24、pnpm、原生PostgreSQL和依赖，生成本地HTTPS证书与随机凭证，迁移/种子化开发库，并构建服务端与共享页面。已有`.env.local`保留。FFmpeg/ffprobe使用PATH上的原生程序，或在`.env.local`配置`FFMPEG_PATH`和`FFPROBE_PATH`；`doctor`显示缺项，不输出密钥。全部操作不调用Docker、WSL或虚拟机。
+初始化脚本安装项目内原生工具/固定依赖；仅配置不存在时一次性生成回环HTTP配置和随机凭证，不签发证书、不覆盖已有私密配置。`-Phase configure`与`-Phase database`可分开运行；新UTF-8应用库迁移/种子后正常停止本轮启动的集群，数据保留。旧HTTPS/不完整/付费配置原样拒绝，未标记旧本机库须核对/备份后显式`-AllowExistingDatabase`，不重置密码、不清锁。FFmpeg/ffprobe使用PATH或项目本地配置。全部操作不调用Docker、WSL或虚拟机。
 
-Setup installs project-local Node 24, pnpm, native PostgreSQL and dependencies, creates local HTTPS certificates/random credentials, migrates/seeds the development database and builds the server and shared-screen replay. An existing `.env.local` is preserved. Use native FFmpeg/ffprobe on PATH or configure their paths there; `doctor` reports missing dependencies without printing secrets. No Docker, WSL or VMs are used.
+Setup creates only loopback HTTP configuration/random credentials when absent, never certificates or private-file replacement. Configuration and native UTF-8 database preparation can run separately via `-Phase configure`/`database`; a DB started by setup stops afterward with data retained. Legacy HTTPS/incomplete/paid configuration is refused untouched. Review/back up an unmarked old local cluster before explicit `-AllowExistingDatabase`; no password reset or lock removal. Use native project-local/PATH media tools. No Docker, WSL or VMs.
 
 ### 查看页面 / View screens
 
@@ -59,9 +59,9 @@ Open `http://127.0.0.1:4173/`. This serves the compiled shared mini-program scre
 .\scripts\run.ps1 local:start
 ```
 
-一次启动API、Worker、独立实例回收器和媒体维护器。入口先迁移开发库，等待API与Worker就绪；任一子服务退出时停止本组。`Ctrl+C`只停止本次启动的子服务，保留原生数据库。API默认`https://localhost:3100`；`/healthz`检查数据库连接，`/readyz`还检查当前删除日志门禁。可用`local:start --once`做一次启动/停止检查。
+一次启动API、Worker、独立实例回收器和媒体维护器；仅HTTP回环/关闭付费配置，按需启动已经准备并绑定所有权的本机数据库，迁移后等待真实HTTP及全部服务就绪。新配置默认`http://127.0.0.1:3100`。任一服务退出或Ctrl+C会停止所属服务及本轮启动的数据库，数据保留；预先运行的集群不停止。`/healthz`检查数据库，`/readyz`保留原删除日志门禁；`local:start --once`做一次启动/退出冒烟。doctor对已停止数据库如实报告未连接，不因此重建配置。
 
-This starts API, Worker, instance reaper and media maintenance together. It migrates the development database, waits for API/Worker readiness and stops the owned group if a service exits. `Ctrl+C` stops only these children and leaves PostgreSQL running. The default API is `https://localhost:3100`; health/readiness endpoints inspect the database and applicable privacy gate. `local:start --once` starts, checks readiness and stops the group.
+This starts the prepared owned local DB when stopped, then API/Worker/reaper/media maintenance under loopback HTTP with paid flags off. New default: `http://127.0.0.1:3100`. Startup waits for actual HTTP plus all role readiness. Exit/Ctrl+C stops owned services and only a DB it started, retaining data; an already-running cluster remains running. Health/privacy gates remain. `local:start --once` exercises startup/exit; doctor reports a stopped DB as not connected rather than rebuilding configuration.
 
 真实服务使用小程序宿主登录、支付合同、视觉/生成服务、Codex服务凭证及原生受限启动器。默认开关关闭；启动基础服务不会自动启售。配置说明见[快速启动](../guides/QUICKSTART.md)与[环境示例](../../.env.example)。
 
@@ -70,22 +70,21 @@ Live operation requires host login/payment contracts, vision/generation provider
 ## 3. 构建与打包 / Build and package
 
 ```powershell
-# 手机和平台开发者工具应使用实际已配置的HTTPS API。
-# Use the configured HTTPS origin for device/developer-tool builds.
-$env:TARO_APP_API_BASE = 'https://your-api.example'
+# C01宿主协议与HTTP-only载体决策未完成；这里只编译检查，不启用HTTPS。
+# C01 remains open; compilation is not device connectivity or HTTPS admission.
 .\scripts\run.ps1 delivery:build --smoke
 .\scripts\run.ps1 delivery:package
 ```
 
-未设置API地址时，本地交付构建使用`https://localhost:3100`；手机使用前必须改为手机可访问且符合宿主配置的地址并重新构建。抖音支付还需配置已核验的`TARO_APP_DOUYIN_TRADE_CONTRACT`。将成功构建的`runtime/build/mini-alipay`或`mini-douyin`导入对应平台官方开发者工具，配置应用ID、域名及权限。
+当前小程序构建仍保留既有HTTPS回环占位地址，**不是本轮HTTP API地址，也不是可连接真机的配置**；C01宿主协议/载体决策未完成。不擅自增设HTTPS、放宽任意明文宿主或用编译冒称实机。成功产物可在官方工具检查，应用/域名/支付与相册权限及抖音原已核验交易合同仍需独立准入。
 
-Without an explicit origin, delivery builds use `https://localhost:3100` for local development. Device builds must be rebuilt with a reachable host-approved origin. Douyin payments additionally require `TARO_APP_DOUYIN_TRADE_CONTRACT`. Import successful mini-program outputs into the corresponding official developer tools and configure application IDs, domains and permissions.
+Mini-program compilation retains its existing HTTPS loopback placeholder, **not this HTTP API and not device connectivity**. C01’s transport/carrier decision remains open. Do not enable HTTPS or loosen arbitrary cleartext host transport. Successful builds can be inspected in official tools; application/domain/payment/album permissions and Douyin’s admitted contract still need separate acceptance.
 
 `delivery:build --server-only`仅进行类型与服务端构建，其他目标记为NOT_RUN；适用于后端专项收口。该模式的成功只代表所选服务端构建，完整构建状态仍单独保留。The server-only mode explicitly leaves other build targets NOT_RUN.
 
-`delivery:build --skip-mini`执行类型、服务端和网页构建，小程序目标记为NOT_RUN。这是可选缩减模式；本轮实际采用完整构建，四个目标产物均在包内，未混入旧编译物。初版支付宝TIMEOUT、抖音PASS见[原构建记录](../verification/support-desk-initial-build.json)，不升级为最终快照通过。需要小程序产物时，配置实际HTTPS地址并执行上面的完整构建。
+`delivery:build --skip-mini`执行类型、服务端和网页构建，小程序目标记为NOT_RUN。这是可选缩减模式；本轮实际采用完整构建，四个目标产物均在包内，未混入旧编译物。初版支付宝TIMEOUT、抖音PASS见[原构建记录](../verification/support-desk-initial-build.json)，不升级为最终快照通过。需要小程序产物可做编译检查，但正式宿主连接先等待C01已确认方案。
 
-`delivery:build --skip-mini` builds the server and web pages, explicitly leaving both mini-program outputs NOT_RUN. This is an optional reduced mode. The current delivery actually builds all four targets and includes both current mini-program outputs. Earlier Alipay TIMEOUT and Douyin PASS remain tied to their original snapshot. Run a full build with the configured HTTPS API when producing host outputs.
+`delivery:build --skip-mini` builds the server and web pages, explicitly leaving both mini-program outputs NOT_RUN. This is an optional reduced mode. The current delivery actually builds all four targets and includes both current mini-program outputs. Earlier Alipay TIMEOUT and Douyin PASS remain tied to their original snapshot. Host connectivity awaits an explicitly accepted C01 transport/carrier decision; full compilation alone is not that decision.
 
 `delivery:build`直接调用已安装的固定工具，输出到新的独立目录。执行类型检查、服务端、共享页面、支付宝和抖音构建，类型/服务端/网页各180秒、双原生编译各360秒；一个目标失败后仍记录其他目标。`--smoke`仅选照片上传/恢复及原图素材完整双复核交付相关文件，最多180秒；不运行全套。所有状态和日志摘要写入[current.json](current.json)，完整日志留在忽略目录。打包不要求全部检查通过，包清单会显示实际缺项。
 

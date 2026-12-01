@@ -47,13 +47,13 @@ From the repository or extracted `one-tap-assets` directory:
 .\scripts\run.ps1 local:start
 ```
 
-初始化联网安装项目内原生工具和固定依赖，保留已有`.env.local`，建立开发数据库/HTTPS并构建服务端和网页。FFmpeg/ffprobe需通过PATH或`.env.local`配置。本地启动会运行API、Worker、独立实例回收器和媒体维护器，终端给出实际地址与构建编号。按`Ctrl+C`停止本组服务，保留数据库。不使用Docker、WSL或虚拟机，也不自动打开浏览器。
+初始化联网安装项目内原生工具和固定依赖；只有不存在配置时生成回环HTTP与随机凭证，不创建证书、不重置已有私密配置。原生数据库准备与Web配置分阶段，新建UTF-8应用库并迁移/种子化；本轮启动的数据库完成后正常停止、数据保留。旧HTTPS/不完整/付费配置或无所有权的旧集群明确拒绝，先人工核对，不自动改写。FFmpeg/ffprobe通过PATH或本地私密配置提供。`local:start`验证HTTP与当前构建，启动API、Worker、回收器和维护器；按`Ctrl+C`只停所属服务与本次启动的数据库，不停预先运行的集群。无Docker、WSL、虚拟机或自动浏览器。
 
-Setup downloads project-local native tools and pinned dependencies, preserves `.env.local`, prepares the development database/HTTPS and builds the server/web pages. Configure native FFmpeg/ffprobe through PATH or `.env.local`. Startup prints the selected build and addresses. Press `Ctrl+C` to stop the owned services while preserving PostgreSQL. No Docker, WSL, VMs or automatic browser launch is used.
+Setup creates a loopback HTTP configuration and random credentials only when absent; it never issues certificates or overwrites private configuration. Configuration and native UTF-8 database preparation are separate phases. Setup-started PostgreSQL is normally stopped after migration/seed, retaining data. Legacy HTTPS, incomplete/paid configuration and unowned old clusters require explicit review rather than silent rewriting. `local:start` checks HTTP and the selected build, starts all four services and stops only owned services and a database it started; a previously running cluster remains running. No Docker, WSL, VMs or automatic browser launch.
 
-默认API：`https://localhost:3100`；实际Plus：`https://localhost:3100/plus/`。浏览器页面回放可另运行：
+新配置默认API：`http://127.0.0.1:3100`；实际Plus：`http://127.0.0.1:3100/plus/`，只供本机原生开发。既有HTTP LAN部署不被初始化改动。可分别运行`setup-local.ps1 -Phase configure`和`-Phase database`；只有核对并备份旧本机库后才使用`-AllowExistingDatabase`，该选项不是覆盖配置或清锁。浏览器页面回放可另运行：
 
-Default API: `https://localhost:3100`; actual Plus: `https://localhost:3100/plus/`. To view the synthetic shared-screen replay separately:
+New setup defaults to `http://127.0.0.1:3100` and `/plus/`, for loopback native development only. Existing HTTP LAN deployment is unchanged. Use `setup-local.ps1 -Phase configure` or `-Phase database` separately; `-AllowExistingDatabase` is explicit migration/adoption after reviewing/backing up the old local cluster, not permission to overwrite configuration or clear locks. To view the synthetic replay separately:
 
 ```powershell
 .\scripts\run.ps1 preview:serve
@@ -65,9 +65,9 @@ Open `http://127.0.0.1:4173/`. The replay uses synthetic data. Actual Plus runs 
 
 ## 4. 双小程序与重新交付 / Mini-programs and rebuilding
 
-在对应官方开发者工具中导入成功产物，配置真实AppID、合法HTTPS API域名、登录/支付合同及权限。ZIP内目录为`runtime/build/mini-alipay`与`runtime/build/mini-douyin`；仓库独立目录以构建记录为准。默认API原点用于本机开发，真机使用前必须设置`TARO_APP_API_BASE`并重新构建；抖音支付还需已核验的`TARO_APP_DOUYIN_TRADE_CONTRACT`。
+小程序正式宿主目前仍要求其准入的HTTPS传输，而本项目对外HTTP-only约束不变，C01协议/载体决策尚未完成。不得将本机HTTP地址当真机可用API、擅自新增HTTPS或放宽任意明文宿主地址。现有成功编译仅供源码/官方开发者工具检查，ZIP内目录为`runtime/build/mini-alipay`与`runtime/build/mini-douyin`；AppID、宿主协议/域名、登录/支付/相册权限和真机须待C01明确后独立验收，抖音交易仍需原已核验合同。
 
-Import successful outputs into the official developer tools and configure actual application IDs, approved HTTPS origins, login/payment contracts and permissions. Device builds require `TARO_APP_API_BASE` and a rebuild. Douyin payments also require a verified `TARO_APP_DOUYIN_TRADE_CONTRACT`.
+C01 remains unresolved: host-approved mini-program transport requires HTTPS while this project must stay HTTP-only externally. Do not enable HTTPS or loosen host transport as part of setup. Successful compilation is not native-device connectivity; application IDs, approved transport/domain, login/payment/album permissions and device acceptance remain separately gated. Douyin trade still requires the admitted contract.
 
 在Git仓库中快速生成新交付包：
 

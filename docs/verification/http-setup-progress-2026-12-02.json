@@ -1,0 +1,662 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-01T20:48:37.356Z",
+  "scope": "HTTP_ONLY_NATIVE_WINDOWS_INITIALIZATION_PRIVATE_CONFIG_PRESERVATION_AND_OWNED_LOCAL_START",
+  "base_commit": "f99071fd9cb9dcfd32f89e8cdb50a8789dac6d27",
+  "source_set_hash": "dd1b3515aab7fbcb194a1c766b91488a773fdfac4a44f4152002fcfe66fb5e27",
+  "source_files_total": 634,
+  "source_files": [
+    {
+      "path": "src/api/config.ts",
+      "sha256": "4584db4b37f537d193f75f4d396139b03a41191a76a4520bbfd5ccc18204d115"
+    },
+    {
+      "path": "tests/integration/local-http-setup.test.ts",
+      "sha256": "b0b93ad846cc3e92a38d8329398d25e89da75ff7e096d3c280c1741fb95f6b43"
+    },
+    {
+      "path": "tests/unit/local-http-setup.test.ts",
+      "sha256": "acb2964ed6c3fd4037d1b2a5583f1cec3984a4767247696cef2c0b19657bcd0b"
+    },
+    {
+      "path": "scripts/delivery/doctor.ts",
+      "sha256": "8fdb10bdfce5bc5090837b269de6471782a4d6c6463e8edfaf42137060fe2309"
+    },
+    {
+      "path": "scripts/delivery/local-env.ts",
+      "sha256": "053da4410f281a6faf9cdc4f844bb5220837cfd99a07e11862eef23360cbb280"
+    },
+    {
+      "path": "scripts/delivery/local-http.ts",
+      "sha256": "e96ec95bb42286d34309cb80faa3ee494a7de818f27c03778054dda30398d516"
+    },
+    {
+      "path": "scripts/delivery/start.ts",
+      "sha256": "e0e9b0e1b94eee8b8194434c28be539e4be66ae5090c701d814ccbded39a4b1a"
+    },
+    {
+      "path": "scripts/dev-setup.ts",
+      "sha256": "41469d491fc9ff9aab63cc0c5e37ebe3956ef4a438b83cc46ee9c8a012cfbd75"
+    },
+    {
+      "path": "scripts/setup/database-identity.ts",
+      "sha256": "d83e9f79964b99729958ad5f51c1a7b290dc3c132d9b276ed53d8169c0a060d3"
+    },
+    {
+      "path": "scripts/setup/local-config.ts",
+      "sha256": "64ebe74840c8a51eef178e4312bd928884ca99c10265ec5030b5a17f42575c6d"
+    },
+    {
+      "path": "scripts/setup/native-database.ts",
+      "sha256": "a4e19a3bbd8fe07cf9706303d65507bcdf32f7dfc37c9353d77a911a13123acf"
+    },
+    {
+      "path": "scripts/setup-local.ps1",
+      "sha256": "1664b83177f3dcbe42a2274c1dad2c06c034b44688b9121688e375179635eb78"
+    }
+  ],
+  "build_id": "2026-12-01T20-41-12-978Z-683b1ce7",
+  "checks": {
+    "unit": {
+      "name": "unit-final3",
+      "path": "docs/verification/http-setup-2026-12-02/unit-final3.json",
+      "sha256": "333d2293cbb8150053f98680d72cf6a525f5b28b8dae9e4e2d1fa93822e67428",
+      "start_time": 1796157547832,
+      "success": true,
+      "tests": 32,
+      "passed": 32,
+      "failed": 0,
+      "pending": 0,
+      "reported_suite_errors": 0
+    },
+    "native": {
+      "name": "native-final3",
+      "path": "docs/verification/http-setup-2026-12-02/native-final3.json",
+      "sha256": "b973d66c5dd90d0a907d3b7025f835275fa50198c2c9485bcf3b501e64e928d1",
+      "start_time": 1796157547833,
+      "success": true,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "reported_suite_errors": 0
+    },
+    "types": {
+      "status": "PASS",
+      "authority": "current build typecheck; older independent file named types-final is retained FAIL and never relabelled"
+    },
+    "build": {
+      "status": "PASS",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 71,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 22,
+            "project_configuration": "mini.project.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        },
+        {
+          "name": "douyin",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 70,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 21,
+            "project_configuration": "project.config.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 18050,
+          "log_path": "runtime/delivery-builds/2026-12-01T20-41-12-978Z-683b1ce7/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 2027,
+          "log_path": "runtime/delivery-builds/2026-12-01T20-41-12-978Z-683b1ce7/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T20-41-12-978Z-683b1ce7\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T20-41-12-978Z-683b1ce7\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 2617,
+          "log_path": "runtime/delivery-builds/2026-12-01T20-41-12-978Z-683b1ce7/preview.log",
+          "log_sha256": "bafc0b73e29813d144256e1ac55f54e9f12317385317b54f44718dd791e6b675"
+        },
+        {
+          "task": "build:alipay",
+          "command": "node scripts/build-mini.cjs alipay",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "alipay"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 154228,
+          "log_path": "runtime/delivery-builds/2026-12-01T20-41-12-978Z-683b1ce7/alipay.log",
+          "log_sha256": "54b7f585d09bac1b63fc4c6cb4f39cb1ab5f82bfc518f58f3329e315c13b174d"
+        },
+        {
+          "task": "build:douyin",
+          "command": "node scripts/build-mini.cjs tt",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "tt"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 12033,
+          "log_path": "runtime/delivery-builds/2026-12-01T20-41-12-978Z-683b1ce7/douyin.log",
+          "log_sha256": "4ba5739dfe0dd2e53daed6faae71e4dbee22bc65d2e509762577d8486819a00f"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/http-setup-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/build-exec.log.txt",
+          "sha256": "bafc0b73e29813d144256e1ac55f54e9f12317385317b54f44718dd791e6b675",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/build-build-alipay.log.txt",
+          "sha256": "54b7f585d09bac1b63fc4c6cb4f39cb1ab5f82bfc518f58f3329e315c13b174d",
+          "task": "build:alipay",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/build-build-douyin.log.txt",
+          "sha256": "4ba5739dfe0dd2e53daed6faae71e4dbee22bc65d2e509762577d8486819a00f",
+          "task": "build:douyin",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/types-attempt1.log.txt",
+          "sha256": "b2eba3c22df9268967201e470af4e7be42f3b08ebc71c8ba3d33d126d9849765",
+          "task": "independent-types",
+          "status": "FAIL"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-types",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/types-attempt3.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-types",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/types-attempt4.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-types",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/types-attempt5.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-types",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/types-final.log.txt",
+          "sha256": "f5b31d82537dd662550c94481142c8a8f788142d430b629237e2afec6fb20f6b",
+          "task": "independent-types",
+          "status": "FAIL_PARSE_ERROR_BEFORE_CURRENT_BUILD"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/powershell-final.log.txt",
+          "sha256": "770c9f198718dd271da31d40e792e037eb79f176c3f47b4e25a019597be08e0c",
+          "task": "POWERSHELL_PARSE_ONLY",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/native-identity-probe.json",
+          "sha256": "af3658bde767ca0bded4405879590c9ed54c09feb6b2eedac117ef7b688cbd1d",
+          "task": "NATIVE_PID_TIME_CONTRAST",
+          "status": "OBSERVED_NATIVE"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/native-identity-probe.mjs.txt",
+          "sha256": "b4ec668167cea3491ab20dfb484d5ca757e4a75c52e743e61e90b14966158362",
+          "task": "NATIVE_PID_TIME_PROBE_SOURCE",
+          "status": "SOURCE_NOT_AN_APPLICATION_ENTRY"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/current-start-final.json",
+          "sha256": "fa6211fe71c0aed367edcb62aadd8aada1f92f34c443e52fceac7654ce2020b9",
+          "task": "CURRENT_BUILD_HTTP_START_ONCE",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/current-doctor.json",
+          "sha256": "4f6131035918c75fcc55b60da2634bba676a49b2aada9d4d4fc1e1d5b1a7c669",
+          "task": "CURRENT_BUILD_STOPPED_DB_DIAGNOSTIC",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/current-start.stdout.log.txt",
+          "sha256": "441534d69d3b1a74a4e3a9f313b2073f0b5977049a3200cd9ca060ca8afcc3ad",
+          "task": "CURRENT_BUILD_HTTP_START_STDOUT",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/current-start.stderr.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "CURRENT_BUILD_HTTP_START_STDERR",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/interrupted-build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "INTERRUPTED_CANDIDATE_typecheck",
+          "status": "COMMAND_PASSED_BEFORE_CANCEL"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/interrupted-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "INTERRUPTED_CANDIDATE_server",
+          "status": "COMMAND_PASSED_BEFORE_CANCEL"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/interrupted-build-preview.log.txt",
+          "sha256": "a1097e824962197b82d37ec479892d0a4cc8c157bdac4872003d8b19055ec1d1",
+          "task": "INTERRUPTED_CANDIDATE_preview",
+          "status": "COMMAND_PASSED_BEFORE_CANCEL"
+        },
+        {
+          "path": "docs/verification/http-setup-2026-12-02/interrupted-build-alipay.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "INTERRUPTED_CANDIDATE_alipay",
+          "status": "INTERRUPTED_NO_COMPLETION"
+        }
+      ]
+    },
+    "current_build_start": {
+      "path": "docs/verification/http-setup-2026-12-02/current-start-final.json",
+      "sha256": "fa6211fe71c0aed367edcb62aadd8aada1f92f34c443e52fceac7654ce2020b9",
+      "task": "CURRENT_BUILD_HTTP_START_ONCE",
+      "status": "PASS"
+    },
+    "current_build_doctor": {
+      "path": "docs/verification/http-setup-2026-12-02/current-doctor.json",
+      "sha256": "4f6131035918c75fcc55b60da2634bba676a49b2aada9d4d4fc1e1d5b1a7c669",
+      "task": "CURRENT_BUILD_STOPPED_DB_DIAGNOSTIC",
+      "status": "PASS"
+    },
+    "powershell_syntax": {
+      "path": "docs/verification/http-setup-2026-12-02/powershell-final.log.txt",
+      "sha256": "770c9f198718dd271da31d40e792e037eb79f176c3f47b4e25a019597be08e0c",
+      "task": "POWERSHELL_PARSE_ONLY",
+      "status": "PASS"
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C02": "IMPLEMENTED_FOCUSED_VERIFIED: Native first setup creates no certificate or HTTPS configuration, separates configure/database phases, preserves existing private bytes and original data, and verifies owned local HTTP startup/exit. Explicit local old-cluster adoption does not reset credentials.",
+    "T02": "COMPLETED_LOCAL_SCOPE_FOCUSED_VERIFIED: current bilingual quick-start/delivery/README entries aligned with loopback HTTP and stopped-owned-DB lifecycle; Windows native isolated first/repeat preparation, real current build startup and STOPPED doctor evidence. C01 decision/production/device/full P01-F49/F50 remain open."
+  },
+  "migration": {
+    "added": null,
+    "published_migrations_unchanged": 48,
+    "only_new_isolated_native_test_clusters_migrated": true,
+    "development_main_schema_or_production_migrated": false
+  },
+  "diagnostics": {
+    "native_identity_probe": {
+      "path": "docs/verification/http-setup-2026-12-02/native-identity-probe.json",
+      "sha256": "af3658bde767ca0bded4405879590c9ed54c09feb6b2eedac117ef7b688cbd1d",
+      "task": "NATIVE_PID_TIME_CONTRAST",
+      "status": "OBSERVED_NATIVE"
+    },
+    "probe_source": {
+      "path": "docs/verification/http-setup-2026-12-02/native-identity-probe.mjs.txt",
+      "sha256": "b4ec668167cea3491ab20dfb484d5ca757e4a75c52e743e61e90b14966158362",
+      "task": "NATIVE_PID_TIME_PROBE_SOURCE",
+      "status": "SOURCE_NOT_AN_APPLICATION_ENTRY"
+    },
+    "observed_five_native_starts": true,
+    "server_pid_file_equal_local_all_rounds": true,
+    "maximum_observed_start_field_difference_seconds": 1.230362892150879,
+    "identity_method": "EXACT_SERVER_AND_LOCAL_PID_FILE_BYTES_PLUS_EXACT_NATIVE_DIRECTORY_BYTES_PORT_LOOPBACK_LISTENER",
+    "time_tolerance_used": false
+  },
+  "asserted_boundaries": [
+    "No certificate generation, HTTPS listener, redirect or HSTS is introduced. New config defaults to loopback HTTP only, paid/generation/Codex/publication/Plus/ASR/listening flags false. C01 mini-host HTTPS placeholder/transport checks unchanged.",
+    "Configure and database stages are explicit. Existing config is read/validated but never rewritten, including comments/newlines/keys; legacy HTTPS/TLS, duplicate/incomplete/paid/remote/mismatched settings fail without rotation.",
+    "New private config is written/synced to an exclusive temporary file, published without replacement, and a concurrent loser reads the winning complete file. Project containment, ordinary-path/junction checks and bounded stable-byte reads do not claim hostile-same-UID/ACL/atomic-crash durability.",
+    "Orphan existing DB state without config refuses new credentials. Unmarked old clusters refuse implicit migration; explicit matching local cluster adoption revalidates credentials, actual instance and path, never resets password/deletes data or clears unknown locks.",
+    "New native EDB Windows clusters use the required SQL_ASCII bootstrap but the application DB must be UTF8/template0; all 48 original migrations/hash checks and ten presets/fourteen variants are preserved.",
+    "setup.lock and launch.lock refuse concurrent ambiguous ownership. The actual server PID file, selected local PID file before/after and native data-directory bytes must match exactly; port and loopback listener also match. No widened start-time tolerance.",
+    "pg_ctl uses no inherited output pipe, finite time/status checks and stable code-only errors. Started-by-this-run cluster stops normally after completion/failure; preexisting running clusters stay running. Stop rechecks PID/start/port identity.",
+    "Actual local:start validates loopback HTTP, actual config/selected-file consistency, paid flags off and current build/source/outputs, migrates only selected owned local DB, and waits for API plus Worker/reaper/media-maintenance readiness. --once exits normally and stops only owned DB/services, retains data/config.",
+    "HTTP readiness rejects TLS/remote origins, nonpositive/nonfinite budgets and redirects; no certificate read/CA requirement. Existing privacy/financial readiness gate remains active.",
+    "Doctor read-only status distinguishes an owned prepared STOPPED cluster from MISSING, without recreating credentials or DB state. Current four recorded components PASS and real developer configuration bytes remain unchanged.",
+    "All current quick-start entries align with HTTP-only; historical evidence/media remain their original bytes. Mini transport/carrier C01, cloud/prod/real-model/payment/device gates are never implied by local success."
+  ],
+  "attempts": [
+    {
+      "name": "unit-attempt1",
+      "path": "docs/verification/http-setup-2026-12-02/unit-attempt1.json",
+      "sha256": "932f9eb0319e19e660ff1dc82112ee7f5726b7a698542532b4e62590ef822256",
+      "start_time": 1796155387435,
+      "success": true,
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "pending": 0,
+      "reported_suite_errors": 0
+    },
+    {
+      "name": "unit-attempt2",
+      "path": "docs/verification/http-setup-2026-12-02/unit-attempt2.json",
+      "sha256": "6cf1d5e8cf65fa23a87fe281a22906ebdbb70b31073062f1cfb12bf2cd9cbd34",
+      "start_time": 1796156564555,
+      "success": true,
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "pending": 0,
+      "reported_suite_errors": 0
+    },
+    {
+      "name": "unit-final",
+      "path": "docs/verification/http-setup-2026-12-02/unit-final.json",
+      "sha256": "949e7fa28da9c9eba542e6642b7b0aad73d93beb5fb1bdb1ea1e290b1c1f57d0",
+      "start_time": 1796157140104,
+      "success": true,
+      "tests": 31,
+      "passed": 31,
+      "failed": 0,
+      "pending": 0,
+      "reported_suite_errors": 0
+    },
+    {
+      "name": "unit-final2",
+      "path": "docs/verification/http-setup-2026-12-02/unit-final2.json",
+      "sha256": "976d05fb12ca54f618504040897cf6685e4a1060babf06edfed578490e99fee5",
+      "start_time": 1796157474212,
+      "success": false,
+      "tests": 32,
+      "passed": 31,
+      "failed": 1,
+      "pending": 0,
+      "reported_suite_errors": 1
+    },
+    {
+      "name": "native-attempt1",
+      "path": "docs/verification/http-setup-2026-12-02/native-attempt1.json",
+      "sha256": "6f4c84372dddf7e2492bd44661a3285504bd3581aa9d0733048a3a7f94249723",
+      "start_time": 1796155460136,
+      "success": false,
+      "tests": 4,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "reported_suite_errors": 1
+    },
+    {
+      "name": "native-attempt2",
+      "path": "docs/verification/http-setup-2026-12-02/native-attempt2.json",
+      "sha256": "17a0d3d4fc80b9ef979a47c508f11171f65c0e787e96897e1a9225404f0c94bd",
+      "start_time": 1796155635076,
+      "success": false,
+      "tests": 4,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "reported_suite_errors": 1
+    },
+    {
+      "name": "native-attempt3",
+      "path": "docs/verification/http-setup-2026-12-02/native-attempt3.json",
+      "sha256": "cacdb01c502bda20c9f97017700dd01b9edc7d5bae0fc9c4541c1fb9e9df35d3",
+      "start_time": 1796155801634,
+      "success": false,
+      "tests": 4,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "reported_suite_errors": 1
+    },
+    {
+      "name": "native-attempt4",
+      "path": "docs/verification/http-setup-2026-12-02/native-attempt4.json",
+      "sha256": "3acf6451c47d658a4d192c74d1279b242b927520df9b10b4918885c76c8428e5",
+      "start_time": 1796155844402,
+      "success": true,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "pending": 0,
+      "reported_suite_errors": 0
+    },
+    {
+      "name": "native-attempt5",
+      "path": "docs/verification/http-setup-2026-12-02/native-attempt5.json",
+      "sha256": "ee053534c96ba4e6e7d6b1bf5e6bec7656b296bd0fd531bee0bf7e4c008be7df",
+      "start_time": 1796156129376,
+      "success": false,
+      "tests": 5,
+      "passed": 4,
+      "failed": 1,
+      "pending": 0,
+      "reported_suite_errors": 1
+    },
+    {
+      "name": "native-attempt6",
+      "path": "docs/verification/http-setup-2026-12-02/native-attempt6.json",
+      "sha256": "49994f0aba33acbf2ed1c11e3e90a12f15e30e63d14e02d1563626f67297ac50",
+      "start_time": 1796156255807,
+      "success": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "pending": 0,
+      "reported_suite_errors": 0
+    },
+    {
+      "name": "native-attempt7",
+      "path": "docs/verification/http-setup-2026-12-02/native-attempt7.json",
+      "sha256": "b048a6fd1cf09bba5172f5511db46dac82629ddea8babfab7a6339905377127e",
+      "start_time": 1796156731322,
+      "success": true,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "reported_suite_errors": 0
+    },
+    {
+      "name": "native-final",
+      "path": "docs/verification/http-setup-2026-12-02/native-final.json",
+      "sha256": "60548eb9215a2c2a9fc27852ce9718e18cc75b1fe2e1f0a7fae702488c8c542a",
+      "start_time": 1796157140105,
+      "success": false,
+      "tests": 6,
+      "passed": 4,
+      "failed": 1,
+      "pending": 0,
+      "reported_suite_errors": 1
+    },
+    {
+      "name": "native-final2",
+      "path": "docs/verification/http-setup-2026-12-02/native-final2.json",
+      "sha256": "41cb937027ef8eba4058bfbe2295d4121191a6613486c90325a255733d780068",
+      "start_time": 1796157474213,
+      "success": false,
+      "tests": 0,
+      "passed": 0,
+      "failed": 0,
+      "pending": 0,
+      "reported_suite_errors": 1
+    }
+  ],
+  "attempt_source_authority": "Only final3 scoped tests and current build/start bind final source set. Earlier reports keep actual state/counts/time and may lack a full source snapshot; no retroactive PASS or complete snapshot claim.",
+  "failure_history": [
+    "Initial parseEnv strict typing failed (Dict allows undefined); explicitly retain only string entries, no type cast masking.",
+    "First native startup actually became ready but inherited pg_ctl stdout/stderr pipes delayed close while PostgreSQL lived. Its exact isolated data directory was normally stopped, then pg_ctl was changed to non-inherited stdio. No current developer DB was operated.",
+    "The Chinese Windows data_directory bytes in SQL_ASCII bootstrap caused native SQLSTATE 22021 on a UTF8 text SELECT. Replaced text assumptions with ASCII-hex native directory/PID proof rather than skipping directory ownership.",
+    "One earlier local-start reported generic instance mismatch. Later final run concretely reported START_TIME_MISMATCH; native five-start contrast found the same stable server/local PID file while SQL/PID time fields differ (>1 s observed). Exact server PID bytes replace the unsupported time comparison; no wider tolerance. The contrast substantiates the clock-source defect, not every uninstrumented historical failure.",
+    "First generation of the new PID parser contained an actual newline in a regex; tests failed parsing with native zero tests. Source fixed, failed reports/types retained.",
+    "Candidate build 2026-12-01T20-34-14-847Z-e184c941 was cancelled when final native identity check failed; prior completed type/server/preview commands and incomplete Alipay log are retained separately, never used as current full build."
+  ],
+  "interrupted_build": {
+    "build_directory": "runtime/delivery-builds/2026-12-01T20-34-14-847Z-e184c941",
+    "status": "CANCELLED_AFTER_NATIVE_START_TIME_FAILURE",
+    "completed_commands": [
+      "typecheck",
+      "server",
+      "preview"
+    ],
+    "not_completed": [
+      "alipay",
+      "douyin",
+      "final_manifest"
+    ],
+    "retained_logs": [
+      {
+        "path": "docs/verification/http-setup-2026-12-02/interrupted-build-typecheck.log.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "task": "INTERRUPTED_CANDIDATE_typecheck",
+        "status": "COMMAND_PASSED_BEFORE_CANCEL"
+      },
+      {
+        "path": "docs/verification/http-setup-2026-12-02/interrupted-build-server.log.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "task": "INTERRUPTED_CANDIDATE_server",
+        "status": "COMMAND_PASSED_BEFORE_CANCEL"
+      },
+      {
+        "path": "docs/verification/http-setup-2026-12-02/interrupted-build-preview.log.txt",
+        "sha256": "a1097e824962197b82d37ec479892d0a4cc8c157bdac4872003d8b19055ec1d1",
+        "task": "INTERRUPTED_CANDIDATE_preview",
+        "status": "COMMAND_PASSED_BEFORE_CANCEL"
+      },
+      {
+        "path": "docs/verification/http-setup-2026-12-02/interrupted-build-alipay.log.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "task": "INTERRUPTED_CANDIDATE_alipay",
+        "status": "INTERRUPTED_NO_COMPLETION"
+      }
+    ],
+    "full_source_snapshot_retained": false,
+    "current_build_reuses_interrupted_outputs": false
+  },
+  "test_authority": {
+    "actual": [
+      "project-local native Windows EDB PostgreSQL isolated clusters",
+      "real SCRAM auth/UTF8 migrations/seed, retained nonempty data",
+      "real CLI/PowerShell syntax and ordinary filesystem publish/link/junction behavior",
+      "real loopback HTTP API/Worker/reaper/maintenance startup/exit",
+      "current recorded build/source/artifact hash selection and doctor STOPPED status",
+      "five native startup PID/clock contrast"
+    ],
+    "synthetic": [
+      "new local development random credentials, schema/control data and process fixture roots",
+      "unit forged PID/path/port/listener controls"
+    ],
+    "not_claimed": [
+      "network bootstrap/download clean-machine installation",
+      "production ACL/OS isolation or hostile same-user defenses",
+      "real model/payment/licence/OSS/customer data",
+      "browser/native host device or cloud deployment",
+      "complete P01-F49/F50 or all 58 requirements"
+    ]
+  },
+  "resources": {
+    "isolated_clusters": "normal owned stop, no postmaster.pid remaining; test data preserved; no current development main database or .env reset/migration",
+    "services": "current recorded HTTP start --once closed owned API/Worker/reaper/media-maintenance/DB; no persistent service",
+    "browser_tabs": 0
+  },
+  "limitations": [
+    "Windows-native local setup only; no downloaded tools/dependencies reinstalled in this batch. PowerShell syntax check does not certify a clean external machine install.",
+    "Legacy HTTPS or invalid private configuration is deliberately refused untouched; operator review/backup is required, not automatic migration. Existing unmarked local DB adoption must be explicit and matching.",
+    "Local file flags do not establish Windows per-user ACL, malicious same-UID race resistance, sudden-power-loss or privileged adversary security. Unknown/partial init/locks stay fail-closed for operator inspection.",
+    "Production, existing LAN HTTP configuration and main development DB were not operated. Existing business and privacy/financial gates remain unchanged.",
+    "C01 formal-host HTTPS-versus-HTTP-only carrier decision still open; mini compile placeholders remain nonconnecting artifacts, not host/device acceptance.",
+    "Real service/payment/rights, long-running recovery/production and complete 58 acceptance remain open; no sales/cloud flags enabled."
+  ],
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

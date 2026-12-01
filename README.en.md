@@ -1,5 +1,7 @@
 # One Tap Assets · 一品成片
 
+**2026-12-02 eighth continuous-build batch:** C02/T02 local setup now publishes only loopback HTTP/random credentials when absent, never certificates/private-file replacement. Separate Web/native UTF-8 DB phases preserve existing keys/data; old unmarked clusters require explicit matching adoption. Exact server/local PID bytes, native directory/port and owned lifecycle replace unsupported clock comparisons. Current recorded-build HTTP startup/exit and doctor STOPPED passed, with 32 focused unit and 6 native cases plus types/four builds. [Implementation and limits](docs/实施/HTTP-only原生初始化与配置保留-v1.0.md) · [Evidence and retained failures](docs/verification/http-setup-progress-2026-12-02.json). C01 host transport/carrier decision, real services/devices and complete acceptance remain open; no HTTPS enablement, deployment or sales.
+
 **2026-12-02 seventh continuous-build batch:** Added bounded Plus silent-video technical-QC reconstruction with a v4 proof of the original video/inspection and all sold trim/crop/caption/audio settings. Explicit mute or naturally silent sources qualify; preserved actual audio remains blocked. No new supplier, ASR or listening purchase; fresh QC and final independent reviews still precede delivery with original parent rights/contract/budget/deadline unchanged. Fixed exact odd-region AI crop decoding without weakening full-frame/pixel thresholds; AI covers must match the entire actual first frame of the fully verified final video. 28 focused unit and 47 native cases, types, four builds and isolated 047-to-048 upgrade passed. [Implementation and limits](docs/实施/Plus无声视频技术QC重建与真实首帧AI绑定-v1.0.md) · [Evidence and failures](docs/verification/plus-video-technical-progress-2026-12-02.json). Native/missing/decode/upstream branches, live service/payment/rights/devices and full acceptance remain open. No deployment or sales enablement.
 
 **2026-12-02 sixth continuous-build batch:** Added Plus single-image technical-QC reconstruction with a v3 proof binding the owned parent image, its bytes and all sold edit settings. One original-order repair preserves crop/canvas/copy/price/contract/budget/deadline and grants no generation nodes. Revoked/tampered inputs, unknown cost, missing allowance and exhausted quota remain blocked; new media/QC and two independent reviews are mandatory. Inherited AI disclosure stays verifiable, and publication rechecks parent bytes. 19 focused unit and 33 native cases, types, all four builds and isolated 046-to-047 upgrade passed. [Implementation and limits](docs/实施/Plus单图技术QC重建与冻结编辑来源-v1.0.md) · [Exact evidence and diagnostics](docs/verification/plus-technical-progress-2026-12-02.json). Plus video/native/caption/missing/decode paths, live services/payment/rights/devices and complete acceptance remain open. No deployment or sales enablement.
@@ -262,17 +264,17 @@ For the native backend:
 .\scripts\run.ps1 dev:api
 ```
 
-Run `.\scripts\run.ps1 dev:worker` in another root-directory terminal; start `dev:reaper` and `dev:media-maintenance` separately when needed. Setup creates HTTPS certificates/random database credentials, initializes a UTF-8 application database, migrates and seeds it. The default API is `https://localhost:3100`. Keep paid/publication flags off. Initialize the independent deletion journal separately; never reconstruct an empty journal from an old database backup. The [native guide](docs/guides/QUICKSTART.en.md) covers prerequisites, devices and recovery constraints.
+Setup now creates only loopback HTTP configuration/random credentials, never certificates or private-file replacement. It prepares a native UTF-8 database and stops an instance it started, retaining data. Prefer `setup-local.ps1` then `local:start` to own the whole local service/DB lifecycle; standalone dev roles require an already running database. New API default: `http://127.0.0.1:3100`. Old HTTPS/incomplete/paid configurations are refused untouched; adopting an old unmarked local cluster needs explicit review/backup. Paid services stay off. The independent deletion journal remains separate and cannot be recreated from an old backup. See the [native guide](docs/guides/QUICKSTART.en.md).
 
 Build the mini-programs:
 
 ```powershell
-$env:TARO_APP_API_BASE = 'https://your-admitted-api.example'
+# C01 host transport decision is open: compile only, not HTTPS enablement/device acceptance.
 .\scripts\run.ps1 build:alipay
 .\scripts\run.ps1 build:douyin
 ```
 
-Import `runtime/build/mini-alipay/` and `runtime/build/mini-douyin/` into official platform developer tools. Configure app IDs, HTTPS domains, admitted payment contracts and permissions. Compilation does not certify native login/payment/album behavior. Douyin trade also needs an admitted `TARO_APP_DOUYIN_TRADE_CONTRACT`.
+Successful mini-program outputs can be inspected in official tools. C01 remains open: host HTTPS requirements conflict with the external HTTP-only policy. Do not enable HTTPS or loosen arbitrary HTTP transport; compilation does not certify native connectivity/login/payment/album behavior. App rights and Douyin’s admitted trade contract remain gated.
 
 ## Configuration, cost control and recovery
 

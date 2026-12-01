@@ -26,7 +26,7 @@ Supply native Windows FFmpeg and ffprobe binaries, preferably under `runtime/too
 .\scripts\run.ps1 exec tsx scripts/dev-setup.ts
 ```
 
-First setup generates `.env.local`, local TLS certificates and random credentials, starts native PostgreSQL on `127.0.0.1:55432`, creates a UTF-8 application database, migrates and seeds it. Do not create an empty `.env.local` from the inventory before initial setup: credentials are generated only when that file is absent. If configuration already exists, ensure it matches your database. Never print or commit its credentials.
+First setup publishes only loopback HTTP configuration and random credentials when the private file is absent; it issues no certificates. `--phase=configure` and `--phase=database` separate Web configuration from native database work (default: all). New SCRAM PostgreSQL uses a UTF-8 application database, migrations and seed; setup-started instances are normally stopped afterward, retaining data. Existing bytes stay untouched. HTTPS/TLS, paid flags, remote DBs, incomplete/duplicate keys or mismatched paths are rejected. Missing configuration plus existing DB state is refused rather than rotating credentials. Review/back up an old local cluster before explicit `--allow-existing-database`; no password reset, database deletion or lock removal. Never print or commit credentials.
 
 Set actual project-local executable paths in the generated file:
 
@@ -43,7 +43,7 @@ CODEX_SERVICE_ENABLED=false
 .\scripts\run.ps1 dev:api
 ```
 
-The default API is `https://localhost:3100`; the local certificate is not a production certificate. Unadmitted capabilities remain blocked. Running the API does not enable paid production. Business and management contracts are in `assets/development/v1.1/contracts/`; generated clients are under `src/shared/contracts/`.
+New setup defaults to `http://127.0.0.1:3100`. Prefer `setup-local.ps1` followed by `run.ps1 local:start`: it starts the prepared owned local DB if stopped, waits for real HTTP readiness, and stops only DB/services it started while retaining data. A standalone `dev:api` does not start PostgreSQL; doctor accurately reports a stopped DB rather than resetting it. Paid/generation/publication/listening stay disabled. Contracts remain in `assets/development/v1.1/contracts/`; generated clients are in `src/shared/contracts/`.
 
 ## 3. Workers and maintenance
 
@@ -69,14 +69,14 @@ Initialize only after configuring an independent directory, source and signing k
 ## 4. Mini-program builds and native testing
 
 ```powershell
-$env:TARO_APP_API_BASE = 'https://your-admitted-api.example'
+# C01 transport/carrier decision remains open: compile only, not HTTPS enablement or device acceptance.
 .\scripts\run.ps1 build:alipay
 .\scripts\run.ps1 build:douyin
 ```
 
-Import `runtime/build/mini-alipay/` and `runtime/build/mini-douyin/` into official platform developer tools. Real testing needs approved apps/merchants, trusted HTTPS and domain allowlists, callbacks and native login/upload/payment/album permissions. Douyin payment additionally needs an admitted `TARO_APP_DOUYIN_TRADE_CONTRACT`. Never inject private merchant/provider keys into `TARO_APP_*`.
+Successful outputs can be inspected in official tools. C01 still blocks formal hosts: their HTTPS transport requirement has no confirmed compatible carrier under this project’s external HTTP-only constraint. Do not add HTTPS or loosen arbitrary HTTP transport, and do not call compilation device acceptance. App/merchant/login/upload/payment/album rights and Douyin’s admitted trade contract remain separately gated. Never inject private keys into `TARO_APP_*`.
 
-Local self-signed TLS and loopback addresses are not automatically a phone-accessible production backend. Plus and management web UI are not implemented, so there is no `dev:web`. `dev:preview` is the explicitly labeled shared-page replay.
+Loopback HTTP is not a phone-accessible production backend; existing LAN HTTP deployment is unchanged. Actual Plus and management pages are API-origin `/plus/` and `/ops/` routes. `dev:preview` is the explicitly synthetic shared-page replay.
 
 ## 5. Verification and capture
 

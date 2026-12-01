@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-02 · 持续构建第八批 / HTTP-only native setup
+
+| 编号 | 本批实际进度 | 未关闭范围 |
+| --- | --- | --- |
+| C02 / T02本地范围 | 不生成HTTPS/证书；配置和数据库分阶段，旧私密字节/密码/数据不改；明确旧库接纳和精确PID/目录/端口证明 | 正式宿主/载体协议C01仍未决，完整F49/F50生产验收未关闭 |
+| 原生运行 | 实际当前构建HTTP API/Worker/回收器/维护器就绪/退出，按需启动/停所属库，doctor STOPPED | 不停预先运行的集群、不清未知锁、不重置开发主库 |
+| 验证 | 32单元＋6原生、类型/四目标与当前记录构建启动/doctor PASS | 原生Windows本地，未重新联网安装/真实服务/OS隔离/真机/生产 |
+
+[实施与限制](../实施/HTTP-only原生初始化与配置保留-v1.0.md) · [准确证据/原失败](../verification/http-setup-progress-2026-12-02.json)。双语现行快速启动已同步，前七批证据/48迁移/旧用例原字节保持；未部署、未启售，完整58继续。
+
 ## 2026-12-02 · 持续构建第七批 / Plus silent-video rebuild and exact AI first-frame binding
 
 | 编号 | 本批实际实现 | 剩余边界 |
