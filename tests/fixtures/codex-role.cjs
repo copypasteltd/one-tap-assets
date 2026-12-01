@@ -116,6 +116,7 @@ async function dispatch(message) {
           anchors: evidence.required_anchors.map(anchor => ({ anchor_id: anchor.anchor_id, verdict,
             source_asset_ids: [...new Set(evidence.source_evidence.filter(e => anchor.evidence_ids.includes(e.evidence_id)).map(e => e.asset_id))],
             detail: 'Synthetic reference observation; not real semantic quality evidence.' })) })), findings: [] };
+      if(mode==='REFERENCE_FIRST_FAIL'){output.verdict='FAIL';const frame=output.frames[0];frame.verdict='FAIL';frame.anchors[0].verdict='FAIL';}
       if (mode === 'REFERENCE_MISSING_FRAME') output.frames.pop();
       if (mode === 'REFERENCE_MISSING_ANCHOR') output.frames[0].anchors.pop();
       if (mode === 'REFERENCE_WRONG_SOURCE') output.frames[0].anchors[0].source_asset_ids = ['invented-photo'];

@@ -8,11 +8,13 @@ import { currentReviewPacket } from '../review/context.js';
 import { packetReports } from '../review/reports.js';
 import { unsettledOrderCalls } from '../review/qc.js';
 import { productionCeiling } from '../budget/envelope.js';
-import {readEarlyQcSource,verifyEarlyQcBytes} from './early-qc.js';
+import {verifyEarlyQcBytes} from './early-qc.js';
+import {readEarlyRepairSource} from './early-source.js';
+import {verifyEarlyReferenceSource} from './early-reference.js';
 import {storage} from '../../api/storage/storage.js';
 
 export interface RepairGenerationNode {
-  kind: 'IMAGE' | 'VIDEO'; operation_key: string; original_submission_id: string;
+  kind: 'IMAGE' | 'VIDEO'; operation_key: string; original_submission_id: string|null;
 }
 export interface RepairCostRequest {
   tenantId: string; orderId: string; snapshotHash: string; sourcePacketId: string|null; sourceStageId?:string;
@@ -51,9 +53,11 @@ export async function authorizeRepairCosts(db: Db, cfg: Config, request: RepairC
     && new Set(nodes.map(n => `${n.kind}:${n.operation_key}`)).size === nodes.length,
   'REPAIR_NODES_INVALID', '修复生成节点必须唯一并在原调用上限内', 422);
   requireThat(Boolean(request.sourcePacketId)!==Boolean(request.sourceStageId),'REPAIR_SOURCE_INVALID','修复只接受一种明确失败来源',409);
-  const early=request.sourceStageId?await readEarlyQcSource(db,context,request.sourceStageId):null;
-  requireThat(!early||(nodes.length===0&&preparationIds.length===1),'EARLY_QC_NOT_REPAIRABLE','技术早期修复不能购买生成节点或跳过准备',409);
-  if(early)await verifyEarlyQcBytes(db,storage(cfg),context,early);
+  const early=request.sourceStageId?await readEarlyRepairSource(db,context,request.sourceStageId):null;
+  requireThat(!early||(preparationIds.length===1&&(early.kind==='TECHNICAL_QC'?nodes.length===0:hash(nodes)===hash(early.generation_nodes))),
+    'EARLY_REPAIR_NODES_INVALID','早期修复节点必须严格等于原失败证明',409);
+  if(early?.kind==='TECHNICAL_QC')await verifyEarlyQcBytes(db,storage(cfg),context,early);
+  if(early?.kind==='REFERENCE_IDENTITY')await verifyEarlyReferenceSource(db,cfg,storage(cfg),context,early);
   const binding = { order_id: request.orderId, snapshot_hash: context.snapshotHash, source_packet_id: request.sourcePacketId,
     ...(early?{source_stage_id:request.sourceStageId,source_hash:hash(early)}:{}),
     ceiling_micro: budget.repair_ceiling_micro, extra_calls_limit: budget.extra_calls_limit,
@@ -90,7 +94,7 @@ export async function authorizeRepairCosts(db: Db, cfg: Config, request: RepairC
     WHERE p.tenant_id=$1 AND p.id=$2 AND s.job_id=$3 AND s.attempt=1 AND s.state='SUCCEEDED'`,
   [request.tenantId, packet.packet_id, job.id])).rowCount === 1, 'REPAIR_SOURCE_INVALID', '修复必须引用首轮任务已完成的文件验收封存包', 409);
   if(early)requireThat((await db.query(`SELECT id FROM stage_runs WHERE tenant_id=$1 AND id=$2 AND job_id=$3 AND attempt=1
-    AND stage_name='QC' AND state='FAILED'`,[request.tenantId,early.stage_id,job.id])).rowCount===1,'REPAIR_SOURCE_INVALID','早期缺陷不属于原任务',409);
+    AND stage_name=$4 AND state='FAILED'`,[request.tenantId,early.stage_id,job.id,early.kind==='TECHNICAL_QC'?'QC':'PRODUCTION'])).rowCount===1,'REPAIR_SOURCE_INVALID','早期缺陷不属于原任务',409);
   const stages = (await db.query<{ id: string; stage_name: string; dependencies: string[] }>(`SELECT id,stage_name,dependencies FROM stage_runs WHERE tenant_id=$1
     AND id=ANY($2::text[]) AND job_id=$3 AND scope_type='ORDER' AND scope_id=$4 AND input_hash=$5
     AND attempt=2 AND state='READY' AND fencing_token=0 AND lease_owner IS NULL AND deadline_at=$6::timestamptz FOR UPDATE`,
@@ -106,6 +110,13 @@ export async function authorizeRepairCosts(db: Db, cfg: Config, request: RepairC
   [request.tenantId,preparationIds[0],job.id,request.orderId,context.snapshotHash,context.snapshot.deadline_at])).rowCount===1,
   'REPAIR_STAGES_INVALID','修复准备阶段必须保留原快照和截止，并先于新候选执行',409);
   for (const node of nodes) {
+    if(node.original_submission_id===null){
+      requireThat(early?.kind==='REFERENCE_IDENTITY'&&early.generation_nodes.some(n=>n.kind===node.kind&&n.operation_key===node.operation_key&&n.original_submission_id===null)
+        &&(await db.query(`SELECT p.id FROM provider_submissions p JOIN stage_runs s ON s.tenant_id=p.tenant_id AND s.id=p.stage_run_id
+          WHERE p.tenant_id=$1 AND p.order_id=$2 AND s.attempt=1 AND p.generation_kind=$3 AND p.operation_key=$4 LIMIT 1`,
+        [request.tenantId,request.orderId,node.kind,node.operation_key])).rowCount===0,
+        'EARLY_REFERENCE_PURCHASE_ALREADY_STARTED','原下游节点已经存在，不能假称首次创建',409);continue;
+    }
     requireThat((await db.query(`SELECT p.id FROM provider_submissions p JOIN stage_runs s ON s.tenant_id=p.tenant_id AND s.id=p.stage_run_id
       WHERE p.tenant_id=$1 AND p.order_id=$2 AND p.id=$3 AND p.generation_kind=$4 AND p.operation_key=$5 AND p.state='SUCCEEDED'
       AND s.scope_type='ORDER' AND s.scope_id=$2 AND s.attempt=1 AND s.stage_name='PRODUCTION' AND s.input_hash=$6`,

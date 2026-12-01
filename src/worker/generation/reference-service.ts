@@ -14,6 +14,8 @@ import {generationContext} from './context.js';
 import {referenceMaterial,referenceRoleInput} from './reference-material.js';
 import {referenceReportSchema,validateReferenceReport,type ReferenceReport} from './reference-report.js';
 import type {ReferenceApproval} from './reference-approval.js';
+import {earlyReferenceRoute,recordEarlyReferenceDefect} from '../repair/early-reference.js';
+import {orderGenerationContext} from './scope.js';
 export type {ReferenceApproval} from './reference-approval.js';
 
 export class ReferenceIdentityService {
@@ -59,6 +61,10 @@ export class ReferenceIdentityService {
     const latest=await referenceMaterial(this.pool,this.store,current,lease.id);
     requireThat(latest.packet.packet_hash===material.packet.packet_hash,'REFERENCE_PACKET_CHANGED','核验期间商品或参考帧发生变化',409);
     const report=await validateReferenceReport(this.pool,this.cfg,current,latest,runId,raw);
+    if(report.verdict==='FAIL'&&!current.sampleId&&!current.repair&&lease.attempt===1&&earlyReferenceRoute(orderGenerationContext(current))){
+      try{await recordEarlyReferenceDefect(this.pool,this.cfg,this.store,orderGenerationContext(current),lease,latest.packet,report);}
+      catch(error){if(!(error instanceof AppError&&error.code==='EARLY_REFERENCE_NOT_REPAIRABLE'))throw error;}
+    }
     requireThat(report.verdict==='PASS'&&report.evidence_complete,'REFERENCE_IDENTITY_REJECTED','参考帧身份不符或证据不足，不得购买视频',422);
     return {run_id:runId,packet_hash:report.packet_hash,report_hash:hash(report),frames:latest.packet.frames.map(({asset_id,sha256,operation_key})=>({asset_id,sha256,operation_key}))};
   }

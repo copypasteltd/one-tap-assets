@@ -31,6 +31,8 @@ import {plusVideoQc,verifyPlusVideoEvidence} from './plus-video.js';
 
 import {TechnicalMediaDefect} from '../media/technical-defect.js';
 import {earlyQcRoute,recordEarlyQcDefect,readEarlyQcSource} from '../repair/early-qc.js';
+import {readEarlyReferenceSource,verifyEarlyReferenceSource} from '../repair/early-reference.js';
+import {referenceMaterial} from '../generation/reference-material.js';
 
 export const PHOTO_QC_POLICY = 'YPCC-QC-PHOTO-1.0.0';
 export function mediaQcPolicy(context:ExecutionContext):string{
@@ -101,7 +103,14 @@ export class QualityControlService {
     const identities = await Promise.all([productionIdentity(this.pool, context, production.operation), productionIdentity(this.pool, context, post.operation)]);
     requireThat(['run_id', 'thread_id', 'process_ref'].every(key => new Set(identities.map(i => i[key as keyof ProductionIdentity])).size === 2),
       'REVIEW_PROVENANCE_REUSED', '制作与后期缺少不同的运行身份', 503);
-    if(context.repair){
+    if(context.repair?.source_kind==='REFERENCE_IDENTITY'){
+      const source=await readEarlyReferenceSource(this.pool,context,context.repair.source_stage_id!,context.repair.source_packet_hash);
+      await verifyEarlyReferenceSource(this.pool,this.cfg,this.store,context,source);
+      const current=await referenceMaterial(this.pool,this.store,context,production.operation.stage_run_id);
+      requireThat(source.target_reference_keys.every(key=>{const old=source.packet.frames.find(f=>f.operation_key===key),next=current.packet.frames.find(f=>f.operation_key===key);
+        return old&&next&&old.asset_id!==next.asset_id&&old.sha256!==next.sha256;}),
+        'REPAIR_REFERENCE_UNCHANGED','问题参考需要原节点的新实际字节和新独立核验',422);
+    }else if(context.repair){
       const early=context.repair.source_stage_id?await readEarlyQcSource(this.pool,context,context.repair.source_stage_id,context.repair.source_packet_hash):null;
       const source=early?null:(await this.pool.query<{data:DTO<'ReviewPacket'>}>(
         "SELECT data FROM review_packets WHERE tenant_id=$1 AND id=$2 AND state='FAILED'",

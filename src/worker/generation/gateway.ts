@@ -21,6 +21,7 @@ import {generationContract} from './contracts.js';
 import {generationContext} from './context.js';
 import {readReferenceApproval,type ReferenceApproval} from './reference-approval.js';
 import {originalRepairContext} from '../repair/generation.js';
+import {readEarlyReferenceSource,verifyEarlyReferenceSource} from '../repair/early-reference.js';
 import {imageRequest,referenceRequest,videoRequest} from './requests.js';
 
 export interface GenerationRequest {
@@ -69,6 +70,11 @@ export class GenerationGateway {
   }
   private async live(lease:StageLease,db:Db=this.pool):Promise<GenerationContext>{
     return this.adapter?this.adapter.context(db,lease):generationContext(db,lease);
+  }
+  private async repairSource(db:Db,context:GenerationContext):Promise<void>{
+    if(context.repair?.source_kind!=='REFERENCE_IDENTITY')return;
+    const order=orderGenerationContext(context),proof=await readEarlyReferenceSource(db,order,context.repair.source_stage_id!,context.repair.source_packet_hash);
+    await verifyEarlyReferenceSource(db,this.cfg,this.store,order,proof);
   }
   private async videoInputs(context:GenerationContext,stageId:string,operation:string,assetIds:string[],db:Db=this.pool){
     const checked=await readReferenceApproval(db,this.cfg,this.store,context,stageId);
@@ -294,7 +300,7 @@ export class GenerationGateway {
     const {body,...wireSummary}=prepared;
     const summary={...wireSummary,...(checked?{reference_approval:checked.approval}:{})};
     const claimed=await transaction(this.pool,async db=>{
-      const latest=await this.live(lease,db);
+      const latest=await this.live(lease,db);await this.repairSource(db,latest);
       if(checked){const current=await this.videoInputs(latest,lease.id,request.operation_key,request.reference_asset_ids,db);
         requireThat(hash(current.approval)===hash(checked.approval),'GENERATION_REFERENCE_APPROVAL_CHANGED','购买前参考核验绑定发生变化',409);}
       const intent=`${this.adapter?'sample-generation':'generation'}:${lease.tenant_id}:${lease.scope_id}:${lease.id}:${request.operation_key}`;
@@ -326,7 +332,7 @@ export class GenerationGateway {
     const row=claimed.row;
     try{
       await writePrivateObject(this.pool,this.store,this.scope(row,'RECEIPT'),row.private.request_key,Buffer.from(body),'application/json');
-      await transaction(this.pool,async db=>{const latest=await this.live(lease,db);await this.videoAuthorization(row,latest,db);await this.fence(db,row);
+      await transaction(this.pool,async db=>{const latest=await this.live(lease,db);await this.repairSource(db,latest);await this.videoAuthorization(row,latest,db);await this.fence(db,row);
         await db.query(`UPDATE provider_submissions SET private=private||jsonb_build_object('sending_started_at',clock_timestamp()::text) WHERE tenant_id=$1 AND id=$2`,[row.tenant_id,row.id]);});
       const response=await this.client.submit(c,prepared,new Date(context.snapshot.deadline_at),signal);await this.persistReceipt(row,row.private.receipts[0]!,response);
       await this.applyReceipt(row,row.private.receipts[0]!);return this.result(await this.materialize(await this.row(row.tenant_id,row.id),lease,signal));
@@ -378,7 +384,7 @@ export class GenerationGateway {
     }else expected=row.operation_key.startsWith('image:')?imageRequest(original,row.operation_key.slice(6))
       :referenceRequest(original,row.operation_key.slice(10));
     requireThat(!request||hash(request)===hash(expected),'REPAIR_REUSE_INPUT_CHANGED','未变节点不能携带新提示词或更换参考',409);
-    const result=await this.describe(original,row.id,signal);
+    const result=await this.describe(context.repair.source_kind==='REFERENCE_IDENTITY'?context:original,row.id,signal);
     await transaction(this.pool,async db=>{
       const live=await this.live(lease,db);
       requireThat(generationSource(live,lease.id,row.generation_kind,row.operation_key)===row.stage_run_id,
@@ -391,6 +397,9 @@ export class GenerationGateway {
   async describe(context:GenerationContext,submissionId:string,signal:AbortSignal):Promise<GenerationResult>{
     requireThat(!signal.aborted,'TOOL_EXECUTION_INTERRUPTED','原生成结果读取已停止',409);
     const row=await this.row(context.tenantId,submissionId);
+    const earlyReference=context.repair?.source_kind==='REFERENCE_IDENTITY'&&row.stage_run_id===context.repair.source_production_stage_id
+      &&row.generation_kind==='IMAGE'&&row.operation_key.startsWith('reference:')
+      &&!context.repair.generation_nodes.some(n=>n.kind===row.generation_kind&&n.operation_key===row.operation_key);
     if(context.repair&&row.stage_run_id===context.repair.source_production_stage_id){
       requireThat(!context.repair.generation_nodes.some(n=>n.kind===row.generation_kind&&n.operation_key===row.operation_key),
         'REPAIR_REUSE_SOURCE_INVALID','受影响节点必须读取本次修复的新结果',409);
@@ -399,7 +408,7 @@ export class GenerationGateway {
     const scoped=generationScope(context);
     requireThat(this.scopeId(row)===scoped.id&&(await this.pool.query(`SELECT id FROM stage_runs
       WHERE tenant_id=$1 AND id=$2 AND scope_type=$5 AND scope_id=$3 AND stage_name=$6
-      AND input_hash=$4 AND state='SUCCEEDED'`,[context.tenantId,row.stage_run_id,scoped.id,context.snapshotHash,scoped.type,scoped.stage])).rowCount===1,
+      AND input_hash=$4 AND state=$7`,[context.tenantId,row.stage_run_id,scoped.id,context.snapshotHash,scoped.type,scoped.stage,earlyReference?'FAILED':'SUCCEEDED'])).rowCount===1,
     'GENERATION_SCOPE_INVALID','后期只能读取原订单已完成制作阶段的生成结果',403);
     requireThat(row.state==='SUCCEEDED'&&row.private.output&&row.private.billing_valid&&row.private.provider_terminal,
       'GENERATION_OUTPUT_MISSING','后期输入或原费用尚未完成，不能另购任务',409);

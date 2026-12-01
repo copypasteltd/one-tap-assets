@@ -6,14 +6,15 @@ import {validateCreativePlan,type CreativePlan} from '../compiler/plan.js';
 import type {RepairGenerationNode} from './cost-authorization.js';
 import type {DTO} from '../../shared/contracts/types.js';
 import {repairTargets} from './targets.js';
-import {readEarlyQcSource} from './early-qc.js';
+import {readEarlyRepairSource} from './early-source.js';
 
 export interface RepairContext {
   authorization_id:string; source_packet_id:string|null; source_stage_id:string|null; source_packet_hash:string;
   source_production_stage_id:string; planning_stage_id:string; stage_ids:string[];
   generation_nodes:RepairGenerationNode[]; target_slot_ids:string[];
-  original_plan:CreativePlan; plan_hash:string|null;
+  original_plan:CreativePlan; plan_hash:string|null; source_kind:'REVIEW'|'TECHNICAL_QC'|'REFERENCE_IDENTITY';
   findings:DTO<'ReviewReport'>['findings'];
+  source_reference_frames?:{asset_id:string;sha256:string;operation_key:string}[];
 }
 export function checkedRepairPlan(context:ExecutionContext,raw:unknown):CreativePlan {
   const plan=raw as CreativePlan,original=context.repair?.original_plan;
@@ -73,10 +74,10 @@ export async function repairExecutionContext(db:Db,base:ExecutionContext,stageId
     &&planning.private.target_slot_ids.every(id=>base.snapshot.outputs.some(o=>o.slot_id===id)),
   'REPAIR_TARGETS_INVALID','修复需要原失败证据定位的素材清单',409);
   requireThat(Boolean(grant.source_packet_id)!==Boolean(grant.source_stage_id),'REPAIR_SOURCE_CHANGED','修复来源必须唯一',409);
-  const early=grant.source_stage_id?await readEarlyQcSource(db,base,grant.source_stage_id,grant.source_packet_hash):null;
+  const early=grant.source_stage_id?await readEarlyRepairSource(db,base,grant.source_stage_id,grant.source_packet_hash):null;
   const source=early?null:(await db.query<{data:DTO<'ReviewPacket'>}>(`SELECT data FROM review_packets WHERE tenant_id=$1 AND id=$2
     AND order_id=$3 AND snapshot_hash=$4 AND state='FAILED'`,[base.tenantId,grant.source_packet_id,base.orderId,base.snapshotHash])).rows[0]?.data;
-  if(early)requireThat(grant.generation_nodes.length===0&&planning.private.source_stage_id===early.stage_id
+  if(early)requireThat((early.kind==='TECHNICAL_QC'?grant.generation_nodes.length===0:hash(grant.generation_nodes)===hash(early.generation_nodes))&&planning.private.source_stage_id===early.stage_id
     &&planning.private.source_packet_hash===hash(early)&&hash(early.target_slot_ids)===hash(planning.private.target_slot_ids),
     'REPAIR_SOURCE_CHANGED','原技术失败证据或问题定位已变化',409);
   else requireThat(source&&source.packet_hash===grant.source_packet_hash&&source.publication_decision==='BLOCK'&&source.reports.length===2
@@ -87,10 +88,11 @@ export async function repairExecutionContext(db:Db,base:ExecutionContext,stageId
   const repair:RepairContext={authorization_id:grant.id,source_packet_id:grant.source_packet_id,source_stage_id:grant.source_stage_id,source_packet_hash:grant.source_packet_hash,
     source_production_stage_id:'',planning_stage_id:grant.preparation_stage_ids[0]!,stage_ids:grant.stage_ids,
     generation_nodes:grant.generation_nodes,target_slot_ids:planning.private.target_slot_ids,original_plan:base.contract.creative,plan_hash:null,
-    findings:early?early.findings:source!.reports.flatMap(r=>r.findings)};
+    findings:early?early.findings:source!.reports.flatMap(r=>r.findings),source_kind:early?.kind??'REVIEW',
+    ...(early?.kind==='REFERENCE_IDENTITY'?{source_reference_frames:early.packet.frames.map(({asset_id,sha256,operation_key})=>({asset_id,sha256,operation_key}))}:{})};
   const original=(await db.query<{id:string}>(`SELECT id FROM stage_runs WHERE tenant_id=$1 AND job_id=$2
-    AND scope_id=$3 AND scope_type='ORDER' AND stage_name='PRODUCTION' AND attempt=1 AND state='SUCCEEDED' AND input_hash=$4`,
-  [base.tenantId,stage.job_id,base.orderId,base.snapshotHash])).rows;
+    AND scope_id=$3 AND scope_type='ORDER' AND stage_name='PRODUCTION' AND attempt=1 AND state=$5 AND input_hash=$4`,
+  [base.tenantId,stage.job_id,base.orderId,base.snapshotHash,early?.kind==='REFERENCE_IDENTITY'?'FAILED':'SUCCEEDED'])).rows;
   requireThat(original.length===1,'REPAIR_SOURCE_INVALID','修复缺少唯一原制作阶段',409);
   repair.source_production_stage_id=original[0]!.id;
   const context={...base,repair};

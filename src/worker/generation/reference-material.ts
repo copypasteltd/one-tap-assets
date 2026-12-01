@@ -81,6 +81,14 @@ export async function referenceMaterial(db:Db,store:ObjectStorage,context:Genera
     const image=await load(frame.id,output.object_key,output.sha256,output.inspection.width,output.inspection.height);images.push(image);
     const {bytes:_,...binding}=image;referenceFrames.push({...binding,operation_key:operation});
   }
+  if(context.repair?.source_kind==='REFERENCE_IDENTITY'){
+    const original=context.repair.source_reference_frames;
+    requireThat(original?.length===referenceFrames.length&&referenceFrames.every(frame=>{
+      const prior=original.find(p=>p.operation_key===frame.operation_key);if(!prior)return false;
+      const replaced=context.repair!.generation_nodes.some(n=>n.kind==='IMAGE'&&n.operation_key===frame.operation_key&&n.original_submission_id!==null);
+      return replaced?prior.asset_id!==frame.asset_id&&prior.sha256!==frame.sha256:prior.asset_id===frame.asset_id&&prior.sha256===frame.sha256;
+    }),'REPAIR_REFERENCE_UNCHANGED','问题参考必须有新实际字节，未变参考必须保留原节点和原字节',422);
+  }
   await checkReviewImages(images,admission);
   const body:Omit<ReferencePacket,'packet_hash'>={version:'1.0.0',purpose:'REFERENCE_IDENTITY',policy_version:REFERENCE_IDENTITY_POLICY,
     tenant_id:context.tenantId,order_id:context.orderId,...(context.sampleId?{sample_id:context.sampleId}:{}),stage_run_id:stageId,snapshot_hash:context.snapshotHash,

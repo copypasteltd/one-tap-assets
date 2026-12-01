@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-01 — Silent pre-video reference repair subset / 持续构建第三批
+
+- 044前向迁移保护YPCC-EARLY-REFERENCE-1原阶段证明和绑定；完整原报告/图片/费用重验，仅确定FAIL可按原单一次修复，未知/不可读无新权限。 / Immutable original reference-failure proof, not a fabricated publication or identity PASS.
+- 失败参考精确替换，成功参考原节点/字节复用；原下游未购才允许在原修复预算内首次创建，新字节与新独立参考报告通过前不买视频。原内容/预算/截止不改，仍新QC和最终双复核。 / Separate replacement from proven first purchases without resetting sold limits.
+- 类型、14相关单元/50原生专项/四目标构建通过；实际范围见[准确证据](docs/verification/early-reference-progress-2026-12-01.json)。早期规则报告夹具缺元数据导致TS2352，补齐夹具而未放宽校验，原诊断范围如实保留。 / Focused checks, actual native media/protocol, synthetic model/payment/semantic authority.
+- C04仅两无声路线子项，原图技术C03仍部分，C07财务恢复等继续；无UI/浏览器/真机/真实服务/部署或启售，原001—043不改。 / No full-product or production-admission claim.
+
 ## 2026-12-01 — Early technical QC repair subset / 持续构建第二批
 
 - 原图无声确定技术缺陷冻结YPCC-EARLY-QC-1，与双复核包区分；新增042/043前向迁移保护互斥费用来源和原阶段/快照/截止绑定，既有001—041不改。 / Separate technical defect proof and forward-only source bindings; no fabricated semantic review.

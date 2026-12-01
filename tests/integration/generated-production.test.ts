@@ -13,6 +13,7 @@ import {config,inside} from '../../src/api/config.js';
 import {buildApp} from '../../src/api/app.js';
 import {id,hash,sha256} from '../../src/api/lib/crypto.js';
 import {AppError} from '../../src/api/lib/errors.js';
+import {insert} from '../../src/api/db/store.js';
 import {createDownloadLink,getDeliverables} from '../../src/api/modules/delivery.js';
 import {issueSession} from '../../src/api/modules/identity.js';
 import {revisionTools} from '../../src/worker/tool-gateway/revision-tools.js';
@@ -34,7 +35,8 @@ import {ToolConsumer} from '../../src/worker/tool-gateway/consumer.js';
 import type {ToolHandler} from '../../src/worker/tool-gateway/consumer.js';
 import {productionTools} from '../../src/worker/tool-gateway/production-tools.js';
 import {reviewTools} from '../../src/worker/tool-gateway/review-tools.js';
-import {claimStage,completeStage,PendingExternal,type StageLease} from '../../src/worker/queue/leases.js';
+import {claimStage,completeStage,failStage,PendingExternal,type StageLease} from '../../src/worker/queue/leases.js';
+import {readEarlyReferenceSource} from '../../src/worker/repair/early-reference.js';
 import {enqueueStage} from '../../src/worker/queue/enqueue.js';
 import {QualityControlService} from '../../src/worker/review/qc.js';
 import {ReviewStageService} from '../../src/worker/review/stage.js';
@@ -73,7 +75,7 @@ afterEach(async()=>{
 });
 afterAll(async()=>{await db?.close();if(root)await rm(root,{recursive:true,force:true});});
 type Engine='PER_SHOT_AI'|'REFERENCE_FILM';
-async function setup(engine:Engine,options:{mode?:string;wrongAspect?:boolean;unknownReference?:boolean;loseFirstQuery?:boolean;repair?:boolean;revisions?:boolean}={}){
+async function setup(engine:Engine,options:{mode?:string;wrongAspect?:boolean;unknownReference?:boolean;loseFirstQuery?:boolean;repair?:boolean;revisions?:boolean;unchangedReference?:boolean}={}){
   const ic=syntheticArkContract('IMAGE'),vc=syntheticArkContract('VIDEO');vc.video!.durations=[1,2];
   if(!options.wrongAspect){vc.video!.ratios=['9:16'];vc.video!.dimensions=[{resolution:'480p',ratio:'9:16',width:360,height:640}];}
   const cfg=config({...db.cfg,generationEnabled:true,provider:{...db.cfg.provider,apiKey:'synthetic-not-real',baseUrl:ic.base_url,
@@ -94,7 +96,7 @@ async function setup(engine:Engine,options:{mode?:string;wrongAspect?:boolean;un
     let value:unknown;
     if(url.includes('/images/generations')){
       if(options.unknownReference)throw new AppError('REMOTE_UNKNOWN','Synthetic lost acknowledgement',503);
-      const bytes=String(body!.prompt).startsWith('修复以下封存复核定位的问题')?repairedImage:image;
+      const bytes=!options.unchangedReference&&String(body!.prompt).startsWith('修复以下封存复核定位的问题')?repairedImage:image;
       value={model:ic.actual_model,data:[{b64_json:bytes.toString('base64')}],usage:{generated_images:1}};
     }else if(optionsHttp.method==='POST'){
       const task=id('synthetic_video'),content=body!.content as {type:string;text?:string}[];
@@ -214,6 +216,99 @@ it.each(['REFERENCE_FAIL','REFERENCE_UNCERTAIN'])('stops %s before starting prod
   expect((await db.pool.query("SELECT id FROM provider_submissions WHERE order_id=$1 AND generation_kind='VIDEO'",[f.orderId])).rowCount).toBe(0);
   expect((await db.pool.query('SELECT id FROM media_operations WHERE order_id=$1',[f.orderId])).rowCount).toBe(0);
 });
+it.each(['PER_SHOT_AI','REFERENCE_FILM'] as const)('repairs a pre-video reference identity rejection for %s using one original-order allowance',async engine=>{
+  const f=await setup(engine,{repair:true,mode:'REFERENCE_FIRST_FAIL'}),signal=f.controller.signal,coordinator=new RepairCoordinator(f.cfg);
+  let parent=(await db.pool.query("SELECT id FROM stage_runs WHERE job_id=$1 AND stage_name='POST'",[f.lease.job_id])).rows[0].id;
+  for(const name of ['QC','REVIEW_FACTS','REVIEW_STYLE','DELIVER'])parent=await enqueueStage(db.pool,{tenantId:f.p.tenantId,
+    scopeType:'ORDER',scopeId:f.orderId,name,inputHash:f.snapshotHash,deadlineAt:f.snapshot.deadline_at,jobId:f.lease.job_id!,dependencies:[parent]});
+  await expect(withFixtureLease(db.pool,f.lease,s=>f.service.handle(f.lease,s),signal)).rejects.toMatchObject({code:'REFERENCE_IDENTITY_REJECTED'});
+  const first=(await db.pool.query('SELECT private FROM stage_runs WHERE id=$1',[f.lease.id])).rows[0].private.early_reference_defect;
+  expect(first.proof.target_reference_keys).toEqual([engine==='PER_SHOT_AI'?'reference:shot-1':'reference:film']);
+  expect(first.proof.report.verdict).toBe('FAIL');
+  expect((await db.pool.query("SELECT id FROM provider_submissions WHERE order_id=$1 AND generation_kind='VIDEO'",[f.orderId])).rowCount).toBe(0);
+  expect((await db.pool.query('SELECT id FROM media_operations WHERE order_id=$1',[f.orderId])).rowCount).toBe(0);
+  await expect(db.pool.query("UPDATE stage_runs SET private=private-'early_reference_defect' WHERE id=$1",[f.lease.id])).rejects.toThrow('immutable');
+  await expect(db.pool.query("UPDATE stage_runs SET deadline_at=deadline_at+interval '1 minute' WHERE id=$1",[f.lease.id])).rejects.toThrow('binding is immutable');
+  let original=f.lease;
+  if(engine==='PER_SHOT_AI'){
+    await db.pool.query("UPDATE stage_runs SET lease_expires_at=now()-interval '1 second' WHERE id=$1",[original.id]);
+    await expect(failStage(db.pool,original,'REFERENCE_IDENTITY_REJECTED',(tx,l,c)=>coordinator.afterStageFailure(tx,l,c))).rejects.toMatchObject({code:'LEASE_LOST'});
+    original=(await claimStage(db.pool,id('reference_takeover'),['PRODUCTION']))!;expect(original.id).toBe(f.lease.id);
+    await expect(withFixtureLease(db.pool,original,s=>f.service.handle(original,s),signal)).rejects.toMatchObject({code:'REFERENCE_IDENTITY_REJECTED'});
+    expect((await db.pool.query('SELECT private FROM stage_runs WHERE id=$1',[original.id])).rows[0].private.early_reference_defect.hash).toBe(first.hash);
+    expect(f.calls.filter(c=>c.method==='POST')).toHaveLength(2);
+  }
+  await failStage(db.pool,original,'REFERENCE_IDENTITY_REJECTED',(tx,l,c)=>coordinator.afterStageFailure(tx,l,c));
+  const grant=(await db.pool.query('SELECT source_packet_id,source_stage_id,generation_nodes FROM repair_cost_authorizations WHERE order_id=$1',[f.orderId])).rows[0];
+  expect(grant.source_packet_id).toBeNull();expect(grant.source_stage_id).toBe(f.lease.id);
+  expect(grant.generation_nodes.filter((n:{original_submission_id:string|null})=>n.original_submission_id!==null)).toHaveLength(1);
+  const fresh=new CodexRuntimeAdapter(db.pool,f.cfg,new FixtureLauncher()),service=new MediaStageService(db.pool,f.cfg,fresh,{gateway:f.gateway,store:f.store});
+  const prep=(await claimStage(db.pool,id('reference_repair'),['REPAIR_PLAN']))!;
+  await finish(prep,()=>new RepairPlanningService(db.pool,f.cfg,fresh).handle(prep,signal),coordinator);
+  const production=(await claimStage(db.pool,id('reference_repair'),['PRODUCTION']))!;
+  const repair=await executionContext(db.pool,f.p.tenantId,f.orderId,f.snapshotHash,production.id);
+  expect(repair.repair!.source_kind).toBe('REFERENCE_IDENTITY');expect(hash(repair.contract.creative)).toBe(hash(f.contract.creative));
+  const originalProof=await readEarlyReferenceSource(db.pool,repair,f.lease.id,first.hash);expect(hash(originalProof)).toBe(first.hash);
+  await finish(production,()=>service.handle(production,signal),coordinator);
+  const all=(await db.pool.query("SELECT id,stage_run_id,operation_key FROM provider_submissions WHERE order_id=$1 AND generation_kind IN ('IMAGE','VIDEO')",[f.orderId])).rows;
+  for(const frame of first.proof.packet.frames){const expected=first.proof.target_reference_keys.includes(frame.operation_key)?2:1;
+    expect(all.filter(r=>r.operation_key===frame.operation_key)).toHaveLength(expected);}
+  expect(all.filter(r=>r.stage_run_id===production.id)).toHaveLength(grant.generation_nodes.length);
+  const qc=new QualityControlService(db.pool,f.cfg,f.store),review=new ReviewStageService(db.pool,f.cfg,fresh);
+  for(const name of ['POST','QC','REVIEW_FACTS','REVIEW_STYLE']){const lease=(await claimStage(db.pool,id('reference_repair'),[name]))!;
+    await finish(lease,()=>name==='POST'?service.handle(lease,signal):name==='QC'?qc.handle(lease,signal):review.handle(lease,signal),coordinator);}
+  const deliver=(await claimStage(db.pool,id('reference_repair'),['DELIVER']))!;
+  await finish(deliver,()=>new PublicationService(db.pool,f.cfg,f.store).handle(deliver,signal),coordinator);
+  const pack=await getDeliverables(db.pool,f.p,f.orderId);expect(pack.items).toHaveLength(f.snapshot.outputs.length);
+  const order=(await db.pool.query('SELECT private,budget_micro,deadline_at,fulfillment_state FROM orders WHERE id=$1',[f.orderId])).rows[0];
+  expect(order.fulfillment_state).toBe('DELIVERED');expect(hash(order.private.contract)).toBe(hash(f.contract));
+  expect(Number(order.budget_micro)).toBe(f.contract.budget_micro);expect(order.deadline_at.toISOString()).toBe(f.snapshot.deadline_at);
+  const referenceRuns=(await db.pool.query(`SELECT r.id,r.thread_id,r.data->>'runtime_process_ref' AS process FROM agent_runs r JOIN agent_instances i ON i.tenant_id=r.tenant_id AND i.id=r.instance_id
+    WHERE i.order_id=$1 AND r.private->'review_input'->>'purpose'='REFERENCE_IDENTITY'`,[f.orderId])).rows;
+  expect(referenceRuns).toHaveLength(2);expect(new Set(referenceRuns.map(r=>r.process)).size).toBe(2);
+  expect((await db.pool.query('SELECT repair_rounds FROM render_jobs WHERE order_id=$1',[f.orderId])).rows[0].repair_rounds).toBe(1);
+  expect(f.calls.filter(c=>c.method==='POST')).toHaveLength(all.length);
+},120000);
+
+it.each(['UNCHANGED','REJECTED_AGAIN'] as const)('keeps videos unpurchased after early reference repair under %s',async mode=>{
+  const f=await setup('PER_SHOT_AI',{repair:true,mode:'REFERENCE_FIRST_FAIL',unchangedReference:mode==='UNCHANGED'}),signal=f.controller.signal;
+  const coordinator=new RepairCoordinator(f.cfg);
+  await expect(withFixtureLease(db.pool,f.lease,s=>f.service.handle(f.lease,s),signal)).rejects.toMatchObject({code:'REFERENCE_IDENTITY_REJECTED'});
+  await failStage(db.pool,f.lease,'REFERENCE_IDENTITY_REJECTED',(tx,l,c)=>coordinator.afterStageFailure(tx,l,c));
+  const executor=new CodexRuntimeAdapter(db.pool,f.cfg,new FixtureLauncher(mode==='REJECTED_AGAIN'?'REFERENCE_FIRST_FAIL':'NORMAL'));
+  const prep=(await claimStage(db.pool,id('reference_negative'),['REPAIR_PLAN']))!;
+  await finish(prep,()=>new RepairPlanningService(db.pool,f.cfg,executor).handle(prep,signal),coordinator);
+  const production=(await claimStage(db.pool,id('reference_negative'),['PRODUCTION']))!;
+  const service=new MediaStageService(db.pool,f.cfg,executor,{gateway:f.gateway,store:f.store});
+  await expect(withFixtureLease(db.pool,production,s=>service.handle(production,s),signal))
+    .rejects.toMatchObject({code:mode==='UNCHANGED'?'REPAIR_REFERENCE_UNCHANGED':'REFERENCE_IDENTITY_REJECTED'});
+  expect((await db.pool.query("SELECT id FROM provider_submissions WHERE order_id=$1 AND generation_kind='VIDEO'",[f.orderId])).rowCount).toBe(0);
+  const references=(await db.pool.query("SELECT operation_key FROM provider_submissions WHERE order_id=$1 AND operation_key LIKE 'reference:%'",[f.orderId])).rows;
+  expect(references.filter(r=>r.operation_key==='reference:shot-1')).toHaveLength(2);
+  expect(references.filter(r=>r.operation_key==='reference:shot-2')).toHaveLength(1);
+  expect((await db.pool.query('SELECT repair_rounds FROM render_jobs WHERE order_id=$1',[f.orderId])).rows[0].repair_rounds).toBe(1);
+},120000);
+
+it.each(['UNKNOWN_COST','CHANGED_BYTES','NO_ALLOWANCE','EXHAUSTED','UNCERTAIN'] as const)('does not authorize early reference repair under %s',async mode=>{
+  const f=await setup('PER_SHOT_AI',{repair:mode!=='NO_ALLOWANCE',mode:mode==='UNCERTAIN'?'REFERENCE_UNCERTAIN':'REFERENCE_FIRST_FAIL'}),signal=f.controller.signal;
+  const coordinator=new RepairCoordinator(f.cfg);
+  await insert(db.pool,'payments',{id:id('payment'),tenant_id:f.p.tenantId,order_id:f.orderId,provider:'alipay',merchant_id:'synthetic-reference',state:'CONFIRMED',amount_fen:100,intent_key:id('synthetic-payment'),data:{}});
+  await expect(withFixtureLease(db.pool,f.lease,s=>f.service.handle(f.lease,s),signal)).rejects.toMatchObject({code:'REFERENCE_IDENTITY_REJECTED'});
+  if(mode==='UNKNOWN_COST')await insert(db.pool,'budget_reservations',{id:id('reserve'),tenant_id:f.p.tenantId,order_id:f.orderId,
+    intent_key:id('synthetic-unknown'),amount_micro:1,currency:'CNY',rate_snapshot:{},state:'UNKNOWN'});
+  if(mode==='CHANGED_BYTES'){const row=(await db.pool.query("SELECT private FROM provider_submissions WHERE order_id=$1 ORDER BY created_at LIMIT 1",[f.orderId])).rows[0];
+    await f.store.put(row.private.output.object_key,Buffer.from('Synthetic tampered original reference'),'image/png');}
+  if(mode==='EXHAUSTED')await db.pool.query('UPDATE render_jobs SET repair_rounds=1 WHERE order_id=$1',[f.orderId]);
+  const calls=f.calls.filter(c=>c.method==='POST').length;
+  await failStage(db.pool,f.lease,'REFERENCE_IDENTITY_REJECTED',(tx,l,c)=>coordinator.afterStageFailure(tx,l,c));
+  expect(f.calls.filter(c=>c.method==='POST')).toHaveLength(calls);
+  expect((await db.pool.query('SELECT id FROM repair_cost_authorizations WHERE order_id=$1',[f.orderId])).rowCount).toBe(0);
+  expect((await db.pool.query('SELECT repair_rounds FROM render_jobs WHERE order_id=$1',[f.orderId])).rows[0].repair_rounds).toBe(mode==='EXHAUSTED'?1:0);
+  expect((await db.pool.query("SELECT id FROM provider_submissions WHERE order_id=$1 AND generation_kind='VIDEO'",[f.orderId])).rowCount).toBe(0);
+  expect((await db.pool.query('SELECT id FROM refunds WHERE order_id=$1',[f.orderId])).rowCount).toBe(1);
+  if(mode==='UNKNOWN_COST')expect((await db.pool.query("SELECT id FROM budget_reservations WHERE order_id=$1 AND state='UNKNOWN'",[f.orderId])).rowCount).toBe(1);
+},120000);
+
 it('refuses an unsupported sold video aspect before any reference purchase or role',async()=>{
   const f=await setup('REFERENCE_FILM',{wrongAspect:true});
   await expect(f.service.handle(f.lease,f.controller.signal)).rejects.toMatchObject({code:'GENERATION_VIDEO_SPEC_UNAVAILABLE'});
