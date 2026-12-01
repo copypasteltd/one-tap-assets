@@ -1,5 +1,13 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — Local sealed original publication / 持续构建第十批
+
+- 新默认local v2：原数据库WRITING→独占claim/open→payload和proof同步关闭→整体sealed→同目录原子final；维护器只验证/移动原字节，不重PUT/重分配。 / Old v1 and OSS behavior remain separate, unsealed evidence never grants recovery.
+- 原write_id/key/SHA/代次/协议和删除所有权绑定，恢复和正常提交重复核对权限/数据库实时期限；撤权到期排删除，UNKNOWN回执仍待原财务核验。 / No new generation, spend or access authority.
+- 真实暂停原进程在维护器恢复/删除后继续运行不复活payload；删除后保留防重分配摘要占位，无明文key/内容但仍可关联，安全回收/保留治理未完成。 / Not complete metadata anonymization.
+- 050只允许新v2/恢复索引，原49迁移/旧null-v1行字节及协议不可变保持。16单元、44原生、类型/四目标及049→050隔离升级PASS；[证据](docs/verification/sealed-object-progress-2026-12-02.json)区分原生进程/文件与合成业务。
+- C06/T12仍部分：未封存孤儿/旧WRITING/真实OSS/断电耐久及完整财务恢复待。无UI/浏览器/真实购买/部署/启售，主开发和生产未迁移050。 / Full58, real rights/services/devices and production admission remain open.
+
 ## 2026-12-02 — Redacted relational order trace / 持续构建第九批
 
 - 原GET管理trace及support:read_order_trace保持，36类原单/计划/修订来源的固定关系投影，冻结镜头编号/帧号及任务/费用/发布/回收关联；未知/已脱敏来源不补造。 / No new buyer route or management permission.

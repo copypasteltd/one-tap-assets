@@ -152,12 +152,12 @@
         "src/api/storage/private-objects.ts#L118-L149",
         "src/worker/lifecycle/media-maintenance-main.ts#L34-L41"
       ],
-      "status": "PARTIAL_CODE_VERIFIED",
+      "status": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED",
       "tasks": [
         "T12"
       ],
-      "progress_evidence": "docs/verification/lifecycle-progress-2026-12-01.json",
-      "remaining_after_update": "原对象发布前无证明/旧WRITING继续阻断，真实OSS与断电耐久未验证，C07另做。"
+      "progress_evidence": "docs/verification/sealed-object-progress-2026-12-02.json",
+      "remaining_after_update": "v1发布后及新local-v2完整封存后/发布前原目录移动恢复已有并定向验证；未封存OPEN/partial/旧WRITING、真实OSS与断电耐久仍待。防复活identity-only摘要占位仍可关联，安全保留/全局回收治理未完，不据过程死亡/年龄重PUT。"
     },
     {
       "id": "C07",
@@ -2607,8 +2607,8 @@
       ],
       "dependencies": [],
       "exit": "原对象/原费用对账，财务证据后解锁，不直接改布尔值",
-      "progress_evidence": "docs/verification/financial-recovery-progress-2026-12-02.json",
-      "remaining_after_update": "C06发布后恢复及C07本地一致性/独立双签安全解锁子项已有；发布前/旧协议孤儿、真实外部对账/缺失原请求/差异补账及完整恢复验收仍待。"
+      "progress_evidence": "docs/verification/sealed-object-progress-2026-12-02.json",
+      "remaining_after_update": "C06发布后v1及local-v2已封存原对象恢复、C07本地一致性/独立双签安全解锁子项已有；未封存/旧WRITING/远端歧义/摘要占位保留治理、真实外部账单/缺失原请求/差异补账及完整恢复仍待。"
     },
     {
       "id": "T13",
@@ -3118,7 +3118,7 @@
     "full_product_verified": false,
     "formal_requirement_closures_in_this_report": 0,
     "completion_percentage": null,
-    "last_progress_update": "REDACTED_ORDER_TRACE_9"
+    "last_progress_update": "LOCAL_SEALED_OBJECT_RECOVERY_10"
   },
   "registration": {
     "checked_at": "2026-12-01T10:42:02.113Z",
@@ -4165,6 +4165,23 @@
       "all_four_builds_passed": true,
       "local_query_sources": 36,
       "migration": "048_TO_049_PASS",
+      "formal_requirement_closures": 0,
+      "full_product_verified": false
+    },
+    {
+      "at": "2026-12-02",
+      "batch": "LOCAL_SEALED_OBJECT_RECOVERY_10",
+      "base_commit": "beac4f2",
+      "evidence": "docs/verification/sealed-object-progress-2026-12-02.json",
+      "build_id": "2026-12-01T22-28-10-660Z-0a5a3f82",
+      "updates": {
+        "C06": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: complete closed sealed original local-v2 payload can be atomically moved after process exit before publication; no second PUT or new identity. Unsealed/legacy WRITING, actual OSS, sudden power-loss durability and no-reuse identity retention governance remain open.",
+        "T12": "PARTIAL: C06 post-publication v1 and closed-original local v2 recovery plus C07 local consistency/double-sign gates implemented. Unsealed/legacy/remote ambiguity, real external reconciliation/missing receipts/difference correction and complete recovery acceptance remain open."
+      },
+      "unit_passed": 16,
+      "native_passed": 44,
+      "all_four_builds_passed": true,
+      "migration": "049_TO_050_PASS",
       "formal_requirement_closures": 0,
       "full_product_verified": false
     }

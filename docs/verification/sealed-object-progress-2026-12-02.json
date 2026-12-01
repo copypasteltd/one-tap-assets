@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-01T22:34:23.239Z",
+  "scope": "LOCAL_CLOSED_ORIGINAL_SEAL_PREPUBLICATION_PROCESS_EXIT_RECOVERY_NO_SECOND_PUT",
+  "base_commit": "beac4f2d1076bf19716d3040dc327195fd5b14cd",
+  "source_set_hash": "09884824972195b658343a9367ac2155af3eb0de33f1d2721620260b8a92a9da",
+  "source_files_total": 647,
+  "source_files": [
+    {
+      "path": "src/api/db/migrations/050_local_sealed_object_publication.sql",
+      "sha256": "0f9bd2a9bf2c574c46698aec77b002ae832f3388f512994fb860345a14b0b8f6"
+    },
+    {
+      "path": "src/api/storage/local-sealed-publication.ts",
+      "sha256": "950dca36be1ab0a8cb122878168568dc6ca93f5ed0ef040b36b36e936aafd9d3"
+    },
+    {
+      "path": "src/api/storage/private-objects.ts",
+      "sha256": "ebdb4dc2a1df7b80dd2646c5132a8ef1dc49212b529c29faba8cfdda1c013567"
+    },
+    {
+      "path": "src/api/storage/publication.ts",
+      "sha256": "4aa0c9d70400b43be110fe0d4bb14571f35ca74c85249166afc537f2c20e20b8"
+    },
+    {
+      "path": "src/api/storage/storage.ts",
+      "sha256": "5c5c251ebdad975ec5b9faa8f91a9ace52932c187cc48599c1d4bdcd863058f3"
+    },
+    {
+      "path": "tests/fixtures/sealed-object-write-crash.mjs",
+      "sha256": "036fdbcfb72a1067d1006aa64cbbbb8f0359c5a5f2687b95133f74c8ae43810c"
+    },
+    {
+      "path": "tests/integration/local-sealed-object-recovery.test.ts",
+      "sha256": "80267b7b7e0bb61948906f760d50afb6a0f8f7bbddf094e37dcf81f2e49af813"
+    },
+    {
+      "path": "tests/unit/local-sealed-publication.test.ts",
+      "sha256": "113bed67b3bf98ebc71cb802bce1c3e25df6d0c85b62136439b79a6ec1ca6dd8"
+    }
+  ],
+  "build_id": "2026-12-01T22-28-10-660Z-0a5a3f82",
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/sealed-object-2026-12-02/unit-final.json",
+      "sha256": "8ddc547222311d829f762ad819f46ce9c402fb20d4de2a125fdab1739703d9ed",
+      "start_time": 1796164090542,
+      "success": true,
+      "tests": 16,
+      "passed": 16,
+      "failed": 0,
+      "pending": 0
+    },
+    "native": {
+      "name": "native-final",
+      "path": "docs/verification/sealed-object-2026-12-02/native-final.json",
+      "sha256": "ef963a481d76b5aac0c3f7364add2c94d624770faca8ab532f6fb2cbf8193752",
+      "start_time": 1796164090546,
+      "success": true,
+      "tests": 44,
+      "passed": 44,
+      "failed": 0,
+      "pending": 0
+    },
+    "types": "PASS",
+    "build": {
+      "status": "PASS",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 71,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 22,
+            "project_configuration": "mini.project.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        },
+        {
+          "name": "douyin",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 70,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 21,
+            "project_configuration": "project.config.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 20487,
+          "log_path": "runtime/delivery-builds/2026-12-01T22-28-10-660Z-0a5a3f82/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 6801,
+          "log_path": "runtime/delivery-builds/2026-12-01T22-28-10-660Z-0a5a3f82/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T22-28-10-660Z-0a5a3f82\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-01T22-28-10-660Z-0a5a3f82\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 7326,
+          "log_path": "runtime/delivery-builds/2026-12-01T22-28-10-660Z-0a5a3f82/preview.log",
+          "log_sha256": "ca918eb4afa381b2bf23c28c700cee241aebb7bb568d1dca80c2c6eedaa22b10"
+        },
+        {
+          "task": "build:alipay",
+          "command": "node scripts/build-mini.cjs alipay",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "alipay"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 106833,
+          "log_path": "runtime/delivery-builds/2026-12-01T22-28-10-660Z-0a5a3f82/alipay.log",
+          "log_sha256": "4315c4c9113cc9ada84e4ee3d104c554e2c75933cbf70d116cc808a8bfa9b2af"
+        },
+        {
+          "task": "build:douyin",
+          "command": "node scripts/build-mini.cjs tt",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "tt"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 18711,
+          "log_path": "runtime/delivery-builds/2026-12-01T22-28-10-660Z-0a5a3f82/douyin.log",
+          "log_sha256": "6f1cace27bd0b39d3d23915b85a866c3843a528ca4a796ec78f81c0aae36b683"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/sealed-object-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/sealed-object-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/sealed-object-2026-12-02/build-exec.log.txt",
+          "sha256": "ca918eb4afa381b2bf23c28c700cee241aebb7bb568d1dca80c2c6eedaa22b10",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/sealed-object-2026-12-02/build-build-alipay.log.txt",
+          "sha256": "4315c4c9113cc9ada84e4ee3d104c554e2c75933cbf70d116cc808a8bfa9b2af",
+          "task": "build:alipay",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/sealed-object-2026-12-02/build-build-douyin.log.txt",
+          "sha256": "6f1cace27bd0b39d3d23915b85a866c3843a528ca4a796ec78f81c0aae36b683",
+          "task": "build:douyin",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/sealed-object-2026-12-02/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/sealed-object-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/sealed-object-2026-12-02/types-attempt3.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/sealed-object-2026-12-02/migration-final.json",
+          "sha256": "95eedbab1b581a48d6b79198b920fc74b68c56a5c339a8721393b4adb1b0fdc7",
+          "task": "049_TO_050_NATIVE_UPGRADE",
+          "status": "PASS"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_provider_or_payment": false
+  },
+  "implementation": {
+    "C06": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: complete closed sealed original local-v2 payload can be atomically moved after process exit before publication; no second PUT or new identity. Unsealed/legacy WRITING, actual OSS, sudden power-loss durability and no-reuse identity retention governance remain open.",
+    "T12": "PARTIAL: C06 post-publication v1 and closed-original local v2 recovery plus C07 local consistency/double-sign gates implemented. Unsealed/legacy/remote ambiguity, real external reconciliation/missing receipts/difference correction and complete recovery acceptance remain open."
+  },
+  "migration": {
+    "added": "050_local_sealed_object_publication.sql",
+    "published_migrations_unchanged": 49,
+    "independent_replay": {
+      "path": "docs/verification/sealed-object-2026-12-02/migration-final.json",
+      "sha256": "95eedbab1b581a48d6b79198b920fc74b68c56a5c339a8721393b4adb1b0fdc7",
+      "task": "049_TO_050_NATIVE_UPGRADE",
+      "status": "PASS"
+    },
+    "only_isolated_test_schemas_migrated": true,
+    "main_development_schema_or_production_migrated": false,
+    "old_null_v1_rows_unchanged": true,
+    "protocol_upgrade_downgrade_immutable": true
+  },
+  "protocol": {
+    "old": "YPCC-ATOMIC-PUBLICATION-1",
+    "new_local": "YPCC-LOCAL-SEALED-PUBLICATION-2",
+    "oss_remains": "YPCC-ATOMIC-PUBLICATION-1",
+    "factory_new_local_uses_v2": true,
+    "old_records_relabelled": false,
+    "sequence": [
+      "ORIGINAL_DATABASE_WRITING",
+      "EXCLUSIVE_ORIGINAL_CLAIM_OPEN",
+      "PAYLOAD_AND_PROOF_SYNCED_AND_CLOSED",
+      "ATOMIC_OPEN_TO_SEALED",
+      "ATOMIC_ORIGINAL_SEALED_TO_FINAL",
+      "FENCED_ORIGINAL_DB_STORED_OR_DELETION_QUEUED"
+    ],
+    "recovery_io": "VERIFY_AND_RENAME_EXACT_ORIGINAL_DIRECTORY_ONLY",
+    "recovery_max_bytes": 125000000,
+    "identity_proof_max_bytes": 1024
+  },
+  "asserted_boundaries": [
+    "Register immutable original scope/key/SHA/write ID/protocol before file I/O; matching existing state retains pending/deleted/no-second-PUT rules. Default new local writes select sealed v2; legacy LocalStorage and OSS v1 keep their original behavior.",
+    "Exactly one claim directory named by key SHA is allocated. OPEN exists before identity marker publication; payload/proof use exclusive create, sync and close. Complete equal payload or an old/dead process is not a seal.",
+    "Only the whole closed original open directory may atomically move to sealed, then exactly the same directory to final. No recovery code copies bytes, opens payload for write, creates a new attempt or calls put/putRecorded. Concurrent finishers may verify the same winner or remain blocked, never republish after deletion.",
+    "Full original proof binds protocol/key SHA/write ID/payload SHA, exact directory membership and ordinary paths. Bounded stable-byte reads verify file identity/size/mtime/ctime; corruption/missing proof/unknown files/reparse/oversized/foreign identity or wrong adapter refuses transfer.",
+    "Before a verified seal, OPEN/PAYLOAD_CLOSED/legacy missing evidence remain WRITING/UNKNOWN blocked, regardless of age or process exit. An unresolved open/sealed claim cannot certify permanent erasure.",
+    "After verified v2 transfer, original-owner lock and permitted scope recheck guard current revocation/expiry. SQL uses live expires_at/clock_timestamp and same original state/protocol/generation/erase_owner; deleted/erasing or new-generation rows cannot be overwritten.",
+    "Normal v2 write commit also checks current expiry and erasure ownership. Late revoked/expired ordinary objects are deletion-queued and rejected; receipts can persist only for original financial reconciliation, never waive UNKNOWN reservations.",
+    "MediaErasure retains original private-owner/receipt-billing blockers and permanent byte verification. Completed deletion removes payload/publication proof/temp siblings, but an identity-only no-reuse claim intentionally remains to block reallocation by late original callers.",
+    "Identity-only claim contains protocol, key SHA, write ID and content SHA; no plaintext key, payload or credential, but it remains linkable metadata and is not anonymization or complete association deletion. Cleanup/retention/backup policy for these tombstones remains open.",
+    "Real paused-live original SEALED writer resumed after maintenance publication plus completed erasure fails without resurrecting payload. Maintenance concurrent calls update original DB checkpoint once; source identity/generation not refreshed.",
+    "Actual four-phase child process exits48 prove only process-termination recovery at OPEN/PAYLOAD_CLOSED/SEALED/PUBLISHED, not kernel/power loss. File sync does not independently establish directory metadata durability or hostile same-UID filesystem defense.",
+    "049-to-050 native isolated upgrade preserves all prior null/v1 rows and49 migration hashes/times, new v2 INSERT only; old protocol upgrade/v2 downgrade/key mutation refused and repeated migrate idempotent. Existing49 migration bytes immutable.",
+    "Default local-v2 actual normalized multipart JPEG-to-PNG upload/asset completion and idempotent replay, original inference replay/metering/receipt recovery, legacy/private deletion and OSS proof behavior pass focused regressions. No altered budget/call/deadline/payment/repair authority."
+  ],
+  "attempts": [
+    {
+      "name": "unit-attempt1",
+      "path": "docs/verification/sealed-object-2026-12-02/unit-attempt1.json",
+      "sha256": "195224c5bc6c1b9d3bd3fb6992d2a50c2be29c75653589c72db1a66ea1d16ccc",
+      "start_time": 1796163554621,
+      "success": true,
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "native-attempt1",
+      "path": "docs/verification/sealed-object-2026-12-02/native-attempt1.json",
+      "sha256": "485dfddd4fc104a4b4fb4536122e028b8ef28980108d8b6a348b5d776fd3e462",
+      "start_time": 1796163664511,
+      "success": true,
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "native-attempt2",
+      "path": "docs/verification/sealed-object-2026-12-02/native-attempt2.json",
+      "sha256": "2bf2710da653c83134df2a91fb3900252fc0b622ffd83f5601a274575ea43d51",
+      "start_time": 1796163817919,
+      "success": true,
+      "tests": 29,
+      "passed": 29,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "native-consumers-attempt1",
+      "path": "docs/verification/sealed-object-2026-12-02/native-consumers-attempt1.json",
+      "sha256": "0e521cb06bea894493ea6e750a8f995dc7a19cc5be2927d63fbcca34aa75faeb",
+      "start_time": 1796164010557,
+      "success": true,
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "pending": 0
+    }
+  ],
+  "attempt_source_authority": "Final scoped unit/native/current build bind the frozen source; intermediate reports retain their actual executed scope/time. No full interim source snapshots are claimed.",
+  "failure_history": [],
+  "execution_notes": [
+    "All executed focused native/unit suites passed their selected scope. Tool-side exact-string edit rejections were inspected before correction and were not application/native test failures.",
+    "Test-only protected checkpoint subclass hooks execute real I/O and process exits. No production environment flag or CLI option injects write failures.",
+    "Only native project PostgreSQL owned by this session was started and normally fast-stopped; isolated schemas removed by test cleanup, existing development data preserved."
+  ],
+  "test_authority": {
+    "actual": [
+      "native PostgreSQL isolated schemas/migration triggers and concurrent conditional updates",
+      "real exclusive create/file sync/close/atomic rename and byte/hash verification",
+      "real child processes exiting at four actual I/O checkpoints",
+      "real paused writer/maintenance/erasure overlap and no resurrection after release",
+      "actual normalized JPEG/PNG multipart upload through default local-v2 factory",
+      "original inference/receipt/metering and erasure compatibility paths"
+    ],
+    "synthetic": [
+      "local product/user/order metadata and generated test bytes/credentials",
+      "provider usage/model results/semantic verdicts and original billing fixtures",
+      "mock OSS HTTP request/response fixtures, not real cloud storage",
+      "OS isolation identities in inference fixtures"
+    ],
+    "not_claimed": [
+      "unfinished OPEN or legacy writing orphan cleanup",
+      "actual OSS prepublication recovery or overwrite/late remote operation closure",
+      "sudden power/kernel loss filesystem or hardware durability",
+      "complete privacy metadata erasure or tombstone retention cleanup",
+      "production scale/ACL/hostile same-UID or all-provider acceptance",
+      "browser/native host device/cloud/full58 completion"
+    ]
+  },
+  "resources": {
+    "database": "owned foreground native postgres normally fast-stopped; data preserved;050 only isolated schemas",
+    "services": "test app/pools/children closed; no persistent deployment",
+    "browser_tabs": 0
+  },
+  "limitations": [
+    "C06 remains partial: before-seal OPEN/PAYLOAD_CLOSED/dead unsealed attempts, original missing/wrong/corrupt evidence and legacy WRITING continue blocked; never infer recovery from age/absence or relabel rows.",
+    "Sealed recovery moves existing exact bytes only within local storage. OSS remains v1; cloud privacy/version/actual late-write completion unverified.",
+    "No-reuse identity claim remains indefinitely in this implementation. It is pseudonymous linkable original write/content/key metadata; safe global expiry/reclamation and privacy retention governance remain separate work.",
+    "File sync and atomic rename tested against process exit, not directory metadata power-loss durability. Claims cannot defend an attacker or operator who removes them, rewrites files as same UID, or rolls back storage and DB together.",
+    "Legacy direct put/delete APIs remain trusted low-level operations; new recorded default private writer/maintenance path enforces claims. They are not a public client upload or privileged-operator defense.",
+    "Recovery read bound stays125MB; larger or invalid original outputs remain blocked. No automatic retry uploads or bill resets are introduced.",
+    "C07 real external reconciliation and all real-model/payment/rights/OS-isolation/host-device gates and full58/production remain open; no sales/cloud flags enabled."
+  ],
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

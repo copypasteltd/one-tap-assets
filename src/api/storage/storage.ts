@@ -6,7 +6,8 @@ import { inside } from '../config.js';
 import { id, sha256 } from '../lib/crypto.js';
 import { AppError, requireThat } from '../lib/errors.js';
 import { ossVersionPage } from './oss-versions.js';
-import {PUBLICATION_PROTOCOL,publicationProof,checkPublication,type ObjectWriteIdentity,type ObjectPublicationProof} from './publication.js';
+import {PUBLICATION_PROTOCOL,SEALED_LOCAL_PROTOCOL,publicationProof,checkPublication,type PublicationProtocol,type ObjectWriteIdentity,type ObjectPublicationProof} from './publication.js';
+import {LocalSealedPublication,type SealedWriteCheckpoint} from './local-sealed-publication.js';
 
 export interface ObjectErasure { driver: 'local' | 'oss'; current_absent: true; all_versions_absent: true; versions_removed: number; request_ids: string[] }
 
@@ -15,9 +16,11 @@ export interface ObjectStorage {
   delete(key: string): Promise<void>; exists(key: string): Promise<boolean>;
   erase?(key: string, signal?: AbortSignal): Promise<ObjectErasure>;
   signedReadUrl?(key:string,expiresAt:Date):string;
-  publicationProtocol?:typeof PUBLICATION_PROTOCOL;
+  publicationProtocol?:PublicationProtocol;
+  publicationProtocols?:readonly PublicationProtocol[];
+  recoverPublication?(key:string,identity:ObjectWriteIdentity,maxBytes:number):Promise<ObjectPublicationProof>;
   putRecorded?(key:string,bytes:Buffer,mime:string,identity:ObjectWriteIdentity):Promise<void>;
-  inspectPublication?(key:string,identity:ObjectWriteIdentity,maxBytes:number):Promise<ObjectPublicationProof>;
+  inspectPublication?(key:string,identity:ObjectWriteIdentity,maxBytes:number,protocol?:PublicationProtocol):Promise<ObjectPublicationProof>;
 }
 export function validObjectKey(key: string): string {
   if (!/^[a-zA-Z0-9][a-zA-Z0-9/_.-]{0,500}$/.test(key) || key.split('/').some(s => s === '..' || s === '.' || !s)) throw new AppError('INVALID_OBJECT_KEY', '无效的存储路径', 500);
@@ -26,7 +29,7 @@ export function validObjectKey(key: string): string {
 export class LocalStorage implements ObjectStorage {
   private root: string;
   private publicationRoot:string;
-  get publicationProtocol():typeof PUBLICATION_PROTOCOL{return PUBLICATION_PROTOCOL;}
+  get publicationProtocol():PublicationProtocol{return PUBLICATION_PROTOCOL;}
   constructor(private cfg: Config) { this.root = inside(cfg.runtimeRoot, 'objects'); this.publicationRoot=inside(cfg.runtimeRoot,'object-publications'); }
   private bundle(key:string):string{return inside(this.publicationRoot,sha256(validObjectKey(key)));}
   async putRecorded(key:string,bytes:Buffer,_mime:string,identity:ObjectWriteIdentity):Promise<void>{
@@ -121,7 +124,7 @@ export class LocalStorage implements ObjectStorage {
 }
 /** OSS Signature V1 signed server-side requests. No bucket/public ACL operation. */
 export class OssStorage implements ObjectStorage {
-  get publicationProtocol():typeof PUBLICATION_PROTOCOL{return PUBLICATION_PROTOCOL;}
+  get publicationProtocol():PublicationProtocol{return PUBLICATION_PROTOCOL;}
   constructor(private cfg: Config, private http: typeof fetch = fetch) {
     if (!cfg.storage.endpoint.startsWith('https://') || !cfg.storage.bucket || !cfg.storage.keyId || !cfg.storage.secret) throw new Error('OSS configuration incomplete');
     requireThat(http === fetch || cfg.env === 'test', 'TEST_PORT_FORBIDDEN', '存储替身只能用于显式测试环境', 500);
@@ -219,4 +222,24 @@ export class OssStorage implements ObjectStorage {
     throw new AppError('OBJECT_ERASURE_UNVERIFIED', '历史版本仍有变化，等待后续核验', 503);
   }
 }
-export const storage = (cfg: Config): ObjectStorage => cfg.storage.driver === 'oss' ? new OssStorage(cfg) : new LocalStorage(cfg);
+
+/** v2 is local-only. Legacy v1 records remain observable without relabelling. */
+export class SealedLocalStorage extends LocalStorage{
+ private sealed:LocalSealedPublication;
+ override get publicationProtocol():typeof SEALED_LOCAL_PROTOCOL{return SEALED_LOCAL_PROTOCOL;}
+ get publicationProtocols():readonly PublicationProtocol[]{return[PUBLICATION_PROTOCOL,SEALED_LOCAL_PROTOCOL];}
+ constructor(cfg:Config){super(cfg);this.sealed=new LocalSealedPublication(cfg);}
+ /** Native crash/late-call fixtures override the exact real I/O checkpoint. No
+  * environment or production option can request a simulated checkpoint. */
+ protected async writeCheckpoint(_phase:SealedWriteCheckpoint):Promise<void>{}
+ override async putRecorded(key:string,bytes:Buffer,_mime:string,identity:ObjectWriteIdentity):Promise<void>{
+  validObjectKey(key);await this.sealed.put(key,bytes,identity,()=>super.exists(key),phase=>this.writeCheckpoint(phase));
+ }
+ override async inspectPublication(key:string,identity:ObjectWriteIdentity,maxBytes:number,protocol:PublicationProtocol=SEALED_LOCAL_PROTOCOL):Promise<ObjectPublicationProof>{
+  validObjectKey(key);return protocol===PUBLICATION_PROTOCOL?super.inspectPublication(key,identity,maxBytes):this.sealed.inspect(key,identity,maxBytes);
+ }
+ async recoverPublication(key:string,identity:ObjectWriteIdentity,maxBytes:number):Promise<ObjectPublicationProof>{validObjectKey(key);return this.sealed.finish(key,identity,maxBytes);}
+ override async erase(key:string,signal?:AbortSignal):Promise<ObjectErasure>{validObjectKey(key);await this.sealed.beforeErase(key);return super.erase(key,signal);}
+}
+
+export const storage = (cfg: Config): ObjectStorage => cfg.storage.driver === 'oss' ? new OssStorage(cfg) : new SealedLocalStorage(cfg);

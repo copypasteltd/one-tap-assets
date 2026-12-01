@@ -8,7 +8,7 @@ import { lockMediaOwner } from '../modules/media-access.js';
 import type { ObjectStorage } from './storage.js';
 import { previewContext } from '../modules/previews.js';
 import { validObjectKey } from './storage.js';
-import {PUBLICATION_PROTOCOL,checkPublication} from './publication.js';
+import {PUBLICATION_PROTOCOL,SEALED_LOCAL_PROTOCOL,isPublicationProtocol,checkPublication} from './publication.js';
 import { revisionContext } from '../../worker/revisions/context.js';
 
 export interface PrivateObjectScope {
@@ -18,6 +18,7 @@ export interface PrivateObjectScope {
   previewId?: string | null;
   revisionId?: string | null;
 }
+interface RecoveryObjectRow extends ObjectRow {tenant_id:string;owner_id:string;object_key:string;product_id:string|null;order_id:string|null;asset_id:string|null;run_id:string|null;authorized_sample_id:string|null;preview_id:string|null;revision_id:string|null;kind:PrivateObjectScope['kind'];expires_at:Date}
 interface ObjectRow { id: string; state: string; sha256: string; write_generation: string; delete_requested: boolean; erase_owner: string | null; publication_protocol:string|null; alreadyStored?: boolean }
 async function permitted(db: Db, scope: PrivateObjectScope): Promise<{ allowed: boolean; expiresAt: string }> {
   await lockMediaOwner(db, scope.tenantId, scope.ownerId);
@@ -80,7 +81,7 @@ export async function writePrivateObject(pool: pg.Pool, store: ObjectStorage, sc
   key: string, bytes: Buffer, mime: string): Promise<void> {
   validObjectKey(key); requireThat(key.startsWith(`${scope.tenantId}/`), 'PRIVATE_OBJECT_SCOPE_INVALID', '对象路径不属于当前租户', 403);
   const digest = sha256(bytes);
-  const recorded=store.publicationProtocol===PUBLICATION_PROTOCOL;
+  const protocol=store.publicationProtocol;const recorded=isPublicationProtocol(protocol);
   requireThat(!recorded||(store.putRecorded&&store.inspectPublication),'OBJECT_PUBLICATION_ADAPTER_INCOMPLETE','对象发布适配器不完整',503);
   const row = await transaction(pool, async db => {
     const access = await permitted(db, scope);
@@ -104,7 +105,7 @@ export async function writePrivateObject(pool: pg.Pool, store: ObjectStorage, sc
     return (await db.query<ObjectRow>(`INSERT INTO private_object_writes(id,tenant_id,owner_id,product_id,order_id,asset_id,run_id,
       object_key,sha256,kind,state,expires_at,delete_requested,authorized_sample_id,preview_id,revision_id,publication_protocol) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'WRITING',$11,$12,$13,$14,$15,$16) RETURNING *`,
     [id('object'), scope.tenantId, scope.ownerId, scope.productId ?? null, scope.orderId ?? null, scope.assetId ?? null,
-      scope.runId ?? null, key, digest, scope.kind, access.expiresAt, !access.allowed, scope.authorizedSampleId ?? null,scope.previewId??null,scope.revisionId??null,recorded?PUBLICATION_PROTOCOL:null])).rows[0]!;
+      scope.runId ?? null, key, digest, scope.kind, access.expiresAt, !access.allowed, scope.authorizedSampleId ?? null,scope.previewId??null,scope.revisionId??null,recorded?protocol:null])).rows[0]!;
   });
   if (row.alreadyStored) return;
   try {
@@ -112,11 +113,13 @@ export async function writePrivateObject(pool: pg.Pool, store: ObjectStorage, sc
     else await store.put(key, bytes, mime);
     const allowed = await transaction(pool, async db => {
       const access = await permitted(db, scope);
-      const changed = await db.query(`UPDATE private_object_writes SET state='STORED',delete_requested=delete_requested OR NOT $3,
-        erase_available_at=LEAST(erase_available_at,now()),updated_at=now() WHERE id=$1 AND write_generation=$2 AND state IN ('WRITING','STORED')`,
-      [row.id, row.write_generation, access.allowed]);
+      const changed = await db.query<{delete_requested:boolean}>(`UPDATE private_object_writes SET state='STORED',
+        delete_requested=delete_requested OR NOT $3 OR ($4::boolean AND expires_at<=clock_timestamp()),
+        erase_available_at=LEAST(erase_available_at,now()),updated_at=now() WHERE id=$1 AND write_generation=$2 AND state IN ('WRITING','STORED')
+        AND (NOT $4::boolean OR erase_owner IS NULL) RETURNING delete_requested`,
+      [row.id, row.write_generation, access.allowed,protocol===SEALED_LOCAL_PROTOCOL]);
       requireThat(changed.rowCount === 1, 'PRIVATE_OBJECT_WRITE_FENCED', '对象写入已经被其他代次接管', 409);
-      return access.allowed;
+      return access.allowed&&(protocol!==SEALED_LOCAL_PROTOCOL||!changed.rows[0]!.delete_requested);
     });
     requireThat(allowed || scope.kind === 'RECEIPT', 'PRIVATE_OBJECT_REVOKED', '写入期间素材权限已撤销，已进入删除队列', 410);
   } catch (error) {
@@ -127,21 +130,25 @@ export async function writePrivateObject(pool: pg.Pool, store: ObjectStorage, sc
 }
 /** A protocol-bound WRITING row can be observed after atomic publication even
  * if its process died before committing the database checkpoint. The adapter
- * proves the original write ID and exact payload in one publication; before
- * that point no age, absence or dead process licenses another PUT or erasure.
+ * proves the original write ID and exact payload. v2 may first move a closed
+ * sealed original local directory, never write bytes again. Before a verified
+ * seal, no age/absence/dead process licenses PUT or erasure.
  * Historical UNKNOWN rows retain their original digest-only recovery rule. */
 export async function reconcileUncertainObjectWrites(pool: pg.Pool, store: ObjectStorage, limit = 20): Promise<{ recovered: number; blocked: number }> {
   requireThat(Number.isSafeInteger(limit) && limit > 0 && limit <= 100, 'RECONCILIATION_LIMIT_INVALID', '对账批次无效', 500);
-  const rows = (await pool.query<ObjectRow & { tenant_id: string; owner_id: string; object_key: string }>(`SELECT * FROM private_object_writes
-    WHERE (state='UNKNOWN' OR (state='WRITING' AND publication_protocol='YPCC-ATOMIC-PUBLICATION-1'))
+  const rows = (await pool.query<RecoveryObjectRow>(`SELECT * FROM private_object_writes
+    WHERE (state='UNKNOWN' OR (state='WRITING' AND publication_protocol IN ('YPCC-ATOMIC-PUBLICATION-1','YPCC-LOCAL-SEALED-PUBLICATION-2')))
       AND sha256 ~ '^[a-f0-9]{64}$' ORDER BY updated_at,id LIMIT $1`, [limit])).rows;
   let recovered = 0; let blocked = 0;
   for (const row of rows) {
     try {
-      if(row.publication_protocol===PUBLICATION_PROTOCOL){
-        requireThat(store.publicationProtocol===PUBLICATION_PROTOCOL&&store.inspectPublication,'OBJECT_PUBLICATION_UNVERIFIED','存储适配器不能核对原写入证明',503);
+      if(isPublicationProtocol(row.publication_protocol)){
+        const protocol=row.publication_protocol;
+        requireThat((store.publicationProtocol===protocol||store.publicationProtocols?.includes(protocol))&&store.inspectPublication,'OBJECT_PUBLICATION_UNVERIFIED','存储适配器不能核对原写入证明',503);
         const identity={write_id:row.id,sha256:row.sha256};
-        checkPublication(await store.inspectPublication(row.object_key,identity,125_000_000),row.object_key,identity);
+        if(protocol===SEALED_LOCAL_PROTOCOL){requireThat(store.recoverPublication,'OBJECT_SEAL_UNVERIFIED','适配器没有原封存转移能力',503);
+          checkPublication(await store.recoverPublication(row.object_key,identity,125_000_000),row.object_key,identity,protocol);}
+        checkPublication(await store.inspectPublication(row.object_key,identity,125_000_000,protocol),row.object_key,identity,protocol);
       }else{
         requireThat(row.state==='UNKNOWN','OBJECT_PUBLICATION_UNVERIFIED','旧写入缺少原子发布证明',503);
         const bytes = await store.get(row.object_key, 125_000_000);
@@ -149,10 +156,14 @@ export async function reconcileUncertainObjectWrites(pool: pg.Pool, store: Objec
       }
       recovered += await transaction(pool, async db => {
         await lockMediaOwner(db, row.tenant_id, row.owner_id);
+        let accessAllowed=true;
+        if(row.publication_protocol===SEALED_LOCAL_PROTOCOL){const access=await permitted(db,{tenantId:row.tenant_id,ownerId:row.owner_id,productId:row.product_id,orderId:row.order_id,assetId:row.asset_id,runId:row.run_id,authorizedSampleId:row.authorized_sample_id,previewId:row.preview_id,revisionId:row.revision_id,kind:row.kind,expiresAt:row.expires_at.toISOString()});
+          accessAllowed=access.allowed&&Date.parse(access.expiresAt)>Date.now()&&row.expires_at.getTime()>Date.now();}
         const result = await db.query(`UPDATE private_object_writes SET state='STORED',last_error=NULL,updated_at=now(),
+          delete_requested=delete_requested OR NOT $6::boolean OR (publication_protocol='YPCC-LOCAL-SEALED-PUBLICATION-2' AND expires_at<=clock_timestamp()),erase_available_at=LEAST(erase_available_at,now()),
           evidence=evidence||jsonb_build_object('write_recovered',true,'publication_protocol',publication_protocol)
           WHERE tenant_id=$1 AND id=$2 AND state=$4 AND publication_protocol IS NOT DISTINCT FROM $5::text
-            AND write_generation=$3 AND erase_owner IS NULL`, [row.tenant_id, row.id, row.write_generation,row.state,row.publication_protocol]);
+            AND write_generation=$3 AND erase_owner IS NULL`, [row.tenant_id, row.id, row.write_generation,row.state,row.publication_protocol,accessAllowed]);
         return result.rowCount ?? 0;
       });
     } catch {
