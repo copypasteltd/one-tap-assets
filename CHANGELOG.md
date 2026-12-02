@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Platform planning fallback / 持续构建第十九批
+
+- C29/T06新增官方无声原图售前文案确定输出失败回退：仅新计划冻结策略，原视觉实拍/回执/身份、已结算原推理及实例释放齐全才封存平台中性规则计划；原Codex run保持FAILED，披露后绑定报价/订单/执行快照，原预算截止UNKNOWN与正式六阶段不改。
+- 056新增独立原失败/平台回执及同事务封存/不可变策略保护；旧55迁移/旧用例和前18批证据保持，内部snapshot仅新增optional planning_provenance_hash，原公开API/required/客户端保持。
+- 15单元/24原生、055→056升级和类型/server/preview PASS；[准确证据](docs/verification/planning-fallback-progress-2026-12-02.json)保留类型字段/夹具HTTPS/漏DELIVER/费用binding不可变及底层put测试前提错误等原失败。没有放宽门禁或把未执行补PASS。
+- 实际PG/PNG/回环HTTP/MCP/stdio和回执/费用/清除协议，模型/身份/付款/准入语义合成；非实际供应商或全交付认证。所属服务/池/角色退出，PG正常停开发数据保留。双端NOT_RUN，无主开发生产迁移/部署启售，C29/T06仍部分。
+
 ## 2026-12-02 — Transfer confirmation UI / 持续构建第十八批
 
 - C27/T14新增转派确认工作台：原工单目标/理由/版本显式确认，原请求key/body冻结、ACK丢失同键恢复；历史回执先确认再独立读当前接手状态，重查失败不重派。当前可选process/transfer权限标志显式true才开放，原后端复验，退出/观测撤权清私有回执；原回复/预算截止UNKNOWN不改。

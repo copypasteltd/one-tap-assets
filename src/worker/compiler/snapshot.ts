@@ -17,6 +17,7 @@ import {frozenReviewSampling,type ReviewSamplingContract} from '../review/sampli
 export interface ModelBinding { provider: string; actual_model: string; registry_version: string; roles: ('VISION_ANALYSIS' | 'IMAGE' | 'VIDEO' | 'SPEECH' | 'QC')[]; capability_hash: string; rate_snapshot_id: string }
 export interface ResourceBinding { resource_version_id: string; license_record_id: string; hash: string }
 export interface Snapshot {
+  planning_provenance_hash?:string;
   review_sampling_hash?:string;
   revision_policy_hash?:string;
   native_audio_contract_hash?:string;
@@ -34,6 +35,7 @@ export interface Snapshot {
   fulfillable_at: string; deadline_at: string; policy_version: string; codex_contract: DTO<'CodexContract'>;
 }
 export interface FrozenContract {
+  planning_provenance?:import('../codex/planning-fallback.js').PlanningProvenance;
   review_sampling?:ReviewSamplingContract;
   native_sale_contract?:import('../audio/commerce.js').NativeSaleContract;
   ai_disclosure_contract?:import('./disclosure.js').AiDisclosureContract;
@@ -71,6 +73,7 @@ export function bindSnapshot(order: DTO<'Order'>, tenantId: string, contract: Fr
     fulfillable_at: now, deadline_at: deadline, policy_version: 'YPCC-EXECUTION-3.1', codex_contract: contract.codex_contract,
   };
   snapshot.outputs.push({ slot_id: 'copy', kind: 'copy', count: 1, width: null, height: null, fps: null, duration_frames: null, format: 'text' });
+  if(contract.planning_provenance){requireThat(contract.planning_provenance.plan_hash===contract.plan_hash&&contract.planning_provenance.plan_id.length>0,'PLAN_FALLBACK_PROVENANCE_INVALID','原平台回退来源与完整清单不一致',503);snapshot.planning_provenance_hash=hash(contract.planning_provenance);}
   if(sampling)snapshot.review_sampling_hash=hash(sampling);
   if(listening)snapshot.listening_contract_hash=hash(listening);
   if(contract.revision_policy)snapshot.revision_policy_hash=hash(contract.revision_policy);

@@ -31,6 +31,7 @@ import {verifyPlusRenderSource} from './plus-render-source.js';
 import {checkPlusVideoReviewCapacity} from '../../worker/review/plus-video-capacity.js';
 import {freezeReviewSampling} from '../../worker/review/sampling-policy.js';
 import {verifyImportedAdmission} from '../admission/service.js';
+import {verifyPlatformPlanProvenance} from '../../worker/codex/planning-fallback.js';
 export { requestRefundInternal } from './refunds.js';
 
 export async function createQuote(db: Db, cfg: Config, p: Principal, request: DTO<'QuoteRequest'>): Promise<DTO<'Quote'>> {
@@ -59,8 +60,9 @@ export async function createQuote(db: Db, cfg: Config, p: Principal, request: DT
   if(plus){const pricing=plus.version===PLUS_VIDEO_VERSION?cfg.plusVideoRender:cfg.plusRender;requireThat(pricing.enabled&&pricing.priceFen===plus.pricing.amount_fen&&pricing.pricingVersion===plus.pricing.version,
     'PLUS_RENDER_PRICING_CHANGED','进阶制作价格或服务配置已变化，请重新整理独立清单',409);
     await verifyPlusRenderSource(db,p.tenantId,p.userId,plus,true,Number((executionSource.slo_policy as {hard_deadline_seconds:number}).hard_deadline_seconds));}
+  const planningProvenance=await verifyPlatformPlanProvenance(db,cfg,p.tenantId,plan.id);
   const planned = plan.private?.runtime_admission as CodexAdmission | undefined;
-  requireThat(planned && plan.private?.content_run_id && codexContract.runtime_sha256 === planned.runtime_sha256
+  requireThat(planned && (plan.private?.content_run_id||planningProvenance) && codexContract.runtime_sha256 === planned.runtime_sha256
     && codexContract.runtime_build_id === planned.runtime_build_id && codexContract.protocol_version === planned.protocol_version
     && codexContract.model_version_id === planned.model_version_id && codexContract.rate_version_id === planned.rate_version_id
     && codexContract.skill_bundle_hash === plan.private?.bundle_hash, 'PLAN_RUNTIME_BINDING_CHANGED', '报价执行能力与已完成内容规划不一致', 409);
@@ -89,6 +91,7 @@ export async function createQuote(db: Db, cfg: Config, p: Principal, request: DT
   const contract: FrozenContract = { product: product.data, profile: profile.data, photo_set_hash: photo.photo_set_hash, identity_lock_hash: String(lock.hash),
     request: plan.private!.request as DTO<'PlanRequest'>, creative: plan.private!.creative as CreativePlan, source: executionSource, plan_hash: request.plan_hash,
     model_versions: models.rows.map(m => m.data), resource_versions: resources, codex_contract: codexContract,
+    ...(planningProvenance?{planning_provenance:planningProvenance}:{}),
     budget_micro: plus?.version===PLUS_VIDEO_VERSION?plus.pricing.budget_micro:privateData.budget_micro ?? 0, repair_ceiling_micro: privateData.repair_ceiling_micro ?? 0,
     runtime_binding: { admission, limits: { owner_id: p.userId, max_requests: codexContract.max_turns_per_role * 4,
       max_requests_per_role: codexContract.max_turns_per_role, max_input_tokens: codexContract.max_input_tokens,
@@ -143,6 +146,8 @@ export async function createOrder(db: Db, cfg: Config, p: Principal, request: DT
   const product = await owned<DTO<'Product'>>(db, 'product_drafts', contract.product.product_id, p);
   requireThat(!product.deleted_at && new Date(String(product.expires_at)).getTime() > Date.now()
     && product.data.profile_id === contract.profile.profile_id, 'INPUT_VERSION_CHANGED', '商品输入已更新或过期，请重新获取报价');
+  const planningProvenance=await verifyPlatformPlanProvenance(db,cfg,p.tenantId,String(quote.plan_id));
+  requireThat(hash(planningProvenance??null)===hash(contract.planning_provenance??null),'PLAN_FALLBACK_PROVENANCE_INVALID','原报价平台回退来源已变化',503);
   const variant = await getVariant(db, contract.source.variant_id, contract.source.version, true);
   requireThat(variant.data.sale_enabled && variant.data.admission_state === 'ADMITTED', 'VARIANT_NOT_FOR_SALE', '当前方案已暂停销售', 422);
   if(variant.private.evidence_set_id||cfg.env==='production')await verifyImportedAdmission(db,cfg,variant.private.evidence_set_id,variant.id,false);

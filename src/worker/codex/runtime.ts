@@ -13,6 +13,7 @@ import { configuredRoleGateway } from '../../shared/domain/role-gateway.js';
 import { assertLease, type StageLease } from '../queue/leases.js';
 import { type AgentRole } from '../tool-gateway/policy.js';
 import { AppServerRpc } from './rpc.js';
+import {recordPlanningOutputFailure,type PLANNING_OUTPUT_ERRORS} from './planning-failure.js';
 import { bundleForVariant, materializeRoleSkills } from './skills.js';
 import { admissionHash, type CodexAdmission } from './admission.js';
 import { checkReviewImages, type ReviewImage, type ReviewInput } from './review-images.js';
@@ -84,7 +85,7 @@ export class CodexRuntimeAdapter {
       skill_bundle_hash: request.bundleHash, loaded_skill_hashes: [], spend_reserved_micro: 0, spend_confirmed_micro: 0,
       deadline_at: lease.deadline_at.toISOString(), fencing_token: Number(lease.fencing_token) };
     validate('AgentInstance', instanceData, true); validate('AgentRun', runData, true);
-    let process: RoleProcess | undefined; let rpc: AppServerRpc | undefined; let succeeded = false; let prepared = false;
+    let process: RoleProcess | undefined; let rpc: AppServerRpc | undefined; let succeeded = false; let prepared = false;let outputFailure:{code:typeof PLANNING_OUTPUT_ERRORS[number];diagnostic:unknown}|undefined;
     const policyAbort = new AbortController(); const roleSignal = AbortSignal.any([signal, policyAbort.signal]);
     const heartbeat = setInterval(() => {
       void refreshRoleInstanceLease(this.pool, lease, instanceId).catch(() => {});
@@ -213,16 +214,16 @@ export class CodexRuntimeAdapter {
           data: { loaded_skills: loaded.skills.map(s => ({ name: s.name, sha256: s.sha256 })), runtime_build: request.admission.runtime_sha256,
             protocol_version: request.admission.protocol_version, discovery_hash: hash(skills), mcp_hash: hash(mcp), launch_hash: hash(process!.receipt) } });
       });
-      const completed = await rpc.turn(threadId, [
+      let completed;try{completed = await rpc.turn(threadId, [
         { type: 'text', text: contextText },
         ...loaded.skills.map(s => ({ type: 'skill', name: s.name, path: s.path })),
         ...(request.review?.images.flatMap(image => [
           { type: 'text', text: `封存图片 ${image.asset_id}，SHA-256 ${image.sha256}，${image.width}×${image.height}。` },
           { type: 'image', url: `data:image/png;base64,${image.bytes.toString('base64')}`, detail: 'original' },
         ]) ?? []),
-      ], request.outputSchema, lease.deadline_at.getTime(), roleSignal);
+      ], request.outputSchema, lease.deadline_at.getTime(), roleSignal);}catch(error){if(error instanceof AppError&&error.code==='CODEX_OUTPUT_MISSING')outputFailure={code:'CODEX_OUTPUT_MISSING',diagnostic:{code:error.code,thread_id:threadId}};throw error;}
       let result: unknown;
-      try { result = JSON.parse(completed.text); } catch { throw new AppError('CODEX_OUTPUT_INVALID', '角色未返回约定的结构化结果', 422); }
+      try { result = JSON.parse(completed.text); } catch { outputFailure={code:'CODEX_OUTPUT_INVALID',diagnostic:{code:'CODEX_OUTPUT_INVALID',turn_id:completed.turnId,output_sha256:sha256(completed.text)}};throw new AppError('CODEX_OUTPUT_INVALID', '角色未返回约定的结构化结果', 422); }
       const resultHash = hash(result);
       await transaction(this.pool, async db => {
         await assertLease(db, lease);
@@ -242,6 +243,7 @@ export class CodexRuntimeAdapter {
         THEN 'UNKNOWN' ELSE 'FAILED' END,data=data||jsonb_build_object('state',CASE WHEN EXISTS(SELECT 1 FROM inference_requests
           WHERE run_id=$1 AND state IN ('SUBMITTING','UNKNOWN')) THEN 'UNKNOWN' ELSE 'FAILED' END),updated_at=now()
           WHERE id=$1 AND tenant_id=$2 AND state<>'SUCCEEDED'`, [runId, lease.tenant_id]);
+      if(outputFailure&&!roleSignal.aborted&&request.role==='CONTENT'&&lease.scope_type==='PLAN')await recordPlanningOutputFailure(this.pool,lease,runId,instanceId,outputFailure.code,outputFailure.diagnostic);
       if (policyAbort.signal.aborted) throw policyAbort.signal.reason;
       throw error;
     } finally {

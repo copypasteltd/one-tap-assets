@@ -36,6 +36,8 @@ export async function executionContext(db: pg.Pool | pg.PoolClient, tenantId: st
     && snapshot.photo_set_hash === contract.photo_set_hash && snapshot.engine === contract.source.engine
     && snapshot.variant_id === contract.source.variant_id && hash(snapshot.codex_contract) === hash(contract.codex_contract)
     && hash(snapshot.resource_versions) === hash(contract.resource_versions) && hash(snapshot.model_versions) === hash(contract.model_versions)
+    && snapshot.planning_provenance_hash === (contract.planning_provenance ? hash(contract.planning_provenance) : undefined)
+    && (!contract.planning_provenance || contract.planning_provenance.plan_hash === snapshot.plan_hash)
     && snapshot.revision_policy_hash === (contract.revision_policy ? hash(contract.revision_policy) : undefined),
     'EXECUTION_CONTRACT_MISMATCH', '订单合同与冻结计划不一致', 503);
   validate('Profile', contract.profile, true);

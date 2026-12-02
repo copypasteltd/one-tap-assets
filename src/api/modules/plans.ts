@@ -21,6 +21,7 @@ import {PLUS_VIDEO_VERSION} from '../../shared/domain/plus-video.js';
 import {verifyPlusRenderSource} from './plus-render-source.js';
 import {assertPlusRenderGrant,assertPlusVideoGrant} from './plus-access.js';
 import {outputSlots} from './catalog.js';
+import {platformPlanPolicy} from '../../worker/codex/planning-fallback-policy.js';
 
 export async function checkInput(db: Db, p: Principal, request: DTO<'InputCheckRequest'>): Promise<DTO<'InputCheck'>> {
   const product = await owned<DTO<'Product'>>(db, 'product_drafts', request.product_id, p);
@@ -60,13 +61,14 @@ export async function createPlan(db: Db, cfg: Config, p: Principal, request: DTO
   const data: DTO<'Plan'> = { plan_id: planId, state: 'PLANNING', plan_hash: null, product_id: request.product_id, profile_id: request.profile_id,
     variant_id: request.variant_id, engine: variant.data.engine, summary: '', output_slots: outputSlots(source), reason_codes: [],
     estimated_seconds_min: variant.data.engine === 'PHOTO_LAYOUT' ? 30 : 180, estimated_seconds_max: DEADLINES[variant.data.engine] };
+  const fallbackPolicy=!plus&&!native?platformPlanPolicy(source,request.preset_id):null;
   const inputHash = hash({ request, suggested_plan: creative, profile_hash: profile.data.profile_hash, source,
     bundle_hash: bundle.sha256, runtime_admission: runtimeAdmission, inference_limits: inferenceLimits,
-    ...(native?{native_commercial_hash:hash(native)}:{}) });
+    ...(native?{native_commercial_hash:hash(native)}:{}),...(fallbackPolicy?{platform_fallback_policy:fallbackPolicy}:{}) });
   await insert(db, 'plan_versions', { id: planId, tenant_id: p.tenantId, owner_id: p.userId, product_id: request.product_id,
     photo_version_id: photo.id, profile_id: request.profile_id, identity_lock_id: request.identity_lock_id, variant_version_id: variant.id,
     state: data.state, data, private: { request, creative, source, runtime_admission: runtimeAdmission,
-      inference_limits: inferenceLimits, bundle_hash: bundle.sha256, plan_input_hash: inputHash,...(native?{native_commercial:native}:{}) } });
+      inference_limits: inferenceLimits, bundle_hash: bundle.sha256, plan_input_hash: inputHash,...(fallbackPolicy?{platform_fallback_policy:fallbackPolicy}:{}),...(native?{native_commercial:native}:{}) } });
   await enqueueStage(db, { tenantId: p.tenantId, scopeType: 'PLAN', scopeId: planId, name: 'PLAN', inputHash, deadlineAt: addSeconds(300) });
   return data;
 }

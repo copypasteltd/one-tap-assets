@@ -1,0 +1,852 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T16:28:14.459Z",
+  "scope": "C29_OFFICIAL_SILENT_PHOTO_PREQUOTE_TEXT_OUTPUT_FAILURE_PLATFORM_FALLBACK",
+  "base_commit": "ca3266011caa1e3d99d33c0a6016a8d93d9a5d95",
+  "source_set_hash": "64bea19df920ece41b82f69be2a8c96500e8dc1c148cb90cb9a6c7f4263d5f19",
+  "source_files_total": 707,
+  "source_files": [
+    {
+      "path": "src/api/db/migrations/056_platform_planning_fallback.sql",
+      "sha256": "96b2bb39416ad08eed606f8031ebafa4140c06482c1db39e9c27d280fe4d2adc"
+    },
+    {
+      "path": "src/api/modules/commerce.ts",
+      "sha256": "bb94112e62844e46a5c80457e9d896de07cd0f6e89fd065a2424c0f19111019d"
+    },
+    {
+      "path": "src/api/modules/plans.ts",
+      "sha256": "d1d5a3a77cb6e1bdf414b3d1e6f0efe9ca7965f49b29bd4e44502b05bbac8d48"
+    },
+    {
+      "path": "src/worker/codex/planning-failure.ts",
+      "sha256": "8558dd9803c9ea5866e2e3601aa555342f06d07d8b1341a26e5da5b63198150e"
+    },
+    {
+      "path": "src/worker/codex/planning-fallback-evidence.ts",
+      "sha256": "3292937630eff70bc1506c1621a20c13c981a78a0a72e60ed51e4140d992c589"
+    },
+    {
+      "path": "src/worker/codex/planning-fallback-policy.ts",
+      "sha256": "002d5a353f90e71f408b53819f73c09f252f892264f3e51d848ef8666b3f8766"
+    },
+    {
+      "path": "src/worker/codex/planning-fallback.ts",
+      "sha256": "93029d95e2a8e76ef6190fefca14ec31569961545b2bbf75451de8d38aaa2757"
+    },
+    {
+      "path": "src/worker/codex/planning.ts",
+      "sha256": "08b7e4b1495e2df3db8c36bfd4240c37b2d235070ad74b50c8d6355f05045ce4"
+    },
+    {
+      "path": "src/worker/codex/runtime.ts",
+      "sha256": "51f2cf2baa65cc5d72cbbc45af022525ba951b453cb148fbd870c98e6c123844"
+    },
+    {
+      "path": "src/worker/compiler/order-context.ts",
+      "sha256": "dc220099787dc75b2f26f5d5fa379b492632979a677972df0cf324446dacd510"
+    },
+    {
+      "path": "src/worker/compiler/snapshot.ts",
+      "sha256": "6f485db62443396d9a004b545052a8e975c1641977624a99522aa57fe404d004"
+    },
+    {
+      "path": "tests/fixtures/planning-output-failure.cjs",
+      "sha256": "1f16d97228e649dc14975037d45d419bba2df1ab5fe99a3472466d886bc50a49"
+    },
+    {
+      "path": "tests/helpers/planning-fallback.ts",
+      "sha256": "9049085c1b260e2b4593753cc54c435c407dcc9a444fdee411f892624fa21d51"
+    },
+    {
+      "path": "tests/integration/planning-fallback.test.ts",
+      "sha256": "18f8ea90647db8957ca231d3a533e8002975551ff797040594b2148283f2f135"
+    },
+    {
+      "path": "tests/unit/planning-fallback.test.ts",
+      "sha256": "a0f04cdddffd2c571e514a2d73d1519d96db9cff2b0e66a421db76e182ef9293"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/agent-stage-result.schema.json",
+      "sha256": "e2b096e294dab003b8f7d7e81b4239c14be5a9bf96d90288a98b49c60cb30969"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/cleanup-receipt.schema.json",
+      "sha256": "eb00e5401cb86166ad288fc19c43002f9997071d2a166ad77ce79cb499781f4c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-contract.schema.json",
+      "sha256": "7038ade984f1bfb2c3662dadd3dcfddeaf4b5cfce7b76783da8f49e4e636b950"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-fixtures.json",
+      "sha256": "b4bf3c18b9751b499c84b9e9cd38d3c2bafed3d2ffeed6117ae380ddfde0285d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-quote-binding.schema.json",
+      "sha256": "45e57cc548dc7d732cb2b313b8d66d80c1e8b3760d5c243371f421d10dc0e84d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/contract-fixtures.json",
+      "sha256": "c860e605ea44358adcbd3cc1e325a09d90f0fe07c1e61240549917dd6af0de62"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoint-catalog.md",
+      "sha256": "c1e92b5c84e0fa32bd459e4f22f1e8d160b1e901175867bfa1dd6170c6289428"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoints.json",
+      "sha256": "f9a4dbba570862189f4e65db0c91822c9cfc9a601363dec89c817a89154311aa"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/execution-snapshot.schema.json",
+      "sha256": "6261f192a6a7c175590fa0120eebac25a651436f2fbda9bb8e8b459bff117c84"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "c46a386ca26de187c03a1cbd6bb159cfe4d2412f847938bcccc844c96d6b2f7c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "c17ef5a5539e9adacb2a30da90926e2636818647e1fcf4d75c730111f2f8b342"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "d35ce414f05e2e01dbd391946c1caf3d368cb9071938e035ae2b11061cb27a88"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/product-identity-lock.schema.json",
+      "sha256": "79bb376aef4fce065f2fba7c7c53fc0b4a18926d02075c1023f3d83aae969334"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/provider-submission.schema.json",
+      "sha256": "20a80e1cbea3b4f22f452504f0eb010aedea577e0b4bc327a447ec0a7a2a5805"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/review-packet.schema.json",
+      "sha256": "c4347c5c8750523e9d52b094bd4d0255e5f44813dd46bc1b65041c65d27ddb73"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/tool-call-intent.schema.json",
+      "sha256": "948f6e97c554a5b7bfaa16641563b887ad00ad4848100864a80b3503df94be45"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/openapi-3.1-schema.json",
+      "sha256": "d822625144137ef68810823f453c39936b011b402e45f0b35a94a6fd91df284b"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/source-record.json",
+      "sha256": "f3907628c3bfb7bef854d9148b607ed97414845d0880d332150a1e663672cb63"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/README.md",
+      "sha256": "2567f644fe7776898a2b8cd65af69de09c3bc27692fe50e61445f36be7233fb9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/registry.json",
+      "sha256": "c2c0421493f3e678e8eb23a5d71b4949c691c01fcd8548961e10fb5160b2a8ab"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-core/SKILL.md",
+      "sha256": "5fa927abe00debc54a5b8e43e2bbf72c9198af1856f81560097f5d52e4bf7e9c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-plan/SKILL.md",
+      "sha256": "d40a92dd93bbc17d4cda06f39f9e389576819fd0ed8d3ecf41672415b7eaf299"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-post/SKILL.md",
+      "sha256": "28ca65e35707a1a4fdf5780c545edd88344a081741b2bcc4010618972f69a5c9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-produce/SKILL.md",
+      "sha256": "a2a2d08de965fe70c03e291d697745a0b62e0b8cbb8d6026100cca05e89d202b"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-facts/SKILL.md",
+      "sha256": "aef04cc89ba1d1c199aeef45b1df0ab9f5d5fea5549845552ac091020d71da99"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-style/SKILL.md",
+      "sha256": "4099debe0afebfa007042d97e7b2a0bdf9860626e8aa32886429a87dcc183604"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-appetite-flash/SKILL.md",
+      "sha256": "5675806b5f8852efc3a86d47e5237f0ce272558eaaa83df69c9f8769c5931130"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-color-pop/SKILL.md",
+      "sha256": "5f5b0cf65e8d19f9cf5b24b183742413a9055ea50f1723dcf0f0f77fee6a7a9d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-feature-cards/SKILL.md",
+      "sha256": "b52ffe606d5ad7a6c6ecc8d4d131387b17e52764f0d40055ac601d24d1b983e1"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-fresh-daily/SKILL.md",
+      "sha256": "e17745b4c39b8380d743510c4503db879202ff709af0017e57ccb60c49e59340"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-home-calm/SKILL.md",
+      "sha256": "8e2e9c2985d940ed1d41a0bcc49fc0abf19e605be72aa8ff28ec67466ef70c5c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-launch-story/SKILL.md",
+      "sha256": "bbcfcf51a9a7315d64d4d6f10d2d03b3121a129539ba8050e71d23dec6fe9b7d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-minimal-clean/SKILL.md",
+      "sha256": "4d314637519ba5e8c65ff730b160a57c726bd70d052ce25ae967f2e109cf9b9a"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-portrait-social/SKILL.md",
+      "sha256": "5e24f216a23c40754dbaca3a599e016b048bbb774959d5d86a67feba63f2ae21"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-quiet-luxury/SKILL.md",
+      "sha256": "da47d4cdabc4e33899b1e1337d521006f1e4e8b57818cad2addc918d1f46ce02"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-warm-handmade/SKILL.md",
+      "sha256": "731183976a401a1273e961b74aa3ddf7d47640a91c7589cb3344bc57772d3632"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-copy/SKILL.md",
+      "sha256": "4445d47acb254472e9952f488bf21a4d89f30fd74d10515b5be96a3f3fc703c5"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-images/SKILL.md",
+      "sha256": "2f31763f4c2738c6e290611115543bd38782fcc70626803b34fb087c4abfb260"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-video/SKILL.md",
+      "sha256": "270aebe5156d7e9f0b2d3799e2e19ec385c9953a4c5319e9efcd7954e33f7404"
+    },
+    {
+      "path": "assets/presets/presets.v3.1.json",
+      "sha256": "a1489fc8d1866a8d8902b210db64e6f168c1d92e9fe59fa349e6fa7d9bcc41cc"
+    },
+    {
+      "path": "assets/blueprints/云端方案映射.v3.1.json",
+      "sha256": "0c4ba7319313aa2bdea826b218300afeaa85b1bd1fe19c7bc9d6ac63038668fa"
+    },
+    {
+      "path": "assets/design/柚子创作社/v1.0/design-tokens.json",
+      "sha256": "00da44c3cecb74ca9b34a746bddb4e83c18d1358dfca206157a104425ad1177e"
+    }
+  ],
+  "build_id": "2026-12-02T16-26-13-019Z-8bfb93f3",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/planning-fallback-2026-12-02/unit-final.json",
+      "sha256": "c0ce5ed15c58a077bccc7103e1d0ad655ed974b0aa9d917eccdbff74c28ec96c",
+      "status": "PASS",
+      "name": "unit-final",
+      "success": true,
+      "tests": 15,
+      "passed": 15,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796227736044,
+      "selected_files": [
+        {
+          "path": "tests/unit/codex-inference.test.ts",
+          "status": "passed",
+          "passed": 2,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/codex-transport.test.ts",
+          "status": "passed",
+          "passed": 3,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/planning-fallback.test.ts",
+          "status": "passed",
+          "passed": 3,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/profile-plan.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        }
+      ],
+      "tested_source_set_hash": "79539f8b01275037e98a3c97176439f26a4d27925ca9f969e8de9bd8dce9e6eb"
+    },
+    "native": {
+      "path": "docs/verification/planning-fallback-2026-12-02/native-final.json",
+      "sha256": "2d5009264063e8c960d9e04a939b6ae03c234da2fcb76f043afb971db96585b9",
+      "status": "PASS",
+      "name": "native-final",
+      "success": true,
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796227736042,
+      "selected_files": [
+        {
+          "path": "tests/integration/planning-fallback.test.ts",
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/vision-analysis.test.ts",
+          "status": "passed",
+          "passed": 8,
+          "failed": 0,
+          "pending": 0
+        }
+      ],
+      "tested_source_set_hash": "79539f8b01275037e98a3c97176439f26a4d27925ca9f969e8de9bd8dce9e6eb"
+    },
+    "types": "PASS",
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 11297,
+          "log_path": "runtime/delivery-builds/2026-12-02T16-26-13-019Z-8bfb93f3/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 836,
+          "log_path": "runtime/delivery-builds/2026-12-02T16-26-13-019Z-8bfb93f3/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T16-26-13-019Z-8bfb93f3\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T16-26-13-019Z-8bfb93f3\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 836,
+          "log_path": "runtime/delivery-builds/2026-12-02T16-26-13-019Z-8bfb93f3/preview.log",
+          "log_sha256": "c543397cca911853b2607a094d75786a92dc12e44763753cec2f1464d3a18018"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/types-attempt2.log.txt",
+          "sha256": "3e61673f2ff51d424a546df93de621bd358d5b6df60f0a1871dce1c80aa5708b",
+          "status": "FAIL",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/types-attempt3.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/types-attempt4.log.txt",
+          "sha256": "1e1c52c46de4adb542a06c8b5c423f46fbdb491851cd36b67c50c096c82a0b58",
+          "status": "FAIL",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/types-attempt5.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/types-attempt6.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/build-exec.log.txt",
+          "sha256": "4c3833e6582661e4f540d56ac2ea47acc2c2cad7082734c4858931d067f41377",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/build-final.log.txt",
+          "sha256": "01c42312502282641e059b3ffca88f2cd658374f50d90626a2d48f6433296578",
+          "status": "PASS_SELECTED",
+          "task": "selected-final-build"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/build-attempt1-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/build-attempt1-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/build-attempt1-exec.log.txt",
+          "sha256": "67a60f4182adc45206fa1d9f62ab5a39bed601671d004438fcba6ce47d6e19aa",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/build-format-final-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/build-format-final-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/build-format-final-exec.log.txt",
+          "sha256": "c543397cca911853b2607a094d75786a92dc12e44763753cec2f1464d3a18018",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/planning-fallback-2026-12-02/build-format-final.log.txt",
+          "sha256": "64f66183392b2dfeb9b4b3efb52684e73aabcf92f6814f8a73d6848944ae9880",
+          "status": "PASS_SELECTED",
+          "task": "format-only-final-build"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_EXISTING_SUMMARY_DISCLOSURE_NO_NEW_COMPONENT",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C29": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: only newly created official PHOTO_LAYOUT silent prequote plans freeze fallback policy. Original valid vision/photos and definite missing/invalid final text output with all original inference costs settled and instance released permit a separately sealed platform rule plan. Failed Codex run remains failed; quote/order/snapshot bind provenance. Generation/native audio/Plus/community/SAMPLE/general network timeout or semantic failure and full real-service acceptance remain open.",
+    "T06": "PARTIAL: valid original vision is required; deterministic text fallback subset and disclosure/quote binding now exist, but real multimodal and complete three-route/audio fallback/production acceptance remain pending."
+  },
+  "migration": {
+    "added": "056_platform_planning_fallback.sql",
+    "published_migrations_unchanged": 55,
+    "independent_upgrade": {
+      "path": "docs/verification/planning-fallback-2026-12-02/migration-final.json",
+      "sha256": "94bd7f81fdedfbbb5344b2d02687ea4044d85a8e291c59868bc3e4450a4429f5",
+      "status": "PASS",
+      "tested_source_set_hash": "79539f8b01275037e98a3c97176439f26a4d27925ca9f969e8de9bd8dce9e6eb"
+    },
+    "only_isolated_test_schemas_migrated": true,
+    "main_development_schema_or_production_migrated": false,
+    "no_legacy_policy_backfill": true
+  },
+  "contracts": {
+    "new_business_or_management_endpoints": false,
+    "public_dto_or_required_fields_changed": false,
+    "generated_clients_unchanged": true,
+    "execution_snapshot_optional_property": "planning_provenance_hash",
+    "old_snapshot_required_structure_preserved": true,
+    "original_contract_delivery_archive": "docs/verification/history/planning-fallback-2026-12-02/index.json"
+  },
+  "policy": {
+    "version": "YPCC-PLATFORM-PHOTO-TEXT-FALLBACK-1",
+    "new_plan_only": true,
+    "prequote_only": true,
+    "engine": "PHOTO_LAYOUT",
+    "scope": "Official original silent photo variants mapped to existing platform styles",
+    "allowed_failures": [
+      "CODEX_OUTPUT_MISSING",
+      "CODEX_OUTPUT_INVALID"
+    ],
+    "fallback_copy": "Neutral original-photo description; no extracted name/OCR/hypothesis or new product attribute",
+    "inference_policy": "No new request; original successful charged inference/failed output run and all reservations must reconcile; UNKNOWN never treated as zero",
+    "execution": "All six original paid production/post/QC/independent facts/style/delivery stages retained",
+    "legacy": "No old plan policy backfill or retroactive authority"
+  },
+  "asserted_boundaries": [
+    "New createPlan freezes a platform fallback policy into its original input hash only for known official silent PHOTO_LAYOUT style/variant mapping, excluding Plus, community direction, native voice and generated engines. Existing plans without marker keep prior behavior.056 rejects adding/removing/changing policy or frozen input after creation and does no backfill.",
+    "Runtime records only local AppServer completed-turn output missing or JSON parse failure on original PLAN/CONTENT, with fixed reason and hash of diagnostic. It does not classify remote HTTP errors, timeout, uncertain turn, tool/schema/authorization/security failure as safe text fallback. Run remains FAILED and output checkpoint remains absent; new independent failure/receipt tables never invent a successful Codex role.",
+    "Original plan fallback requires unique bound failed run, original input/admission/limits/bundle, no successful output/checkpoint, RELEASED instance and actual original cleanup receipt all required booleans with revoked capabilities/no pending original tool. Sibling run ambiguity refuses. Recovery reuses same failed run and receipt, not another launcher or model request.",
+    "All original inference records must be SUCCEEDED with settled original platform reservation, exact run/stage/plan/intent/admission/rates, actual usage and amount recomputed from retained original SSE bytes. Run spent/confirmed/reserved totals reconcile. Missing costs, UNKNOWN or reserved amounts, failed/missing original receipt and cleanup uncertainty block; no refund/reclassification or buy-again is introduced.",
+    "Original current product/profile/photo/identity must exist and be unexpired/unwithdrawn.3-to5 actual registered photo PNG bytes and original photo_set_hash verified; original vision analysis/input/model, successful stage and request data reconstructed with original resize/prepareVision and semantic observation references normalized to verify its retained response. Every original vision submission remains visible via LEFT reservation join, so missing/unknown reservations block rather than disappear.",
+    "Exactly one original successful vision receipt with model/contract/request and actual usage/rate/amount is required; observed-only profile with no conflicts and original identity lock hash. User-corrected profiles lacking original analysis-to-profile receipt do not fallback. No change to visual analysis provider or retries and no claims that synthetic content proves real product identity.",
+    "Platform plan preserves source route, original image slots/assets/evidence, integer shot timeline/fps and scope. Uses neutral 商品实拍 title/copy/intents, no speech/native identity and no newly claimed product facts. Existing creative schema/claim and actual font/layout validation run before preparation and again at commit.",
+    "Original300second planning deadline/lease/fencing remain; app rechecks content service enabled/admission at preparation and commit. Evidence hash and all live object/input reads rechecked transactionally; final completeStage deadline can roll everything back. No budget/call/tool/token/role/TTL/contract/old paid behavior is reset.",
+    "Commit writes independent immutable platform receipt plus original READY plan in the same transaction. Trigger requires current original plan/state/failure/instance/lease and no forged content_run_id; deferred constraint requires exact same-transaction platform marker. Sealed fallback plan cannot lose provenance/disclosure or be rewritten; original privacy receipt-authorized whole data/private clear remains allowed.",
+    "Existing Plan summary begins with explicit text-service failure/platform-rule disclosure and fixed reason code before user fee confirmation; no new UI component. Quote revalidates original evidence, uses original runtime/model/Skill/resource/sales gates and freezes provenance in full contract. Order rechecks same source/quote, paid snapshot binds optional provenance hash and executionContext checks snapshot/contract parity. Original six paid stages and original amount/budget/aftercare/deadline remain.",
+    "Actual deletion request immediately revokes original product access. Ready fallback provenance read fails; original private plan/profile/run/tool fields erase with original receipt/settlement gates and cannot be restored. New fallback/failure rows retain linkable IDs, hashes, cost metadata and no customer narrative/photos/credentials; not anonymous/all-metadata/all-backup erasure.",
+    "All old55migrations/old tests/contracts except optional snapshot hash/brand/design/media and prior18reports remain. Focused15unit/24native including original vision8/privacy5 and new fallback11, selected builds plus055-to056 upgrade passed. Test role is same-user synthetic protocol process over loopback HTTP/MCP, not actual Codex/model/OS-isolation or true merchant payment acceptance."
+  ],
+  "attempts": [
+    {
+      "path": "docs/verification/planning-fallback-2026-12-02/unit-attempt1.json",
+      "sha256": "99a6c45f7a1e567de3b405f0a851676240be3ace7d3eedc493e109203afa178d",
+      "status": "PASS",
+      "name": "unit-attempt1",
+      "success": true,
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796227229006,
+      "selected_files": [
+        {
+          "path": "tests/unit/planning-fallback.test.ts",
+          "status": "passed",
+          "passed": 3,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/profile-plan.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/planning-fallback-2026-12-02/native-attempt1.json",
+      "sha256": "88ad6c1a58059d3e424761646d8c90b52ec6a6b0cb8fe2080b941e45aa16f9aa",
+      "status": "FAIL",
+      "name": "native-attempt1",
+      "success": false,
+      "tests": 1,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "start_time": 1796225950153,
+      "selected_files": [
+        {
+          "path": "tests/integration/planning-fallback.test.ts",
+          "status": "failed",
+          "passed": 0,
+          "failed": 1,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/planning-fallback-2026-12-02/native-attempt2.json",
+      "sha256": "3bf0c6118f054862e706a51f26f2bebcd889d30d87bbd82c28435a21017e35a8",
+      "status": "PASS",
+      "name": "native-attempt2",
+      "success": true,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796226136379,
+      "selected_files": [
+        {
+          "path": "tests/integration/planning-fallback.test.ts",
+          "status": "passed",
+          "passed": 1,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/planning-fallback-2026-12-02/native-attempt3.json",
+      "sha256": "dee5e95f319f1136697e28db30393db14ad844c4ae21c9957f103abb9e33363d",
+      "status": "FAIL",
+      "name": "native-attempt3",
+      "success": false,
+      "tests": 8,
+      "passed": 2,
+      "failed": 1,
+      "pending": 0,
+      "start_time": 1796226592079,
+      "selected_files": [
+        {
+          "path": "tests/integration/planning-fallback.test.ts",
+          "status": "failed",
+          "passed": 2,
+          "failed": 1,
+          "pending": 5
+        },
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 0,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/planning-fallback-2026-12-02/native-attempt4.json",
+      "sha256": "c4843aa574bb0723dcbe2951573d2a92232d9a85d6b113e5a5265da722cb9026",
+      "status": "PASS",
+      "name": "native-attempt4",
+      "success": true,
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796226772569,
+      "selected_files": [
+        {
+          "path": "tests/integration/planning-fallback.test.ts",
+          "status": "passed",
+          "passed": 8,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/planning-fallback-2026-12-02/native-attempt5.json",
+      "sha256": "bb93abcebbc55f1e245a89477513b89788fe576215f8cadf4654ff6f04d48472",
+      "status": "FAIL",
+      "name": "native-attempt5",
+      "success": false,
+      "tests": 11,
+      "passed": 7,
+      "failed": 1,
+      "pending": 0,
+      "start_time": 1796227265111,
+      "selected_files": [
+        {
+          "path": "tests/integration/planning-fallback.test.ts",
+          "status": "failed",
+          "passed": 7,
+          "failed": 1,
+          "pending": 3
+        },
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 0,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/planning-fallback-2026-12-02/native-attempt6.json",
+      "sha256": "980118785eb7531389d898e004e8a82b5477642eda9ee1425aef3a0c7e323e18",
+      "status": "FAIL",
+      "name": "native-attempt6",
+      "success": false,
+      "tests": 11,
+      "passed": 7,
+      "failed": 1,
+      "pending": 0,
+      "start_time": 1796227357115,
+      "selected_files": [
+        {
+          "path": "tests/integration/planning-fallback.test.ts",
+          "status": "failed",
+          "passed": 7,
+          "failed": 1,
+          "pending": 3
+        },
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 0,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/planning-fallback-2026-12-02/native-attempt7.json",
+      "sha256": "c212cdd50027a2d1b379b03226138d9fa639612a2b7aca4486b9396d6d026b48",
+      "status": "PASS",
+      "name": "native-attempt7",
+      "success": true,
+      "tests": 16,
+      "passed": 16,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796227468350,
+      "selected_files": [
+        {
+          "path": "tests/integration/planning-fallback.test.ts",
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    }
+  ],
+  "build_attempts": [
+    {
+      "path": "docs/verification/planning-fallback-2026-12-02/build-attempt1.json",
+      "sha256": "5555cdd3d5eff4ad83552676a1245077cc43174e3d9fd621053d38ac9dd8ab5e",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T15-36-21-024Z-fbabeae4",
+      "source_set_hash": "631f9456c159c6bb30b11a1278e5d1ea662636e5d7bbbcc9d1c5a176fb63886a"
+    },
+    {
+      "path": "docs/verification/planning-fallback-2026-12-02/formatting-baseline/docs__delivery__current.json",
+      "sha256": "f50be4712d3379c6e80d2f1a52da16a701a3a3201a6eac02568c01565e1ca057",
+      "status": "PASS_SELECTED_BEFORE_FINAL_FORMATTING",
+      "id": "2026-12-02T16-07-28-783Z-dbd34dad",
+      "source_set_hash": "79539f8b01275037e98a3c97176439f26a4d27925ca9f969e8de9bd8dce9e6eb"
+    }
+  ],
+  "failure_history": [
+    "Type attempt2 selected a nonexistent created_at on Profile; corrected semantic original-response comparison and normalizeVision evidence ID relation mapping. Types3passed. Type attempt4 test added unsupported client_intent_id to original OrderRequest and tuple indexes could be undefined; corrected new test calls/types only, original contract unchanged; later type/build pass. Initial other type attempts passed at their actual sources.",
+    "Native attempt1 failed before output injection because the old unchanged protocol fixture hardcodes https.request while this test origin was loopbackHTTP. Replaced only the new fixture with explicit HTTP/HTTPS protocol driver restricted to literal loopbackHTTP; original fixture/test files remain unchanged. Attempt2 actual minimal original vision/charged-text-run/failure/cleanup/platform plan passed.",
+    "Native attempt3 reached quote/order/payment/snapshot but new test omitted the existing DELIVER stage from expected stage list. Corrected new assertion to all six original stages; original production chain was unchanged. Run bailed, remaining tests/files not executed in that attempt; attempt4all13passed at its earlier source.",
+    "Native attempt5 tried mutating an original provider reservation binding which existing immutable guard correctly refused before the intended assertion. New test now asserts this original refusal and tests stateUNKNOWN instead. Attempt6 incorrectly expected low-level storage put to refuse overwrite; it intentionally permits corruption to be observable. New test writes corrupt synthetic bytes then asserts fallback actual hash failure, restores original fixture bytes and marks actual withdrawal; production storage/guards unchanged. Attempts5/6failures and unexecuted rows retained. Attempt7all16passed, final frozen suite24passed.",
+    "Rolling delivery history was first copied after intermediate build. Corrected baseline archive to exact ca32660 bytes and retained original intermediate rolling pointers in their own folder. No earlier attempt source snapshots or no-change authority fabricated; original committed snapshot schema and final optional-field delta verified.",
+    "Final staging check rejected two extra blank lines at EOF in new056SQL and new integration test. Exact old files/tested source/build/report/first verified package retained in formatting-baseline. Removed only finalLF from each, byte-prefix equality and exactly2changed-source list verified, new type/server/preview build passes. Original15unit/24native/upgrade reports keep their exact tested source, no additional functional test claim. First package remains historical; current package rebuilt.",
+    "Repack after the format-only correction first stopped before archive creation: Git index still listed the removed first-package verification report. Removed only that uncommitted added index entry; original verified report remains in formatting-baseline. No application/source/test effect; no success attributed to this failed packaging run."
+  ],
+  "attempt_source_authority": "Original frozen15unit/24native/055→056 reports bind source 79539f8b01275037e98a3c97176439f26a4d27925ca9f969e8de9bd8dce9e6eb. Current source differs only by one finalLF removal in new056SQL/newintegrationtest; exact old bytes retained, all other files identical. New selected build uses current source. Original reports are not rewritten or upgraded to exact-byte current tests.",
+  "limitations": [
+    "C29/T06 remain partial: generation routes, native dialogue/audio/voice, Plus/community/SAMPLE and generic schema/semantic error recovery are not implemented. The supported final-output error set is intentionally narrow; network/timeout/remote failure/unknown or policy errors never authorize fallback.",
+    "Platform text is neutral fact-safe original-photo description, not regenerated marketing copy and not real quality/recognition proof. Only original uncorrected profile tied to one successful vision analysis with fully retained original photos/receipts can proceed; missing/deleted/expired/ambiguous/unsettled evidence blocks.",
+    "Original vision may have two paid terminal submissions; current verifier requires exactly one SUCCEEDED row, so rare earlier charged-but-invalid semantic SUCCEEDED plus later valid response conservatively blocks. It does not erase/ignore an original charged attempt to widen eligibility.",
+    "Prequote source checks read original retained bytes and rebuild vision request, potentially multiple times; no throughput/latency/online-scale or remoteOSS certification. Bounded photos3to5/50MB, inference21guard and original stage deadline constrain work; runtime cancellation during filesystem reads is observed by original completion fence, not claimed immediate abort of every decoder.",
+    "Independent DB rows retain linkable identity/time/hash/cost relationships after private clear. They have no customer text/media but are not anonymous. Financial/support/admin ACL, actual metadata retention/backup deletion and independent actor governance remain separate.",
+    "After paid confirmation execution uses frozen provenance hash/contract and original input/privacy rules, not repeated prequote model receipts. Full successful original-role production/media/double-review/delivery of a fallback order and real payment/worker-crash/trueOS isolation acceptance are not executed here; original six-stage enqueue/snapshot and unchanged consumers tested.",
+    "No browser capture/newUI; existing summary renders disclosure. Actual small-program display/reader comprehension/accessibility and four host devices remain unverified. Alipay/douyin buildsNOT_RUN/excluded, no old binaries mixed.",
+    "056 only isolated upgrade/testschemas; main development/production not migrated. No real model/provider/voice/license purchase, deployment,sales or real staffing/payment acceptance, full58/productionfalse."
+  ],
+  "resources": {
+    "database": "Owned native PostgreSQL normal fast-stop complete; original development data preserved",
+    "apps": "Owned loopback HTTP app, tool consumer,role processes and pools closed; isolated schemas removed",
+    "browser": "NOT_USED",
+    "deployment": "NONE"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false,
+  "final_formatting": {
+    "status": "PASS_EXACT_BYTE_DELTA_VERIFIED",
+    "original_tested_source_set_hash": "79539f8b01275037e98a3c97176439f26a4d27925ca9f969e8de9bd8dce9e6eb",
+    "current_source_set_hash": "64bea19df920ece41b82f69be2a8c96500e8dc1c148cb90cb9a6c7f4263d5f19",
+    "index": {
+      "path": "docs/verification/planning-fallback-2026-12-02/formatting-baseline/index.json",
+      "sha256": "4cdb161b1fc7e2612f1ad4dc97d14680771433dc1993844e897f705827636af1"
+    },
+    "changed": [
+      {
+        "original": "src/api/db/migrations/056_platform_planning_fallback.sql",
+        "path": "docs/verification/planning-fallback-2026-12-02/formatting-baseline/src__api__db__migrations__056_platform_planning_fallback.sql",
+        "before_sha256": "d5d0bf47d9cd9ca9f3675fac8d3e31427358153eedbc242e8f6436dc8e31045b",
+        "sha256": "d5d0bf47d9cd9ca9f3675fac8d3e31427358153eedbc242e8f6436dc8e31045b",
+        "after_sha256": "96b2bb39416ad08eed606f8031ebafa4140c06482c1db39e9c27d280fe4d2adc",
+        "bytes_removed": 1,
+        "removed_hex": "0a",
+        "rule": "Only the final LF of the trailing blank line is removed; all other bytes identical"
+      },
+      {
+        "original": "tests/integration/planning-fallback.test.ts",
+        "path": "docs/verification/planning-fallback-2026-12-02/formatting-baseline/tests__integration__planning-fallback.test.ts",
+        "before_sha256": "68c061c229227c4eedc55959f3b2958ee4ae13c6b982275f93a7a6a9393b0939",
+        "sha256": "68c061c229227c4eedc55959f3b2958ee4ae13c6b982275f93a7a6a9393b0939",
+        "after_sha256": "18f8ea90647db8957ca231d3a533e8002975551ff797040594b2148283f2f135",
+        "bytes_removed": 1,
+        "removed_hex": "0a",
+        "rule": "Only the final LF of the trailing blank line is removed; all other bytes identical"
+      }
+    ],
+    "verification": "Exactly one trailing LF removed from migration and test; all other source and runtime contracts/resources unchanged. No new functional assertions or reinterpretation of original test/migration PASS. Fresh type/server/preview build PASS."
+  }
+}
