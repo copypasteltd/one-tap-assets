@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Silent generated planning fallback / 持续构建第二十五批
+
+- C29/T06新增两个官方无声逐镜变体的售前文案确定失败回退：新计划独立版本绑定原视觉实拍/费用/释放证据，原角色保持FAILED，无二次模型调用；中性AI展示清单披露后绑定报价、订单、付款快照及场景锁，原预算截止/参考审核和六阶段不变。
+- 新YPCC-PLATFORM-SILENT-GENERATED-TEXT-FALLBACK-1仅新quiet-luxury.ai-detail/fresh-daily.ai-scene，旧PHOTO版本/函数保持，058前向扩策略约束及新scope trigger；无新API/schema/required，原57迁移不改。UNKNOWN/缺证据/清理未完拒绝，不把生成标实拍。
+- 21单元/32原生、057→058含非空旧原图凭证保持/重复迁移、类型/server/preview PASS；[证据](docs/verification/generated-planning-fallback-progress-2026-12-03.json)保留首轮报价合成配置错误2通过1失败4未执行，改独立生成连接/模型而非放宽准入。
+- 实际PNG/PG/HTTP/MCP/stdio及原报价订单付款协议，模型语义/身份隔离费率付款合成，非真实模型或整包交付。058仅隔离schema，主开发生产未迁移；所属服务角色池关闭PG正常停数据保留，无浏览器/真机/部署启售，双端NOT_RUN，C29/T06仍部分。
+
 ## 2026-12-03 — Original redacted order trace viewer / 持续构建第二十四批
 
 - C12/C26/T14新增原订单脱敏追踪只读界面：独立权限可选提示/原工单live复验、严格v2固定元数据、六位微秒分页及关联展开，20条每页/本轮最多200条；UNKNOWN及预留金额用途明确，错误/隐藏事件/退出清空，不把分页结束当完整历史。

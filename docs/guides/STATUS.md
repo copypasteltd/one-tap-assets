@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 持续构建第二十五批 / Silent generated planning-output fallback
+
+| 编号 | 本批验证范围 | 仍待 |
+| --- | --- | --- |
+| C29 / T06部分 | 新两官方无声逐镜计划独立回退/披露与原证据、报价订单快照场景锁绑定 | 有声/Plus社区及其他失败、真实质量和整包双复核真机 |
+| 验证 | 21单元/32原生、057→058升级、类型/server/preview PASS | 首轮合成生成配置失败保留，模型身份付款合成，双端/真机未验 |
+| 兼容 | 原57迁移/原图策略及非空旧凭证/合同用例前24报告保持 | 058仅隔离schema、主开发生产未迁移，无部署启售，完整58/生产false |
+
+[实施边界](../实施/无声生成售前文案确定失败与独立平台回退-v1.0.md) · [准确证据](../verification/generated-planning-fallback-progress-2026-12-03.json)
+
 ## 2026-12-03 · 持续构建第二十四批 / Redacted original order trace viewer
 
 | 编号 | 本批验证范围 | 仍待 |
