@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 持续构建第二十一批 / Frozen scene and reference mappings
+
+| 编号 | 本批验证范围 | 仍待 |
+| --- | --- | --- |
+| C14 / T09部分 | 新无声生成场景/镜头原图映射锁、独立逐帧结论、报价快照执行和修复不变 | 人物服装/多格/逐镜混合C15、真实语义与完整交付真机 |
+| 验证 | 24单元/51原生、056→057升级、类型/server/preview PASS | 合成模型身份付款非真实认证，双端/浏览器真机未验 |
+| 兼容 | 旧56迁移旧用例/请求报告保持，snapshot仅optional hash | 057仅隔离schema，主开发生产未迁移，无部署启售，完整58/生产false |
+
+[实施边界](../实施/新售无声生成场景锁与独立参考映射核验-v1.0.md) · [准确证据](../verification/scene-reference-progress-2026-12-03.json)
+
 ## 2026-12-03 · 持续构建第二十批 / Original image refund confirmation
 
 | 编号 | 本批验证范围 | 仍待 |

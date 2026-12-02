@@ -7,6 +7,7 @@ import type {RepairGenerationNode} from './cost-authorization.js';
 import type {DTO} from '../../shared/contracts/types.js';
 import {repairTargets} from './targets.js';
 import {readEarlyRepairSource} from './early-source.js';
+import {frozenSceneReferences} from '../compiler/scene-reference-lock.js';
 
 export interface RepairContext {
   authorization_id:string; source_packet_id:string|null; source_stage_id:string|null; source_packet_hash:string;
@@ -20,6 +21,7 @@ export function checkedRepairPlan(context:ExecutionContext,raw:unknown):Creative
   const plan=raw as CreativePlan,original=context.repair?.original_plan;
   requireThat(original&&context.repair,'REPAIR_PLAN_NOT_AUTHORIZED','当前运行没有修复计划权限',409);
   validateCreativePlan(plan,context.contract.profile,context.contract.source);
+  frozenSceneReferences(context.contract,plan);
   if(context.repair.source_stage_id)requireThat(hash(plan)===hash(original),'EARLY_QC_PLAN_CHANGED','技术文件重建不能修改已售内容计划',422);
   requireThat(context.repair.source_stage_id||hash(plan)!==hash(original)||context.snapshot.engine!=='PHOTO_LAYOUT'&&context.repair.generation_nodes.length>0,
     'REPAIR_PLAN_UNCHANGED','修复需要修改计划或依据原失败证据重制获准生成节点',422);

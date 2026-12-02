@@ -28,6 +28,7 @@ export function referenceTools(pool:pg.Pool,cfg:Config,store:ObjectStorage,resol
       const {template}=await referenceReviewIdentity(pool,cfg,context,material,scope.run_id);
       return {result:{packet_hash:material.packet.packet_hash,policy_version:material.packet.policy_version,report_template:template,
         checked_asset_ids:material.images.map(i=>i.asset_id),required_frames:material.packet.frames,
+        ...(material.packet.scene_reference_lock?{required_scene_checks:{scene_reference_lock_hash:material.packet.scene_reference_lock.content_hash,scene:material.packet.scene_reference_lock.scene,character_policy:material.packet.scene_reference_lock.character_policy,frames:material.packet.frames.map(frame=>({asset_id:frame.asset_id,operation_key:frame.operation_key,shot_ids:material.packet.scene_reference_lock!.shots.filter(s=>s.reference_operation===frame.operation_key).map(s=>s.shot_id)})),instruction:'逐帧给出scene_verdict和mapping_verdict及实际观察detail，缺项/不确定不能PASS。'}}:{}),
         required_anchors:material.packet.anchors,source_evidence:context.contract.profile.evidence,
         task:'填写每帧与每个锚点的观察、结论和原图依据。模糊、遮挡或证据不足只能UNCERTAIN；本工具不代替视觉判断。'}};
     },

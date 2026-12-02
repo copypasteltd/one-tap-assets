@@ -12,7 +12,7 @@ import {checkAdmission} from '../codex/admission.js';
 import {PendingExternal,type StageLease} from '../queue/leases.js';
 import {generationContext} from './context.js';
 import {referenceMaterial,referenceRoleInput} from './reference-material.js';
-import {referenceReportSchema,validateReferenceReport,type ReferenceReport} from './reference-report.js';
+import {referenceReportSchema,sceneReferenceReportSchema,validateReferenceReport,type ReferenceReport} from './reference-report.js';
 import type {ReferenceApproval} from './reference-approval.js';
 import {earlyReferenceRoute,recordEarlyReferenceDefect} from '../repair/early-reference.js';
 import {orderGenerationContext} from './scope.js';
@@ -51,7 +51,7 @@ export class ReferenceIdentityService {
         const skill=await bundleForSource(this.cfg,context.contract.source,cc.skill_bundle_hash);
         const completed=await this.executor.execute({lease,role:'REVIEW_FACTS',variantId:skill.payload.variant_id,bundleHash:cc.skill_bundle_hash,
           admission,limits:binding.limits,maxToolCalls:cc.max_tool_calls,maxScopeToolCalls:cc.max_tool_calls,
-          allowedTools:['extract_review_evidence','persist_stage_result'],input:referenceRoleInput(material.packet),outputSchema:referenceReportSchema,
+          allowedTools:['extract_review_evidence','persist_stage_result'],input:referenceRoleInput(material.packet),outputSchema:material.packet.scene_reference_lock?sceneReferenceReportSchema:referenceReportSchema,
           review:{purpose:'REFERENCE_IDENTITY',packetHash:material.packet.packet_hash,images:material.images}},signal);
         runId=completed.runId;raw=completed.result;
         requireThat(completed.resultHash===hash(raw),'REFERENCE_RESULT_CHANGED','参考角色返回摘要不一致',503);

@@ -32,6 +32,9 @@ import {checkPlusVideoReviewCapacity} from '../../worker/review/plus-video-capac
 import {freezeReviewSampling} from '../../worker/review/sampling-policy.js';
 import {verifyImportedAdmission} from '../admission/service.js';
 import {verifyPlatformPlanProvenance} from '../../worker/codex/planning-fallback.js';
+import {freezeSceneReferences,frozenSceneReferences} from '../../worker/compiler/scene-reference-lock.js';
+import {sealSceneReferences,verifySceneReferences} from '../../worker/compiler/scene-reference-store.js';
+import {validateSceneRequestCapacity} from '../../worker/generation/requests.js';
 export { requestRefundInternal } from './refunds.js';
 
 export async function createQuote(db: Db, cfg: Config, p: Principal, request: DTO<'QuoteRequest'>): Promise<DTO<'Quote'>> {
@@ -117,6 +120,7 @@ export async function createQuote(db: Db, cfg: Config, p: Principal, request: DT
     if(contract.source.audio_policy.speech==='none')validateGenerationExecution(contract);
     else await freezeNativeSale(db,cfg,contract);
   }
+  freezeSceneReferences(contract);validateSceneRequestCapacity(contract);
   requireThat(contract.budget_micro >= codexContract.agent_cost_ceiling_micro + contract.revision_policy.budget_micro,
     'BUDGET_INVALID', '原订单总预算必须同时覆盖制作与受限修改', 503);
   const data: DTO<'Quote'> = { quote_id: id('quote'), plan_id: plan.id, plan_hash: request.plan_hash, state: 'OPEN', currency: 'CNY', amount_fen: plus?.pricing.amount_fen??current.data.price_fen,
@@ -125,6 +129,7 @@ export async function createQuote(db: Db, cfg: Config, p: Principal, request: DT
   const binding = { tenant_id: p.tenantId, quote_id: data.quote_id, preview_session_id: plan.id, plan_hash: request.plan_hash, codex_contract: codexContract, codex_contract_hash: hash(codexContract), skill_bundle_hash: codexContract.skill_bundle_hash, expires_at: data.expires_at };
   validateInternal('codex-quote-binding', binding);
   await insert(db, 'quotes', { id: data.quote_id, tenant_id: p.tenantId, owner_id: p.userId, plan_id: plan.id, plan_hash: request.plan_hash, amount_fen: data.amount_fen, expires_at: data.expires_at, state: data.state, data, private: { contract, binding, contract_hash: hash(contract) } });
+  await sealSceneReferences(db,p.tenantId,plan.id,data.quote_id,contract);
   return data;
 }
 export async function createOrder(db: Db, cfg: Config, p: Principal, request: DTO<'OrderRequest'>): Promise<DTO<'Order'>> {
@@ -136,7 +141,7 @@ export async function createOrder(db: Db, cfg: Config, p: Principal, request: DT
   }
   requireThat(quote.state === 'OPEN' && Date.parse(quote.data.expires_at) > Date.now(), 'QUOTE_EXPIRED', '报价已过期，请重新确认清单和费用', 410);
   const contract = quote.private!.contract as FrozenContract;
-  frozenAiDisclosure(contract);
+  frozenAiDisclosure(contract);frozenSceneReferences(contract);await verifySceneReferences(db,p.tenantId,quote.id,contract);
   requireThat(hash(contract)===quote.private!.contract_hash,'QUOTE_CONTRACT_MISMATCH','原报价合同摘要不一致',503);
   const plus=plusWorkBinding(contract.source);if(plus){requireThat((plus.version===PLUS_VIDEO_VERSION?cfg.plusVideoRender:cfg.plusRender).enabled,'PLUS_RENDER_NOT_ADMITTED','进阶制作已暂停，请保留草稿',503);
     await verifyPlusRenderSource(db,p.tenantId,p.userId,plus,true,Number((contract.source.slo_policy as {hard_deadline_seconds:number}).hard_deadline_seconds));}

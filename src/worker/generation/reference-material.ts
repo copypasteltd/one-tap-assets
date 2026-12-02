@@ -8,11 +8,13 @@ import type {IdentityLock} from '../analysis/profile.js';
 import {generationScope,generationCostConfirmed,generationSource,orderGenerationContext,type GenerationContext} from './scope.js';
 import {checkReviewImages,type ReviewImage,type ReviewImageBinding} from '../codex/review-images.js';
 import {generationContract} from './contracts.js';
+import {frozenSceneReferences,type SceneReferenceLock} from '../compiler/scene-reference-lock.js';
 
 
 export const REFERENCE_IDENTITY_POLICY='YPCC-REFERENCE-IDENTITY-1.0.0';
 export interface ReferenceFrame extends ReviewImageBinding {operation_key:string}
 export interface ReferencePacket {
+  scene_reference_lock?:SceneReferenceLock;
   version:'1.0.0';purpose:'REFERENCE_IDENTITY';policy_version:typeof REFERENCE_IDENTITY_POLICY;
   tenant_id:string;order_id:string|null;sample_id?:string;stage_run_id:string;snapshot_hash:string;identity_lock_hash:string;photo_set_hash:string;
   skill_bundle_hash:string;originals:ReviewImageBinding[];frames:ReferenceFrame[];identity:IdentityLock;
@@ -90,15 +92,17 @@ export async function referenceMaterial(db:Db,store:ObjectStorage,context:Genera
     }),'REPAIR_REFERENCE_UNCHANGED','问题参考必须有新实际字节，未变参考必须保留原节点和原字节',422);
   }
   await checkReviewImages(images,admission);
+  const scene=frozenSceneReferences(context.contract);requireThat(context.snapshot.scene_reference_lock_hash===scene?.content_hash,'SCENE_REFERENCE_BINDING_INVALID','参考核验与原场景锁快照不一致',503);
   const body:Omit<ReferencePacket,'packet_hash'>={version:'1.0.0',purpose:'REFERENCE_IDENTITY',policy_version:REFERENCE_IDENTITY_POLICY,
     tenant_id:context.tenantId,order_id:context.orderId,...(context.sampleId?{sample_id:context.sampleId}:{}),stage_run_id:stageId,snapshot_hash:context.snapshotHash,
     identity_lock_hash:context.snapshot.identity_lock_hash,photo_set_hash:context.snapshot.photo_set_hash,
-    skill_bundle_hash:context.snapshot.codex_contract.skill_bundle_hash,
+    ...(scene?{scene_reference_lock:scene}:{}),skill_bundle_hash:context.snapshot.codex_contract.skill_bundle_hash,
     originals:images.slice(0,originals.length).map(({bytes:_,...binding})=>binding),frames:referenceFrames,identity,
     anchors:identity.features.map((feature,index)=>({anchor_id:`anchor_${hash({index,feature}).slice(0,32)}`,...feature}))};
   return {packet:{...body,packet_hash:hash(body)},images};
 }
 export function referenceRoleInput(packet:ReferencePacket):Record<string,unknown>{
   return {phase:'REFERENCE_IDENTITY',packet_hash:packet.packet_hash,reference_packet:packet,
+    ...(packet.scene_reference_lock?{scene_reference_task:'逐帧确认原场景与镜头对应，不增加人物/机位；scene_checks必须覆盖全部参考操作和其shot_ids，明确scene_verdict/mapping_verdict与实际观察detail。看不清只能UNCERTAIN，偏离原场景或错镜映射必须FAIL，不得只核商品身份。'}:{}),
     task:'逐一对照全部商品原图与生成参考帧，检查每个已观察身份锚点的形态、包装、数量、颜色、结构、配件与标识。不可把未知特征或OCR标签当功效事实；遮挡、模糊或无法确认必须标为UNCERTAIN，不能猜测PASS。先调用extract_review_evidence获得本运行模板，再为每帧每个锚点填写实际观察及原图依据；通过persist_stage_result保存完整报告并原样返回。参考帧未全部通过不得提交视频。本报告只许可这些帧继续制作，不授权最终交付。'};
 }

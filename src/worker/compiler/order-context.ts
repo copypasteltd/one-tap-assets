@@ -12,6 +12,8 @@ import {frozenReviewSampling} from '../review/sampling-policy.js';
 import {plusWorkBinding} from '../../shared/domain/plus-work.js';
 import {verifyPlusRenderSource} from '../../api/modules/plus-render-source.js';
 import {repairExecutionContext,type RepairContext} from '../repair/context.js';
+import {frozenSceneReferences} from './scene-reference-lock.js';
+import {verifySceneReferences} from './scene-reference-store.js';
 
 export interface ExecutionContext {
   tenantId: string; orderId: string; ownerId: string; snapshotHash: string;
@@ -21,8 +23,8 @@ export interface ExecutionContext {
 /** Sold inputs are read from immutable versions, never the buyer's latest
  * profile or the author's current preset. Revocation still stops every tool. */
 export async function executionContext(db: pg.Pool | pg.PoolClient, tenantId: string, orderId: string, snapshotHash: string,stageId?:string): Promise<ExecutionContext> {
-  const order = (await db.query<{ owner_id: string; deadline_at: Date; private: { contract: FrozenContract; contract_hash: string } }>(
-    `SELECT owner_id,deadline_at,private FROM orders WHERE tenant_id=$1 AND id=$2 AND payment_state='CONFIRMED'
+  const order = (await db.query<{ owner_id: string;quote_id:string; deadline_at: Date; private: { contract: FrozenContract; contract_hash: string } }>(
+    `SELECT owner_id,quote_id,deadline_at,private FROM orders WHERE tenant_id=$1 AND id=$2 AND payment_state='CONFIRMED'
      AND fulfillment_state IN ('QUEUED','IN_PROGRESS') AND deadline_at>now() AND NOT (private ? 'media_revoked')`, [tenantId, orderId])).rows[0];
   requireThat(order, 'ORDER_NO_LONGER_EXECUTABLE', '该订单已停止执行或素材权限已撤销', 409);
   const stored = (await db.query<{ hash: string; data: Snapshot }>('SELECT hash,data FROM execution_snapshots WHERE tenant_id=$1 AND order_id=$2', [tenantId, orderId])).rows[0] ?? notFound();
@@ -45,6 +47,7 @@ export async function executionContext(db: pg.Pool | pg.PoolClient, tenantId: st
   requireThat(hash(body) === profile_hash, 'PROFILE_HASH_MISMATCH', '商品档案摘要不一致', 503);
   validateCreativePlan(contract.creative, contract.profile, contract.source);
   frozenAiDisclosure(contract);
+  const scene=frozenSceneReferences(contract);requireThat(snapshot.scene_reference_lock_hash===scene?.content_hash,'SCENE_REFERENCE_BINDING_INVALID','执行快照与原场景参考锁不一致',503);await verifySceneReferences(db,tenantId,order.quote_id,contract);
   const sampling=frozenReviewSampling(contract);
   requireThat(snapshot.review_sampling_hash===(sampling?hash(sampling):undefined),'EXECUTION_SAMPLING_MISMATCH','取帧策略与原订单快照不一致',503);
   const plus=plusWorkBinding(contract.source);if(plus)await verifyPlusRenderSource(db,tenantId,order.owner_id,plus);

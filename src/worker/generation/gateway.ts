@@ -23,6 +23,7 @@ import {readReferenceApproval,type ReferenceApproval} from './reference-approval
 import {originalRepairContext} from '../repair/generation.js';
 import {readEarlyReferenceSource,verifyEarlyReferenceSource} from '../repair/early-reference.js';
 import {imageRequest,referenceRequest,videoRequest} from './requests.js';
+import {frozenSceneReferences} from '../compiler/scene-reference-lock.js';
 
 export interface GenerationRequest {
   kind:'IMAGE'|'VIDEO';operation_key:string;prompt:string;reference_asset_ids:string[];
@@ -261,6 +262,7 @@ export class GenerationGateway {
   }
   private result(row:Submission):GenerationResult{return {submission_id:row.id,state:row.state,...(row.private.output?{output:row.private.output}:{})};}
   private validateNode(context:GenerationContext,request:GenerationRequest):void{
+    const scene=frozenSceneReferences(context.contract);if(scene&&request.kind==='IMAGE'){const expected=request.operation_key.startsWith('image:')?imageRequest(context,request.operation_key.slice(6)):referenceRequest(context,context.snapshot.engine==='REFERENCE_FILM'?'film':request.operation_key.slice(10));requireThat(hash(request)===hash(expected),'SCENE_GENERATION_REQUEST_CHANGED','新场景锁订单必须使用完整原场景和镜头参考请求',422);}
     if(request.kind==='IMAGE'){
       const slot=context.snapshot.outputs.some(slot=>slot.kind==='image'&&request.operation_key===`image:${slot.slot_id}`);
       const reference=context.snapshot.engine==='REFERENCE_FILM'?request.operation_key==='reference:film'
@@ -295,6 +297,7 @@ export class GenerationGateway {
     }
     const c=generationContract(context.contract,request.kind);
     const checked=request.kind==='VIDEO'?await this.videoInputs(context,lease.id,request.operation_key,request.reference_asset_ids):null;
+    if(checked&&frozenSceneReferences(context.contract)){const expected=videoRequest(context,checked.approval,context.snapshot.engine==='REFERENCE_FILM'?null:request.operation_key.slice(6));requireThat(hash(expected)===hash(request),'SCENE_GENERATION_REQUEST_CHANGED','视频必须使用原场景锁和对应已通过参考帧',422);}
     const images=checked?.images??await this.images(context,request.reference_asset_ids);
     const prepared=request.kind==='IMAGE'?await prepareArkImage(c,request.prompt,images):await prepareArkVideo(c,request.prompt,images,request.video!);
     const {body,...wireSummary}=prepared;

@@ -9,7 +9,9 @@ import type {ReviewInput} from '../codex/review-images.js';
 import {REFERENCE_IDENTITY_POLICY,referenceRoleInput,type ReferenceMaterial} from './reference-material.js';
 
 type Verdict='PASS'|'FAIL'|'UNCERTAIN';
+export interface SceneFrameCheck{asset_id:string;operation_key:string;shot_ids:string[];scene_verdict:Verdict;mapping_verdict:Verdict;detail:string}
 export interface ReferenceReport {
+  scene_reference_lock_hash?:string;scene_checks?:SceneFrameCheck[];
   version:'1.0.0';purpose:'REFERENCE_IDENTITY';policy_version:typeof REFERENCE_IDENTITY_POLICY;report_id:string;
   tenant_id:string;order_id:string|null;sample_id?:string;snapshot_hash:string;packet_hash:string;identity_lock_hash:string;
   run_id:string;thread_id:string;runtime_process_ref:string;isolation_evidence_id:string;
@@ -27,7 +29,10 @@ export const referenceReportSchema=exact({version:{const:'1.0.0'},purpose:{const
   frames:list(exact({asset_id:ref,sha256:digest,verdict,anchors:list(exact({anchor_id:ref,verdict,source_asset_ids:{...list(ref,1,5),uniqueItems:true},detail:text}),1,500)}),1,100),
   findings:list(exact({asset_id:ref,code:{enum:['IDENTITY_MISMATCH','UNREADABLE','UNSUPPORTED_DETAIL']},detail:text}))});
 Object.assign(referenceReportSchema.properties,{sample_id:ref});
-const schema=new Ajv2020({strict:false,allErrors:true}).compile<ReferenceReport>(referenceReportSchema);
+export const sceneReferenceReportSchema=structuredClone(referenceReportSchema);
+Object.assign(sceneReferenceReportSchema.properties,{scene_reference_lock_hash:digest,scene_checks:list(exact({asset_id:ref,operation_key:{type:'string',pattern:'^reference:[A-Za-z0-9._-]{1,128}$'},shot_ids:{...list(ref,1,100),uniqueItems:true},scene_verdict:verdict,mapping_verdict:verdict,detail:text}),1,100)});
+sceneReferenceReportSchema.required.push('scene_reference_lock_hash','scene_checks');
+const ajv=new Ajv2020({strict:false,allErrors:true}),schema=ajv.compile<ReferenceReport>(referenceReportSchema),sceneSchema=ajv.compile<ReferenceReport>(sceneReferenceReportSchema);
 interface ReferenceRun {
   id:string;instance_id:string;instance_state:string;thread_id:string;state:string;input_hash:string;output_hash:string|null;
   data:{runtime_process_ref:string;role_identity_ref:string;skill_bundle_hash:string;loaded_skill_hashes:string[]};
@@ -76,13 +81,28 @@ export async function referenceReviewIdentity(db:Db,cfg:Config,context:Generatio
     snapshot_hash:context.snapshotHash,packet_hash:packet.packet_hash,identity_lock_hash:packet.identity_lock_hash,
     run_id:runId,thread_id:run.thread_id,runtime_process_ref:run.data.runtime_process_ref,isolation_evidence_id:isolation.id}};
 }
+/** Scene judgments remain the independent reviewer's observations. This only
+ * validates full frame/operation/shot coverage and verdict consistency. */
+export function validateSceneFrameChecks(packet:ReferenceMaterial['packet'],report:ReferenceReport):void{
+ const lock=packet.scene_reference_lock;
+ if(!lock){requireThat(report.scene_reference_lock_hash===undefined&&report.scene_checks===undefined,'REFERENCE_SCENE_BINDING_INVALID','旧参考报告不能追加未授权的场景结论',422);return;}
+ const checks=report.scene_checks;requireThat(report.scene_reference_lock_hash===lock.content_hash&&Array.isArray(checks)&&checks.length===packet.frames.length&&new Set(checks.map(c=>c.asset_id)).size===packet.frames.length,'REFERENCE_SCENE_INCOMPLETE','参考报告缺少原场景或逐帧映射核验',422);
+ const operations=[...new Set(lock.shots.map(s=>s.reference_operation))].sort();requireThat(packet.frames.length===operations.length&&new Set(packet.frames.map(f=>f.operation_key)).size===operations.length&&hash(packet.frames.map(f=>f.operation_key).sort())===hash(operations),'REFERENCE_SCENE_INCOMPLETE','场景映射未覆盖全部原参考节点',422);
+ let passed=true;for(const frame of packet.frames){const check=checks.find(c=>c.asset_id===frame.asset_id),shots=lock.shots.filter(s=>s.reference_operation===frame.operation_key).map(s=>s.shot_id);
+ requireThat(check&&check.operation_key===frame.operation_key&&shots.length>0&&hash([...check.shot_ids].sort())===hash([...shots].sort())&&check.shot_ids.length===shots.length&&['PASS','FAIL','UNCERTAIN'].includes(check.scene_verdict)&&['PASS','FAIL','UNCERTAIN'].includes(check.mapping_verdict)&&typeof check.detail==='string'&&check.detail.trim().length>0,'REFERENCE_SCENE_BINDING_INVALID','场景核验的参考帧、镜头或操作映射不一致',422);
+ const good=check.scene_verdict==='PASS'&&check.mapping_verdict==='PASS';passed&&=good;
+ const frameResult=report.frames.find(f=>f.asset_id===frame.asset_id);requireThat(frameResult&&(frameResult.verdict!=='PASS'||good),'REFERENCE_SCENE_CONTRADICTORY','场景或映射不确定/失败时不能把该参考帧标为PASS',422);
+ }
+ requireThat(report.verdict!=='PASS'||passed&&report.evidence_complete,'REFERENCE_SCENE_CONTRADICTORY','场景或映射未全部通过，不能购买视频',422);
+}
 export async function validateReferenceReport(db:Db,cfg:Config,context:GenerationContext,material:ReferenceMaterial,runId:string,raw:unknown,allowRunning=false):Promise<ReferenceReport>{
-  requireThat(schema(raw),'REFERENCE_REPORT_INVALID','参考核验报告结构不符合完整规格',422);const report=raw as ReferenceReport;
+  requireThat((material.packet.scene_reference_lock?sceneSchema:schema)(raw),'REFERENCE_REPORT_INVALID','参考核验报告结构不符合完整规格',422);const report=raw as ReferenceReport;
   const {run,template}=await referenceReviewIdentity(db,cfg,context,material,runId),packet=material.packet;
   requireThat(Object.entries(template).every(([key,value])=>report[key as keyof ReferenceReport]===value)
     &&report.sample_id===context.sampleId
     &&(run.state==='SUCCEEDED'||allowRunning&&run.state==='RUNNING'),
   'REFERENCE_REPORT_BINDING_INVALID','参考报告的运行身份或冻结摘要不一致',422);
+  validateSceneFrameChecks(packet,report);
   const ids=material.images.map(i=>i.asset_id);
   requireThat(hash([...report.checked_asset_ids].sort())===hash([...ids].sort())&&report.frames.length===packet.frames.length
     &&new Set(report.frames.map(f=>f.asset_id)).size===packet.frames.length,'REFERENCE_REPORT_INCOMPLETE','参考报告遗漏原图、帧或完整锚点',422);

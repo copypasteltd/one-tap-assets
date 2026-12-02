@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Scene/reference mapping lock / 持续构建第二十一批
+
+- C14/T09新增新售无声生成场景参考锁：原场景/镜头时序运镜/原图证据/独立参考节点映射冻结，原报价scene行同事务封存、付款快照和执行复验，独立参考报告逐帧场景/映射结论齐全才购视频；错镜/缺项/不确定/UNKNOWN和篡改继续阻断，旧单旧请求旧报告不升级。
+- 057为原scene_locks加nullable quote_id与新锁报价/订单不可变及延迟同事务保护，旧56迁移不改；内部snapshot仅optional scene_reference_lock_hash，原公开API/required/生成类型不改。新锁修复不能换scene/时点camera/原图映射，原15000prompt售前容量拒绝，预算截止不刷新。
+- 24单元/51原生、056→057升级、类型/server/preview PASS；[证据](docs/verification/scene-reference-progress-2026-12-03.json)保留初始化超时skip、新夹具来源/白名单/驱动、SQL引号/随机ID/容量Skill/缺付款失败，原门禁时限不放宽。
+- 实际PG/PNG/MP4/回环HTTP/MCP/stdio与费用协议，场景模型语义/身份付款合成，非真模型或新锁整包生产验收。所属服务池角色退出、PG正常停数据保留；双端NOT_RUN，无主开发生产迁移/部署启售，C14/T09仍部分。
+
 ## 2026-12-03 — Original image refund workbench / 持续构建第二十批
 
 - C05/T08、C26/T14新增原单事实图片退款工作台：原实拍与当前PNG实际字节核对、固定原金额、平台责任与不重制双确认，原key/body待确认恢复；申请回执和资金状态分开，UNKNOWN/失败不当到账，原费用截止/修改机会与退款POST保持。

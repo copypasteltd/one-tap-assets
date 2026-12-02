@@ -1,0 +1,881 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T19:19:49.405Z",
+  "scope": "C14_T09_NEW_SILENT_GENERATED_SCENE_AND_INDEPENDENT_FRAME_MAPPING_LOCK",
+  "base_commit": "73dccea900d2c2ebab1b19ee75863f29b51974a7",
+  "source_set_hash": "c62202d27aba4885782f5d355c5c2542c6378c90ad91874eed4e4c6708618945",
+  "source_files_total": 722,
+  "source_files": [
+    {
+      "path": "src/api/db/migrations/057_scene_reference_locks.sql",
+      "sha256": "ecd8a042df4a4de62c6986e040a5559374485732c0614c04fba090fda06e41d4"
+    },
+    {
+      "path": "src/api/modules/commerce.ts",
+      "sha256": "76e2d25ed79fb9425e50e601d75b3d7a1ac837355db75af7bbc9f5a7a0bb4558"
+    },
+    {
+      "path": "src/worker/compiler/order-context.ts",
+      "sha256": "0df085dffbef4c45aa4cc4e3a52db3ca907021fde4190eda79b15df67507dd6f"
+    },
+    {
+      "path": "src/worker/compiler/scene-reference-lock.ts",
+      "sha256": "212e88f97406d4d2bfe40369752f90c16e3cf264eb85a9a3d7d7c20d27e951c0"
+    },
+    {
+      "path": "src/worker/compiler/scene-reference-store.ts",
+      "sha256": "53f730dab2486c9b30ba1bf2c986ee2d77221f3bfffc8c141591cfec9516182d"
+    },
+    {
+      "path": "src/worker/compiler/snapshot.ts",
+      "sha256": "d007b43ed43243e76d07f6a5e97d09971c034a2894e47bf3829a49deb8d8feae"
+    },
+    {
+      "path": "src/worker/generation/gateway.ts",
+      "sha256": "defdcd40fa3e13eb396256637a2269315ea7b124c05b784cb52d2909c2119d3c"
+    },
+    {
+      "path": "src/worker/generation/reference-material.ts",
+      "sha256": "fdb9bbe82f689dca4cf812117a24571ce0f173e64720c8d80336407f5586df30"
+    },
+    {
+      "path": "src/worker/generation/reference-report.ts",
+      "sha256": "425c7c83764cea32ba8fc34cb90e01f55328feff0bd62d8cecb54cca137b2c7d"
+    },
+    {
+      "path": "src/worker/generation/reference-service.ts",
+      "sha256": "2162acf651d288f0fc1bab1cf38317baf1769b60a5dd54b5efa471b8b40f80cc"
+    },
+    {
+      "path": "src/worker/generation/requests.ts",
+      "sha256": "5bc8b5b8c6ba3aac9bed681ea9c20ab1e6d970afd06be6938016a7afd40aecc8"
+    },
+    {
+      "path": "src/worker/repair/context.ts",
+      "sha256": "e065f63e35c3c33567d885fc05a50f557ed43e92907659793b806574df69981a"
+    },
+    {
+      "path": "src/worker/tool-gateway/reference-tools.ts",
+      "sha256": "5851d3d856fed41b56eb32404681bcd1d62d2730136d95a6b29e17eebbf2db98"
+    },
+    {
+      "path": "tests/fixtures/scene-reference-role.cjs",
+      "sha256": "8f3e433b008d556a766cacee6193f2d9b9677f1b6033244945834ac22b615261"
+    },
+    {
+      "path": "tests/helpers/scene-reference.ts",
+      "sha256": "49a5ef092cb3669ea92927fa4470e86be9c178ec0c09079842a96c072d3fbed7"
+    },
+    {
+      "path": "tests/integration/scene-reference.test.ts",
+      "sha256": "39cee6c4eaa5c74088496bc3896bbde0ad1cae534470586b708992a9e25289df"
+    },
+    {
+      "path": "tests/unit/scene-reference.test.ts",
+      "sha256": "57bff66f914dd06f595c3344ab844e0e5732c04f14ff58cffe9a915342aea0e2"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/agent-stage-result.schema.json",
+      "sha256": "e2b096e294dab003b8f7d7e81b4239c14be5a9bf96d90288a98b49c60cb30969"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/cleanup-receipt.schema.json",
+      "sha256": "eb00e5401cb86166ad288fc19c43002f9997071d2a166ad77ce79cb499781f4c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-contract.schema.json",
+      "sha256": "7038ade984f1bfb2c3662dadd3dcfddeaf4b5cfce7b76783da8f49e4e636b950"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-fixtures.json",
+      "sha256": "b4bf3c18b9751b499c84b9e9cd38d3c2bafed3d2ffeed6117ae380ddfde0285d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-quote-binding.schema.json",
+      "sha256": "45e57cc548dc7d732cb2b313b8d66d80c1e8b3760d5c243371f421d10dc0e84d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/contract-fixtures.json",
+      "sha256": "c860e605ea44358adcbd3cc1e325a09d90f0fe07c1e61240549917dd6af0de62"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoint-catalog.md",
+      "sha256": "c1e92b5c84e0fa32bd459e4f22f1e8d160b1e901175867bfa1dd6170c6289428"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoints.json",
+      "sha256": "f9a4dbba570862189f4e65db0c91822c9cfc9a601363dec89c817a89154311aa"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/execution-snapshot.schema.json",
+      "sha256": "2950d12bd98c4adb29c22551f0f2ccc644fe6feec6fcb35cc48cea8c0061d51f"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "e54f8cd8cdb8a0f4f1197052272d00b690cfe059b1f62d0ba2e27e6dc483dbb0"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "46650786b2404bb45775684c5ebf2584e507fac9d75cab95eafccc8eef23b27c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "1e8b82d3dc77e902da156d7107d64df20cd7d7623ed03f64a849f4bfd0feb1d7"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/product-identity-lock.schema.json",
+      "sha256": "79bb376aef4fce065f2fba7c7c53fc0b4a18926d02075c1023f3d83aae969334"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/provider-submission.schema.json",
+      "sha256": "20a80e1cbea3b4f22f452504f0eb010aedea577e0b4bc327a447ec0a7a2a5805"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/review-packet.schema.json",
+      "sha256": "c4347c5c8750523e9d52b094bd4d0255e5f44813dd46bc1b65041c65d27ddb73"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/tool-call-intent.schema.json",
+      "sha256": "948f6e97c554a5b7bfaa16641563b887ad00ad4848100864a80b3503df94be45"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/openapi-3.1-schema.json",
+      "sha256": "d822625144137ef68810823f453c39936b011b402e45f0b35a94a6fd91df284b"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/source-record.json",
+      "sha256": "f3907628c3bfb7bef854d9148b607ed97414845d0880d332150a1e663672cb63"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/README.md",
+      "sha256": "2567f644fe7776898a2b8cd65af69de09c3bc27692fe50e61445f36be7233fb9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/registry.json",
+      "sha256": "c2c0421493f3e678e8eb23a5d71b4949c691c01fcd8548961e10fb5160b2a8ab"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-core/SKILL.md",
+      "sha256": "5fa927abe00debc54a5b8e43e2bbf72c9198af1856f81560097f5d52e4bf7e9c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-plan/SKILL.md",
+      "sha256": "d40a92dd93bbc17d4cda06f39f9e389576819fd0ed8d3ecf41672415b7eaf299"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-post/SKILL.md",
+      "sha256": "28ca65e35707a1a4fdf5780c545edd88344a081741b2bcc4010618972f69a5c9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-produce/SKILL.md",
+      "sha256": "a2a2d08de965fe70c03e291d697745a0b62e0b8cbb8d6026100cca05e89d202b"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-facts/SKILL.md",
+      "sha256": "aef04cc89ba1d1c199aeef45b1df0ab9f5d5fea5549845552ac091020d71da99"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-style/SKILL.md",
+      "sha256": "4099debe0afebfa007042d97e7b2a0bdf9860626e8aa32886429a87dcc183604"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-appetite-flash/SKILL.md",
+      "sha256": "5675806b5f8852efc3a86d47e5237f0ce272558eaaa83df69c9f8769c5931130"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-color-pop/SKILL.md",
+      "sha256": "5f5b0cf65e8d19f9cf5b24b183742413a9055ea50f1723dcf0f0f77fee6a7a9d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-feature-cards/SKILL.md",
+      "sha256": "b52ffe606d5ad7a6c6ecc8d4d131387b17e52764f0d40055ac601d24d1b983e1"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-fresh-daily/SKILL.md",
+      "sha256": "e17745b4c39b8380d743510c4503db879202ff709af0017e57ccb60c49e59340"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-home-calm/SKILL.md",
+      "sha256": "8e2e9c2985d940ed1d41a0bcc49fc0abf19e605be72aa8ff28ec67466ef70c5c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-launch-story/SKILL.md",
+      "sha256": "bbcfcf51a9a7315d64d4d6f10d2d03b3121a129539ba8050e71d23dec6fe9b7d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-minimal-clean/SKILL.md",
+      "sha256": "4d314637519ba5e8c65ff730b160a57c726bd70d052ce25ae967f2e109cf9b9a"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-portrait-social/SKILL.md",
+      "sha256": "5e24f216a23c40754dbaca3a599e016b048bbb774959d5d86a67feba63f2ae21"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-quiet-luxury/SKILL.md",
+      "sha256": "da47d4cdabc4e33899b1e1337d521006f1e4e8b57818cad2addc918d1f46ce02"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-warm-handmade/SKILL.md",
+      "sha256": "731183976a401a1273e961b74aa3ddf7d47640a91c7589cb3344bc57772d3632"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-copy/SKILL.md",
+      "sha256": "4445d47acb254472e9952f488bf21a4d89f30fd74d10515b5be96a3f3fc703c5"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-images/SKILL.md",
+      "sha256": "2f31763f4c2738c6e290611115543bd38782fcc70626803b34fb087c4abfb260"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-video/SKILL.md",
+      "sha256": "270aebe5156d7e9f0b2d3799e2e19ec385c9953a4c5319e9efcd7954e33f7404"
+    },
+    {
+      "path": "assets/presets/presets.v3.1.json",
+      "sha256": "a1489fc8d1866a8d8902b210db64e6f168c1d92e9fe59fa349e6fa7d9bcc41cc"
+    },
+    {
+      "path": "assets/blueprints/云端方案映射.v3.1.json",
+      "sha256": "0c4ba7319313aa2bdea826b218300afeaa85b1bd1fe19c7bc9d6ac63038668fa"
+    },
+    {
+      "path": "assets/design/柚子创作社/v1.0/design-tokens.json",
+      "sha256": "00da44c3cecb74ca9b34a746bddb4e83c18d1358dfca206157a104425ad1177e"
+    }
+  ],
+  "build_id": "2026-12-02T19-00-59-198Z-69d111ea",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/scene-reference-2026-12-03/unit-final.json",
+      "sha256": "0ed908a4eb66e678a1d1f1d69e50ac5249e567ca9485b86d883fc2d8d0b7890b",
+      "status": "PASS",
+      "name": "unit-final",
+      "success": true,
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796238250307,
+      "selected_files": [
+        {
+          "path": "tests/unit/early-reference.test.ts",
+          "status": "passed",
+          "passed": 10,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/profile-plan.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/scene-reference.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    "native": {
+      "path": "docs/verification/scene-reference-2026-12-03/native-final.json",
+      "sha256": "2e446410507c3c997b7fb4cf4c6efac66a58a2391d584c717e8369387194fa11",
+      "status": "PASS",
+      "name": "native-final",
+      "success": true,
+      "tests": 51,
+      "passed": 51,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796238250308,
+      "selected_files": [
+        {
+          "path": "tests/integration/generation-gateway.test.ts",
+          "status": "passed",
+          "passed": 35,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/scene-reference.test.ts",
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    "types": "PASS",
+    "migration": {
+      "path": "docs/verification/scene-reference-2026-12-03/migration-final.json",
+      "sha256": "f3eb34b9acc4cff148315be0b6f41de08626c25c0e64c0362643541c5d4c15d8",
+      "status": "PASS"
+    },
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 36440,
+          "log_path": "runtime/delivery-builds/2026-12-02T19-00-59-198Z-69d111ea/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 10238,
+          "log_path": "runtime/delivery-builds/2026-12-02T19-00-59-198Z-69d111ea/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T19-00-59-198Z-69d111ea\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T19-00-59-198Z-69d111ea\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 14443,
+          "log_path": "runtime/delivery-builds/2026-12-02T19-00-59-198Z-69d111ea/preview.log",
+          "log_sha256": "a85eb2c9398898f6bc770f1faf933dd7c9b76e8649776528af843b38b55f1802"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/types-attempt3.log.txt",
+          "sha256": "22c4c3c8ce4c2d9bef614372c22379f61792081031e451494e2932f2dbc5422e",
+          "status": "FAIL",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/types-attempt4.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/types-attempt5.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/types-attempt6.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/build-final-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/build-final-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/build-final-exec.log.txt",
+          "sha256": "a85eb2c9398898f6bc770f1faf933dd7c9b76e8649776528af843b38b55f1802",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/build-attempt1-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/build-attempt1-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/scene-reference-2026-12-03/build-attempt1-exec.log.txt",
+          "sha256": "a23aa72aac189a0161bed61396794119a85a4e3cf7ef9124dec63de954d49e0f",
+          "status": "PASS",
+          "task": "exec"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C14": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: new eligible silent PER_SHOT_AI/REFERENCE_FILM quotes seal scene text,source facts,original-photo IDs,integer timeline/camera and independent full-frame reference-node mapping. Paid snapshot and quote DB rows bind it; independent reviewer checks every frame scene/mapping before video purchase; missing/FAIL/UNCERTAIN or changed requests refuse. Character appearance/clothing,grid crops,mixed strategies and real semantic quality/full delivery remain open.",
+    "T09": "PARTIAL: silent scene/source/reference mapping lock now exists; C15 mixed per-shot media strategy and person/clothing/native-audio/multi-grid references remain unimplemented."
+  },
+  "migration": {
+    "added": "057_scene_reference_locks.sql",
+    "published_migrations_unchanged": 56,
+    "upgrade": {
+      "path": "docs/verification/scene-reference-2026-12-03/migration-final.json",
+      "sha256": "f3eb34b9acc4cff148315be0b6f41de08626c25c0e64c0362643541c5d4c15d8",
+      "status": "PASS"
+    },
+    "only_isolated_test_schemas_migrated": true,
+    "main_development_schema_or_production_migrated": false,
+    "legacy_scene_rows_keep_old_bytes_except_new_quote_id_null": true,
+    "no_legacy_quote_lock_backfill": true
+  },
+  "contracts": {
+    "public_api_or_generated_clients_changed": false,
+    "new_endpoints": false,
+    "internal_execution_snapshot_optional_property": "scene_reference_lock_hash",
+    "old_required_structure_preserved": true,
+    "old_reference_role_output_schema_preserved": true,
+    "new_scene_review_output_schema": "Scene-required variant selected only when original packet contains frozen scene lock",
+    "original_contract_delivery_archive": "docs/verification/history/scene-reference-2026-12-03/index.json"
+  },
+  "policy": {
+    "version": "YPCC-SILENT-SCENE-REFERENCE-1",
+    "new_quotes_only": true,
+    "engines": [
+      "PER_SHOT_AI",
+      "REFERENCE_FILM"
+    ],
+    "audio": "NONE",
+    "person": "NO_ADDITIONAL_PEOPLE",
+    "reference_mode": "INDEPENDENT_FULL_FRAME",
+    "grid": "NOT_ADDED",
+    "per_shot_reference": "one full original reference per shot",
+    "film_reference": "one full frame maps to every original film shot,not a grid or recovered multishot sequence",
+    "verdict": "Every frame needs exact operation+shot_ids and scene/mapping verdict/detail; only complete PASS permits video",
+    "repair": "Original scene,shot timing,camera,intent,original-asset/evidence and reference mapping remain identical;copy/title repair may retain scene lock under existing narrow repair validator",
+    "limits": "No new models/media requests/call buckets/fees/roles/TTL; existing15000prompt bound fails at quote compile before purchase, original image pixel/count/token/byte/runtime limits remain"
+  },
+  "asserted_boundaries": [
+    "New eligible silent generated quotes freeze YPCC-SILENT-SCENE-REFERENCE-1 in complete private contract after original model/font/resource/disclosure/sampling/budget admission. It binds original plan/profile/product identity/photos/source,scene,integerfps/timeline and shot+image-slot original asset/evidence/camera/intent. It excludes photo/native-voice/Plus/community-direction scopes; no character or clothing appearance claims are synthesized.",
+    "Existing scene_locks gets nullable quote_id and one-per-quote index. New quote and exact scene row seal in one transaction, deferred constraint rejects missing row. Scene update/delete,quote removal/replacement/retrofit and original order quote replacement refuse, while original privacy receipt-authorized exact projection still clears private scene data. No old quote/scene/order backfill or current-source reinterpretation.",
+    "createOrder and executionContext verify stored scene row,originalquote plan/hash/lock parity and completecontract lock derivation. Paid snapshot optional scene_reference_lock_hash binds same content hash. Missing lock property on a quote that retains its original row,missinghash or altered mapping cannot execute. Old contracts without lock retain previous behavior and requests.",
+    "Reference and video/image request construction includes complete locked scene mapping only for new locked contracts. Gateway compares exact platform request including original prompt,reference_asset_ids,operation and video options before money reserve; tool-supplied changedscene,prompt/photos or another reference cannot override. Existing old requests keep original field omission and JSONprompt semantics.",
+    "Quote-time validateSceneRequestCapacity checks new original reference/video/imageprompt lengths within existing15000bound; no runtime quota increase,text truncation,reference thinning or new purchase. Counts/pixels/visualtokens/bytes/rawmedia caps remain original provider/review admission.",
+    "Reference packet includes original scene lock and real fullPNG reference operation identities; packet hash and full review context bind it. NewsceneReferenceReportSchema requires scene_reference_lock_hash and scene_checks. OriginalreferenceReportSchema unchanged for old contracts/SAMPLE/nativeaudio. Newtools expose exact expectedscene,operation+shotIDs and request actualobservations,not an automatic PASS.",
+    "validateSceneFrameChecks requires alluniqueoriginalreferenceoperationsandframes,exactasset_id/operation/shotset,nonblankdetail and legal independent scene/mappingverdict. An uncertain/failing scene or mapping cannot pair with framePASS; overallPASS requiresallscene/mappingPASS plus original evidencecomplete/identityanchors. Missing/wrongmap/fakePASS refuses MCPpersist before role success; failed review is not reopened to get authority.",
+    "PER_SHOT_AI maps each full frame to corresponding original shot,REFERENCE_FILM maps its one original filmframe to all original filmshots. No tiles,crops,newangles,personreforgridcoordination added. Evidence metadata enforces correspondence declarations and originalscope,not actualsemanticmatching across frames or timed filmsegments.",
+    "Original independent reviewer inference sends actual original PNGs plus generatedreferencePNGs,uses original reviewed-image role/token/cost/instance-release proof. New report exactfield requirements are checked before/after persisted result and before video calls. ReferenceFAIL/UNCERTAIN produces no video purchase and no second role; UNKNOWN originalcost/changed bytes block as before.",
+    "checkedRepairPlan reuses frozenSceneReferences on candidates, so newscene-locked repairs cannot change originalscene,timing/camera/intent/sourcephotos/evidence even when oldrepair permits node targets. Existingrepair cost buckets/deadlines/reference reuse remain; this is a restriction,no fresh repair authority. Scene-only failures do not acquire identity-repair permission by their own marker.",
+    "Actual privacyrequest stops originalorder execution and uses original private-contentreceipt to clear scene_locks.data into privacy_deleted without restoring it. Scene/source free text and mappings are private; IDs/hash/quote relation remain linkable per existing financialretention,not anonymous/allmetadataerase.",
+    "Frozen24unit include all3x3 scene/mapping verdictpairs on bothreference modes,mutation/oldscopes/capacity and originalprofile/earlyreference rules. Frozen51native comprise newscene11+oldgenerationgateway35+privacy5,includingactualPNG/MP4,fees,stdioHTTPMCP,conflictguards and cleanup. 056to057upgradekeeps old56migrationhash/time,oldrowbytes/microseconds andlegacySceneoriginalfields,newquote_idnull,repeatedmigrateidempotent."
+  ],
+  "attempts": [
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/unit-attempt1.json",
+      "sha256": "7c86338e37d759efabb1e761e78de103f01a59e959cb9860ce17d20ea669e0a1",
+      "status": "FAIL",
+      "name": "unit-attempt1",
+      "success": false,
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796236898434,
+      "selected_files": [
+        {
+          "path": "tests/unit/profile-plan.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/scene-reference.test.ts",
+          "status": "failed",
+          "passed": 0,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/unit-attempt2.json",
+      "sha256": "77f523caa59504507ca9479b8fd1d553a41dddc4862deb2b5be7f1f85fe7d32f",
+      "status": "FAIL",
+      "name": "unit-attempt2",
+      "success": false,
+      "tests": 13,
+      "passed": 12,
+      "failed": 1,
+      "pending": 0,
+      "start_time": 1796236992991,
+      "selected_files": [
+        {
+          "path": "tests/unit/profile-plan.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/scene-reference.test.ts",
+          "status": "failed",
+          "passed": 5,
+          "failed": 1,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/unit-attempt3.json",
+      "sha256": "173a3e40e3f22a86bfbf60f6c81a0793fea7081f553c7fe3f341c9e2f36ad9cd",
+      "status": "PASS",
+      "name": "unit-attempt3",
+      "success": true,
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796237208451,
+      "selected_files": [
+        {
+          "path": "tests/unit/profile-plan.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/scene-reference.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/unit-attempt4.json",
+      "sha256": "206e5c9ea490f6cf411fe71df17fff19345c455c6218ca759736e035230ddc78",
+      "status": "FAIL",
+      "name": "unit-attempt4",
+      "success": false,
+      "tests": 24,
+      "passed": 23,
+      "failed": 1,
+      "pending": 0,
+      "start_time": 1796237747624,
+      "selected_files": [
+        {
+          "path": "tests/unit/early-reference.test.ts",
+          "status": "passed",
+          "passed": 10,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/profile-plan.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/scene-reference.test.ts",
+          "status": "failed",
+          "passed": 6,
+          "failed": 1,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/unit-attempt5.json",
+      "sha256": "42da88ac29520f1d498734c23e6b227dcf3a4f1c5e81436b8f8838931bf1b8f6",
+      "status": "PASS",
+      "name": "unit-attempt5",
+      "success": true,
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796237820082,
+      "selected_files": [
+        {
+          "path": "tests/unit/early-reference.test.ts",
+          "status": "passed",
+          "passed": 10,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/profile-plan.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/scene-reference.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/native-attempt1.json",
+      "sha256": "eabfd005fda9d09dcb86d5a2cecbc35b9d7bd9bab9d5a503e37b188e3fa7c1c1",
+      "status": "FAIL",
+      "name": "native-attempt1",
+      "success": false,
+      "tests": 2,
+      "passed": 0,
+      "failed": 0,
+      "pending": 2,
+      "start_time": 1796236286188,
+      "selected_files": [
+        {
+          "path": "tests/integration/scene-reference.test.ts",
+          "status": "failed",
+          "passed": 0,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/native-attempt2.json",
+      "sha256": "83883d0466fba49de65b3c4fb96df1817dfd8e172c7a12f0766a44ecf05a75ba",
+      "status": "FAIL",
+      "name": "native-attempt2",
+      "success": false,
+      "tests": 2,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "start_time": 1796236448009,
+      "selected_files": [
+        {
+          "path": "tests/integration/scene-reference.test.ts",
+          "status": "failed",
+          "passed": 0,
+          "failed": 1,
+          "pending": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/native-attempt3.json",
+      "sha256": "859a580f128e02eb4809828d03166bf2c0c25555f17ff6044b3704980a357ca5",
+      "status": "FAIL",
+      "name": "native-attempt3",
+      "success": false,
+      "tests": 2,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "start_time": 1796236525184,
+      "selected_files": [
+        {
+          "path": "tests/integration/scene-reference.test.ts",
+          "status": "failed",
+          "passed": 0,
+          "failed": 1,
+          "pending": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/native-attempt4.json",
+      "sha256": "3fd823e39b4fc3a1dc8b32f98be66f77b4ab18adf2f53bb93f626414b199432c",
+      "status": "FAIL",
+      "name": "native-attempt4",
+      "success": false,
+      "tests": 2,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "start_time": 1796236609983,
+      "selected_files": [
+        {
+          "path": "tests/integration/scene-reference.test.ts",
+          "status": "failed",
+          "passed": 0,
+          "failed": 1,
+          "pending": 1
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/native-attempt5.json",
+      "sha256": "4f115f99a67aa8eac99c299c99f351217653b490de0f4045fb49ef4be3313556",
+      "status": "PASS",
+      "name": "native-attempt5",
+      "success": true,
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796236724107,
+      "selected_files": [
+        {
+          "path": "tests/integration/scene-reference.test.ts",
+          "status": "passed",
+          "passed": 2,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/native-attempt6.json",
+      "sha256": "d5cc99023201b9f7d8638daffccde559f6ec968c3f8bbedc9c2e4a4490e146c5",
+      "status": "FAIL",
+      "name": "native-attempt6",
+      "success": false,
+      "tests": 11,
+      "passed": 10,
+      "failed": 1,
+      "pending": 0,
+      "start_time": 1796237357495,
+      "selected_files": [
+        {
+          "path": "tests/integration/scene-reference.test.ts",
+          "status": "failed",
+          "passed": 10,
+          "failed": 1,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/native-attempt7.json",
+      "sha256": "9776069e9a13137329bcc2bf442cf04aab8cbf1bba6339c5fea7c2da92432d3f",
+      "status": "PASS",
+      "name": "native-attempt7",
+      "success": true,
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796237552446,
+      "selected_files": [
+        {
+          "path": "tests/integration/scene-reference.test.ts",
+          "status": "passed",
+          "passed": 11,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    }
+  ],
+  "build_attempts": [
+    {
+      "path": "docs/verification/scene-reference-2026-12-03/build-attempt1.json",
+      "sha256": "d0bc31165af8580f8a91ed7b5fab2b01f1bef693be643493ad7b7ad8dc5c030b",
+      "status": "PASS_SELECTED_EARLIER_SOURCE",
+      "id": "2026-12-02T18-27-19-263Z-19487ef0",
+      "source_set_hash": "12851e10c8242fcb47962de90c537dfb02f9510fcead073e2266b6dbe7a55ef9"
+    }
+  ],
+  "failure_history": [
+    "Initialsnapshotpreparationscript contained bad newline escape syntax and failedparse before writes/types; exact originalsnapshot/archive was created only after correction. No initialtypesresult claimed. Newscene-role CJS driver later had a similar newlinejoin syntax causing nativefixtureprocess exit; fixed newdriver only, no productionprotocol change. Earlier failedrole run not marked PASS.",
+    "Nativeattempt1 testDatabase failed creating schema_migrations under original15000ms statementtimeout,both tests skipped before businesswork. Readonlypg_stat_activity diagnosticlaterfoundnoactivewaits; causeunproved. Original-limitretryenteredbusinesschecks; no timeouts/thresholds increased.",
+    "Nativeattempt2 sourcehashguard rejected newfixture scene lock because AI-disclosure source flag was changed after freeze; fixture sets original required flagbeforefreezing now. Attempt3 blocked generation because oldplanninghelper overwrote configured testallowedHosts; newfixture restores explicit syntheticgeneration/mediahosts. Productionmodel/hostguardsunchanged.",
+    "Nativeattempt4 roleprocess ended because newCJSdriver join newline string was malformed; node--check identified it, corrected newfixture. Attempt5bothroutes passed at earlier source. Nativeattempt6 tenpositive/negative businesscases passed, privacycase failed because newfixture had no original payment row; added originalsyntheticpaymentrelations and attempt7all11pass, final51pass.",
+    "Typeattempt3/newunitattempt1 failedparsing quote-scene SQL string dueunescapedJSONfieldquotes. Changed newquery to a quotedSQL string and explicitrow/quote binding comparisons; no authorityreduction. Unitattempt2 failed randomfixture lock/profilemismatch from two independentlygenerated identities; single originalfixture used. Unitattempt4 found missing codex_contract in newquote-capacity syntheticcontext; fixed contextfield and testfixture; finaltypes/unitsPASS.",
+    "Finalunitcommand mentioned nonexistent repair-contract.test.ts path; Vitest selected only actual3files,newscene7+profile7+earlyreference10=24. No repair-contract file or suite pass claimed. Finalnative selected actual3files11+35+5=51. Originaltestfiles unchanged. All failed/skipped reports retain their originalcounts and sources."
+  ],
+  "attempt_source_authority": "Current selected final build,24unit/51native and056to057upgrade use frozen current source; intermediate reports retain actual fail/pass/skipped scope. Full intermediate source snapshots were not captured and no full source equivalence assigned to earlier PASS.",
+  "limitations": [
+    "C14/T09remainpartial. Person/clothing/pose/hand-object references,multiplecharacterlocks,grid cropping/effectivepixels andactualmixedper-shot strategyC15notimplemented. NO_ADDITIONAL_PEOPLE is declared frozenpolicy,not image-recognition proof of absence.",
+    "Onlynewquotes from eligible silentgeneratedsource getthelock; oldpaidquotes,SAMPLE,nativeaudio,Plus/community-direction retain originalbehavior. Originalsource eligibility onlyimplements current narrow terms; it doesnot grant nativevoiceornew resourcepermissions.",
+    "Independent scenereview accepts an admitted reviewer observation,not hash-basedsceneclassification. Synthetic solid-color referencePNG and modelverdict fixtures testauthority/protocol only,not genuine sceneconsistency,per-shot semanticmatch,characterappearance,qualityorheldout risk.",
+    "REFERENCE_FILM still uses onefullframe for all originalshots. Exactshotset declarationdoesnotprove actualtimedmulti-shot appearance. No grid/reframe/extra angleorvideo samplingsemanticcheck added. Independent finalquality/review gatesstillrequired.",
+    "Lockedrepair cannot change scene/camera/intent/asset/evidence evenifotherlegacyrepairwould; suchcandidateisblocked/refundedunderexistingfallback,notretrofittedpermission. Newlockedordersfull earlyrepair/postQC/aftercare executionwasnotaddedhere; validatorandoldconsumers onlyverified,scene-onlyfailureisnotautomaticallyrepairable.",
+    "Quote-timebound checks15000promptcharacters but retains oldmodelsrequestbyte/visual/tokenlimits; actualimages and repairfindings maystillcause runtimecapacityrefusal,neverautomaticincreaseortruncation. Repeatedlockrederivation mayaddCPU; no productionlatencyorlargecatalogthroughputclaim.",
+    "Native fixture directly seals complete syntheticquotes andbuilds fresh paidorder/snapshot viaoriginalfunctions. It doesnot execute real createPlan/Codex/createQuote/publicpayment provider purchase for new scene quotes; codepath,type/same-transaction DB checks verified but full real commercialization and end-to-end generatedmedia delivery remain open.",
+    "Afterprivacy scene text/mappings clear but row IDs/hash/quote relation persist and remainlinkable. Existing retention/access/backupgovernance remain separate; no independentprivacyretentionpolicy orallmetadataerase introduced.",
+    "057 applied only isolatedtest/upgrade schemas; maindevelopment/productionnotmigrated. No new publicDTO/endpoints/UI/browser/media captures. Existing old56migrations/tests/design/brand/media/previous20batch reports retained. Bothmini buildsNOT_RUN/excluded; real model/payment/OSidentity/rights/devices/full58/productionfalse,no deployment orsales."
+  ],
+  "resources": {
+    "database": "OwnednativePostgreSQL normal fast-stop complete; development data preserved",
+    "apps": "OwnedloopbackHTTPapps,toolconsumers,syntheticroleprocessesandpoolsclosed;testschemasremoved",
+    "browser": "NOT_USED",
+    "deployment": "NONE"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}
