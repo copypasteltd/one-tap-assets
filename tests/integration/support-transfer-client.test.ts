@@ -1,0 +1,22 @@
+import {beforeAll,afterAll,it,expect} from 'vitest';
+import {supportDeskEnvironment} from '../helpers/support-desk';
+import {SupportDeskClient} from '../../src/shared/client/support-desk';
+import {id,sha256} from '../../src/api/lib/crypto';
+import type {DTO} from '../../src/shared/contracts/types';
+let env:Awaited<ReturnType<typeof supportDeskEnvironment>>;
+const roles={alpha:'synthetic-transfer-ui-alpha',beta:'synthetic-transfer-ui-beta',reader:'synthetic-transfer-ui-reader',noTransfer:'synthetic-transfer-ui-without-transfer'};
+const actor=(role:keyof typeof roles)=>'transfer-ui-'+role;
+const header=(role:keyof typeof roles,key=id('ui_native'))=>({authorization:'Bearer '+roles[role],'idempotency-key':key});
+beforeAll(async()=>{env=await supportDeskEnvironment();env.db.cfg.managementTokens=JSON.stringify(Object.entries(roles).map(([name,token])=>({actor:'transfer-ui-'+name,token_hash:sha256(token),permissions:name==='reader'?['support:read']:name==='noTransfer'?['support:read','support:write']:['support:read','support:write','support:transfer']})));});afterAll(async()=>{await env?.close();});
+it('projects current optional process/transfer access without leaking target configuration or granting old staff authority',async()=>{
+ const f=await env.fixture(),url='/v1/internal/p01/support-tickets/'+f.ticket.ticket_id,read=(who:keyof typeof roles)=>env.app.inject({url,headers:header(who)});
+ expect((await read('alpha')).json().data).toMatchObject({process_access:true,transfer_access:false});expect((await read('reader')).json().data).toMatchObject({process_access:false,transfer_access:false});
+ expect((await env.app.inject({method:'POST',url:url+'/process',headers:header('alpha'),payload:{action:'CLAIM',expected_revision:0}})).statusCode).toBe(200);
+ expect((await read('alpha')).json().data).toMatchObject({process_access:true,transfer_access:true});expect((await read('noTransfer')).json().data).toMatchObject({process_access:false,transfer_access:false});
+ let drop=true;const sent:{method:string;url:string;key:string|undefined;body:string|undefined}[]=[];
+ const client=new SupportDeskClient(async(input,init)=>{const method=init?.method as 'GET'|'POST',url=String(input),headers=init?.headers as Record<string,string>;sent.push({method,url,key:headers['Idempotency-Key'],body:typeof init?.body==='string'?init.body:undefined});const result=await env.app.inject({method,url,headers,...(init?.body?{payload:String(init.body)}:{})});if(drop&&url.endsWith('/transfers')&&method==='POST'&&result.statusCode===200){drop=false;throw new Error('SYNTHETIC_ACK_LOSS_AFTER_NATIVE_COMMIT');}return new Response(result.body,{status:result.statusCode,headers:{'content-type':'application/json'}});});client.connect(roles.alpha);
+ const request:DTO<'SupportTransferRequest'>={expected_ticket_revision:1,target_actor:actor('beta'),reason:'合成界面交接：核对原工单后转给目标客服。',acknowledge_original_scope:true};await expect(client.transfer(f.ticket.ticket_id,f.orderId,actor('alpha'),request)).rejects.toMatchObject({code:'NETWORK_UNKNOWN'});expect(client.pending).toBe(true);
+ const before=(await env.db.pool.query('SELECT data,private FROM support_tickets WHERE id=$1',[f.ticket.ticket_id])).rows[0];expect(before.private.assigned_actor).toBe(actor('beta'));const receipt=await client.retryTransfer();expect(receipt.to_actor).toBe(actor('beta'));expect(client.pending).toBe(false);
+ expect((await env.db.pool.query('SELECT data,private FROM support_tickets WHERE id=$1',[f.ticket.ticket_id])).rows[0]).toEqual(before);expect(sent[1]!.key).toBe(sent[0]!.key);expect(sent[1]!.body).toBe(sent[0]!.body);expect((await env.db.pool.query('SELECT count(*) AS n FROM support_ticket_transfers WHERE ticket_id=$1',[f.ticket.ticket_id])).rows[0].n).toBe('1');
+ expect((await read('alpha')).json().data).toMatchObject({process_access:false,transfer_access:false});expect((await read('beta')).json().data).toMatchObject({process_access:true,transfer_access:true});expect((await read('reader')).body).not.toContain('token_hash');client.disconnect();
+});

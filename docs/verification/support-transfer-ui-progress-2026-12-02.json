@@ -1,0 +1,690 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T14:43:47.112Z",
+  "scope": "ORIGINAL_TICKET_TRANSFER_CONFIRMATION_UI_AND_EXACT_UNCERTAIN_REQUEST_RECOVERY",
+  "base_commit": "2cf3317192604327fc5f63612e9557ed830e139e",
+  "source_set_hash": "2dbebace4b0fb4f784f084954357475c3150b2d62431ce4c476ee16147c765c8",
+  "source_files_total": 698,
+  "source_files": [
+    {
+      "path": "src/api/modules/support-desk.ts",
+      "sha256": "b4f5b648638522778233c1acabe4585b8f11ab9017f65412e93086cecb57844b"
+    },
+    {
+      "path": "src/preview/support-main.tsx",
+      "sha256": "56304e5eaf11538c3d1e25b7120c842231383327b0feed1bde5d340613d30887"
+    },
+    {
+      "path": "src/preview/support-transfer.css",
+      "sha256": "a56943d8b38fbd3e1c75645358d62515f1ea08d3cc62484342850fa8bfad6fd2"
+    },
+    {
+      "path": "src/preview/support-transfer.tsx",
+      "sha256": "434635156146748b9c6c3d13a159aaf8d4dde88504a4c5790e750876cd0951d6"
+    },
+    {
+      "path": "src/shared/client/support-desk.ts",
+      "sha256": "cdf5556a92551b1c9ea45c9f2167147389d011faee6ae48d313967f991350b8d"
+    },
+    {
+      "path": "src/shared/client/support-transfer.ts",
+      "sha256": "834f40c2fd629afc0c579b0ea13175bed46001dc17f590c383ccad46a838bcf6"
+    },
+    {
+      "path": "src/shared/contracts/api.generated.ts",
+      "sha256": "8f6a818330f9cc4480f6f3c577bd25256877968449816efd550e69064d5e35e5"
+    },
+    {
+      "path": "src/shared/contracts/management.generated.ts",
+      "sha256": "eb0a4609a4de3c696eb52be2ba9e9106296d7e744cde41422cdffb0ee2e80d74"
+    },
+    {
+      "path": "tests/integration/support-transfer-client.test.ts",
+      "sha256": "5d4c49229f0a4d45dc87dc92aa5131cfafa2a4d8e9a36afd4c0f0211e516550b"
+    },
+    {
+      "path": "tests/unit/support-transfer-client.test.ts",
+      "sha256": "9f52f4de21aa416ae0619bedc5e70ff97aa9faceb56ff57cf6f39a28fe28948d"
+    },
+    {
+      "path": "scripts/record-support-transfer.ts",
+      "sha256": "14fa7fe10e454bb1cc0f026988ca39bb1bdaef409e1fddab01c64dc5c79aefa4"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/agent-stage-result.schema.json",
+      "sha256": "e2b096e294dab003b8f7d7e81b4239c14be5a9bf96d90288a98b49c60cb30969"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/cleanup-receipt.schema.json",
+      "sha256": "eb00e5401cb86166ad288fc19c43002f9997071d2a166ad77ce79cb499781f4c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-contract.schema.json",
+      "sha256": "7038ade984f1bfb2c3662dadd3dcfddeaf4b5cfce7b76783da8f49e4e636b950"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-fixtures.json",
+      "sha256": "b4bf3c18b9751b499c84b9e9cd38d3c2bafed3d2ffeed6117ae380ddfde0285d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-quote-binding.schema.json",
+      "sha256": "45e57cc548dc7d732cb2b313b8d66d80c1e8b3760d5c243371f421d10dc0e84d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/contract-fixtures.json",
+      "sha256": "c860e605ea44358adcbd3cc1e325a09d90f0fe07c1e61240549917dd6af0de62"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoint-catalog.md",
+      "sha256": "c1e92b5c84e0fa32bd459e4f22f1e8d160b1e901175867bfa1dd6170c6289428"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoints.json",
+      "sha256": "f9a4dbba570862189f4e65db0c91822c9cfc9a601363dec89c817a89154311aa"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/execution-snapshot.schema.json",
+      "sha256": "4322020530747496a609fb8249021f3d1333f20dfd61b87263a8768f3f02ff33"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "c46a386ca26de187c03a1cbd6bb159cfe4d2412f847938bcccc844c96d6b2f7c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "c17ef5a5539e9adacb2a30da90926e2636818647e1fcf4d75c730111f2f8b342"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "d35ce414f05e2e01dbd391946c1caf3d368cb9071938e035ae2b11061cb27a88"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/product-identity-lock.schema.json",
+      "sha256": "79bb376aef4fce065f2fba7c7c53fc0b4a18926d02075c1023f3d83aae969334"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/provider-submission.schema.json",
+      "sha256": "20a80e1cbea3b4f22f452504f0eb010aedea577e0b4bc327a447ec0a7a2a5805"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/review-packet.schema.json",
+      "sha256": "c4347c5c8750523e9d52b094bd4d0255e5f44813dd46bc1b65041c65d27ddb73"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/tool-call-intent.schema.json",
+      "sha256": "948f6e97c554a5b7bfaa16641563b887ad00ad4848100864a80b3503df94be45"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/openapi-3.1-schema.json",
+      "sha256": "d822625144137ef68810823f453c39936b011b402e45f0b35a94a6fd91df284b"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/source-record.json",
+      "sha256": "f3907628c3bfb7bef854d9148b607ed97414845d0880d332150a1e663672cb63"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/README.md",
+      "sha256": "2567f644fe7776898a2b8cd65af69de09c3bc27692fe50e61445f36be7233fb9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/registry.json",
+      "sha256": "c2c0421493f3e678e8eb23a5d71b4949c691c01fcd8548961e10fb5160b2a8ab"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-core/SKILL.md",
+      "sha256": "5fa927abe00debc54a5b8e43e2bbf72c9198af1856f81560097f5d52e4bf7e9c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-plan/SKILL.md",
+      "sha256": "d40a92dd93bbc17d4cda06f39f9e389576819fd0ed8d3ecf41672415b7eaf299"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-post/SKILL.md",
+      "sha256": "28ca65e35707a1a4fdf5780c545edd88344a081741b2bcc4010618972f69a5c9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-produce/SKILL.md",
+      "sha256": "a2a2d08de965fe70c03e291d697745a0b62e0b8cbb8d6026100cca05e89d202b"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-facts/SKILL.md",
+      "sha256": "aef04cc89ba1d1c199aeef45b1df0ab9f5d5fea5549845552ac091020d71da99"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-style/SKILL.md",
+      "sha256": "4099debe0afebfa007042d97e7b2a0bdf9860626e8aa32886429a87dcc183604"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-appetite-flash/SKILL.md",
+      "sha256": "5675806b5f8852efc3a86d47e5237f0ce272558eaaa83df69c9f8769c5931130"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-color-pop/SKILL.md",
+      "sha256": "5f5b0cf65e8d19f9cf5b24b183742413a9055ea50f1723dcf0f0f77fee6a7a9d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-feature-cards/SKILL.md",
+      "sha256": "b52ffe606d5ad7a6c6ecc8d4d131387b17e52764f0d40055ac601d24d1b983e1"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-fresh-daily/SKILL.md",
+      "sha256": "e17745b4c39b8380d743510c4503db879202ff709af0017e57ccb60c49e59340"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-home-calm/SKILL.md",
+      "sha256": "8e2e9c2985d940ed1d41a0bcc49fc0abf19e605be72aa8ff28ec67466ef70c5c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-launch-story/SKILL.md",
+      "sha256": "bbcfcf51a9a7315d64d4d6f10d2d03b3121a129539ba8050e71d23dec6fe9b7d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-minimal-clean/SKILL.md",
+      "sha256": "4d314637519ba5e8c65ff730b160a57c726bd70d052ce25ae967f2e109cf9b9a"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-portrait-social/SKILL.md",
+      "sha256": "5e24f216a23c40754dbaca3a599e016b048bbb774959d5d86a67feba63f2ae21"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-quiet-luxury/SKILL.md",
+      "sha256": "da47d4cdabc4e33899b1e1337d521006f1e4e8b57818cad2addc918d1f46ce02"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-warm-handmade/SKILL.md",
+      "sha256": "731183976a401a1273e961b74aa3ddf7d47640a91c7589cb3344bc57772d3632"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-copy/SKILL.md",
+      "sha256": "4445d47acb254472e9952f488bf21a4d89f30fd74d10515b5be96a3f3fc703c5"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-images/SKILL.md",
+      "sha256": "2f31763f4c2738c6e290611115543bd38782fcc70626803b34fb087c4abfb260"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-video/SKILL.md",
+      "sha256": "270aebe5156d7e9f0b2d3799e2e19ec385c9953a4c5319e9efcd7954e33f7404"
+    },
+    {
+      "path": "assets/presets/presets.v3.1.json",
+      "sha256": "a1489fc8d1866a8d8902b210db64e6f168c1d92e9fe59fa349e6fa7d9bcc41cc"
+    },
+    {
+      "path": "assets/blueprints/云端方案映射.v3.1.json",
+      "sha256": "0c4ba7319313aa2bdea826b218300afeaa85b1bd1fe19c7bc9d6ac63038668fa"
+    },
+    {
+      "path": "assets/design/柚子创作社/v1.0/design-tokens.json",
+      "sha256": "00da44c3cecb74ca9b34a746bddb4e83c18d1358dfca206157a104425ad1177e"
+    }
+  ],
+  "build_id": "2026-12-02T14-37-34-444Z-f628c1bb",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/unit-frozen.json",
+      "sha256": "643ad5dbd00769f0b35b4bbca14647514108621bc01f6aa9acef9e787bddd1f4",
+      "status": "PASS",
+      "name": "unit-frozen",
+      "success": true,
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796222362931
+    },
+    "native": {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/native-frozen.json",
+      "sha256": "b83a1dc7bd1d19724719db2e48b99d161fc357b25ecb187d52268a0af5ca4d91",
+      "status": "PASS",
+      "name": "native-frozen",
+      "success": true,
+      "tests": 17,
+      "passed": 17,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796222362934
+    },
+    "types": "PASS",
+    "browser": {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/browser-final.json",
+      "sha256": "3e3221c073a0bdfed13779fd132cb666f5e7bdf33ff553b9723f29cd38aaf43c",
+      "status": "PASS",
+      "checks": 9,
+      "screenshots": 4,
+      "actual_browser": "Native Microsoft Edge with project-owned persistent test profile",
+      "transport": "Actual same-origin support workbench HTTP; controlled transfer POST delegates to real isolated Fastify/PG then drops first committed ACK",
+      "media_manifest": "docs/media/support-transfer-ui/capture-manifest.json"
+    },
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 14306,
+          "log_path": "runtime/delivery-builds/2026-12-02T14-37-34-444Z-f628c1bb/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1969,
+          "log_path": "runtime/delivery-builds/2026-12-02T14-37-34-444Z-f628c1bb/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T14-37-34-444Z-f628c1bb\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T14-37-34-444Z-f628c1bb\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 2449,
+          "log_path": "runtime/delivery-builds/2026-12-02T14-37-34-444Z-f628c1bb/preview.log",
+          "log_sha256": "720fbad95f6615af574b27124ecd1a38a03be62663a9124bd879c8839f60cca0"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/build-exec.log.txt",
+          "sha256": "720fbad95f6615af574b27124ecd1a38a03be62663a9124bd879c8839f60cca0",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-33-15-399Z-5c61794b-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-33-15-399Z-5c61794b-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-33-15-399Z-5c61794b-exec.log.txt",
+          "sha256": "6c23a0c0a18a2608b10ea765d74d399a263b62f3479d68774abe8023a6c526cc",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-35-12-601Z-29674ec1-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-35-12-601Z-29674ec1-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-35-12-601Z-29674ec1-exec.log.txt",
+          "sha256": "a7b2ed67a36be8e68ae4a258930dd7e7dd19fc529df641f80bd7fbf71521a7f2",
+          "status": "PASS"
+        }
+      ]
+    },
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C27": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: original support workbench transfer form with explicit target/reason/revision acknowledgement, optional live permission flags, original same-key pending recovery and historical-receipt/current-assignee separation. Recipient acceptance/notifications/directory, forced takeover, buyer followups/report-appeal attachments and complete collaboration remain open.",
+    "T14": "PARTIAL: original trace, recorded labor, retained replies/UI and backend/UI assignee-only transfer subsets exist. Complete real metrics/full cost/C26 operational tools and remaining C27 collaboration/production acceptance still open."
+  },
+  "migration": {
+    "added": null,
+    "published_migrations_unchanged": 55,
+    "no_new_migration": true,
+    "only_existing_migrations_in_isolated_test_schemas": true,
+    "main_development_schema_or_production_migrated": false
+  },
+  "contracts": {
+    "optional_properties_added_to": "ManagedSupportDetail",
+    "optional_flags": [
+      "transfer_access",
+      "process_access"
+    ],
+    "old_required_structure_and_all_other_schemas_routes_preserved": true,
+    "new_routes": false,
+    "new_schemas": false,
+    "original_contract_clients_delivery_archived": "docs/verification/history/support-transfer-ui-2026-12-02/index.json",
+    "existing_business_endpoint_generated_unchanged": true
+  },
+  "policy": {
+    "scope": "Original ticket assignment only; no new work/financial authority",
+    "explicit_confirmation": true,
+    "reason_characters": {
+      "min": 10,
+      "max": 1000
+    },
+    "actor_length_max": 128,
+    "pending_request": "Memory-only original actor/ticket/order/fromActor/revision/target/reason/body/key; cannot change while uncertain",
+    "retry": "Exact original key/body and validation; not a new transfer",
+    "receipt": "Immutable historical outcome, never presented as current assignment",
+    "operation_gate": "One current workbench operation at a time; existing pending process/repair/transfer are mutually exclusive",
+    "permission_flag_missing": "Fail closed: new controls require explicit true"
+  },
+  "asserted_boundaries": [
+    "ManagedSupportDetail adds only optional boolean process_access/transfer_access projections; original required fields and existing routes/schema meanings remain. Flags reflect current assignee/state/content plus original permissions, never grant authority; original endpoints revalidate under owner/ticket locks.",
+    "Transfer form appears only with transfer_access===true. It shows original ticket revision, target staff identifier,10-to1000-character reason and unchecked explicit assignment-only acknowledgement. Self/invalid target/short reason disable submit; editing target/reason resets acknowledgement. No staff directory or broad credential inventory is exposed.",
+    "Client canonical request validates exact allowed keys, original ticket/order/from actor and next bounded revision with explicit acknowledgement; body snapshot and original random management key are frozen in memory once sent. Changed target/reason/ticket/order/fromActor or process/repair while uncertain refuse.",
+    "Concurrent exact transfer/retry requests share one flight. Native lost-ACK test commits original transfer then throws; retry uses identical body/key and recovers one original receipt without adding another revision/record. Network/500/invalid200 keeps pending, definitive4xx clears; disconnect aborts and generation prevents old replies or cleanup clearing a newer connection request.",
+    "Transfer receipt strictly binds original ticket/order/from/to actors, expected old/new revision, scope, identifiers and canonical time/previous-time relation; extra fields or mismatches remain uncertain, not success.128-length actor-domain controls and malformed response cases pass without changing backend limits.",
+    "Workbench pending state locks target/reason/confirmation, queue/filter and conflicting writes; original retry button dispatches exact TRANSFER retry. Global in-turn ref lock suppresses duplicate user actions independent of delayed React busy rendering; refresh remains a read and does not clear the pending original request.",
+    "After a validated original transfer, historical outcome is stored separately before querying current ticket. If current detail503 fails, UI still shows original transfer confirmed with read-only retry, never prompts creating a second transfer. Old actor current detail shows original response but no processing/transfer controls; recipient newly reads current permissions and gets original permitted controls.",
+    "Read-only staff has no process/transfer controls; missing optional flags also fail closed in new UI. Error401/403/404/410 clears detail/image/message/receipt; existing history privacy callback also clears outcome. Logout clears credentials/pending/body/receipt and disconnects old transport. This is observed-request/event handling, not remote revocation push or backup/memory sanitization proof.",
+    "Same-ticket panels use distinct React key domains so history and transfer cannot collide on rerender. Target/reason/ack labels use explicit htmlFor/id associations; Native Edge verifies one history/transfer panel, disabled original fields after ACK loss, keyboard focus and360px no-overflow.",
+    "Actual Edge: read-only actor hides controls; explicit acknowledgement/edit reset, real committed transfer ACK drop and exact same-key recovery, current read503 preserves historical receipt, current old actor read-only/new actor allowed, original reply/order money unchanged, actual privacy request hides private form/reply, logout storage empty.",
+    "Original55 migrations/old test files/design/brand and prior reports are retained; no new database schema or endpoint. Runtime changes in backend are current optional permission projection only. Existing transfer transaction/receipt/source/UNKNOWN/payment/repair/labor/deadline logic remains original."
+  ],
+  "attempts": [
+    {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/unit-attempt1.json",
+      "sha256": "91d12af32520f5f2b8a37831deec3cc86e7afa5302517e063fd89dcebe62d26e",
+      "status": "PASS",
+      "name": "unit-attempt1",
+      "success": true,
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796221824960
+    },
+    {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/native-attempt1.json",
+      "sha256": "9b065c2bef2c4d36994efca2800a0abab8ee75dd3b37873e13523bcdeeb36de8",
+      "status": "PASS",
+      "name": "native-attempt1",
+      "success": true,
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796221824960
+    },
+    {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/unit-final.json",
+      "sha256": "41a4d01779e4ffeffd84da7288bc327a0b7a17cbf9bbb4092a5f003c85d1c160",
+      "status": "PASS",
+      "name": "unit-final",
+      "success": true,
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796222037909
+    },
+    {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/native-final.json",
+      "sha256": "e0184270c836b764b96d8962832b9f87ad3c6912043a3daa681daba808a8d9e7",
+      "status": "PASS",
+      "name": "native-final",
+      "success": true,
+      "tests": 17,
+      "passed": 17,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796222037910
+    }
+  ],
+  "build_attempts": [
+    {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/build-2026-12-02T14-33-15-399Z-5c61794b.json",
+      "sha256": "c0ce57abac3b6a08cf14d778eba8ca420e2b12e1a9a47c56b256adb32b165aae",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T14-33-15-399Z-5c61794b",
+      "source_set_hash": "465b42b91ab572689c02df408e1acf60eb15dedd6f68d566df503e1c325adde1",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "logs": [
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-33-15-399Z-5c61794b-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-33-15-399Z-5c61794b-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-33-15-399Z-5c61794b-exec.log.txt",
+          "sha256": "6c23a0c0a18a2608b10ea765d74d399a263b62f3479d68774abe8023a6c526cc",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/build-2026-12-02T14-35-12-601Z-29674ec1.json",
+      "sha256": "8fee6c9e78874072c66bd41e63daed2f530731729fcf44c9363949a3d378ba55",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T14-35-12-601Z-29674ec1",
+      "source_set_hash": "f10e8164f8b90f03c5be4218423c797353d83c2cff30cdd51cc375bdf965e84a",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "logs": [
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-35-12-601Z-29674ec1-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-35-12-601Z-29674ec1-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-ui-2026-12-02/2026-12-02T14-35-12-601Z-29674ec1-exec.log.txt",
+          "sha256": "a7b2ed67a36be8e68ae4a258930dd7e7dd19fc529df641f80bd7fbf71521a7f2",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "browser_attempts": [
+    {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/browser-attempt1.log.txt",
+      "sha256": "7478ac785fbec9d49e412f53ebcb2ac292038df3b62bd4e060d0293753b0f85d",
+      "status": "FAIL",
+      "name": "attempt1"
+    },
+    {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/browser-attempt2.log.txt",
+      "sha256": "7320319472531968c69bb8c914e670fdff51e8598bf060fa9a17ee611dd16f14",
+      "status": "FAIL",
+      "name": "attempt2"
+    },
+    {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/browser-attempt3.log.txt",
+      "sha256": "4bd1506e29b41a5712e0ceb72689bf768e649e6c66443b89760523a045a8567c",
+      "status": "PASS",
+      "name": "attempt3"
+    }
+  ],
+  "partial_browser_media": [
+    {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/browser-attempt1/01-transfer-confirmation.png",
+      "sha256": "a81d35554504fd77ce859f42118728a72a37dfeadc09dd7b37a22336162e5e72",
+      "bytes": 83864,
+      "status": "PARTIAL_BEFORE_ACK_LOSS_DISABLED_REASON_LABEL_CHECK_FAILURE"
+    },
+    {
+      "path": "docs/verification/support-transfer-ui-2026-12-02/browser-attempt2/01-transfer-confirmation.png",
+      "sha256": "134e704f07f3c6769692741a38edc18718d8fd45c98999240faca9be3ef8a902",
+      "bytes": 84021,
+      "status": "PARTIAL_BEFORE_ACK_LOSS_DISABLED_REASON_LABEL_CHECK_FAILURE"
+    }
+  ],
+  "media_files": [
+    {
+      "path": "docs/media/support-transfer-ui/01-transfer-confirmation.png",
+      "sha256": "bae264533f1456e381f1084f57705ae4495362d961f5c5cab7c38af82c80a6c6",
+      "bytes": 84299
+    },
+    {
+      "path": "docs/media/support-transfer-ui/02-committed-ack-loss-locked.png",
+      "sha256": "55122fe4ce9da159f7f38be70b3307d6676b5ef02e8260ee77a7a8a2af8a20e4",
+      "bytes": 92985
+    },
+    {
+      "path": "docs/media/support-transfer-ui/03-confirmed-receipt-refresh-pending.png",
+      "sha256": "e56ac2c7305d301c944a9616a1f3add9dd401033adb7c2443cebdabd15469493",
+      "bytes": 84942
+    },
+    {
+      "path": "docs/media/support-transfer-ui/04-recipient-current-authority-mobile.png",
+      "sha256": "dbf8b5e78072ad33fa1def2fa4c02b7cf39d6557a23eef4f6c9a0d216df71ce8",
+      "bytes": 70289
+    }
+  ],
+  "failure_history": [
+    "Browser attempt1 reached committed-ACK-loss control then failed disabled-reason label lookup; failure snapshot also revealed adjacent history and transfer panels sharing the same React key, causing duplicate rerender regions. Added distinct history:/transfer: key prefixes and explicit single-region assertions; preserved original partial screenshot/log, no pending/permission check weakened.",
+    "Browser attempt2 passed unique-panel checks and snapshot showed disabled reason textbox, but label lookup after controlled textarea rerender still failed. Changed new form from implicit nested labels to explicit htmlFor/id linkage for target/reason; preserved second partial screenshot/log. Attempt3 passed same original disabled checks plus all9page assertions and4screenshots.",
+    "All scoped type/unit/native and selected builds passed on their actual attempted sources; early UI partial failures remain failures. Final frozen test source/build/capture source hashes match; no complete intermediate source snapshots claimed."
+  ],
+  "attempt_source_authority": "Frozen selected24unit/17native and final selected build/capture share current source snapshot. Earlier positive tests/builts retain actual scope; two failed browser partial screenshots/logs preserve their own attempted sources rather than inherit final PASS.",
+  "test_authority": {
+    "actual": [
+      "Native Edge actual workbench React DOM, keyboard/labels/360px layout and4PNG screenshots",
+      "Actual same-origin HTTP management/buyer routes, isolated PG original transfer commit and immutable record/revision effects",
+      "Two controlled same-body/key POSTs of original transfer, first committed ACK deliberately dropped; subsequent original detail503 separately injected",
+      "Original native transfer/privacy/support tests unchanged plus real-client-to-Fastify adapter ACK loss",
+      "Actual client concurrency/generation/body/receipt validator controls across bounded identifiers"
+    ],
+    "synthetic": [
+      "Staff/buyer tokens and original order/payment/reply/target identity fixtures",
+      "ACK loss and detail503 controlled browser transport fault, not real packet failure",
+      "Operational reasons and staff confirmations, not verified real employee consent/availability"
+    ],
+    "not_claimed": [
+      "Recipient confirmation/notification/directory or employee identity independence",
+      "Full collaboration including buyer followups/report-appeal attachments/forced takeover",
+      "Cross-reload persistence/recovery of unsaved uncertain request; in-memory original only",
+      "Real support staffing/real funds/provider/native-device/full58/production acceptance"
+    ]
+  },
+  "limitations": [
+    "C27/T14 remain partial. Form uses explicit configured target identifier, no discoverable directory, recipient approval/notification or supervisory takeover. Existing handoff backend still enforces original assignee-only scope.",
+    "Pending body/key is memory-only for current connection. Logout/page reload discards it, consistent with existing management client. Operators must re-read current original ticket/history and not blindly recreate an old transfer; no cross-reload durable recovery added.",
+    "Optional flags are current observations and may be stale immediately; server revalidates. New UI requires true, so mixing new shell with old backend missing flags hides actions rather than inferring permission. Deploy matching current artifacts, do not weaken endpoint gates.",
+    "Historical receipt is preserved separately after success; current detail may fail or change later. Receipt to_actor never certifies current assignee, recipient available/consenting or extra work budget/authority. Current status refresh issues no transfer.",
+    "Workbench keeps original global support read/evidence access policy and memory-only credential; this does not revoke every old actor read permission or establish per-ticket read ACL/employee privacy retention. Observed unauthorized/revoked responses clear UI, not remote push/global OS memory wiping.",
+    "Single-operation ref lock serializes workbench actions; tests cover new transfer client generation/concurrency, not all preexisting multi-stage workbench/repair race variants or a full application accessibility/security audit.",
+    "No new migration; existing55 only isolated tests, development main/production schema unchanged. Types/server/preview PASS, both mini builds NOT_RUN/excluded; no true mini-host, actual staff or real payment/cloud/sales changes."
+  ],
+  "resources": {
+    "database": "Owned native PostgreSQL normally fast-stopped; original development data preserved, test schemas/apps/pools closed",
+    "browser_tabs": "All owned project-profile Native Edge pages/context closed",
+    "services": "No persistent deployment"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — Transfer confirmation UI / 持续构建第十八批
+
+- C27/T14新增转派确认工作台：原工单目标/理由/版本显式确认，原请求key/body冻结、ACK丢失同键恢复；历史回执先确认再独立读当前接手状态，重查失败不重派。当前可选process/transfer权限标志显式true才开放，原后端复验，退出/观测撤权清私有回执；原回复/预算截止UNKNOWN不改。
+- ManagedSupportDetail仅加可选process_access/transfer_access，旧required不改、原端点/55迁移保持；原管理客户端pending种类互斥，错误200/网络500继续原请求、明确4xx拒绝结束，generation丢弃旧连接迟到回执。
+- 24单元/17原生、9项实际Edge/4截图、类型/server/preview PASS；[准确证据](docs/verification/support-transfer-ui-progress-2026-12-02.json)保留相邻React key重复导致首轮重渲染失败、受控textarea隐式label定位失败和部分截图，修正唯一key/显式关联后原断言通过，不放宽门禁。
+- 页面实际同源HTTP/PG提交后ACK故障及GET503控制，账号/付款/理由合成，非真实员工同意接手/资金/真机验收；所属Edge/API/pool/PG正常退出数据保留，双端NOT_RUN。C27/T14目标目录/接收通知确认、追问附件与完整运营继续，无新迁移生产变更/启售部署。
+
 ## 2026-12-02 — Original support assignee transfer / 持续构建第十七批
 
 - C27/T14新增原接手客服转派后端：当前接手人须转派/读取/处理权限齐全，目标为当前唯一独立配置读写客服；原工单仅变接手人/起点与版本时间，同事务不可变回执。原回复历史/工时/纠错退款关联、预算截止UNKNOWN不改；旧回执重放只查历史，不回滚后续转派，观测隐私撤回即拒绝读取和重放。

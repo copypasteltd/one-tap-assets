@@ -640,8 +640,8 @@
       "tasks": [
         "T14"
       ],
-      "progress_evidence": "docs/verification/support-transfer-progress-2026-12-02.json",
-      "remaining_after_update": "原私有回复历史/双入口UI和当前接手客服转派后端已有；同事务历史回执与当前权限隐私/并发/旧key重放不倒退已验证。仍缺转派UI/目标目录/接收确认通知/强制接管失联恢复、买家多轮追问与举报申诉附件、容量归档和完整运营/真机；不是完整协作验收。"
+      "progress_evidence": "docs/verification/support-transfer-ui-progress-2026-12-02.json",
+      "remaining_after_update": "原私有回复历史/双入口UI、转派后端与明确确认工作台/同key恢复及历史当前分开已有。仍缺目标目录/接收确认通知/强制接管失联恢复、买家多轮追问、举报申诉附件/容量归档/完整协作与真实运营真机；不等完整C27验收。"
     },
     {
       "id": "C28",
@@ -2654,8 +2654,8 @@
       ],
       "dependencies": [],
       "exit": "准确率/人工/完整成本不为null的真实来源；全事件有界分页和管理审计",
-      "progress_evidence": "docs/verification/support-transfer-progress-2026-12-02.json",
-      "remaining_after_update": "C12脱敏trace、C11已记录工时、C27回复历史API/UI及assignment-only转派后端已有。完整真实指标/人工成本、C26/C27工作台与转派UI/确认/追问/申诉附件仍待，完整F14/F16/F43/F50未验。055仅隔离schema，生产/完整58false。"
+      "progress_evidence": "docs/verification/support-transfer-ui-progress-2026-12-02.json",
+      "remaining_after_update": "C12脱敏trace、C11已记录工时、C27回复历史API/UI与转派后端/确认原请求恢复UI已有；完整真实指标/人工成本、C26/C27全工作台及目录接收通知/追问附件仍待，完整F14/F16/F43/F50未验。无新迁移、55原件保持，生产/完整58false。"
     },
     {
       "id": "T15",
@@ -3134,7 +3134,7 @@
     "full_product_verified": false,
     "formal_requirement_closures_in_this_report": 0,
     "completion_percentage": null,
-    "last_progress_update": "ORIGINAL_SUPPORT_TRANSFER_17"
+    "last_progress_update": "SUPPORT_TRANSFER_CONFIRM_UI_18"
   },
   "registration": {
     "checked_at": "2026-12-01T10:42:02.113Z",
@@ -4342,6 +4342,26 @@
       "selected_server_preview_passed": true,
       "mini_builds": "NOT_RUN",
       "migration": "054_TO_055_PASS",
+      "formal_requirement_closures": 0,
+      "full_product_verified": false
+    },
+    {
+      "at": "2026-12-02",
+      "batch": "SUPPORT_TRANSFER_CONFIRM_UI_18",
+      "base_commit": "2cf3317",
+      "evidence": "docs/verification/support-transfer-ui-progress-2026-12-02.json",
+      "build_id": "2026-12-02T14-37-34-444Z-f628c1bb",
+      "updates": {
+        "C27": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: original support workbench transfer form with explicit target/reason/revision acknowledgement, optional live permission flags, original same-key pending recovery and historical-receipt/current-assignee separation. Recipient acceptance/notifications/directory, forced takeover, buyer followups/report-appeal attachments and complete collaboration remain open.",
+        "T14": "PARTIAL: original trace, recorded labor, retained replies/UI and backend/UI assignee-only transfer subsets exist. Complete real metrics/full cost/C26 operational tools and remaining C27 collaboration/production acceptance still open."
+      },
+      "unit_passed": 24,
+      "native_passed": 17,
+      "browser_checks": 9,
+      "screenshots": 4,
+      "selected_server_preview_passed": true,
+      "mini_builds": "NOT_RUN",
+      "migration": "NO_NEW_MIGRATION_OPTIONAL_PERMISSION_FLAGS_ONLY",
       "formal_requirement_closures": 0,
       "full_product_verified": false
     }

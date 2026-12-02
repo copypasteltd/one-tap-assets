@@ -2606,6 +2606,10 @@ export interface components {
             attachment_asset_ids: string[];
             response: components["schemas"]["SupportReply"] | null;
             repair_access?: boolean;
+            /** @description 当前原接手人具有转派/读写权限且工单内容可用；非权限授予 */
+            transfer_access?: boolean;
+            /** @description 当前身份可以按原工单状态发起处理，执行时仍重验 */
+            process_access?: boolean;
         };
         SupportProcessRequest: {
             expected_revision: number;

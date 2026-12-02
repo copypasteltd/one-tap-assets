@@ -1,0 +1,107 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toBeDisabled() failed
+
+Locator: getByRole('region', { name: '转派原工单' }).getByLabel('转派核对理由', { exact: true })
+Expected: disabled
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeDisabled" getByRole('region', { name: '转派原工单' }).getByLabel('转派核对理由', { exact: true }) with timeout 5000ms
+  - waiting for getByRole('region', { name: '转派原工单' }).getByLabel('转派核对理由', { exact: true })
+
+    at captureRawStack (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright-core@1.64.1\node_modules\playwright-core\lib\coreBundle.js:9282:17)
+    at callMatcherAsStep (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13316:57)
+    at Object.toBeDisabled (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13308:23)
+    at <anonymous> (E:\dev\sandbox\支付宝黑客松\一品成片\scripts\record-support-transfer.ts:26:269) {
+  matcherResult: {
+    message: 'expect(locator).toBeDisabled() failed\n' +
+      '\n' +
+      "Locator: getByRole('region', { name: '转派原工单' }).getByLabel('转派核对理由', { exact: true })\n" +
+      'Expected: disabled\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeDisabled" getByRole('region', { name: '转派原工单' }).getByLabel('转派核对理由', { exact: true }) with timeout 5000ms\n` +
+      "  - waiting for getByRole('region', { name: '转派原工单' }).getByLabel('转派核对理由', { exact: true })\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeDisabled',
+    expected: 'disabled',
+    log: [
+      `  - Expect "toBeDisabled" getByRole('region', { name: '转派原工单' }).getByLabel('转派核对理由', { exact: true }) with timeout 5000ms`,
+      "  - waiting for getByRole('region', { name: '转派原工单' }).getByLabel('转派核对理由', { exact: true })"
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- main:\n' +
+      '  - link "柚子创作社 一品成片":\n' +
+      '    - /url: /ops/support\n' +
+      '  - text: 客户支持\n' +
+      '  - heading "让每一个问题， 都有回应。" [level=1]\n' +
+      '  - paragraph: 接手、核实、回复，处理进展回到用户的原反馈记录。\n' +
+      '  - navigation:\n' +
+      '    - link "运营看板 ↗":\n' +
+      '      - /url: /ops/metrics\n' +
+      '    - link "社区审核 ↗":\n' +
+      '      - /url: /ops/review\n' +
+      '    - text: ●客服工作台\n' +
+      '  - text: 工单状态\n' +
+      '  - combobox "工单状态" [disabled]:\n' +
+      '    - option "已受理"\n' +
+      '    - option "处理中" [selected]\n' +
+      '    - option "已处理"\n' +
+      '    - option "已关闭"\n' +
+      '  - button "刷新工单"\n' +
+      '  - button "退出并清空"\n' +
+      '  - status:\n' +
+      '    - text: 原操作回执未确认，已保留原版本、内容和请求编号。请继续确认后再处理其他工单。\n' +
+      '    - button "继续确认原操作"\n' +
+      '  - heading "处理队列 1" [level=2]\n' +
+      '  - button "保存问题 处理中 ticket_eb07aa183f1640e7a654d4eaea61764a 订单 order_37c43962e1df45d3933769b3c4bdebfb" [disabled]:\n' +
+      '    - strong: 保存问题\n' +
+      '    - text: 处理中 ticket_eb07aa183f1640e7a654d4eaea61764a 订单 order_37c43962e1df45d3933769b3c4bdebfb\n' +
+      '  - text: 处理中 · 版本 2\n' +
+      '  - heading "保存问题" [level=2]\n' +
+      '  - paragraph: 工单：ticket_eb07aa183f1640e7a654d4eaea61764a 订单：order_37c43962e1df45d3933769b3c4bdebfb 接手人：screen-alpha\n' +
+      '  - heading "用户说明" [level=3]\n' +
+      '  - paragraph: 合成反馈：保存图片后仍想了解原订单处理进展。\n' +
+      '  - heading "最近一次客服回复" [level=3]\n' +
+      '  - paragraph: 合成保留回复，转派不会覆盖。\n' +
+      '  - text: 2026/12/2 22:35:45\n' +
+      '  - region "已保留的客服回复":\n' +
+      '    - heading "已保留的客服回复" [level=3]\n' +
+      '    - text: 只读记录\n' +
+      '    - paragraph: 仅展示已保留的客服回复；退款和素材结果以原订单为准。\n' +
+      '    - button "查看回复记录" [disabled]\n' +
+      '  - region "转派原工单":\n' +
+      '    - heading "转派原工单" [level=3]\n' +
+      '    - text: 仅变更接手人\n' +
+      '    - paragraph: 由指定客服继续核对这条工单。回复记录保留，不会重新制作、退款或增加费用；目标权限由服务器复验。\n' +
+      '    - text: 目标客服标识\n' +
+      '    - textbox "目标客服标识" [disabled]:\n' +
+      '      - /placeholder: 输入独立配置的客服标识\n' +
+      '      - text: screen-beta\n' +
+      '    - text: 转派核对理由\n' +
+      '    - textbox "转派核对理由" [disabled]:\n' +
+      '      - /placeholder: 填写10至1000字交接说明，请勿填写密码或完整支付凭证\n' +
+      '      - text: 合成交接说明：请继续核对原订单保存问题。\n' +
+      '    - checkbox "我已核对目标客服 screen-beta 和原工单版本 2，确认仅转派此工单。" [checked] [disabled]\n' +
+      '    - text: 我已核对目标客服 screen-beta 和原工单版本 2，确认仅转派此工单。\n' +
+      '    - button "确认转派原工单" [disabled]\n' +
+      '    - status: 原转派回执未确认，内容已锁定。请使用上方“继续确认原操作”，不能改目标或另建请求。\n' +
+      '  - text: 给用户的回复\n' +
+      '  - textbox "给用户的回复" [disabled]:\n' +
+      '    - /placeholder: 说明核实结果、处理建议或当前进展\n' +
+      '  - button "发送回复" [disabled]\n' +
+      '  - button "回复并标记已解决" [disabled]\n' +
+      '  - paragraph: 工单状态只记录客服沟通进展。退款、素材纠错和重新交付须以原订单实际结果为准。\n' +
+      '  - alert: 请求结果未确认，请保留原请求并查询工单\n' +
+      '  - text: 一品成片 · 柚子创作社 每一份作品，都值得被认真对待。'
+  }
+}
+
+Node.js v24.22.1

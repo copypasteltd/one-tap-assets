@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-02 · 持续构建第十八批 / Confirmed handoff and original request recovery
+
+| 编号 | 本批实际进度 | 未关闭范围 |
+| --- | --- | --- |
+| C27 / T14部分 | 原工单显式转派确认、同key/body恢复，历史回执/当前接手分开，权限true开放 | 目标目录/接收确认通知、追问申诉附件/强制接管及完整协作待 |
+| 验证 | 24单元/17原生、9Edge/4截图、类型/server/preview PASS | 身份消息/ACK故障合成、非真员工/真机验收；双端NOT_RUN |
+| 兼容/隐私 | 原55迁移/旧required及端点保持，仅可选权限扩展；原连接退出/观测撤权清空 | pending仅本连接内存，跨重载恢复/远端推送未实现，完整58/生产false |
+
+[实施边界](../实施/原工单转派确认工作台与同请求恢复-v1.0.md) · [准确证据](../verification/support-transfer-ui-progress-2026-12-02.json)。原生库正常停，Edge/API/pool关闭，开发数据保留，无部署启售。
+
 ## 2026-12-02 · 持续构建第十七批 / Original-ticket assignment handoff
 
 | 编号 | 本批实际进度 | 未关闭范围 |
