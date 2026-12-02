@@ -4,6 +4,7 @@ import type {DTO} from '../shared/contracts/types';
 import {SupportDeskClient} from '../shared/client/support-desk';
 import {supportCategories,ticketStates} from '../shared/client/support';
 import {SupportRepairPanel} from './support-repair';
+import {ManagedReplyHistory} from './support-history';
 import './support-console.css';
 
 function SupportConsole(){
@@ -33,6 +34,7 @@ function SupportConsole(){
             <h3>用户说明</h3><p className="desk-message">{detail.message??'暂无说明'}</p><div className="desk-evidence">{detail.attachment_asset_ids.map((id,index)=><button className="quiet" disabled={busy} key={id} onClick={()=>void run(async()=>{setImage('');const proof=await desk.current.evidence(detail.summary.ticket_id,id);if(proof.asset_id!==id||proof.mime_type!=='image/png')throw new Error('证明回执不匹配');setImage(`data:image/png;base64,${proof.bytes_base64}`);})}>查看证明图片 {index+1}</button>)}</div>
             {image&&<figure><img src={image} alt="当前工单的授权证明图片"/><button className="quiet" onClick={()=>setImage('')}>收起证明图片</button></figure>}
             {detail.response&&<div className="desk-response"><h3>最近一次客服回复</h3><p className="desk-message">{detail.response.message}</p><small>{new Date(detail.response.updated_at).toLocaleString()}</small></div>}
+            <ManagedReplyHistory key={detail.summary.ticket_id+':'+detail.summary.revision+':'+repairRefresh} desk={desk.current} ticketId={detail.summary.ticket_id} locked={busy||pending} onUnavailable={()=>{setDetail(undefined);setImage('');setMessage('');setError('原工单回复已不可查看，已清空当前私有内容。请重新查询账户与隐私状态。');}}/>
             {detail.summary.state==='OPEN'&&<button disabled={busy||pending} onClick={()=>void run(()=>act('CLAIM'))}>接手这条工单</button>}
             {detail.summary.state==='PROCESSING'&&<><label>给用户的回复<textarea maxLength={2000} disabled={busy||pending} value={message} onChange={e=>setMessage(e.target.value)} placeholder="说明核实结果、处理建议或当前进展"/></label><div className="desk-actions"><button disabled={busy||pending||!message.trim()} onClick={()=>void run(()=>act('REPLY'))}>发送回复</button><button className="quiet" disabled={busy||pending||!message.trim()} onClick={()=>void run(()=>act('RESOLVE'))}>回复并标记已解决</button></div></>}
             {detail.summary.state==='RESOLVED'&&<button disabled={busy||pending} onClick={()=>void run(()=>act('CLOSE'))}>关闭已解决工单</button>}

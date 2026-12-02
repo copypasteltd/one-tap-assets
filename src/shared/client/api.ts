@@ -21,10 +21,12 @@ export function apiBase(value: string, allowLocal = false): string {
   return value.replace(/\/$/, '');
 }
 export class ApiClient {
-  private session: DTO<'Session'> | null = null;
+  private session: DTO<'Session'> | null = null; private identityGeneration=0;private identityListeners=new Set<()=>void>();
   constructor(private readonly base: string, private readonly transport: Transport, private readonly onExpired: () => void = () => {}, private readonly allowLocal = false) {}
   get userId(): string | null { return this.session && Date.parse(this.session.expires_at) > Date.now() ? this.session.user_id : null; }
-  setSession(session: DTO<'Session'> | null): void { this.session = session; }
+  get identityVersion():number{return this.identityGeneration;}
+  observeIdentity(listener:()=>void):()=>void{this.identityListeners.add(listener);return()=>{this.identityListeners.delete(listener);};}
+  setSession(session: DTO<'Session'> | null): void { this.session = session;this.identityGeneration++;for(const listener of this.identityListeners)listener(); }
   async call<K extends Operation>(operation: K, options: CallOptions<K> = {}): Promise<Response<K>> {
     const endpoint = endpoints[operation]; const headers: Record<string, string> = { Accept: 'application/json' };
     const wireBody = options.body !== undefined ? JSON.stringify(options.body) : endpoint.method !== 'GET' ? '{}' : undefined;

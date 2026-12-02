@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — Reply history UI / 持续构建第十六批
+
+- C27/T14新增买家共享帮助页与客服详情的只读回复历史UI：明确查看/刷新/更早/收起、旧记录gap，原工单/连续序号/固定游标窗口严格校验。错误清空历史，身份变化/退出/隐藏或观测到撤权清空私有回复，迟到不回填，不写本地存储或自动提交工单。
+- 32单元/11原生、10项实际Edge页面/5截图及类型/server/preview PASS；[准确证据](docs/verification/support-history-ui-progress-2026-12-02.json)保留分页夹具页首游标错误、脚本Playwright API/辅助函数遮蔽process导致类型构建失败、首浏览器启动与鼠标focus断言失败，不改标旧尝试。
+- [实际页面](docs/media/support-history-ui/capture-manifest.json)：买家真实Fastify/PG注入GET、客服真实同源HTTP，实际签名过期与隐私请求，身份/正文/付款均合成，非双端真机/真实客服验收；所有所属浏览器与API/库连接正常关闭。
+- 原54迁移/API/契约生成入口/设计品牌/旧用例/前十五批证据保持；无新迁移或生产变更，双端NOT_RUN。C27/T14仍部分，追问/转派/附件/全工作台与真实门槛继续，无启售部署。
+
 ## 2026-12-02 — Retained private support replies / 持续构建第十五批
 
 - C27/T14新增原工单已保留客服回复历史：原处理REPLY/RESOLVE有界追加、原最新投影不改；本人/support:read只读分页，签名绑定身份/原工单/15分钟固定到期与序号上界；旧最后回复明确LEGACY/null版本与gap，不补造覆盖历史。正文仅原private，原receipt整字段清除/不复活，直接改删历史拒绝。

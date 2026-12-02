@@ -1,0 +1,803 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T13:36:45.839Z",
+  "scope": "BUYER_AND_STAFF_RETAINED_REPLY_HISTORY_READ_ONLY_UI",
+  "base_commit": "79f7806f9239efb946ca5845d79dc3d118ab6a9a",
+  "source_set_hash": "d7d24b029115500e033f06d26d67485c95ad1986a180af8ca2e70303b36fe3b0",
+  "source_files_total": 687,
+  "source_files": [
+    {
+      "path": "src/preview/fixtures.ts",
+      "sha256": "fd1c4e8fce7b4fd51338460fee37592e58a2e92e9bbf548a15d7d2eff218a89b"
+    },
+    {
+      "path": "src/preview/support-history.tsx",
+      "sha256": "131d6dc65890edbddd5ae1729a399f93da28b019411af612ee01e78eb38dde75"
+    },
+    {
+      "path": "src/preview/support-main.tsx",
+      "sha256": "fbe70d6d11838d39cc1bfd15a3bc12839db4bd59e9dc9855fbe6c0c130a6e1e5"
+    },
+    {
+      "path": "src/shared/client/api.ts",
+      "sha256": "c554075a2fa21b59942cedd2b588a311ce3f9031e0195a1e1a389968e10b4841"
+    },
+    {
+      "path": "src/shared/client/support-desk.ts",
+      "sha256": "750b04e6ac58273f15beaf62a8e5ecf3f4023ff17f9782742f32f152fdddb296"
+    },
+    {
+      "path": "src/shared/client/support-reply-history.ts",
+      "sha256": "bc182fafc6d69b63a816ab05ca99371fe37da9b029d5283ca8d1c12a1a03a933"
+    },
+    {
+      "path": "src/shared/ui/help.tsx",
+      "sha256": "3f05f06d3a515b90fdbb7bc5c4f6ef5f140a0e8b5151fbf65eca1b07b3aa757a"
+    },
+    {
+      "path": "src/shared/ui/support-history.css",
+      "sha256": "3df9cbe8ca1801eb6202c5b8efc0cc2848e9adeff2946ec71db2c7ef7cd1884f"
+    },
+    {
+      "path": "src/shared/ui/support-reply-history.tsx",
+      "sha256": "30db32590aaa3b6d236b2aa077b2a2f8200a72108774b818b72c61760d27cdf3"
+    },
+    {
+      "path": "src/shared/ui/use-reply-history.ts",
+      "sha256": "ddb15341c49926469c79e33ee835bbb73c959d4d02c26c757256b7c5bea2ab99"
+    },
+    {
+      "path": "tests/unit/support-reply-history-client.test.ts",
+      "sha256": "39f477e2faa9fc8e0babf28c352e6abf263aeef850740433672acb97b776e6ec"
+    },
+    {
+      "path": "scripts/record-support-history.ts",
+      "sha256": "211efcfd9ff812a25c88a20aa31f0677603f841eb04c7630f6cc71f7e620e0d6"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/agent-stage-result.schema.json",
+      "sha256": "e2b096e294dab003b8f7d7e81b4239c14be5a9bf96d90288a98b49c60cb30969"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/cleanup-receipt.schema.json",
+      "sha256": "eb00e5401cb86166ad288fc19c43002f9997071d2a166ad77ce79cb499781f4c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-contract.schema.json",
+      "sha256": "7038ade984f1bfb2c3662dadd3dcfddeaf4b5cfce7b76783da8f49e4e636b950"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-fixtures.json",
+      "sha256": "b4bf3c18b9751b499c84b9e9cd38d3c2bafed3d2ffeed6117ae380ddfde0285d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-quote-binding.schema.json",
+      "sha256": "45e57cc548dc7d732cb2b313b8d66d80c1e8b3760d5c243371f421d10dc0e84d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/contract-fixtures.json",
+      "sha256": "c860e605ea44358adcbd3cc1e325a09d90f0fe07c1e61240549917dd6af0de62"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoint-catalog.md",
+      "sha256": "c1e92b5c84e0fa32bd459e4f22f1e8d160b1e901175867bfa1dd6170c6289428"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoints.json",
+      "sha256": "f9a4dbba570862189f4e65db0c91822c9cfc9a601363dec89c817a89154311aa"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/execution-snapshot.schema.json",
+      "sha256": "4322020530747496a609fb8249021f3d1333f20dfd61b87263a8768f3f02ff33"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "b03837b88d2c95c9060c37a3591bf4465775ab661338331732ae09d67e4d2123"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "d4a8f48f1da8f44a16eee756e4bf26ea8cf18843afe7bc8e73ef52fff4d585f1"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "69cf2b1f9d9e3975d525b463fa25e393e3b09bcc1197960655088254bc3c3bdd"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/product-identity-lock.schema.json",
+      "sha256": "79bb376aef4fce065f2fba7c7c53fc0b4a18926d02075c1023f3d83aae969334"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/provider-submission.schema.json",
+      "sha256": "20a80e1cbea3b4f22f452504f0eb010aedea577e0b4bc327a447ec0a7a2a5805"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/review-packet.schema.json",
+      "sha256": "c4347c5c8750523e9d52b094bd4d0255e5f44813dd46bc1b65041c65d27ddb73"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/tool-call-intent.schema.json",
+      "sha256": "948f6e97c554a5b7bfaa16641563b887ad00ad4848100864a80b3503df94be45"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/openapi-3.1-schema.json",
+      "sha256": "d822625144137ef68810823f453c39936b011b402e45f0b35a94a6fd91df284b"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/source-record.json",
+      "sha256": "f3907628c3bfb7bef854d9148b607ed97414845d0880d332150a1e663672cb63"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/README.md",
+      "sha256": "2567f644fe7776898a2b8cd65af69de09c3bc27692fe50e61445f36be7233fb9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/registry.json",
+      "sha256": "c2c0421493f3e678e8eb23a5d71b4949c691c01fcd8548961e10fb5160b2a8ab"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-core/SKILL.md",
+      "sha256": "5fa927abe00debc54a5b8e43e2bbf72c9198af1856f81560097f5d52e4bf7e9c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-plan/SKILL.md",
+      "sha256": "d40a92dd93bbc17d4cda06f39f9e389576819fd0ed8d3ecf41672415b7eaf299"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-post/SKILL.md",
+      "sha256": "28ca65e35707a1a4fdf5780c545edd88344a081741b2bcc4010618972f69a5c9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-produce/SKILL.md",
+      "sha256": "a2a2d08de965fe70c03e291d697745a0b62e0b8cbb8d6026100cca05e89d202b"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-facts/SKILL.md",
+      "sha256": "aef04cc89ba1d1c199aeef45b1df0ab9f5d5fea5549845552ac091020d71da99"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-style/SKILL.md",
+      "sha256": "4099debe0afebfa007042d97e7b2a0bdf9860626e8aa32886429a87dcc183604"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-appetite-flash/SKILL.md",
+      "sha256": "5675806b5f8852efc3a86d47e5237f0ce272558eaaa83df69c9f8769c5931130"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-color-pop/SKILL.md",
+      "sha256": "5f5b0cf65e8d19f9cf5b24b183742413a9055ea50f1723dcf0f0f77fee6a7a9d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-feature-cards/SKILL.md",
+      "sha256": "b52ffe606d5ad7a6c6ecc8d4d131387b17e52764f0d40055ac601d24d1b983e1"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-fresh-daily/SKILL.md",
+      "sha256": "e17745b4c39b8380d743510c4503db879202ff709af0017e57ccb60c49e59340"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-home-calm/SKILL.md",
+      "sha256": "8e2e9c2985d940ed1d41a0bcc49fc0abf19e605be72aa8ff28ec67466ef70c5c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-launch-story/SKILL.md",
+      "sha256": "bbcfcf51a9a7315d64d4d6f10d2d03b3121a129539ba8050e71d23dec6fe9b7d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-minimal-clean/SKILL.md",
+      "sha256": "4d314637519ba5e8c65ff730b160a57c726bd70d052ce25ae967f2e109cf9b9a"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-portrait-social/SKILL.md",
+      "sha256": "5e24f216a23c40754dbaca3a599e016b048bbb774959d5d86a67feba63f2ae21"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-quiet-luxury/SKILL.md",
+      "sha256": "da47d4cdabc4e33899b1e1337d521006f1e4e8b57818cad2addc918d1f46ce02"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-warm-handmade/SKILL.md",
+      "sha256": "731183976a401a1273e961b74aa3ddf7d47640a91c7589cb3344bc57772d3632"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-copy/SKILL.md",
+      "sha256": "4445d47acb254472e9952f488bf21a4d89f30fd74d10515b5be96a3f3fc703c5"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-images/SKILL.md",
+      "sha256": "2f31763f4c2738c6e290611115543bd38782fcc70626803b34fb087c4abfb260"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-video/SKILL.md",
+      "sha256": "270aebe5156d7e9f0b2d3799e2e19ec385c9953a4c5319e9efcd7954e33f7404"
+    },
+    {
+      "path": "assets/presets/presets.v3.1.json",
+      "sha256": "a1489fc8d1866a8d8902b210db64e6f168c1d92e9fe59fa349e6fa7d9bcc41cc"
+    },
+    {
+      "path": "assets/blueprints/云端方案映射.v3.1.json",
+      "sha256": "0c4ba7319313aa2bdea826b218300afeaa85b1bd1fe19c7bc9d6ac63038668fa"
+    },
+    {
+      "path": "assets/design/柚子创作社/v1.0/design-tokens.json",
+      "sha256": "00da44c3cecb74ca9b34a746bddb4e83c18d1358dfca206157a104425ad1177e"
+    }
+  ],
+  "build_id": "2026-12-02T13-27-47-719Z-2c1ac902",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/support-history-ui-2026-12-02/unit-compat-final.json",
+      "sha256": "8870a164ab487888f6774eca766a9c272a9081ae86f696b8ceffc15df226ea2b",
+      "status": "PASS",
+      "name": "unit-compat-final",
+      "success": true,
+      "tests": 32,
+      "passed": 32,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796218293532
+    },
+    "native": {
+      "path": "docs/verification/support-history-ui-2026-12-02/native-final.json",
+      "sha256": "08a4f21ec2cd47708ee8c948c63a7700b63dcf55cc45485d13e6b24bbf50ff77",
+      "status": "PASS",
+      "name": "native-final",
+      "success": true,
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796217521212
+    },
+    "types": "PASS",
+    "browser": {
+      "path": "docs/verification/support-history-ui-2026-12-02/browser-final.json",
+      "sha256": "4dac195d95d60c8540441760601a243447bcb18a2bd4766e293b0c1c9eda668c",
+      "status": "PASS",
+      "checks": 10,
+      "screenshots": 5,
+      "actual_browser": "Native Microsoft Edge, project-owned persistent test profile",
+      "buyer_transport": "Playwright exposeBinding calls real Fastify app.inject/PG; not a network request from browser to buyer API",
+      "staff_transport": "Same-origin actual HTTP management API and PostgreSQL",
+      "browser_bridge": "NOT_CONNECTED; no active-user tab read or changed",
+      "media_manifest": "docs/media/support-history-ui/capture-manifest.json"
+    },
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 16592,
+          "log_path": "runtime/delivery-builds/2026-12-02T13-27-47-719Z-2c1ac902/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1360,
+          "log_path": "runtime/delivery-builds/2026-12-02T13-27-47-719Z-2c1ac902/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T13-27-47-719Z-2c1ac902\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T13-27-47-719Z-2c1ac902\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1923,
+          "log_path": "runtime/delivery-builds/2026-12-02T13-27-47-719Z-2c1ac902/preview.log",
+          "log_sha256": "dc2723e764b4caae0b1f61e611260a3a93b45ef3d82371c4e7b86bb76bb594ae"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/build-exec.log.txt",
+          "sha256": "dc2723e764b4caae0b1f61e611260a3a93b45ef3d82371c4e7b86bb76bb594ae",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-14-55-893Z-108e1911-typecheck.log.txt",
+          "sha256": "b9a918b82a533f2ed562f14e3896336ba5b935c2d937f1e9074720c896250a6d",
+          "status": "FAIL"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-14-55-893Z-108e1911-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-14-55-893Z-108e1911-exec.log.txt",
+          "sha256": "30eeb36f48b76c8c500f8deae561e4a8213702675eee0fe168a1fa394328ea3e",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-17-39-387Z-c5a101f3-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-17-39-387Z-c5a101f3-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-17-39-387Z-c5a101f3-exec.log.txt",
+          "sha256": "5f59204a2747f25ecd86f5f0953409daf611be090e978d49a6b480ffa48bdb9d",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-22-41-198Z-ed295167-typecheck.log.txt",
+          "sha256": "cfd1b8a2bf85672d1531caeb056411f159275600c920df575bca26b4c46c0c52",
+          "status": "FAIL"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-22-41-198Z-ed295167-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-22-41-198Z-ed295167-exec.log.txt",
+          "sha256": "b82abc66e919fee5a264c471fb3f17fc518bc2acd849b685707b3393f65844f6",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-25-17-102Z-88b9254e-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-25-17-102Z-88b9254e-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-25-17-102Z-88b9254e-exec.log.txt",
+          "sha256": "58ff161a12648fe5869f321824a7800a74852974c213e019b6d378f5371cd064",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/types-attempt3.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        }
+      ]
+    },
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C27": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: buyer shared Help and staff support workbench now expose explicit read-only retained reply history, original signed pagination, gap notice, refresh/collapse and fail-closed memory clearing on errors/revocation/identity/logout/hide. Buyer followups, transfer, report/appeal attachments and complete collaboration still open.",
+    "T14": "PARTIAL: original trace, recorded labor and retained-reply API plus buyer/staff history UI subsets exist; complete real metrics/full cost, C26 operational workbench and remaining C27 workflows/production acceptance still open."
+  },
+  "migration": {
+    "added": null,
+    "published_migrations_unchanged": 54,
+    "no_new_migration": true,
+    "only_existing_migrations_in_isolated_test_schemas": true,
+    "main_development_schema_or_production_migrated": false
+  },
+  "contracts": {
+    "published_contracts_generated_clients_unchanged": true,
+    "new_backend_routes": false,
+    "existing_reply_history_backend_unmodified": true,
+    "old_tests_unchanged": true,
+    "old_design_and_brand_unchanged": true,
+    "previous_reports_unchanged": 15
+  },
+  "asserted_boundaries": [
+    "Both buyer and staff surfaces use explicit view/refresh/load-earlier/collapse actions and existing GET reply-history endpoints; no automatic history fetch when selecting a ticket. No reply POST, order/refund/revision or provider purchase is triggered by the new panels.",
+    "Shared reader validates exact original ticket, coverage,0-to100 sequence upper bound, continuous descending sequence, decreasing known ticket revisions, legacy/null marker, valid UTC milliseconds, character/byte capacity and cursor progress. Limit10 pages require full expected contiguous slices; mixed snapshots, gaps, duplicates and malformed responses refuse.",
+    "Reader is memory-only and generation-fenced. Concurrent more shares the same flight; refresh aborts/discards old flight and begins from current first page. Any failed read clears all accumulated reply bodies/cursors, never displays raw backend/network error strings or combines old and fresh snapshots.",
+    "401/403/404/410 or account/session change produces blocked state and parent page removes latest-detail body/images/history, not just the failing panel. Buyer ApiClient gains nonsecret identity version/observer notification; logout or same-account attach clears mounted history. Original API auth/payment/idempotency logic is not changed.",
+    "Taro hide and browser visibility handler pause/clear history, suppress late responses, and visible return needs explicit read; unmount unsubscribes/cancels. Help hides latest detail on Taro hide; staff exit/disconnect aborts connection requests and unmounts history. No persistent storage of history body/cursor/management credential.",
+    "Buyer panel lives in original owned feedback detail; staff panel lives in original content_available detail. Staff in-flight/uncertain writes remain original-key operations and disable history actions through existing busy/pending scope. No new permission grants or retained-body table.",
+    "Legacy gap, surviving-last-reply/null revision and retained-only coverage are explicit in both panels. No full transcript/reconstructed missing-message claim, and resolved communication remains separate from real refund/material result.",
+    "Native Edge actually exercised buyer first10/next2 pages, collapse, backend rejection of original signed cursor rewritten with past expiry, explicit restart,320px layout/keyboarding, logout, real staff HTTP pages, legacy-gap rendering, actual privacy request then history410 clearing complete private detail, exit/storage empty and360px layout. No UI-generated mutation observed.",
+    "Browser buyer preview scenario is opt-in and refuses without an injected controlled transport; the binding delegates only GET to actual isolated Fastify/PG. It does not bypass production auth or replace native-host acceptance; staff uses actual same-origin HTTP bearer auth. Fixture seeds replies/privacy via native API separately from read-only UI.",
+    "32 selected unit checks include202 full bounded-count/legacy combinations(0..100 x2), delayed-flight cancellation, malformed/mixed pages, errors/identity clearing and unchanged API/support/repair clients.11 selected original native reply/support checks run unchanged; no full-suite or native-device certification.",
+    "All54 published migrations, existing contracts/generated clients, original tests, frozen design/brand and prior15 batch reports remain byte-identical. No server, payment, frozen execution/UNKNOWN/budget/deadline/album changes or new migration/production-schema apply."
+  ],
+  "attempts": [
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/unit-attempt1.json",
+      "sha256": "248207bcab10e76e97f94a5d46daba236350a0cf368fd60716e1d38fa079212c",
+      "status": "FAIL",
+      "name": "unit-attempt1",
+      "success": false,
+      "tests": 18,
+      "passed": 17,
+      "failed": 1,
+      "pending": 0,
+      "start_time": 1796217122780
+    },
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/unit-attempt2.json",
+      "sha256": "25d30eb88aac35aed1304dff0c8f8d5588f9f21ca1e2299953330a4dd3766912",
+      "status": "PASS",
+      "name": "unit-attempt2",
+      "success": true,
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796217181657
+    },
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/unit-final.json",
+      "sha256": "96968fbd6fe04401e0c701312329aef8fac33041e09a9cf1197a52ed1978b567",
+      "status": "PASS",
+      "name": "unit-final",
+      "success": true,
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796217917880
+    }
+  ],
+  "build_attempts": [
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/build-2026-12-02T13-14-55-893Z-108e1911.json",
+      "sha256": "3c5764dda6459ad86e24186a23c4fc97419f9579a5ebd491d3a35906cbdff6dc",
+      "status": "FAIL_SELECTED",
+      "id": "2026-12-02T13-14-55-893Z-108e1911",
+      "source_set_hash": "ed06a4731862a9caec60611d860386d6fec2c07798f521b9314dc8e89603d9d7",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "logs": [
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-14-55-893Z-108e1911-typecheck.log.txt",
+          "sha256": "b9a918b82a533f2ed562f14e3896336ba5b935c2d937f1e9074720c896250a6d",
+          "status": "FAIL"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-14-55-893Z-108e1911-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-14-55-893Z-108e1911-exec.log.txt",
+          "sha256": "30eeb36f48b76c8c500f8deae561e4a8213702675eee0fe168a1fa394328ea3e",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/build-2026-12-02T13-17-39-387Z-c5a101f3.json",
+      "sha256": "7b799fbbb69620f9d7eb94427bada4d10c4e79e28fff688a70c3ddec9afc74e2",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T13-17-39-387Z-c5a101f3",
+      "source_set_hash": "1bd2507dd6498105c2c6f14d2e4090381dbefa25317d4157964a1d3c612d9e57",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "logs": [
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-17-39-387Z-c5a101f3-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-17-39-387Z-c5a101f3-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-17-39-387Z-c5a101f3-exec.log.txt",
+          "sha256": "5f59204a2747f25ecd86f5f0953409daf611be090e978d49a6b480ffa48bdb9d",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/build-2026-12-02T13-22-41-198Z-ed295167.json",
+      "sha256": "da891568a596abc3d1397669a49cb3d35ed35559c8b2ca927d10e8645ed35124",
+      "status": "FAIL_SELECTED",
+      "id": "2026-12-02T13-22-41-198Z-ed295167",
+      "source_set_hash": "26f2d4e9599dde4676751b09172acba9f0547149585d384cb7506a5edcee1e87",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "logs": [
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-22-41-198Z-ed295167-typecheck.log.txt",
+          "sha256": "cfd1b8a2bf85672d1531caeb056411f159275600c920df575bca26b4c46c0c52",
+          "status": "FAIL"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-22-41-198Z-ed295167-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-22-41-198Z-ed295167-exec.log.txt",
+          "sha256": "b82abc66e919fee5a264c471fb3f17fc518bc2acd849b685707b3393f65844f6",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/build-2026-12-02T13-25-17-102Z-88b9254e.json",
+      "sha256": "20ac8108231b8c62a11a67e3c18ce1af8c3472d596e1c7829bf197c11541eb03",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T13-25-17-102Z-88b9254e",
+      "source_set_hash": "f84e9c87adf2cf08223ff8ddf7772d9d81864a840012e0c2fcfbb4c923efdd71",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "logs": [
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-25-17-102Z-88b9254e-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-25-17-102Z-88b9254e-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-history-ui-2026-12-02/2026-12-02T13-25-17-102Z-88b9254e-exec.log.txt",
+          "sha256": "58ff161a12648fe5869f321824a7800a74852974c213e019b6d378f5371cd064",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "browser_attempts": [
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/browser-attempt1.log.txt",
+      "sha256": "fe9e1200b26afa785bb3305dd37b3b29e77280790921a32ef57ceb7270b8852c",
+      "status": "FAIL",
+      "name": "attempt1"
+    },
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/browser-diagnostic.log.txt",
+      "sha256": "0411d8c8cdc7e90f798d52c8168ad28211cd635e0a622f33f0bbe78bd4a016e3",
+      "status": "PASS",
+      "name": "diagnostic"
+    },
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/browser-attempt2.log.txt",
+      "sha256": "d5cb93ac20ad08c98f31fc6e28ac30a6be498faa00e1580be4e4989b08480147",
+      "status": "FAIL",
+      "name": "attempt2"
+    },
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/browser-attempt3.log.txt",
+      "sha256": "58e05c6b22c4e14cb529b45160fdb5272531f8662ff0282b1610a9a5c156ca3c",
+      "status": "FAIL",
+      "name": "attempt3"
+    },
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/browser-attempt4.log.txt",
+      "sha256": "56192a6558400770f53b559bc13c1b9706caa8b7ed682b361c11a9c92cd3bf99",
+      "status": "PASS",
+      "name": "attempt4"
+    }
+  ],
+  "partial_browser_media": [
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/browser-attempt3/01-buyer-history.png",
+      "sha256": "f96cfb3733e03d91c47c1d91012504f61d6b196da4515dd4abdb016b20454514",
+      "bytes": 84674,
+      "status": "PARTIAL_BEFORE_KEYBOARD_CHECK_FAILURE"
+    },
+    {
+      "path": "docs/verification/support-history-ui-2026-12-02/browser-attempt3/02-buyer-expired-cleared.png",
+      "sha256": "13ea7d89c5a1e37cdffe111d2abee6ec2bbe49124295fd3f1d4bf9894d19b7be",
+      "bytes": 64211,
+      "status": "PARTIAL_BEFORE_KEYBOARD_CHECK_FAILURE"
+    }
+  ],
+  "media_files": [
+    {
+      "path": "docs/media/support-history-ui/01-buyer-history.png",
+      "sha256": "1baa6ff1b05a68dfef8099df1a6d3cf474f68656efc16dccdec84f8eb6cfde62",
+      "bytes": 85431
+    },
+    {
+      "path": "docs/media/support-history-ui/02-buyer-expired-cleared.png",
+      "sha256": "7f80c78722a52c4eaa39f0183eec541aef53cec5fdf7a74942b2a605a703a46e",
+      "bytes": 64651
+    },
+    {
+      "path": "docs/media/support-history-ui/03-staff-history.png",
+      "sha256": "49473ab79f49930b2931ef44d84703e810004578870feaabf95b06566e4094e7",
+      "bytes": 93352
+    },
+    {
+      "path": "docs/media/support-history-ui/04-staff-legacy-gap.png",
+      "sha256": "9033a45959cd200f10bea32ba86e278d6ab0833020089362585cbba5253159cd",
+      "bytes": 110660
+    },
+    {
+      "path": "docs/media/support-history-ui/05-staff-withdrawn-cleared.png",
+      "sha256": "be51e7e319d423c93de42038a22ea7e3658881b0a002b8ae204d5d223d95eb96",
+      "bytes": 79510
+    }
+  ],
+  "failure_history": [
+    "Prefinal audit initially compared historical source-file hashes from early batch reports with current source; it correctly saw older application bytes differ but this was the wrong audit scope. Corrected old reports to byte-compare with HEAD and validate retained archived evidence; only current report source refs are matched to current source. No original report/source was changed to silence the check.",
+    "First positive-domain pagination fixture used page first sequence rather than page last sequence in its synthetic cursor, causing continuous-sequence rejection. Fixed the test cursor to original backend semantics; validation and service limit/expiry unchanged. Original17pass/1fail report retained.",
+    "Build13-14 typecheck failed because recording script called nonexistent Playwright page.unexposeBinding. Replaced with single exposed binding and bounded expiry-control flag. Server/preview produced but selected build remained FAIL, never claimed all selected passed.",
+    "Browser attempt1 Edge exited before opening the page; Playwright reported owned process exit/cleanup and no screenshots. One independent native launch diagnostic using project-owned persistent profile succeeded; then recorder used project-local profile/temp rather than user browser state.",
+    "Build13-22 and browser attempt2 failed before page use because local seed helper named process shadowed Node process.env for the new temp-path setup. Renamed the helper to seedReply; retained type/runtime logs, no production behavior weakened.",
+    "Browser attempt3 completed buyer pagination/expired cursor but failed an outline assertion after mouse-only programmatic focus; retained2actual partial screenshots. Changed test to send actual Tab keyboard input before focus, not CSS/a11y threshold. Browser attempt4 passed all10checks and5screenshots; no posthoc fabricated frame.",
+    "Browser extension bridge was unavailable; no user active browser snapshot/screenshots claimed. Actual page evidence came from owned native Edge/Playwright, whose context and isolated API/pool were closed. Early failed builds/partial screenshots do not inherit final PASS."
+  ],
+  "attempt_source_authority": "Final UI/code/tests/script snapshot matches current build and browser capture manifest. Earlier unit/native executions are relevant unchanged application/test bytes where scripts alone changed; final source hashes and all attempt raw reports kept, no complete intermediate snapshots claimed.",
+  "test_authority": {
+    "actual": [
+      "Native Edge executes current React shared buyer page and staff workbench, actual screenshots/DOM/keyboard/layout checks",
+      "Actual original Fastify authentication/reply pagination and PostgreSQL; staff real HTTP, buyer in-process route injection behind test binding",
+      "Real signed original cursor expiry rejection, privacy withdrawal410 and client memory-state handling",
+      "Exact current source/build/media hashes and original migrations/contracts/tests/design comparison"
+    ],
+    "synthetic": [
+      "Buyer/staff identities/tokens and reply texts/legacy fragment",
+      "Read-only test transport/expiry fault and synthetic original order/payment data",
+      "Browser shared-mini host lifecycle simulation; no installed Alipay/Douyin host or real device"
+    ],
+    "not_claimed": [
+      "True mini-host/real-device/browser-screenreader acceptance",
+      "Actual customer support/real funds or semantic quality",
+      "Immediate unsolicited server push when privacy revoked remotely; client clears on observed error/identity/hide, no revocation subscription",
+      "Complete C27 collaboration or full58/production readiness"
+    ]
+  },
+  "limitations": [
+    "C27/T14 remain partial. This adds history reading UI only, not buyer followup/transfer/report-appeal attachments or complete operations workbench. Existing bounded history capacity and old missing-message gaps remain unchanged.",
+    "Browser preview buyer transport uses real backend injection, not device network/SDK and not real buyer auth from the simulated preview token. Screenshot/React behavior is real but native host, screen readers, session expiry timer and real support workload still require independent validation.",
+    "Privacy withdrawal clears displayed data after an observed failing read; no server push/permanent polling revalidation or remote cache erasure. Hiding clears this reader, not a proof of wiping browser memory/OS swap or all existing parent-page state. Caches/backup policy and full employee/user retention governance remain separate.",
+    "Identity observers notify mounted history on setSession/logout/401 and same-account attach. Passive wall-clock token expiry without any event/request is not a new timed subscription; unknown/unmounted surfaces are not globally rewritten by this batch.",
+    "Reply reader requires ordinary AbortController support as already used in shared app; actual Alipay/Douyin engine support not certified. A transport may ignore abort, but generation/identity guards suppress late publication. Original Taro request timeout and staff20s timer stay.",
+    "New CSS follows existing C/06 visual baseline and includes keyboard focus/minimum targets/error feedback; browser narrow layout verified but no full app accessibility/security audit, new font/theme redesign or hostile same-UID/DB-owner isolation proof.",
+    "Tests/browser used only isolated schemas with existing54 migrations; main development/production not migrated. Type/server/preview PASS; mini builds NOT_RUN/excluded. No paid service/generation/payment/cloud/sale toggles changed."
+  ],
+  "resources": {
+    "database": "Owned native PostgreSQL normally fast-stopped; original development data preserved; isolated app pools/schemas closed",
+    "browser_tabs": "All owned Edge pages/context closed, no user tabs modified",
+    "services": "No persistent deployment or test API"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

@@ -146,6 +146,11 @@ function response(operation:string,path:string,body:any,key=''):unknown{
   }
 }
 const transport:Transport=async request=>{
+  if(new URLSearchParams(location.search).get('scenario')==='support-history'){
+    const bridge=(window as unknown as {__YPCC_SUPPORT_HISTORY_TRANSPORT__?:Transport}).__YPCC_SUPPORT_HISTORY_TRANSPORT__;
+    if(bridge)return bridge(request);
+    return {status:503,headers:{},data:{code:'CONTROLLED_REPLAY_REQUIRED',message:'回复历史回放需要受控的原工单服务连接'}} satisfies WireResponse;
+  }
   if(new URLSearchParams(location.search).get('scenario')==='account-bindings'){
     const bridge=(window as unknown as {__YPCC_ACCOUNT_BINDING_TRANSPORT__?:Transport}).__YPCC_ACCOUNT_BINDING_TRANSPORT__;
     if(bridge)return bridge(request);
@@ -210,7 +215,8 @@ export const previewHost:HostPort={platform:'alipay',transport,
     if(path==='demo_image_detail'&&attempt===1){const {ClientError}=await import('../shared/client/api');throw new ClientError('ALBUM_PERMISSION_DENIED','Synthetic permission rejection');}
     return path==='demo_video'&&attempt===1?'UNKNOWN':'SAVED';
   },copy:async text=>{await copyBrowserText(text);}};
-export function attachPreview(client:{attach(session:DTO<'Session'>):void;remember(ids:Record<string,string>):void}){
+export function attachPreview(client:{attach(session:DTO<'Session'>):void;remember(ids:Record<string,string>):void;logout():void}){
+  if(new URLSearchParams(location.search).get('scenario')==='support-history')Object.assign(window,{__YPCC_SUPPORT_HISTORY_SESSION__:{attach:(value:DTO<'Session'>)=>client.attach(value),logout:()=>client.logout()}});
   client.attach(session as DTO<'Session'>);client.remember({productId:'demo_product',analysisId:'demo_analysis',planId:'demo_plan',orderId:'demo_order'});
   if(new URLSearchParams(location.search).get('scenario')==='draft-resume'){
     const variant=first.execution_variants[0]!;

@@ -1,0 +1,8 @@
+E:\dev\sandbox\支付宝黑客松\一品成片\scripts\record-support-history.ts:16
+ const origin=await env.app.listen({host:'127.0.0.1',port:0}),owned=local('runtime/preview-recordings/support-history-ui');await mkdir(owned,{recursive:true});const temp=resolve(owned,'temp');await mkdir(temp,{recursive:true});process.env.TEMP=temp;process.env.TMP=temp;process.env.TMPDIR=temp;
+                                                                                                                                                                                                                                               ^
+
+TypeError: Cannot set properties of undefined (setting 'TEMP')
+    at <anonymous> (E:\dev\sandbox\支付宝黑客松\一品成片\scripts\record-support-history.ts:16:240)
+
+Node.js v24.22.1

@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {useDidHide,useRouter} from '@tarojs/taro';
+import {useDidHide,useDidShow,useRouter} from '@tarojs/taro';
 import {View,Text,Button,Textarea,Image} from '@tarojs/components';
 import type {DTO} from '../contracts/types';
 import type {LocalPhoto} from '../platform/ports';
@@ -7,6 +7,7 @@ import {ClientError} from '../client/api';
 import {SupportSubmission,supportCategories,ticketStates} from '../client/support';
 import {client} from './runtime';
 import {Action,More,Notice,Panel,ResourceState,navigate,useAction,usePagedResource,useResource} from './base';
+import {BuyerReplyHistory} from './support-reply-history';
 
 export function Help(){
   const route=useRouter();const orderId=route.params.order_id;
@@ -26,11 +27,11 @@ export function Help(){
 function SupportCenter({buyer,order}:{buyer:string;order:DTO<'Order'>|null}){
   const action=useAction(),alive=useRef(true);const [category,setCategory]=useState<DTO<'TicketRequest'>['category']>('OTHER');
   const [text,setText]=useState(''),[photos,setPhotos]=useState<LocalPhoto[]>([]),[locked,setLocked]=useState(false),[sent,setSent]=useState<DTO<'Ticket'>>();
-  const [detail,setDetail]=useState<DTO<'Ticket'>>();const [view,setView]=useState<'all'|'order'>(order?'order':'all');
+  const [detail,setDetail]=useState<DTO<'Ticket'>>();const [unavailable,setUnavailable]=useState(false);const [view,setView]=useState<'all'|'order'>(order?'order':'all');
   const scope=()=>{if(!alive.current||client().api.userId!==buyer)throw new ClientError('ACCOUNT_CHANGED','请回到当前账户的原反馈记录继续');};
   const submission=useRef<SupportSubmission>();
   if(order&&!submission.current)submission.current=new SupportSubmission(client(),order.order_id,scope);
-  useEffect(()=>()=>{alive.current=false;},[]);useDidHide(()=>{alive.current=false;});
+  useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);useDidShow(()=>{alive.current=true;});useDidHide(()=>{alive.current=false;setDetail(undefined);});
   const history=usePagedResource(async cursor=>{scope();const result=await client().api.call('listSupportTickets',{query:{limit:20,cursor}});scope();return result;},t=>t.ticket_id);
   const records=history.items.filter(t=>view==='all'||t.order_id===order?.order_id);
   if(client().api.userId!==buyer)return <Notice>账户已变化，请重新打开帮助页查看自己的反馈记录。</Notice>;
@@ -51,15 +52,15 @@ function SupportCenter({buyer,order}:{buyer:string;order:DTO<'Order'>|null}){
       </>}
       <Action secondary disabled={action.busy} onClick={()=>navigate('order',{order_id:order.order_id})}>查看原订单与退款</Action>
     </Panel>:<Notice>从原订单或素材领取页进入，可反馈具体问题；下面可查看本账户已有记录。</Notice>}
-    {action.error&&<Notice error>{action.error}</Notice>}
+    {action.error&&<Notice error>{action.error}</Notice>}{unavailable&&<Notice error>原回复已不可查看，已清空当前内容。请重新查询原反馈与隐私状态。</Notice>}
     <Text className='section-title'>我的反馈记录</Text>{order&&<View className='filters'><Button className={`filter ${view==='order'?'selected':''}`} onClick={()=>setView('order')}>这笔订单</Button><Button className={`filter ${view==='all'?'selected':''}`} onClick={()=>setView('all')}>全部订单</Button></View>}
     <Action secondary disabled={history.busy||action.busy} onClick={()=>{setDetail(undefined);history.reload();}}>刷新反馈记录</Action><ResourceState {...history} retry={history.reload}/>
     {history.loaded&&!records.length&&<Text className='secondary'>{history.next?'当前这页暂无匹配记录，可继续加载。':'还没有匹配的反馈记录。'}</Text>}
     {records.map(ticket=><Panel key={ticket.ticket_id}><View className='section-title'><Text>{supportCategories[ticket.category as keyof typeof supportCategories]??'订单问题'}</Text><Text>{ticketStates[ticket.state]??'状态待查询'}</Text></View>
       <Text className='caption'>反馈编号：{ticket.ticket_id}</Text><Text className='caption'>关联订单：{ticket.order_id}</Text><Text className='caption'>更新于 {new Date(ticket.updated_at).toLocaleString()}</Text>
-      <Action secondary disabled={action.busy} onClick={()=>void action.run(async()=>{scope();setDetail(undefined);const current=await client().api.call('getSupportTicket',{params:{ticket_id:ticket.ticket_id}});scope();if(current.ticket_id!==ticket.ticket_id||current.order_id!==ticket.order_id)throw new ClientError('SUPPORT_RESULT_INVALID','反馈记录已变化，请重新查询');setDetail(current);})}>查询最新处理状态</Action>
+      <Action secondary disabled={action.busy} onClick={()=>void action.run(async()=>{scope();setDetail(undefined);setUnavailable(false);const current=await client().api.call('getSupportTicket',{params:{ticket_id:ticket.ticket_id}});scope();if(current.ticket_id!==ticket.ticket_id||current.order_id!==ticket.order_id)throw new ClientError('SUPPORT_RESULT_INVALID','反馈记录已变化，请重新查询');setDetail(current);})}>查询最新处理状态</Action>
       {detail?.ticket_id===ticket.ticket_id&&<><Notice>最新状态：{ticketStates[detail.state]??'请稍后查询'}。{detail.state==='RESOLVED'?'处理记录已更新，退款与素材请查询原订单。':'如需查看退款或领取素材，请进入关联订单。'}</Notice>
-        {detail.response&&<View className='support-reply'><Text className='card-title'>客服回复</Text><Text>{detail.response.message}</Text><Text className='caption'>回复于 {new Date(detail.response.updated_at).toLocaleString()}</Text></View>}</>}
+        {detail.response&&<View className='support-reply'><Text className='card-title'>客服回复</Text><Text>{detail.response.message}</Text><Text className='caption'>回复于 {new Date(detail.response.updated_at).toLocaleString()}</Text></View>}<BuyerReplyHistory key={ticket.ticket_id+':'+(detail.revision??0)} ticketId={ticket.ticket_id} buyer={buyer} onUnavailable={()=>{setDetail(undefined);setUnavailable(true);}}/></>}
       <Action secondary disabled={action.busy} onClick={()=>navigate('order',{order_id:ticket.order_id})}>查看关联订单</Action>
     </Panel>)}<More {...history}/>
   </>;

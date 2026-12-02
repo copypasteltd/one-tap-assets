@@ -13,9 +13,9 @@ export class SupportDeskClient{
   get pending(){return this.waiting!==undefined;}
   get pendingKind(){return this.waiting?.kind;}
   get pendingTicketId(){return this.waiting?.ticketId;}
-  private async call<T>(path:string,body?:DTO<'SupportProcessRequest'>|DTO<'PlatformErrorRepairRequest'>,key?:string):Promise<T>{
+  private async call<T>(path:string,body?:DTO<'SupportProcessRequest'>|DTO<'PlatformErrorRepairRequest'>,key?:string,signal?:AbortSignal):Promise<T>{
     if(!this.credential)throw new ClientError('MANAGEMENT_LOGIN_REQUIRED','请先连接客服账户');
-    const epoch=this.generation,controller=new AbortController();this.controllers.add(controller);const timer=setTimeout(()=>controller.abort(),20000);
+    const epoch=this.generation,controller=new AbortController(),abort=()=>controller.abort();this.controllers.add(controller);const timer=setTimeout(abort,20000);signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
     try{
       const response=await this.transport(`/v1/internal/p01${path}`,{method:body?'POST':'GET',credentials:'omit',redirect:'error',cache:'no-store',
         headers:{Authorization:`Bearer ${this.credential}`,...(body?{'Content-Type':'application/json','Idempotency-Key':key!}:{})},
@@ -27,10 +27,11 @@ export class SupportDeskClient{
       if(!value.data||typeof value.data!=='object')throw new ClientError('MANAGEMENT_RESPONSE_INVALID','工单回执不完整，请查询原工单');
       return value.data;
     }catch(error){if(error instanceof ClientError)throw error;throw new ClientError('NETWORK_UNKNOWN','请求结果未确认，请保留原请求并查询工单');}
-    finally{clearTimeout(timer);this.controllers.delete(controller);}
+    finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);this.controllers.delete(controller);}
   }
   list(state?:DTO<'Ticket'>['state'],cursor?:string){const q=new URLSearchParams({limit:'20',...(state?{state}:{}),...(cursor?{cursor}:{})});return this.call<DTO<'ManagedSupportTicketList'>>(`/support-tickets?${q}`);}
   detail(ticketId:string){return this.call<DTO<'ManagedSupportDetail'>>(`/support-tickets/${encodeURIComponent(ticketId)}`);}
+  replyHistory(ticketId:string,cursor?:string,signal?:AbortSignal){const query=new URLSearchParams({limit:'10',...(cursor?{cursor}:{})});return this.call<DTO<'SupportReplyHistory'>>('/support-tickets/'+encodeURIComponent(ticketId)+'/reply-history?'+query,undefined,undefined,signal);}
   evidence(ticketId:string,assetId:string){return this.call<DTO<'SupportEvidence'>>(`/support-tickets/${encodeURIComponent(ticketId)}/evidence/${encodeURIComponent(assetId)}`);}
   async repairContext(ticketId:string){
     const value=await this.call<DTO<'SupportRepairContext'>>(`/support-tickets/${encodeURIComponent(ticketId)}/repair-context`);

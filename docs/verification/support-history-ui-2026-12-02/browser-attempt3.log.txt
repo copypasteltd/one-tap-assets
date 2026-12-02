@@ -1,0 +1,23 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(received).not.toBe(expected) // Object.is equality
+
+Expected: not "none"
+    at captureRawStack (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright-core@1.64.1\node_modules\playwright-core\lib\coreBundle.js:9282:17)
+    at callMatcherAsStep (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13316:57)
+    at Object.toBe (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13308:23)
+    at <anonymous> (E:\dev\sandbox\支付宝黑客松\一品成片\scripts\record-support-history.ts:34:334) {
+  matcherResult: {
+    actual: 'none',
+    expected: 'none',
+    message: 'expect(received).not.toBe(expected) // Object.is equality\n' +
+      '\n' +
+      'Expected: not "none"',
+    name: 'toBe',
+    pass: true
+  }
+}
+
+Node.js v24.22.1

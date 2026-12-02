@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "captured_at": "2026-12-02T13:30:08.229Z",
+  "type": "ACTUAL_EDGE_SHARED_BUYER_AND_STAFF_UI_NATIVE_HTTP_PG",
+  "source_set_hash": "d7d24b029115500e033f06d26d67485c95ad1986a180af8ca2e70303b36fe3b0",
+  "build_root": "runtime/delivery-builds/2026-12-02T13-27-47-719Z-2c1ac902/runtime/build",
+  "data_source": "SYNTHETIC_IDENTITIES_REPLIES_AND_PRIVACY_REQUEST_REAL_HTTP_PG_EFFECTS",
+  "checks": [
+    "BUYER_ORIGINAL_NATIVE_HISTORY_EXPLICIT_READ_TEN_OF_TWELVE",
+    "BUYER_REAL_SIGNED_CURSOR_NEXT_PAGE_COMPLETE_NO_DUPLICATE",
+    "ACTUAL_EXPIRED_SIGNED_CURSOR_REFUSAL_CLEARS_PAGE_AND_RESTARTS",
+    "BUYER_320PX_NO_OVERFLOW_KEYBOARD_FOCUS_VISIBLE",
+    "BUYER_IDENTITY_NOTIFICATION_ERASES_LOADED_PRIVATE_STATE",
+    "STAFF_ACTUAL_NATIVE_PAGE_AND_SIGNED_CURSOR_READ",
+    "STAFF_LEGACY_FRAGMENT_EXPLICIT_NO_RECONSTRUCTED_HISTORY",
+    "ACTUAL_PRIVACY_WITHDRAWAL_CLEARS_HISTORY_AND_LATEST_DETAIL",
+    "STAFF_LOGOUT_NO_STORED_CREDENTIAL_OR_PRIVATE_BODY",
+    "NO_UI_MUTATIONS_AND_STAFF_360PX_NO_OVERFLOW"
+  ],
+  "screenshots": [
+    {
+      "path": "docs/media/support-history-ui/01-buyer-history.png",
+      "sha256": "1baa6ff1b05a68dfef8099df1a6d3cf474f68656efc16dccdec84f8eb6cfde62",
+      "bytes": 85431
+    },
+    {
+      "path": "docs/media/support-history-ui/02-buyer-expired-cleared.png",
+      "sha256": "7f80c78722a52c4eaa39f0183eec541aef53cec5fdf7a74942b2a605a703a46e",
+      "bytes": 64651
+    },
+    {
+      "path": "docs/media/support-history-ui/03-staff-history.png",
+      "sha256": "49473ab79f49930b2931ef44d84703e810004578870feaabf95b06566e4094e7",
+      "bytes": 93352
+    },
+    {
+      "path": "docs/media/support-history-ui/04-staff-legacy-gap.png",
+      "sha256": "9033a45959cd200f10bea32ba86e278d6ab0833020089362585cbba5253159cd",
+      "bytes": 110660
+    },
+    {
+      "path": "docs/media/support-history-ui/05-staff-withdrawn-cleared.png",
+      "sha256": "be51e7e319d423c93de42038a22ea7e3658881b0a002b8ae204d5d223d95eb96",
+      "bytes": 79510
+    }
+  ],
+  "browser_errors": [],
+  "external_network_requests": [],
+  "browser_closed": true,
+  "owned_app_pool_closed": true,
+  "real_devices": false,
+  "real_provider_payment": false,
+  "full_product_verified": false
+}
