@@ -1,0 +1,23 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.fill: Error: Malformed value
+Call log:
+[2m  - waiting for getByRole('region', { name: '原工单已记录工时' }).getByLabel('实际申报开始时间', { exact: true })[22m
+[2m    - locator resolved to <input value="" step="0.001" type="datetime-local" id="labor-start-ticket_84f8b8b59d2f4d85a447740bb4f58d18"/>[22m
+[2m    - fill("2026-12-03T04:16:00.000")[22m
+[2m  - attempting fill action[22m
+[2m    - waiting for element to be visible, enabled and editable[22m
+
+    at <anonymous> (E:\dev\sandbox\支付宝黑客松\一品成片\scripts\record-labor-record.ts:8:841) {
+  log: [
+    "  - waiting for getByRole('region', { name: '原工单已记录工时' }).getByLabel('实际申报开始时间', { exact: true })",
+    '    - locator resolved to <input value="" step="0.001" type="datetime-local" id="labor-start-ticket_84f8b8b59d2f4d85a447740bb4f58d18"/>',
+    '    - fill("2026-12-03T04:16:00.000")',
+    '  - attempting fill action',
+    '    - waiting for element to be visible, enabled and editable'
+  ]
+}
+
+Node.js v24.22.1

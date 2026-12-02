@@ -2083,6 +2083,30 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        SupportLaborRate: {
+            rate_id: string;
+            /** @enum {unknown} */
+            work_kind: "TICKET_SUPPORT" | "FACT_ERROR_REVIEW" | "PLATFORM_REPAIR_SUPPORT";
+            hourly_rate_micro: string;
+            /** Format: date-time */
+            effective_from: string;
+            /** Format: date-time */
+            effective_until: string;
+        };
+        SupportLaborContext: {
+            ticket_id: string;
+            order_id: string;
+            ticket_revision: number;
+            assigned_actor: string;
+            /** Format: date-time */
+            earliest_started_at: string;
+            /** Format: date-time */
+            observed_at: string;
+            ratebook_sha256: string;
+            rates: components["schemas"]["SupportLaborRate"][];
+            /** @constant */
+            scope: "STAFF_REPORTED_ORIGINAL_AUDIT_REQUIRED_NOT_WORK_OBSERVATION";
+        };
         SupportTransferTarget: {
             actor: string;
         };
@@ -3866,6 +3890,8 @@ export interface components {
             next_cursor: string | null;
         };
         ManagedSupportDetail: {
+            labor_read_access?: boolean;
+            labor_record_access?: boolean;
             /** @description 当前详情可用且身份具备原订单脱敏追踪权限；不是权限授予 */
             order_trace_access?: boolean;
             summary: components["schemas"]["ManagedSupportTicket"];
@@ -4543,6 +4569,7 @@ export interface components {
             reason: string;
         };
         SupportLaborRecordRequest: {
+            expected_ratebook_sha256?: string;
             expected_ticket_revision: number;
             rate_id: string;
             /** @enum {unknown} */

@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 持续构建第二十六批 / Original support labor recording
+
+| 编号 | 本批验证范围 | 仍待 |
+| --- | --- | --- |
+| C11 / C26 / T14部分 | 原工时读取、固定费率范围、明确登记与同请求恢复 | 独立复核UI、全量实际劳动/完整成本和全运营 |
+| 验证 | 24单元/20原生、12Edge/4截图、类型/server/preview PASS | 人员审计费率付款合成、真机未验，原失败12部分图保留 |
+| 兼容 | 原58迁移旧用例/required及前25报告保持，1GET/2schema/optional扩展 | 无新迁移主开发生产变更/部署启售，双端NOT_RUN，完整58/生产false |
+
+[实施边界](../实施/原工单工时登记固定费率与同请求恢复-v1.0.md) · [准确证据](../verification/labor-record-ui-progress-2026-12-03.json)
+
 ## 2026-12-03 · 持续构建第二十五批 / Silent generated planning-output fallback
 
 | 编号 | 本批验证范围 | 仍待 |

@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Original labor recording workbench / 持续构建第二十六批
+
+- C11/C26/T14新增原工单工时登记界面：原接手范围与固定费率主动核对、精确金额和已保留工时分页、明确确认及原key/body恢复；费率变化拒绝新登记，已提交回执先确认再独立重查，退出迟到和撤权清空。
+- 原登记请求只optional expected_ratebook_sha256，详情optional权限提示，1GET/2schema；原58迁移/required/其他操作/旧用例前25报告品牌媒体保持。读context原owner/ticketlock及独立权限，费率64KiB/100row固定摘要不改；新GET审计不授工作证据。
+- 24单元/20原生、12Edge/4截图、类型/server/preview PASS；[证据](docs/verification/labor-record-ui-progress-2026-12-03.json)保留测试类型、日期规范化、键盘焦点、双alert、隐私退款事件归属失败及12部分图，最终不放宽原费用/审计/重叠约束。
+- 实际HTTP/PG登记恢复，两次原POST仅一记录，费率变化回原金额，GET503保确认、第二提交logout迟到不回填；人员/过去工时审计/费率付款合成，非实际劳动工资。原隐私请求独立产生原退款释放事件，不是工时收费。无新迁移/主开发生产变更，所属页面app池关闭PG正常停数据保留，双端NOT_RUN无部署启售，C11/C26/T14部分。
+
 ## 2026-12-03 — Silent generated planning fallback / 持续构建第二十五批
 
 - C29/T06新增两个官方无声逐镜变体的售前文案确定失败回退：新计划独立版本绑定原视觉实拍/费用/释放证据，原角色保持FAILED，无二次模型调用；中性AI展示清单披露后绑定报价、订单、付款快照及场景锁，原预算截止/参考审核和六阶段不变。

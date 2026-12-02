@@ -17,6 +17,72 @@
     }
   ],
   "paths": {
+    "/support-tickets/{ticket_id}/labor-context": {
+      "get": {
+        "operationId": "readSupportLaborContext",
+        "summary": "核对原接手工单工时登记范围与固定费率",
+        "security": [
+          {
+            "managementSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          }
+        ],
+        "x-required-permission": "support:labor_record",
+        "x-requirements": [
+          "P01-F17",
+          "P01-F50"
+        ],
+        "x-implementation-status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING",
+        "x-idempotency-required": false,
+        "description": "当前原接手人需读取处理及工时登记权限，返回固定费率与范围；不是实际劳动证明。原写入独立复验，可选expected_ratebook_sha256防止费率变化。",
+        "responses": {
+          "200": {
+            "description": "工单状态或受权内容",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SupportLaborContext"
+                    },
+                    "trace_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "trace_id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "权限、版本或内容撤销错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/support-tickets/{ticket_id}/transfer-targets": {
       "get": {
         "operationId": "listSupportTransferTargets",
@@ -3457,6 +3523,98 @@
       }
     },
     "schemas": {
+      "SupportLaborRate": {
+        "type": "object",
+        "properties": {
+          "rate_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "work_kind": {
+            "enum": [
+              "TICKET_SUPPORT",
+              "FACT_ERROR_REVIEW",
+              "PLATFORM_REPAIR_SUPPORT"
+            ]
+          },
+          "hourly_rate_micro": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,12}$"
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "effective_until": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "rate_id",
+          "work_kind",
+          "hourly_rate_micro",
+          "effective_from",
+          "effective_until"
+        ],
+        "additionalProperties": false
+      },
+      "SupportLaborContext": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "order_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "assigned_actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "earliest_started_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ratebook_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "rates": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/SupportLaborRate"
+            }
+          },
+          "scope": {
+            "const": "STAFF_REPORTED_ORIGINAL_AUDIT_REQUIRED_NOT_WORK_OBSERVATION"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "order_id",
+          "ticket_revision",
+          "assigned_actor",
+          "earliest_started_at",
+          "observed_at",
+          "ratebook_sha256",
+          "rates",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
       "SupportTransferTarget": {
         "type": "object",
         "properties": {
@@ -12483,6 +12641,8 @@
       "ManagedSupportDetail": {
         "type": "object",
         "properties": {
+          "labor_read_access": {"type":"boolean"},
+          "labor_record_access": {"type":"boolean"},
           "order_trace_access": {
             "type": "boolean",
             "description": "当前详情可用且身份具备原订单脱敏追踪权限；不是权限授予"
@@ -15678,6 +15838,7 @@
       "SupportLaborRecordRequest": {
         "type": "object",
         "properties": {
+          "expected_ratebook_sha256": {"type":"string","pattern":"^[a-f0-9]{64}$"},
           "expected_ticket_revision": {
             "type": "integer",
             "minimum": 0,

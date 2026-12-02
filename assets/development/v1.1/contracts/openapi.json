@@ -17953,6 +17953,98 @@
       }
     },
     "schemas": {
+      "SupportLaborRate": {
+        "type": "object",
+        "properties": {
+          "rate_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "work_kind": {
+            "enum": [
+              "TICKET_SUPPORT",
+              "FACT_ERROR_REVIEW",
+              "PLATFORM_REPAIR_SUPPORT"
+            ]
+          },
+          "hourly_rate_micro": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,12}$"
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "effective_until": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "rate_id",
+          "work_kind",
+          "hourly_rate_micro",
+          "effective_from",
+          "effective_until"
+        ],
+        "additionalProperties": false
+      },
+      "SupportLaborContext": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "order_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "assigned_actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "earliest_started_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ratebook_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "rates": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/SupportLaborRate"
+            }
+          },
+          "scope": {
+            "const": "STAFF_REPORTED_ORIGINAL_AUDIT_REQUIRED_NOT_WORK_OBSERVATION"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "order_id",
+          "ticket_revision",
+          "assigned_actor",
+          "earliest_started_at",
+          "observed_at",
+          "ratebook_sha256",
+          "rates",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
       "SupportTransferTarget": {
         "type": "object",
         "properties": {
@@ -27195,6 +27287,8 @@
       "ManagedSupportDetail": {
         "type": "object",
         "properties": {
+          "labor_read_access": {"type":"boolean"},
+          "labor_record_access": {"type":"boolean"},
           "order_trace_access": {
             "type": "boolean",
             "description": "当前详情可用且身份具备原订单脱敏追踪权限；不是权限授予"
@@ -30390,6 +30484,7 @@
       "SupportLaborRecordRequest": {
         "type": "object",
         "properties": {
+          "expected_ratebook_sha256": {"type":"string","pattern":"^[a-f0-9]{64}$"},
           "expected_ticket_revision": {
             "type": "integer",
             "minimum": 0,

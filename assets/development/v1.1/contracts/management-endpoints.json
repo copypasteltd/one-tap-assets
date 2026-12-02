@@ -3,6 +3,20 @@
   "endpoints": [
     {
       "method": "GET",
+      "path": "/support-tickets/{ticket_id}/labor-context",
+      "operation_id": "readSupportLaborContext",
+      "permission": "support:labor_record",
+      "request_schema": null,
+      "response_schema": "SupportLaborContext",
+      "summary": "原工单已固定工时费率与登记范围",
+      "requirements": [
+        "P01-F17",
+        "P01-F50"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "GET",
       "path": "/support-tickets/{ticket_id}/transfer-targets",
       "operation_id": "listSupportTransferTargets",
       "summary": "读取原工单当前配置转派候选",

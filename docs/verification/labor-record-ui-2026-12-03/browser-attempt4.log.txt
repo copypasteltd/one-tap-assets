@@ -1,0 +1,25 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 1
+    at captureRawStack (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright-core@1.64.1\node_modules\playwright-core\lib\coreBundle.js:9282:17)
+    at callMatcherAsStep (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13316:57)
+    at Object.toBe (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13308:23)
+    at <anonymous> (E:\dev\sandbox\支付宝黑客松\一品成片\scripts\record-labor-record.ts:17:278) {
+  matcherResult: {
+    actual: 1,
+    expected: 0,
+    message: 'expect(received).toBe(expected) // Object.is equality\n' +
+      '\n' +
+      'Expected: 0\n' +
+      'Received: 1',
+    name: 'toBe',
+    pass: false
+  }
+}
+
+Node.js v24.22.1
