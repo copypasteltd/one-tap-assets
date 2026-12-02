@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — Retained private support replies / 持续构建第十五批
+
+- C27/T14新增原工单已保留客服回复历史：原处理REPLY/RESOLVE有界追加、原最新投影不改；本人/support:read只读分页，签名绑定身份/原工单/15分钟固定到期与序号上界；旧最后回复明确LEGACY/null版本与gap，不补造覆盖历史。正文仅原private，原receipt整字段清除/不复活，直接改删历史拒绝。
+- 100条/128KB/单条原2000字上限，容量不够拒绝新回复不丢旧；两个GET/schema纯追加，054防prefix覆盖和最新不一致，原客服处理契约/权限不改。 / Retained replies are not a full ticket transcript or missing-history recovery.
+- 20单元/22原生、类型/server/preview/053→054隔离升级PASS，双端NOT_RUN；[准确证据](docs/verification/support-replies-progress-2026-12-02.json)保留traceId类型、测试幂等key/角色/清除参数失败，不放宽门禁。
+- C27/T14仍部分，买家追问/转派/申诉附件/完整UI和真实运营待；原53迁移/前十四批证据/旧用例保持，054主开发生产未迁移，所属测试库正常停数据保留，无浏览器/真实购买/部署启售，整体目标未完成。
+
 ## 2026-12-02 — Recorded support labor cost / 持续构建第十四批
 
 - C11/T14新增已记录支持人工成本子项：原工单接手人按原审计时段申报、固定费率表摘要/快照、精确BigInt微元向上取整、独立审批/作废不可变追加，同人跨工单重叠与重复费用拒绝。列表/汇总明确员工申报与已记录子集，不证明实际劳动或覆盖完整人工；原完整成本/准确率/真全自助成功率继续null，不改买家账本/订单预算或UNKNOWN。

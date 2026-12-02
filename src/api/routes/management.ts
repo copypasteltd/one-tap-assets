@@ -27,6 +27,7 @@ import {productInsights,trafficClassification} from '../modules/product-insights
 import {readOrderTrace} from '../modules/order-trace.js';
 import {verifyImportedAdmission} from '../admission/service.js';
 import {requestPlatformMediaRefund} from '../modules/platform-media-refund.js';
+import {managedReplyHistory} from '../modules/support-replies.js';
 import {recordSupportLabor,reviewSupportLabor,listSupportLabor,supportLaborSummary} from '../modules/support-labor.js';
 
 interface Endpoint { method: string; path: string; operation_id: string; permission: string; request_schema: SchemaName | null; response_schema: SchemaName }
@@ -188,6 +189,7 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
   requestPlatformErrorRepair: async c => {
     return requestSupportRepair(c.db,c.admin,c.params.order_id!,validate('PlatformErrorRepairRequest',c.body));
   },
+  readManagedSupportReplyHistory: async c => managedReplyHistory(c.db,c.cfg,c.admin,c.params.ticket_id!,c.query,c.traceId),
   recordSupportLabor: async c => recordSupportLabor(c.db,c.cfg,c.admin,c.params.ticket_id!,validate('SupportLaborRecordRequest',c.body),c.traceId),
   listSupportLabor: async c => listSupportLabor(c.db,c.cfg,c.admin,c.params.ticket_id!,c.query),
   reviewSupportLabor: async c => reviewSupportLabor(c.db,c.admin,c.params.labor_id!,validate('SupportLaborReviewRequest',c.body),c.traceId),

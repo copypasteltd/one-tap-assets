@@ -8,6 +8,7 @@ import {notFound,requireThat} from '../lib/errors.js';
 import {lockMediaOwner} from './media-access.js';
 import type {ObjectStorage} from '../storage/storage.js';
 import {createRevision} from '../../worker/revisions/context.js';
+import {initializeReplyHistory,appendReplyHistory} from './support-reply-history.js';
 
 /** Runs inside the management transaction; the frozen ticket is evidence, not
  * permission to invent a new product, paid route or aftercare budget. */
@@ -98,7 +99,7 @@ export async function processTicket(db:Db,admin:ManagementPrincipal,ticketId:str
     state=request.action==='RESOLVE'?'RESOLVED':request.action==='CLOSE'?'CLOSED':'PROCESSING';
   }
   const now=iso(),data:DTO<'Ticket'>={...row.data,state,revision:current.revision+1,updated_at:now};
-  const privateData={...row.private,assigned_actor:admin.actor,...(request.action==='CLAIM'?{assigned_at:now}:{}),...(message?{response:{message,updated_at:now}}:{})};
+  const privateData={...row.private,assigned_actor:admin.actor,...(request.action==='CLAIM'?{assigned_at:now,reply_history:initializeReplyHistory(row.private??{})}:{}),...(message?{response:{message,updated_at:now},reply_history:appendReplyHistory(row.private??{},current.revision,request.action as 'REPLY'|'RESOLVE',message,now)}:{})};
   await update(db,'support_tickets',row.id,{state,data,private:privateData,updated_at:now},row.tenant_id);
   // No message or attachment bytes enter management idempotency or audit storage.
   return summary({...row,state,data,private:privateData});

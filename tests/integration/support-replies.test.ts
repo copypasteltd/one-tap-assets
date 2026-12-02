@@ -1,0 +1,61 @@
+import {beforeAll,afterAll,it,expect} from 'vitest';
+import {supportDeskEnvironment} from '../helpers/support-desk';
+import {id,hash,hmac} from '../../src/api/lib/crypto';
+import {transaction} from '../../src/api/db/pool';
+import {requestDeletion} from '../../src/api/modules/support';
+import {redactPrivateContent} from '../../src/worker/lifecycle/privacy-redaction';
+import type {DTO} from '../../src/shared/contracts/types';
+let env:Awaited<ReturnType<typeof supportDeskEnvironment>>,f:Awaited<ReturnType<Awaited<ReturnType<typeof supportDeskEnvironment>>['fixture']>>;
+let revision=0;const text1='合成第一回复：请检查原订单保存权限。',text2='合成第二回复：原请求仍在处理中。',text3='合成第三回复：已核对原请求，不重新购买。';
+const buyer=(suffix='')=>env.app.inject({url:'/v1/p01/tickets/'+f.ticket.ticket_id+'/reply-history'+suffix,headers:f.headers});
+const staff=(suffix='',token?:string)=>env.app.inject({url:'/v1/internal/p01/support-tickets/'+f.ticket.ticket_id+'/reply-history'+suffix,headers:env.admin(token)});
+const process=(action:'CLAIM'|'REPLY'|'RESOLVE'|'CLOSE',message?:string,key=id('operation'),expected=revision)=>env.app.inject({method:'POST',url:'/v1/internal/p01/support-tickets/'+f.ticket.ticket_id+'/process',headers:{...env.admin(),'idempotency-key':key},payload:{action,expected_revision:expected,...(message?{message}:{})}});
+beforeAll(async()=>{env=await supportDeskEnvironment();f=await env.fixture();});afterAll(async()=>{await env?.close();});
+it('retains exactly each future reply and latest response, with no actor/assignment/private fields in history projections',async()=>{
+ const claim=await process('CLAIM');expect(claim.statusCode,claim.body).toBe(200);revision=claim.json().data.revision;
+ const empty=await buyer();expect(empty.statusCode,empty.body).toBe(200);expect(empty.json().data).toMatchObject({items:[],legacy_gap:false,as_of_sequence:0});
+ const key=id('reply');const first=await process('REPLY',text1,key);expect(first.statusCode,first.body).toBe(200);revision=first.json().data.revision;
+ expect((await process('REPLY',text1,key,revision-1)).statusCode).toBe(200);expect((await buyer()).json().data.items).toHaveLength(1);
+ const second=await process('REPLY',text2);expect(second.statusCode,second.body).toBe(200);revision=second.json().data.revision;
+ const page=await buyer('?limit=1');expect(page.statusCode,page.body).toBe(200);expect(page.json().data.items[0].message).toBe(text2);expect(page.json().data.as_of_sequence).toBe(2);
+ const third=await process('REPLY',text3);expect(third.statusCode,third.body).toBe(200);revision=third.json().data.revision;
+ const original=await buyer('?cursor='+encodeURIComponent(page.json().data.next_cursor)+'&limit=1');expect(original.statusCode,original.body).toBe(200);expect(original.json().data.items[0].message).toBe(text1);expect(original.json().data.as_of_sequence).toBe(2);expect(original.json().data.next_cursor).toBeNull();
+ const all=await buyer();expect(all.json().data.items.map((r:DTO<'SupportReplyHistoryEntry'>)=>r.message)).toEqual([text3,text2,text1]);expect((await staff()).json().data).toEqual(all.json().data);
+ const latest=await env.app.inject({url:'/v1/p01/tickets/'+f.ticket.ticket_id,headers:f.headers});expect(latest.json().data.response.message).toBe(text3);
+ for(const field of ['assigned_actor','actor','tenant_id','owner_id','private','attachment_asset_ids'])expect(all.body).not.toContain('"'+field+'"');
+});
+it('serializes competing expected revisions without losing the prefix, and the DB refuses deletion/rewrite or bypassing latest linkage',async()=>{
+ const responses=await Promise.all([process('REPLY','并发回复甲'),process('REPLY','并发回复乙')]);expect(responses.map(r=>r.statusCode).sort()).toEqual([200,409]);revision=responses.find(r=>r.statusCode===200)!.json().data.revision;
+ const before=(await env.db.pool.query('SELECT private FROM support_tickets WHERE id=$1',[f.ticket.ticket_id])).rows[0].private;expect(before.reply_history.entries).toHaveLength(4);expect(before.reply_history.entries.slice(0,3).map((e:any)=>e.message)).toEqual([text1,text2,text3]);
+ for(const sql of ["UPDATE support_tickets SET private=private-'reply_history' WHERE id=$1","UPDATE support_tickets SET private=jsonb_set(private,'{reply_history,entries,0,message}','\"rewritten\"') WHERE id=$1","UPDATE support_tickets SET private=jsonb_set(private,'{response,message}','\"rewritten\"') WHERE id=$1","UPDATE support_tickets SET private=jsonb_set(private,'{reply_history,legacy_gap}','null') WHERE id=$1",'DELETE FROM support_tickets WHERE id=$1'])await expect(env.db.pool.query(sql,[f.ticket.ticket_id])).rejects.toThrow();
+ expect(hash((await env.db.pool.query('SELECT private FROM support_tickets WHERE id=$1',[f.ticket.ticket_id])).rows[0].private)).toBe(hash(before));
+ const resolved=await process('RESOLVE','合成解决回复：原流程已核对。');expect(resolved.statusCode,resolved.body).toBe(200);revision=resolved.json().data.revision;
+ const closed=await process('CLOSE');expect(closed.statusCode,closed.body).toBe(200);revision=closed.json().data.revision;expect((await buyer()).json().data.items).toHaveLength(5);
+});
+it('rejects cross-owner/staff scope, altered/expired cursor and duplicate/unknown pagination controls',async()=>{
+ const foreign=await env.fixture();expect((await env.app.inject({url:'/v1/p01/tickets/'+f.ticket.ticket_id+'/reply-history',headers:foreign.headers})).statusCode).toBe(404);
+ expect((await staff('',env.roles.write)).statusCode).toBe(403);expect((await staff('',f.accessToken)).statusCode).toBe(401);
+ const first=(await buyer('?limit=1')).json().data,point=first.next_cursor;expect(point).toBeTruthy();
+ expect((await staff('?cursor='+encodeURIComponent(point))).statusCode).toBe(400);expect((await buyer('?cursor='+encodeURIComponent(point+'x'))).statusCode).toBe(400);
+ const[data]=point.split('.'),expired=JSON.parse(Buffer.from(data,'base64url').toString());expired.expires=Date.now()-1;const encoded=Buffer.from(JSON.stringify(expired)).toString('base64url');expect((await buyer('?cursor='+encodeURIComponent(encoded+'.'+hmac(env.db.cfg.signingKey,encoded)))).statusCode).toBe(400);
+ const staffPoint=(await staff('?limit=1')).json().data.next_cursor;expect((await staff('?cursor='+encodeURIComponent(staffPoint),env.roles.beta)).statusCode).toBe(400);
+ for(const suffix of ['?limit=21','?limit=0','?limit=1&limit=2','?cursor=','?owner_id=foreign'])expect((await buyer(suffix)).statusCode).toBe(400);
+});
+it('labels only the surviving old last response as legacy, reads without backfill and preserves that fragment when adding a new reply',async()=>{
+ const old=await env.fixture(),message='合成旧最后回复，之前覆盖内容不可恢复。',updated_at='2026-12-02T00:00:00.000Z';
+ await env.db.pool.query("UPDATE support_tickets SET state='PROCESSING',data=data||'{\"state\":\"PROCESSING\",\"revision\":5}'::jsonb,private=private||$2::jsonb WHERE id=$1",[old.ticket.ticket_id,JSON.stringify({assigned_actor:'fixture-alpha',response:{message,updated_at}})]);
+ const before=(await env.db.pool.query('SELECT to_jsonb(t)::text AS bytes FROM support_tickets t WHERE id=$1',[old.ticket.ticket_id])).rows[0].bytes;
+ const read=()=>env.app.inject({url:'/v1/p01/tickets/'+old.ticket.ticket_id+'/reply-history',headers:old.headers});const legacy=await read();expect(legacy.statusCode,legacy.body).toBe(200);expect(legacy.json().data).toMatchObject({legacy_gap:true,items:[{action:'LEGACY_LAST_RESPONSE',ticket_revision:null,message,updated_at}]});
+ expect((await env.db.pool.query('SELECT to_jsonb(t)::text AS bytes FROM support_tickets t WHERE id=$1',[old.ticket.ticket_id])).rows[0].bytes).toBe(before);
+ const response=await env.app.inject({method:'POST',url:'/v1/internal/p01/support-tickets/'+old.ticket.ticket_id+'/process',headers:{...env.admin(),'idempotency-key':id('legacyreply')},payload:{action:'REPLY',expected_revision:5,message:'合成新的第六版回复'}});expect(response.statusCode,response.body).toBe(200);
+ expect((await read()).json().data.items.map((r:any)=>r.action)).toEqual(['REPLY','LEGACY_LAST_RESPONSE']);
+});
+it('withdraws history immediately, then receipt-authorized redaction removes every retained body and prevents raw restoration',async()=>{
+ const saved=(await env.db.pool.query('SELECT private FROM support_tickets WHERE id=$1',[f.ticket.ticket_id])).rows[0].private;
+ await transaction(env.db.pool,c=>requestDeletion(c,f.principal,{scope:'ACCOUNT_MEDIA',acknowledge_inflight_contract:true}));expect((await buyer()).statusCode).toBe(410);expect((await staff()).statusCode).toBe(410);
+ const product=(await env.db.pool.query('SELECT product_id FROM plan_versions WHERE id=(SELECT plan_id FROM quotes WHERE id=(SELECT quote_id FROM orders WHERE id=$1))',[f.orderId])).rows[0].product_id;
+ const result=await transaction(env.db.pool,c=>redactPrivateContent(c,{tenantId:f.principal.tenantId,ownerId:f.principal.userId,productIds:[product],orderIds:[f.orderId],assetIds:[]},false));expect(result.remaining_rows).toBe(0);
+ const row=(await env.db.pool.query('SELECT private FROM support_tickets WHERE id=$1',[f.ticket.ticket_id])).rows[0];for(const text of [text1,text2,text3])expect(JSON.stringify(row.private)).not.toContain(text);expect(row.private.reply_history).toBeUndefined();
+ await expect(env.db.pool.query('UPDATE support_tickets SET private=$2 WHERE id=$1',[f.ticket.ticket_id,JSON.stringify(saved)])).rejects.toThrow();expect((await buyer()).statusCode).toBe(410);
+ const reads=(await env.db.pool.query("SELECT payload_hash FROM audit_events WHERE action IN ('SUPPORT_REPLY_HISTORY_OWNER_READ','SUPPORT_REPLY_HISTORY_STAFF_READ') AND target=$1",[f.ticket.ticket_id])).rows;expect(reads.length).toBeGreaterThan(0);expect(JSON.stringify(reads)).not.toContain(text1);
+});

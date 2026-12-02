@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T12:17:05.037Z",
+  "scope": "BOUNDED_PRIVATE_ORIGINAL_TICKET_RETAINED_STAFF_REPLY_HISTORY_WITH_RECEIPT_AUTHORIZED_REDACTION",
+  "base_commit": "44c4eb1005e819d37739ebcb7ecc6e3a6ed90c9a",
+  "source_set_hash": "78269fce81c6b8100df00b9a8fdac1cfc094d7209c043164acb43ff118ce862f",
+  "source_files_total": 680,
+  "source_files": [
+    {
+      "path": "src/api/app.ts",
+      "sha256": "66e0ad908c581f0695998b2b5ed4e250d7025d5f5ab9e8b6d2793296f47a0110"
+    },
+    {
+      "path": "src/api/db/migrations/054_private_support_reply_history.sql",
+      "sha256": "77eca73be144660550864e536542ab353852fb15f220978fc11c8002775b9755"
+    },
+    {
+      "path": "src/api/modules/support-desk.ts",
+      "sha256": "65e94c5942adb9ef97fe695a205cacc0f8af8a8417ab606200d384dbc7911d8b"
+    },
+    {
+      "path": "src/api/modules/support-replies.ts",
+      "sha256": "1100d88bedb55a4e1445845ab6111088fef19139636b4761cba5d3f08e53c276"
+    },
+    {
+      "path": "src/api/modules/support-reply-history.ts",
+      "sha256": "542358374c6c8d09a1b757b005aff0251923bc03508608af687adf04b059ab0b"
+    },
+    {
+      "path": "src/api/routes/business.ts",
+      "sha256": "71579de7661deeb114c3854c3ed6050a2b84eeca4faba11ac86739ca008d6b45"
+    },
+    {
+      "path": "src/api/routes/management.ts",
+      "sha256": "c8c07d822d2cfa5a32598c38b9baa374e7d8bbaedd1b2a4ae5fd428326aaadec"
+    },
+    {
+      "path": "src/shared/contracts/api.generated.ts",
+      "sha256": "e3f0aecd78969a88bd621c768fc204f93a7e74d90c35f99377d37450f8d7e30e"
+    },
+    {
+      "path": "src/shared/contracts/endpoints.generated.ts",
+      "sha256": "3bac5c536220a585ec46860b4960227724f283bdb4e6a0369b88aaa122989822"
+    },
+    {
+      "path": "src/shared/contracts/management.generated.ts",
+      "sha256": "a1a73c54d7260478fa8d517e875c9089891ec05249aba0aa50b66918c3240bf7"
+    },
+    {
+      "path": "tests/integration/support-replies.test.ts",
+      "sha256": "91c100b97753e439c42e706cbaf96a3300147fcdc5952978a7852c9e690fda5b"
+    },
+    {
+      "path": "tests/unit/support-replies.test.ts",
+      "sha256": "4e60b7e8c41f7c588af355c1b7eba66570c12a0a39f4ceb3a4b5147349238885"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/endpoints.json",
+      "sha256": "f9a4dbba570862189f4e65db0c91822c9cfc9a601363dec89c817a89154311aa"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "b03837b88d2c95c9060c37a3591bf4465775ab661338331732ae09d67e4d2123"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "d4a8f48f1da8f44a16eee756e4bf26ea8cf18843afe7bc8e73ef52fff4d585f1"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "69cf2b1f9d9e3975d525b463fa25e393e3b09bcc1197960655088254bc3c3bdd"
+    }
+  ],
+  "build_id": "2026-12-02T12-11-57-001Z-d3f90526",
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/support-replies-2026-12-02/unit-final.json",
+      "sha256": "3b67c1913e28eb6d63b36632b5d5d2a0890522bcc74da8b4c40336f5f865776c",
+      "start_time": 1796213449497,
+      "success": true,
+      "tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    "native": {
+      "name": "native-final",
+      "path": "docs/verification/support-replies-2026-12-02/native-final.json",
+      "sha256": "5ad7520c830e7940c1260bd0df54524bc5e0f8ca39549c827d595e6cbc886944",
+      "start_time": 1796213449402,
+      "success": true,
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    "types": "PASS",
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 22861,
+          "log_path": "runtime/delivery-builds/2026-12-02T12-11-57-001Z-d3f90526/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1762,
+          "log_path": "runtime/delivery-builds/2026-12-02T12-11-57-001Z-d3f90526/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T12-11-57-001Z-d3f90526\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T12-11-57-001Z-d3f90526\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 6833,
+          "log_path": "runtime/delivery-builds/2026-12-02T12-11-57-001Z-d3f90526/preview.log",
+          "log_sha256": "4f9729c580bbd04d415ae5287e700bff5119a91d1a6c0a2500443934b020325e"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/support-replies-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-replies-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-replies-2026-12-02/build-exec.log.txt",
+          "sha256": "4f9729c580bbd04d415ae5287e700bff5119a91d1a6c0a2500443934b020325e",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-replies-2026-12-02/types-attempt1.log.txt",
+          "sha256": "e43ee82134efbf927eb7127bfd4d3b46ab69c40e9a8a4ae62fc99ad40d79ddb9",
+          "task": "independent-typecheck",
+          "status": "FAIL_TYPE_DIAGNOSTIC_RETAINED"
+        },
+        {
+          "path": "docs/verification/support-replies-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-replies-2026-12-02/types-attempt3.log.txt",
+          "sha256": "414306afcc615f762aecae97a477847f0c3295db45c768df8f7f512466b56d4e",
+          "task": "independent-typecheck",
+          "status": "FAIL_TYPE_DIAGNOSTIC_RETAINED"
+        },
+        {
+          "path": "docs/verification/support-replies-2026-12-02/types-attempt4.log.txt",
+          "sha256": "d75da3c1d03a2908bb1ea5e0d1d3f3d4ecff780343b267504bfbb6a99e5d36f5",
+          "task": "independent-typecheck",
+          "status": "FAIL_TYPE_DIAGNOSTIC_RETAINED"
+        },
+        {
+          "path": "docs/verification/support-replies-2026-12-02/types-attempt5.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-replies-2026-12-02/migration-final.json",
+          "sha256": "6d33850b090a8aa8b7db3e3951279b67d65d4110fe52b383034283724c328291",
+          "task": "053_TO_054_NATIVE_UPGRADE",
+          "status": "PASS"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C27": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: existing original support ticket staff replies now append bounded private history while latest response remains compatible; owned/staff read-only pagination and receipt-authorized history redaction/no resurrection verified. Buyer followups, transfer, report/appeal attachments, full collaboration UI and real operational acceptance remain open.",
+    "T14": "PARTIAL: C12 trace, C11 recorded labor and C27 retained reply history subsets now implemented. Complete real metrics/full-cost and C26/C27 operational workbench/collaboration/production acceptance remain open."
+  },
+  "migration": {
+    "added": "054_private_support_reply_history.sql",
+    "published_migrations_unchanged": 53,
+    "independent_replay": {
+      "path": "docs/verification/support-replies-2026-12-02/migration-final.json",
+      "sha256": "6d33850b090a8aa8b7db3e3951279b67d65d4110fe52b383034283724c328291",
+      "task": "053_TO_054_NATIVE_UPGRADE",
+      "status": "PASS"
+    },
+    "only_isolated_test_schemas_migrated": true,
+    "main_development_schema_or_production_migrated": false,
+    "old_ticket_private_last_response_microseconds_unchanged": true,
+    "legacy_messages_backfilled_or_invented": false,
+    "append_only_guard_allows_only_existing_privacy_receipt_projection": true
+  },
+  "contracts": {
+    "new_schemas": [
+      "SupportReplyHistoryEntry",
+      "SupportReplyHistory"
+    ],
+    "new_operations": [
+      "getSupportReplyHistory",
+      "readManagedSupportReplyHistory"
+    ],
+    "buyer_route": "/tickets/{ticket_id}/reply-history",
+    "management_route": "/support-tickets/{ticket_id}/reply-history",
+    "management_permission": "support:read",
+    "original_process_latest_response_schemas_unchanged": true,
+    "old_contracts_and_clients_archived": "docs/verification/history/support-replies-2026-12-02/index.json",
+    "new_ui": false
+  },
+  "policy": {
+    "version": "YPCC-PRIVATE-STAFF-REPLY-HISTORY-1",
+    "max_retained_entries": 100,
+    "max_history_bytes": 128000,
+    "message_max_characters": 2000,
+    "page_size_min": 1,
+    "page_size_max": 20,
+    "cursor_hmac_scope": "buyer or staff domain, actor/original owner/tenant/ticket",
+    "cursor_expiry_minutes": 15,
+    "cursor_start_sequence_fixed": true,
+    "legacy_marker": "LEGACY_LAST_RESPONSE with null ticket_revision and legacy_gap=true",
+    "coverage": "RETAINED_STAFF_REPLIES_ONLY_NOT_FULL_TICKET_TRANSCRIPT",
+    "content_storage": "Original support_tickets.private only; no new reply-body table/object/audit body copy"
+  },
+  "asserted_boundaries": [
+    "Original processSupportTicket request and permissions are unchanged. Future REPLY/RESOLVE appends exact message/time/next ticket revision while retaining every old prefix entry; CLAIM initializes empty captured history for new claims, CLOSE changes state only. Original latest private.response and buyer latest projection stay compatible.",
+    "Preexisting tickets are never backfilled on migration or read. Only the surviving old last response, if present, projects as LEGACY_LAST_RESPONSE/null ticket_revision with legacy_gap=true; overwritten earlier messages cannot be recovered or claimed. Future append preserves that exact surviving fragment.",
+    "At most100 entries and128KB private history,2k characters per message. App and DB refuse capacity overflow rather than replace/thin/delete old replies. Old processing optimistic revision/owner/ticket locks and original management idempotency ensure same-key retry does not append twice; competing expected revisions yield one winner.",
+    "054 DB trigger prevents removing history, changing its version/gap metadata, rewriting/removing prefix, appending more than one new next-revision message or desynchronizing latest response. Null/wrong item structures are refused; direct SQL DELETE of a ticket with captured history is blocked.",
+    "No reply body leaves original private field for a second persistent content table. Existing privacy_content_scope, whole-private-field redaction projection and immutable privacy receipts remain authoritative. The new trigger explicitly permits only the existing receipt-authorized exact projection.",
+    "Buyer history query uses original owned order/ticket validation; foreign user/tenant sees404, management needs support:read and audit. DTO exposes only ticket ID, sequence/revision/action/body/time, coverage and pagination; no staff actor/assignment,tenant/owner IDs, attachment locators or private source fields.",
+    "1-to20 pages use original retained sequence, HMAC-bound caller domain/actor/original ticket owner+tenant and15minute expiry not renewed by pagination. The first-page as_of_sequence fixes the upper bound so newly appended replies do not enter an older cursor chain; unknown/duplicate/empty/altered/cross-identity/expired controls refuse.",
+    "No timestamps are used to invent reply order; contiguous sequence and monotonic recorded ticket revisions retain exact append order even if physical clocks coincide. A retained-history slice is not the complete ticket transcript, metadata state history or all old messages.",
+    "Content revocation immediately returns410 for buyer/staff history even before physical redaction. Owner locks serialize reads/process/privacy; subsequent original receipt-authorized redaction clears complete private history/latest bodies, raw restore refuses and history cannot revive afterward.",
+    "Actual five-message synthetic API chain tests latest-response compatibility, same-key reply recovery, concurrent prefix preservation, fixed-sequence pagination, cross-owner/staff/expired cursor refusal, read-only legacy projection, body-free audit and full authorized redaction/no restoration.",
+    "Two schemas and two GET operations are additive, generated business/management endpoint clients synchronized; all original schema/routes/permissions and old tests/migrations remain.053-to-054 isolated replay preserves old ticket body/latest response microseconds and53 migration hashes/times with no backfill.",
+    "No original payment, refund, budget, UNKNOWN cost, delivery deadline, labor entries, production/role/QC rules or buyer albums are changed. No browser/frontend/actual customer messages or real service/provider/device/deployment/sales operation."
+  ],
+  "attempts": [
+    {
+      "name": "unit-attempt1",
+      "path": "docs/verification/support-replies-2026-12-02/unit-attempt1.json",
+      "sha256": "1b91f1d8e4fc6625e13ce66fb6e4a12f5e40cf4b489a83b93d1a31f0f8d8ac93",
+      "start_time": 1796213191076,
+      "success": true,
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    {
+      "name": "native-attempt1",
+      "path": "docs/verification/support-replies-2026-12-02/native-attempt1.json",
+      "sha256": "6290c81c2c3531aec0a1756a1e4920549afa4943e9ccb5d4b023599b5bf207d5",
+      "start_time": 1796213191076,
+      "success": false,
+      "tests": 5,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "failed_suite_count": 1
+    },
+    {
+      "name": "native-attempt2",
+      "path": "docs/verification/support-replies-2026-12-02/native-attempt2.json",
+      "sha256": "7297c28c185027dc56390f6f9054158f396f69d841dc553506aff54dd3a40070",
+      "start_time": 1796213299258,
+      "success": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    }
+  ],
+  "attempt_source_authority": "Final selected unit/native/current build bind frozen source. Early reports retain actual scope/status/time; no complete intermediate source snapshots are claimed.",
+  "failure_history": [
+    "Independent typecheck attempt1 failed because BusinessContext did not expose traceId. Added optional traceId and actual request ID propagation; standalone history calls have generated trace fallback, no auth/response gate weakened.",
+    "Native attempt1 failed at CLAIM before history assertions because the test helper admin accepted only token, not a second idempotency-key argument. Corrected test headers to include original explicit key; original IDEMPOTENCY_REQUIRED behavior retained.",
+    "Typecheck attempt3 exposed test helper arity, roles.writer versus roles.write, and redaction objectsPending boolean signature mismatches; attempt4 retained missing third argument diagnostic; corrected exact original fixture interfaces, not production permissions or privacy blockers.",
+    "Final five new native cases passed under original test/hook/SQL deadlines, together with old privacy-redaction/support-desk/support-labor selected cases. Intermediate failed/unexecuted attempts remain raw evidence, not overwritten."
+  ],
+  "test_authority": {
+    "actual": [
+      "Native PostgreSQL append-only trigger, owner/ticket locks, concurrent optimistic revision, migration and original exact privacy receipts/projections",
+      "Actual HTTP buyer/staff auth/idempotency/response validation and cache-control/history projection paths",
+      "Real canonical/HMAC hashes and expired/cross-identity cursor controls",
+      "Existing privacy redaction/no-restoration, support and labor routes exercised unchanged"
+    ],
+    "synthetic": [
+      "Buyer/staff identities/tokens and support messages, original order/payment fixture",
+      "Legacy surviving response and fabricated old revision/time for compatibility controls",
+      "Reported staff work/time/rates in reused labor fixture; no real employee data"
+    ],
+    "not_claimed": [
+      "Recovery of earlier overwritten messages",
+      "Full ticket transcript/buyer followup/assignment transfer/report-appeal attachment workflow or new UI",
+      "Real customer-support resolution/refund/production workload or native devices",
+      "Unbounded message retention or complete product/production/full58 acceptance"
+    ]
+  },
+  "limitations": [
+    "C27/T14 remain partial. This retains future staff replies and the surviving old last-response fragment only. Buyer multi-round messages, transfer/cooperation, report/appeal attachments and complete management UI remain separate work.",
+    "100-entry/128KB limits intentionally reject further messages rather than discard old ones; full long-running support throughput/archival/resumption after capacity needs a separate approved policy. App JSON byte estimate and PG text representation may impose slightly different stricter capacity boundaries; no silent thinning.",
+    "Private reply bodies stay under original order privacy/expiry governance; the history API adds no independent indefinite access entitlement. Current gate follows original content_available/media_revoked/redaction; an independent support-specific retention-duration UI/policy is not introduced.",
+    "Pagination fixes retained reply upper sequence, not every mutable ticket metadata field or arbitrary external history. Current read permission/privacy is rechecked each page; audit IDs/hash and existing financial/operational metadata may remain linkable after authorized body redaction.",
+    "DB trigger protects normal updates/deletes and allows only existing exact receipt redaction; it does not establish adversarial DB-owner/same-UID security or backup destruction. Original lawful retention, ACL/backup and deletion of cached bodies outside the service still require independent governance.",
+    "No new client UI or host/native-device verification; server/preview builds pass, mini builds NOT_RUN/omitted.054 only isolated schemas, main development/production not migrated. Real provider/payment/rights and remaining P0 gaps/full58 remain unverified."
+  ],
+  "resources": {
+    "database": "Owned native foreground PostgreSQL normally fast-stopped; original development data preserved, isolated schemas cleaned;054 only isolated test schemas",
+    "browser_tabs": 0,
+    "services": "test apps/pools closed; no persistent deployment"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

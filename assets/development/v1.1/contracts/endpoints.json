@@ -2660,6 +2660,27 @@
         "D22"
       ],
       "implementation_status": "DESIGN_NOT_IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/tickets/{ticket_id}/reply-history",
+      "operation_id": "getSupportReplyHistory",
+      "summary": "原工单已保留的客服回复历史",
+      "request_schema": null,
+      "response_schema": "SupportReplyHistory",
+      "success_status": 200,
+      "auth_policy": "product-session-and-resource-ownership",
+      "idempotency_required": false,
+      "requirements": [
+        "P01-F16"
+      ],
+      "design_pages": [
+        "D10",
+        "D14",
+        "D15",
+        "D21"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
     }
   ]
 }

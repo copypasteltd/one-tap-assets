@@ -625,6 +625,20 @@
         "P01-F50"
       ],
       "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "GET",
+      "path": "/support-tickets/{ticket_id}/reply-history",
+      "operation_id": "readManagedSupportReplyHistory",
+      "summary": "原工单已保留的客服回复历史",
+      "permission": "support:read",
+      "request_schema": null,
+      "response_schema": "SupportReplyHistory",
+      "requirements": [
+        "P01-F12",
+        "P01-F16"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
     }
   ]
 }

@@ -15,6 +15,7 @@ import { createQuote, createOrder, cancelOrder, requestRefundInternal } from '..
 import { getDeliverables, createDownloadLink, createSaveSession, recordSaveReceipt, requestRevision, previewLink,listRevisions } from '../modules/delivery.js';
 import { HELP_ARTICLES, createTicket, requestDeletion } from '../modules/support.js';
 import {listBuyerTickets,getBuyerTicket} from '../modules/support-desk.js';
+import {buyerReplyHistory} from '../modules/support-replies.js';
 import * as community from '../modules/community.js';
 import { license, licenses } from '../modules/licenses.js';
 import { deletionJournal } from '../privacy/journal.js';
@@ -28,7 +29,7 @@ import * as plus from '../modules/plus-access.js';
 import * as edits from '../modules/plus-edits.js';
 import * as bindings from '../modules/account-bindings.js';
 
-export interface BusinessContext { db: PoolClient; cfg: Config; principal: Principal | null; params: Record<string, string>; query: PageQuery; body: unknown }
+export interface BusinessContext { db: PoolClient; cfg: Config; principal: Principal | null; params: Record<string, string>; query: PageQuery; body: unknown; traceId?:string }
 export type BusinessHandler = (ctx: BusinessContext) => Promise<unknown>;
 const principal = (ctx: BusinessContext): Principal => { if (!ctx.principal) throw new Error('Authenticated route missing principal'); return ctx.principal; };
 const param = (ctx: BusinessContext, name: string): string => ctx.params[name] ?? notFound();
@@ -118,6 +119,7 @@ export const businessHandlers: Record<string, BusinessHandler> = {
   listRevisions:async c=>listRevisions(c.db,c.cfg,principal(c),param(c,'order_id'),c.query),
   createSupportTicket: async c => createTicket(c.db, principal(c), param(c, 'order_id'), validate('TicketRequest', c.body)),
   listSupportTickets: async c => listBuyerTickets(c.db,c.cfg,principal(c),c.query),
+  getSupportReplyHistory: async c => buyerReplyHistory(c.db,c.cfg,principal(c),param(c,'ticket_id'),c.query,c.traceId),
   getSupportTicket: async c => getBuyerTicket(c.db,principal(c),param(c,'ticket_id')),
   listHelpArticles: async () => ({ items: HELP_ARTICLES, next_cursor: null }),
   requestPrivacyDeletion: async c => requestDeletion(c.db, principal(c), validate('PrivacyDeletionRequest', c.body), { journal: deletionJournal(c.cfg) }),

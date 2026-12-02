@@ -911,5 +911,13 @@ export const endpoints = {
     "idempotency": false,
     "request": null,
     "response": "PlusBrowserSession"
+  },
+  "getSupportReplyHistory": {
+    "method": "GET",
+    "path": "/tickets/{ticket_id}/reply-history",
+    "authenticated": true,
+    "idempotency": false,
+    "request": null,
+    "response": "SupportReplyHistory"
   }
 } as const;
