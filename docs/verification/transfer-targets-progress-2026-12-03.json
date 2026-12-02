@@ -1,0 +1,700 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T19:59:09.351Z",
+  "scope": "C27_T14_SCOPED_ORIGINAL_TICKET_CONFIGURED_TRANSFER_TARGET_DIRECTORY",
+  "base_commit": "db96991dc4eeda8b0edf20424a86a451f96551d4",
+  "source_set_hash": "6c01a8998432bd92cddcceda72414e9d68de1e2508d221c8ef5a3f9f9226f760",
+  "source_files_total": 727,
+  "source_files": [
+    {
+      "path": "src/api/modules/support-transfer-policy.ts",
+      "sha256": "ea6f86d373a50c496f25f7f6d7cb68cb0581e6b66a38d27b608fe8d5f67ac2e3"
+    },
+    {
+      "path": "src/api/modules/support-transfer-targets.ts",
+      "sha256": "337f0487c3ff7aa879d4ce7065fb34e729bd1adb60e4c76fddadfa2fdd19d007"
+    },
+    {
+      "path": "src/api/routes/management.ts",
+      "sha256": "712e1df04784cdccf3ef08d4b8143f1a934539ac64a8ecf3c74cbb3a6239b85e"
+    },
+    {
+      "path": "src/preview/support-main.tsx",
+      "sha256": "eed6c514822d77879cd195c9e7f7d3d89edb1eb902a408a30ed3c24de5b0ef71"
+    },
+    {
+      "path": "src/preview/support-transfer.css",
+      "sha256": "80f839ed47e8dc360f53930d11a2d417aab950027d36d4a6a8838cb50f4dafc7"
+    },
+    {
+      "path": "src/preview/support-transfer.tsx",
+      "sha256": "f548da9bc6f209de4669fd6a40cd18611147c795ecf53026d9a9d02a6dc0f4c3"
+    },
+    {
+      "path": "src/shared/client/support-desk.ts",
+      "sha256": "8cc2bed7a456698f56abc17014dd5611af063e8762447859eff598e321a3f485"
+    },
+    {
+      "path": "src/shared/client/support-transfer-targets.ts",
+      "sha256": "6345a3c2a1d6ebf86ae517980e26d9ea25f9deb39d61b82c41dbe74457507cab"
+    },
+    {
+      "path": "src/shared/contracts/api.generated.ts",
+      "sha256": "138df07c792b19f8183e07ead359ad6892c57f1cadd3c438cf790fe05a7ad95b"
+    },
+    {
+      "path": "src/shared/contracts/management.generated.ts",
+      "sha256": "aa70a6f95f7d96dceacda446db66c0990025fb4e71517a63adf0a9ddf636c788"
+    },
+    {
+      "path": "tests/integration/transfer-targets.test.ts",
+      "sha256": "23fd12df4634f6062d8daf87d9e5811b8eefad18aba4eb86ad9b60cb1259a137"
+    },
+    {
+      "path": "tests/unit/transfer-targets.test.ts",
+      "sha256": "b2c0b75d0f7b924706a39410aab60641a3d9258201dbb55206792af0d36595eb"
+    },
+    {
+      "path": "scripts/record-transfer-targets.ts",
+      "sha256": "98398c920e075d90d78d63d4756d335048d6cceaf7f5155d04476430ce0ae8da"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/agent-stage-result.schema.json",
+      "sha256": "e2b096e294dab003b8f7d7e81b4239c14be5a9bf96d90288a98b49c60cb30969"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/cleanup-receipt.schema.json",
+      "sha256": "eb00e5401cb86166ad288fc19c43002f9997071d2a166ad77ce79cb499781f4c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-contract.schema.json",
+      "sha256": "7038ade984f1bfb2c3662dadd3dcfddeaf4b5cfce7b76783da8f49e4e636b950"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-fixtures.json",
+      "sha256": "b4bf3c18b9751b499c84b9e9cd38d3c2bafed3d2ffeed6117ae380ddfde0285d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-quote-binding.schema.json",
+      "sha256": "45e57cc548dc7d732cb2b313b8d66d80c1e8b3760d5c243371f421d10dc0e84d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/contract-fixtures.json",
+      "sha256": "c860e605ea44358adcbd3cc1e325a09d90f0fe07c1e61240549917dd6af0de62"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoint-catalog.md",
+      "sha256": "c1e92b5c84e0fa32bd459e4f22f1e8d160b1e901175867bfa1dd6170c6289428"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoints.json",
+      "sha256": "f9a4dbba570862189f4e65db0c91822c9cfc9a601363dec89c817a89154311aa"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/execution-snapshot.schema.json",
+      "sha256": "2950d12bd98c4adb29c22551f0f2ccc644fe6feec6fcb35cc48cea8c0061d51f"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "415f9ac405e9019f0d0971031019d81b46876592697042b8c4010b83cc82932a"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "ceb66524a015db8e9b71bda811bfab154daa078882ecadeac48617c8be3811c6"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "8643f53842c65241b7c980143c607423ab18f78df2178bae1e282afbc9e7862c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/product-identity-lock.schema.json",
+      "sha256": "79bb376aef4fce065f2fba7c7c53fc0b4a18926d02075c1023f3d83aae969334"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/provider-submission.schema.json",
+      "sha256": "20a80e1cbea3b4f22f452504f0eb010aedea577e0b4bc327a447ec0a7a2a5805"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/review-packet.schema.json",
+      "sha256": "c4347c5c8750523e9d52b094bd4d0255e5f44813dd46bc1b65041c65d27ddb73"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/tool-call-intent.schema.json",
+      "sha256": "948f6e97c554a5b7bfaa16641563b887ad00ad4848100864a80b3503df94be45"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/openapi-3.1-schema.json",
+      "sha256": "d822625144137ef68810823f453c39936b011b402e45f0b35a94a6fd91df284b"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/source-record.json",
+      "sha256": "f3907628c3bfb7bef854d9148b607ed97414845d0880d332150a1e663672cb63"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/README.md",
+      "sha256": "2567f644fe7776898a2b8cd65af69de09c3bc27692fe50e61445f36be7233fb9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/registry.json",
+      "sha256": "c2c0421493f3e678e8eb23a5d71b4949c691c01fcd8548961e10fb5160b2a8ab"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-core/SKILL.md",
+      "sha256": "5fa927abe00debc54a5b8e43e2bbf72c9198af1856f81560097f5d52e4bf7e9c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-plan/SKILL.md",
+      "sha256": "d40a92dd93bbc17d4cda06f39f9e389576819fd0ed8d3ecf41672415b7eaf299"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-post/SKILL.md",
+      "sha256": "28ca65e35707a1a4fdf5780c545edd88344a081741b2bcc4010618972f69a5c9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-produce/SKILL.md",
+      "sha256": "a2a2d08de965fe70c03e291d697745a0b62e0b8cbb8d6026100cca05e89d202b"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-facts/SKILL.md",
+      "sha256": "aef04cc89ba1d1c199aeef45b1df0ab9f5d5fea5549845552ac091020d71da99"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-style/SKILL.md",
+      "sha256": "4099debe0afebfa007042d97e7b2a0bdf9860626e8aa32886429a87dcc183604"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-appetite-flash/SKILL.md",
+      "sha256": "5675806b5f8852efc3a86d47e5237f0ce272558eaaa83df69c9f8769c5931130"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-color-pop/SKILL.md",
+      "sha256": "5f5b0cf65e8d19f9cf5b24b183742413a9055ea50f1723dcf0f0f77fee6a7a9d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-feature-cards/SKILL.md",
+      "sha256": "b52ffe606d5ad7a6c6ecc8d4d131387b17e52764f0d40055ac601d24d1b983e1"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-fresh-daily/SKILL.md",
+      "sha256": "e17745b4c39b8380d743510c4503db879202ff709af0017e57ccb60c49e59340"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-home-calm/SKILL.md",
+      "sha256": "8e2e9c2985d940ed1d41a0bcc49fc0abf19e605be72aa8ff28ec67466ef70c5c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-launch-story/SKILL.md",
+      "sha256": "bbcfcf51a9a7315d64d4d6f10d2d03b3121a129539ba8050e71d23dec6fe9b7d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-minimal-clean/SKILL.md",
+      "sha256": "4d314637519ba5e8c65ff730b160a57c726bd70d052ce25ae967f2e109cf9b9a"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-portrait-social/SKILL.md",
+      "sha256": "5e24f216a23c40754dbaca3a599e016b048bbb774959d5d86a67feba63f2ae21"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-quiet-luxury/SKILL.md",
+      "sha256": "da47d4cdabc4e33899b1e1337d521006f1e4e8b57818cad2addc918d1f46ce02"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-warm-handmade/SKILL.md",
+      "sha256": "731183976a401a1273e961b74aa3ddf7d47640a91c7589cb3344bc57772d3632"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-copy/SKILL.md",
+      "sha256": "4445d47acb254472e9952f488bf21a4d89f30fd74d10515b5be96a3f3fc703c5"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-images/SKILL.md",
+      "sha256": "2f31763f4c2738c6e290611115543bd38782fcc70626803b34fb087c4abfb260"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-video/SKILL.md",
+      "sha256": "270aebe5156d7e9f0b2d3799e2e19ec385c9953a4c5319e9efcd7954e33f7404"
+    },
+    {
+      "path": "assets/presets/presets.v3.1.json",
+      "sha256": "a1489fc8d1866a8d8902b210db64e6f168c1d92e9fe59fa349e6fa7d9bcc41cc"
+    },
+    {
+      "path": "assets/blueprints/云端方案映射.v3.1.json",
+      "sha256": "0c4ba7319313aa2bdea826b218300afeaa85b1bd1fe19c7bc9d6ac63038668fa"
+    },
+    {
+      "path": "assets/design/柚子创作社/v1.0/design-tokens.json",
+      "sha256": "00da44c3cecb74ca9b34a746bddb4e83c18d1358dfca206157a104425ad1177e"
+    }
+  ],
+  "build_id": "2026-12-02T19-51-53-729Z-597b6235",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/transfer-targets-2026-12-03/unit-final.json",
+      "sha256": "dac74864f22e5bc2b569d08cf36ce8176e4cce1876da5d7bbb414a0b6449386c",
+      "status": "PASS",
+      "name": "unit-final",
+      "success": true,
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796241224493,
+      "selected_files": [
+        {
+          "path": "tests/unit/media-refund-ui-client.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-desk-client.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-transfer-client.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-transfer.test.ts",
+          "status": "passed",
+          "passed": 3,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/transfer-targets.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    "native": {
+      "path": "docs/verification/transfer-targets-2026-12-03/native-final.json",
+      "sha256": "372a0a77e7bc80f86a19d40e4108aaff3ce6b14b1358a8f185bf5e70edd0edc9",
+      "status": "PASS",
+      "name": "native-final",
+      "success": true,
+      "tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796241224507,
+      "selected_files": [
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/support-desk.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/support-transfer.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/transfer-targets.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    "types": "PASS",
+    "browser": {
+      "path": "docs/verification/transfer-targets-2026-12-03/browser-final.json",
+      "sha256": "edb3b133ec53c12e41223bc127251070ab24e0db399f7ab1758a3872ca785757",
+      "status": "PASS",
+      "checks": 11,
+      "screenshots": 4,
+      "actual_browser": "Native Edge project-owned profile, loopback HTTP and actual isolated PG",
+      "media_manifest": "docs/media/transfer-targets/capture-manifest.json",
+      "clock": "Playwright virtual timer advances to drive actual existing page expiry; clocks reset to progressing system time before server reads"
+    },
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 10539,
+          "log_path": "runtime/delivery-builds/2026-12-02T19-51-53-729Z-597b6235/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 769,
+          "log_path": "runtime/delivery-builds/2026-12-02T19-51-53-729Z-597b6235/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T19-51-53-729Z-597b6235\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T19-51-53-729Z-597b6235\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 752,
+          "log_path": "runtime/delivery-builds/2026-12-02T19-51-53-729Z-597b6235/preview.log",
+          "log_sha256": "4eea48e11859ca0d1e73e2407e2cad5cb26930b50a7484bc6f31fecd5fe55853"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/transfer-targets-2026-12-03/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/transfer-targets-2026-12-03/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/transfer-targets-2026-12-03/build-2026-12-02T19-48-56-487Z-e3082430-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/transfer-targets-2026-12-03/build-2026-12-02T19-48-56-487Z-e3082430-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/transfer-targets-2026-12-03/build-2026-12-02T19-48-56-487Z-e3082430-exec.log.txt",
+          "sha256": "cf981d4730fc183d207b17767d4294aa1267443013b74214451a21cecfbf7a9b",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/transfer-targets-2026-12-03/build-2026-12-02T19-50-38-779Z-de6e0780-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/transfer-targets-2026-12-03/build-2026-12-02T19-50-38-779Z-de6e0780-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/transfer-targets-2026-12-03/build-2026-12-02T19-50-38-779Z-de6e0780-exec.log.txt",
+          "sha256": "db64f47d60a2c413280932bb9ed1f671297c7cf1b4422407a7ee3437f425c912",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/transfer-targets-2026-12-03/build-final-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/transfer-targets-2026-12-03/build-final-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/transfer-targets-2026-12-03/build-final-exec.log.txt",
+          "sha256": "4eea48e11859ca0d1e73e2407e2cad5cb26930b50a7484bc6f31fecd5fe55853",
+          "status": "PASS",
+          "task": "exec"
+        }
+      ]
+    },
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C27": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: current original assignee explicitly reads bounded current-config eligible staff IDs, chooses target and confirms original assignment only. Five-minute fixed signed paging, config/revision/assignment/privacy invalidation, strict client and hide/expiry/error clearing. Original exact transfer ACK recovery unchanged; recipient acceptance/notification/forced takeover/buyer follow-up/attachments/archive remain pending.",
+    "T14": "PARTIAL: scoped transfer candidate directory+selection workbench added to original support/history/refund subsets; full operations/finance/admission and real staffing acceptance remain open."
+  },
+  "migration": {
+    "added": null,
+    "no_new_migration": true,
+    "published_migrations_unchanged": 57,
+    "only_existing_migrations_in_isolated_test_schemas": true,
+    "main_development_schema_or_production_migrated": false
+  },
+  "contracts": {
+    "new_business_operations": 0,
+    "new_management_operations": [
+      "listSupportTransferTargets"
+    ],
+    "new_operation_method": "GET",
+    "new_data_schemas": [
+      "SupportTransferTarget",
+      "SupportTransferTargets"
+    ],
+    "existing_operations_required_and_transfer_post_preserved": true,
+    "generated_business_endpoint_catalog_unchanged": true,
+    "original_archive": "docs/verification/history/transfer-targets-2026-12-03/index.json",
+    "original_json_text_preserved_outside_additive_insertions": true
+  },
+  "policy": {
+    "permissions": [
+      "support:transfer",
+      "support:read",
+      "support:write"
+    ],
+    "current_ticket_assignee_required": true,
+    "states": [
+      "PROCESSING",
+      "RESOLVED"
+    ],
+    "candidate_authority": "Unique independently keyed current configured support:read+support:write or wildcard, excludes requester, duplicates/shared token keys/read-only/write-only",
+    "exposed_fields": "Only candidate.actor; no name/email/token/hash/permission/presence/consent",
+    "config_bounds": "131072bytes,1000rows,100permissions; original target verifier validation reused without combining identities",
+    "paging": "1to20items default10, stable ASCII actor sort, fixed5min window on DB clock; HMAC cursor bound actor+tenant+owner+ticket+order+revision+configuration version+position; continuation never refreshes deadline",
+    "directory_version": "HMAC over current raw config, no credential-bearing values returned or unkeyed secret dictionary digest",
+    "write_scope": "Existing original transfer POST revalidates current target; directory is observation only, no new reservation or transfer authority",
+    "pending": "Existing original key/body remain memory-only pending after ACK loss, even directory expires; no second transfer or durable cross-reload recovery"
+  },
+  "asserted_boundaries": [
+    "Adds one read-only management GET and2data schemas. No new migration/financial store/notification/outbox. Original transferRequest/Receipt/writeoperation/required fields and buyer API endpoints remain unchanged. Original57migrations/tests/design/brand/media andprevious21batchreports retainoriginalbytes.",
+    "Only current original assignee with read+write+transfer permission can list candidates on processing/resolved liveprivate ticket. Caller must also resolve as current unique independently keyed eligible configured identity. Product/buyer token,read-only/transfer-only/nonassignee/withdrawnprivate access rejected; metadata targetlist cannot grant write authority.",
+    "Current credential configuration validates under original131072byte/1000row/100permission limits. Candidate filter shares original verifyTransferTarget semantics: one actor row,unique key,read+writeorwildcard,notrequester. Duplicateactor/sharedkey/partialpermissions never combine to create identity. Full config stays serverlocal.",
+    "Directory returns onlycandidate actor, originalticket/order/fromactor/revision,opaque keyedconfigversion,time/window/scope/cursor. No fullconfig/tokenhash/permissions/email/tenantowner IDs/presence status. Config versionuses HMAC server signing key rather than exposing secret-bearing hashinputs.",
+    "Eachpage accepts only limit/cursor,1to20stringlimit,duplicate/empty/unexpectedqueryrejected. HMAC-bound cursorincludes scope hash,currentconfigversion,lastactor,DBobservedtimeandexact300000ms expiry. Scope binds currentactor/tenant/owner/ticket/order/revision/assignment. Configbytes,replies/revision,assignment,privacyorwindowchangeinvalidatescontinuation; no renewedexpiry orcross-ticket reuse.",
+    "Client validates exactreturnedfields/originalscope/revision/statepattern/timewindow,sorteduniqueactor IDs,noself,noforeignfields,max20 and1000aggregate. Continuation requires sameversion/observed/expiry withstrictascendingdisjointIDs andnewcursor. Nodataacceptedfrommalformed/mismatched200; GETsameorigin/no-store/omit/redirecterror/20s anddisconnectgenerationretained.",
+    "Panel requires explicitread,noautomaticdirectoryloadorsubmission. Native select includesonlyloadedcandidate IDs; alloriginaltransferfields/ackstillneeded. Refresh/more/readfailure/expiry/hide clearselection/reason/ack; generation+abortpreventlatepanelreads. Read/confirmedexplicitstaffintention isnot recipientconsent oractualavailability.",
+    "Candidatewindowtimerusestheactualpage setTimeoutwithDateexpiry,doesnotextendonnextpage. Originalpendingwriteisownedbydeskclient,notdirectory. Expirycanemptylockedformbutpreservesexactoldkey/bodyinmemory; continueconfirmsoriginaltransfer,nofreshdirectoryornewtargetrequiredfororiginalhistoricalreceipt.",
+    "Definitive4xxoriginalsubmit clearsform/choicesandrequiresnewreview; observed401/403/404/410also clearsparentprivateview/receipt. Network5xx/malformed200retainoldpendinglock andoriginalrequest. A successfulreceiptisdisplayedbeforeindependentcurrentdetailGET; current503doesnotunconfirmorretransfer.",
+    "OriginalverifyTransferTarget refactored intoprivateconfiguredparse+eligibility andsharedcandidatefilter. OriginalPOSTfullyunchanged,revalidatescurrenttargetbeforefirstnewwrite. Removingtargetafterdirectoryreadreturnsoriginal422withouttransferrow; originalalready-committedreceiptcanstillreplayhistoricallyaftertargetremoval,notreassign.",
+    "NewreadGET auditrecords fixedaction/ticket/revision/countonly; itdoesnotappendstaffreplies/labor,updateorderbudget/deadline,createfunds/outbox/generationortransferrecords. Newauditactionusesexistingtraceunknown-actionredaction; no promise ofcomplete trace projection.",
+    "ActualEdge11checks/4PNGs coverreadpermissions,pagination/eligiblelist,edit-refreshreset,actualpageexpirybyvirtualclock,503readclear,keyboardfocus,realPGtransfercommitACKdrop,expirywithoutreplacingpending,independent503currentread,oldstaffreadonly,360pxrecipientread,actualprivacyclearandlogoutemptylocal/sessionstorage. TwoPOSTs exactsamekey/body oneoriginaltransferandnofinancialsideeffects.",
+    "Native20 comprise newdirectory4+oldtransfer5+supportdesk6+privacy5. Unit23 comprise newdirectory5+oldtransferpolicy3+transferclient4+desk5+refundclient6; full128actorlength cases plusduplicate/sharedkey combinations exerciseoriginalverifieroracle. Actual HTTP/PG/file checks butallstaff/payment/config/clockfaults synthetic; no realstaffacceptance,productionrosterorpayment verification."
+  ],
+  "attempts": [
+    {
+      "path": "docs/verification/transfer-targets-2026-12-03/unit-attempt1.json",
+      "sha256": "ba983d62d15e484ee6773a39e7be11a5f9655c918d64dc183ea2c2c7eeb0de94",
+      "status": "PASS",
+      "name": "unit-attempt1",
+      "success": true,
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796240735249,
+      "selected_files": [
+        {
+          "path": "tests/unit/support-transfer-client.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-transfer.test.ts",
+          "status": "passed",
+          "passed": 3,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/transfer-targets.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/transfer-targets-2026-12-03/native-attempt1.json",
+      "sha256": "6b588fd309bf08170982f5eb76f2d07658af427a6b7feb92aff8552189bf57f9",
+      "status": "PASS",
+      "name": "native-attempt1",
+      "success": true,
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796240801128,
+      "selected_files": [
+        {
+          "path": "tests/integration/support-transfer.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/transfer-targets.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    }
+  ],
+  "build_attempts": [
+    {
+      "path": "docs/verification/transfer-targets-2026-12-03/build-2026-12-02T19-48-56-487Z-e3082430.json",
+      "sha256": "d913125ede76f64fbe9e3cc0632d9342668e89ab7e28a88b0b34e09624c307b2",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T19-48-56-487Z-e3082430",
+      "source_set_hash": "ea1e43ecd972fde0d1ca17f9ea1f20cc51741e9dffd556b23ea9b31012b1d251"
+    },
+    {
+      "path": "docs/verification/transfer-targets-2026-12-03/build-2026-12-02T19-50-38-779Z-de6e0780.json",
+      "sha256": "17b89b35ab00a1f5d969a2cdbc731b3026114c7ebc2bbc6325f0613e3c50afff",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T19-50-38-779Z-de6e0780",
+      "source_set_hash": "7b6ed793bb2ebe63dfabfb663305791646d60371cf5ba05b8ce3db53fab30043"
+    },
+    {
+      "path": "docs/verification/transfer-targets-2026-12-03/build-final.json",
+      "sha256": "21964bd11c7dca15b6d2d9a7ab935412c13a048552fe747ecd35f60cec25e771",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T19-51-53-729Z-597b6235",
+      "source_set_hash": "6c01a8998432bd92cddcceda72414e9d68de1e2508d221c8ef5a3f9f9226f760"
+    }
+  ],
+  "browser_attempts": [
+    {
+      "path": "docs/verification/transfer-targets-2026-12-03/browser-attempt1.log.txt",
+      "sha256": "af31378077144a8ae94bd973a6385a26f5a9c304a3b6e66df829e919ef372928",
+      "status": "FAIL_CLOCK_TEST",
+      "name": "attempt1"
+    },
+    {
+      "path": "docs/verification/transfer-targets-2026-12-03/browser-attempt2.log.txt",
+      "sha256": "404bf82f6a9d5f4e03f75568af4c9ab8c13f339cef779e8dfc2dacc2698c28da",
+      "status": "FAIL_CLOCK_TEST",
+      "name": "attempt2"
+    },
+    {
+      "path": "docs/verification/transfer-targets-2026-12-03/browser-attempt3.log.txt",
+      "sha256": "3a3cad797b1c8f375e7c3a020ee93f215a9d34ddbe069e6f9dd05b7a9e5a97c9",
+      "status": "PASS_FINAL",
+      "name": "attempt3"
+    }
+  ],
+  "media_files": [
+    {
+      "path": "docs/media/transfer-targets/01-directory-selected-confirmation.png",
+      "sha256": "ecaa723f91ceeac91f29881f0507b896cdc377d71058f3976794471df53404fe",
+      "bytes": 101583
+    },
+    {
+      "path": "docs/media/transfer-targets/02-directory-commit-ack-loss.png",
+      "sha256": "d48a4fd094a92d6b39d6e128b8ac90a7202b9d5602831c875a783d09458435f7",
+      "bytes": 106354
+    },
+    {
+      "path": "docs/media/transfer-targets/03-original-receipt-current-read-pending.png",
+      "sha256": "43c23cb4e7ed1248152226bea835e2c4332e2cf3148c83364646dfd696664a66",
+      "bytes": 84664
+    },
+    {
+      "path": "docs/media/transfer-targets/04-recipient-directory-mobile.png",
+      "sha256": "ab7073a68b873faa949c8c4d4d064a6e54aba0c24f21eb848ebba588ced85e46",
+      "bytes": 79010
+    }
+  ],
+  "failure_history": [
+    "Firstbrowserattempt installed Playwright virtualclock afterthepagecandidateexpiry timeralreadyexisted; advancingdidnotdrivethattimer,anddisabledassertionfailed. NoPNGs/finalmanifestwereproduced. Corrected testclockinstallationbeforepagenavigation; productionexpirythresholdunchanged.",
+    "SecondbrowserattemptverifiedactualexpiryandclearedchoicesbutsetFixedTimefrozetheclockbeforeserverread; newDBobserved_atwaslaterthanpageclockandstrictclientrejected,enabledassertionfailed. Correctedrecorder tosetSystemTimewithnormalprogressbeforeactualGET. Thirdbrowserattemptpassedoriginalassertions,withouttimeoutincreaseorlooseningcontractchecks. Earlierfailuresretained.",
+    "One targetedCSS editmatchedtwoselectorsandrefusedwithoutwriting; correctedspecificselector only. Alltypechecks/selectedbuilds/unit/nativechecksPASS; intermediatePASSreports/buildsretainearlier-sourceidentityratherthanautomaticallybindingtocurrenthash."
+  ],
+  "attempt_source_authority": "Final23unit/20native,currenttype-server-preview and11Edge/4PNGs bind same frozen source/build. Earlierbuilds and failedclocktestlogs keep originalscope/source. Fullintermediate source snapshots notcaptured,notclaimed equivalent.",
+  "limitations": [
+    "C27/T14remainpartial. Directoryshowsconfiguredeligibleidentifiersonly; noactuallivepresence/workload/department/recipientacceptanceorconsent/notifications/availability,reservedassignment,strongtakeoverorrealstaffgovernance. Buyerfollowup/appealattachments/retentioncapacity/fullsupportworkbench remainpending.",
+    "Credentialsareglobalcurrentconfigandactorlabels,notper-tenantstaffdirectory. Originalglobalmanagementreadandassignmentprivacyrulesremain; no newtenant-roster orper-ticketreadACLclaim. Exactrosterchangesrequiringhumanapprovaloutsidecurrentauthorizedcodeworkflowremainseparate.",
+    "Configversioninvalidatesonanyrawconfigbytechangeincludingunrelatedrows/reordering. HMACversion/cursorareopaque,butactorIDsandpagepositionsremainvisibleauthorizedmetadata; no anonymityclaim. Five-minwindowdoesnotreservea target or guarantee itsvalidityatPOST.",
+    "Clientuseslocalwallclockconservatively: aheadclockexpiressooner/behindclockrejectsfuture-observedpage; no newclockoffsetsynchronization. Nativebackenduses DBclock,strictoriginalPOSTpermissions unaffected. No remoteimmediaterevocationpush; fetchedlistclearsafterexpiry/hide/read/refusal/exit,notOSmemorywiping.",
+    "Newpanelgenerationguardscoverdirectoryreads; existingoriginalwriteclientguardsremain. Logout/reloadlosesin-memoryrequestkey/body,notdurablecrossreloadrecovery. Existinglegacyconsolelist/detailraceauditisnotgloballycompletedhere.",
+    "PaginationAPImax20andconfig1000bound; panelcumulativelyholdsloadedactorIDsmax1000. No search/virtualizedverylargeroster/performance/completeaccessibilitycertification; readonlyemptycaseisrepresentedbutbrowsercapturenotexplicitemptycase. Source-levelhide/abortguardexists; browserchecksdocumentexpiry/reads/refusalsratherthanfullOSwindowhidepush.",
+    "No new migration:57originalsusedonlyisolatedtestschemas,maindevelopment/productionnotmigrated. No changes to model/payment/budget/deadline/UNKNOWN algorithms orsalesflags. Doublemini buildsNOT_RUN/excluded; browser replaynotdevices/realstaff/realpayment/full58orproductionacceptance."
+  ],
+  "resources": {
+    "database": "OwnednativePostgreSQLnormalfast-stopcomplete;developmentdataretained",
+    "browser": "AllownedEdgepages/contextclosed;project-ownedprofile/temp",
+    "apps": "OwnedHTTPapps/poolsclosed;isolatedschemasremoved",
+    "deployment": "NONE"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

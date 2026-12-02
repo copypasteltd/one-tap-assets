@@ -17953,6 +17953,84 @@
       }
     },
     "schemas": {
+      "SupportTransferTarget": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          }
+        },
+        "required": [
+          "actor"
+        ],
+        "additionalProperties": false
+      },
+      "SupportTransferTargets": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "order_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "from_actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483646
+          },
+          "directory_version": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/SupportTransferTarget"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "scope": {
+            "const": "CONFIGURED_ELIGIBLE_ACTORS_ONLY_NOT_PRESENCE_OR_CONSENT"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "order_id",
+          "from_actor",
+          "ticket_revision",
+          "directory_version",
+          "observed_at",
+          "expires_at",
+          "items",
+          "next_cursor",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
       "AnalysisState": {
         "type": "string",
         "enum": [

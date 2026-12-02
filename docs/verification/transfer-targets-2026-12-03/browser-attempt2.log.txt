@@ -1,0 +1,50 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toBeEnabled() failed
+
+Locator:  getByRole('region', { name: '转派原工单' }).getByLabel('目标客服标识', { exact: true })
+Expected: enabled
+Received: disabled
+Timeout:  5000ms
+
+Call log:
+  - Expect "toBeEnabled" getByRole('region', { name: '转派原工单' }).getByLabel('目标客服标识', { exact: true }) with timeout 5000ms
+  - waiting for getByRole('region', { name: '转派原工单' }).getByLabel('目标客服标识', { exact: true })
+    14 × locator resolved to <select disabled id="transfer-target-ticket_36a78d379fe64812b91ac367a3f3a28f">…</select>
+       - unexpected value "disabled"
+
+    at captureRawStack (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright-core@1.64.1\node_modules\playwright-core\lib\coreBundle.js:9282:17)
+    at callMatcherAsStep (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13316:57)
+    at Object.toBeEnabled (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13308:23)
+    at <anonymous> (E:\dev\sandbox\支付宝黑客松\一品成片\scripts\record-transfer-targets.ts:21:203) {
+  matcherResult: {
+    message: 'expect(locator).toBeEnabled() failed\n' +
+      '\n' +
+      "Locator:  getByRole('region', { name: '转派原工单' }).getByLabel('目标客服标识', { exact: true })\n" +
+      'Expected: enabled\n' +
+      'Received: disabled\n' +
+      'Timeout:  5000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeEnabled" getByRole('region', { name: '转派原工单' }).getByLabel('目标客服标识', { exact: true }) with timeout 5000ms\n` +
+      "  - waiting for getByRole('region', { name: '转派原工单' }).getByLabel('目标客服标识', { exact: true })\n" +
+      '    14 × locator resolved to <select disabled id="transfer-target-ticket_36a78d379fe64812b91ac367a3f3a28f">…</select>\n' +
+      '       - unexpected value "disabled"\n',
+    pass: false,
+    actual: 'disabled',
+    name: 'toBeEnabled',
+    expected: 'enabled',
+    log: [
+      `  - Expect "toBeEnabled" getByRole('region', { name: '转派原工单' }).getByLabel('目标客服标识', { exact: true }) with timeout 5000ms`,
+      "  - waiting for getByRole('region', { name: '转派原工单' }).getByLabel('目标客服标识', { exact: true })",
+      '    14 × locator resolved to <select disabled id="transfer-target-ticket_36a78d379fe64812b91ac367a3f3a28f">…</select>',
+      '       - unexpected value "disabled"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- combobox "目标客服标识" [disabled]:\n  - option "请先读取并选择客服" [selected]'
+  }
+}
+
+Node.js v24.22.1

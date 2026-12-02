@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "captured_at": "2026-12-02T19:52:36.173Z",
+  "type": "ACTUAL_NATIVE_EDGE_TRANSFER_DIRECTORY_HTTP_PG",
+  "source_set_hash": "6c01a8998432bd92cddcceda72414e9d68de1e2508d221c8ef5a3f9f9226f760",
+  "build_root": "runtime/delivery-builds/2026-12-02T19-51-53-729Z-597b6235/runtime/build",
+  "data_source": "SYNTHETIC_ACCOUNTS_CONFIG_AND_CLOCK_WITH_ACTUAL_HTTP_PG_DIRECTORY_AND_ORIGINAL_TRANSFER",
+  "checks": [
+    "READONLY_STAFF_NO_DIRECTORY_OR_TRANSFER",
+    "EXPLICIT_READ_SORTED_PAGINATION_ONLY_ELIGIBLE_ACTORS_NO_SELF_SHARED_OR_READONLY",
+    "EDIT_AND_REFRESH_CLEAR_ORIGINAL_TARGET_REASON_AND_ACK",
+    "ACTUAL_TIMER_EXPIRY_CLEARS_DIRECTORY_WITHOUT_NEW_WRITE",
+    "FAILED_DIRECTORY_READ_CLEARS_STALE_CHOICES_AND_REQUIRES_FRESH_READ",
+    "EXPLICIT_SELECTION_REASON_ACK_AND_KEYBOARD_FOCUS",
+    "REAL_ORIGINAL_TRANSFER_COMMIT_ACK_DROP_LOCKS_DIRECTORY_AND_OTHER_WRITES",
+    "EXPIRED_DIRECTORY_DOES_NOT_REPLACE_PENDING_KEY_BODY_OR_CONFIRMED_RECEIPT",
+    "OLD_STAFF_CURRENT_AUTHORITY_CLEARED_ORIGINAL_ORDER_AND_MONEY_UNCHANGED",
+    "RECIPIENT_FRESH_READ_ONLY_ITS_CURRENT_SCOPE_360PX_NO_OVERFLOW",
+    "ACTUAL_PRIVACY_READ_REFUSAL_CLEARS_DIRECTORY_PRIVATE_DETAILS_LOGOUT_STORAGE_EMPTY"
+  ],
+  "screenshots": [
+    {
+      "path": "docs/media/transfer-targets/01-directory-selected-confirmation.png",
+      "sha256": "ecaa723f91ceeac91f29881f0507b896cdc377d71058f3976794471df53404fe",
+      "bytes": 101583
+    },
+    {
+      "path": "docs/media/transfer-targets/02-directory-commit-ack-loss.png",
+      "sha256": "d48a4fd094a92d6b39d6e128b8ac90a7202b9d5602831c875a783d09458435f7",
+      "bytes": 106354
+    },
+    {
+      "path": "docs/media/transfer-targets/03-original-receipt-current-read-pending.png",
+      "sha256": "43c23cb4e7ed1248152226bea835e2c4332e2cf3148c83364646dfd696664a66",
+      "bytes": 84664
+    },
+    {
+      "path": "docs/media/transfer-targets/04-recipient-directory-mobile.png",
+      "sha256": "ab7073a68b873faa949c8c4d4d064a6e54aba0c24f21eb848ebba588ced85e46",
+      "bytes": 79010
+    }
+  ],
+  "browser_errors": [],
+  "external_network_requests": [],
+  "transfer_post_requests": 2,
+  "exact_retry_key_body_preserved": true,
+  "browser_closed": true,
+  "owned_app_pool_closed": true,
+  "real_devices": false,
+  "real_provider_payment": false,
+  "full_product_verified": false
+}

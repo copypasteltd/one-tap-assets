@@ -3,6 +3,20 @@
   "endpoints": [
     {
       "method": "GET",
+      "path": "/support-tickets/{ticket_id}/transfer-targets",
+      "operation_id": "listSupportTransferTargets",
+      "summary": "读取原工单当前配置转派候选",
+      "permission": "support:transfer",
+      "request_schema": null,
+      "response_schema": "SupportTransferTargets",
+      "requirements": [
+        "P01-F14",
+        "P01-F16"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFIED_LOCAL_SCOPE"
+    },
+    {
+      "method": "GET",
       "path": "/publications",
       "operation_id": "listReviewQueue",
       "summary": "查询预设审核队列",

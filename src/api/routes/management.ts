@@ -30,6 +30,7 @@ import {requestPlatformMediaRefund} from '../modules/platform-media-refund.js';
 import {supportMediaRefundContext,supportMediaRefundImage} from '../modules/support-media-refund.js';
 import {managedReplyHistory} from '../modules/support-replies.js';
 import {transferSupportTicket,readSupportTransfer} from '../modules/support-transfers.js';
+import {listSupportTransferTargets} from '../modules/support-transfer-targets.js';
 import {recordSupportLabor,reviewSupportLabor,listSupportLabor,supportLaborSummary} from '../modules/support-labor.js';
 
 interface Endpoint { method: string; path: string; operation_id: string; permission: string; request_schema: SchemaName | null; response_schema: SchemaName }
@@ -191,6 +192,7 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
   requestPlatformErrorRepair: async c => {
     return requestSupportRepair(c.db,c.admin,c.params.order_id!,validate('PlatformErrorRepairRequest',c.body));
   },
+  listSupportTransferTargets:async c=>listSupportTransferTargets(c.db,c.cfg,c.admin,c.params.ticket_id!,c.query,c.traceId),
   transferSupportTicket:async c=>transferSupportTicket(c.db,c.cfg,c.admin,c.params.ticket_id!,validate('SupportTransferRequest',c.body),c.traceId),
   readSupportTransfer:async c=>readSupportTransfer(c.db,c.admin,c.params.ticket_id!,c.params.transfer_id!,c.traceId),
   readManagedSupportReplyHistory: async c => managedReplyHistory(c.db,c.cfg,c.admin,c.params.ticket_id!,c.query,c.traceId),

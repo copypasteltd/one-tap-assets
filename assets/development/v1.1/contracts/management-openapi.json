@@ -17,6 +17,100 @@
     }
   ],
   "paths": {
+    "/support-tickets/{ticket_id}/transfer-targets": {
+      "get": {
+        "operationId": "listSupportTransferTargets",
+        "summary": "读取原工单当前配置可转派客服候选",
+        "security": [
+          {
+            "managementSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 10
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          }
+        ],
+        "x-required-permission": "support:transfer",
+        "x-requirements": [
+          "P01-F12",
+          "P01-F16"
+        ],
+        "x-design-pages": [
+          "D06",
+          "D10",
+          "D11",
+          "D14",
+          "D15",
+          "D21",
+          "D23"
+        ],
+        "x-implementation-status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING",
+        "x-idempotency-required": false,
+        "description": "仅当前接手人及原转派读取处理权限；有界分页只含独立配置读写客服标识，不含令牌/角色/在线状态，不代表接收同意。分页绑定配置原版本及五分钟固定窗口，原转派POST仍复验。",
+        "responses": {
+          "200": {
+            "description": "工单状态或受权内容",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SupportTransferTargets"
+                    },
+                    "trace_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "trace_id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "权限、版本或内容撤销错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/publications": {
       "get": {
         "operationId": "listReviewQueue",
@@ -3363,6 +3457,84 @@
       }
     },
     "schemas": {
+      "SupportTransferTarget": {
+        "type": "object",
+        "properties": {
+          "actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          }
+        },
+        "required": [
+          "actor"
+        ],
+        "additionalProperties": false
+      },
+      "SupportTransferTargets": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "order_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "from_actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483646
+          },
+          "directory_version": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/SupportTransferTarget"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "scope": {
+            "const": "CONFIGURED_ELIGIBLE_ACTORS_ONLY_NOT_PRESENCE_OR_CONSENT"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "order_id",
+          "from_actor",
+          "ticket_revision",
+          "directory_version",
+          "observed_at",
+          "expires_at",
+          "items",
+          "next_cursor",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
       "AnalysisState": {
         "type": "string",
         "enum": [

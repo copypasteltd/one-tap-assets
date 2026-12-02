@@ -2,6 +2,7 @@ import {requestKey} from './request-key';
 import type {DTO} from '../contracts/types';
 import {ClientError} from './api';
 import {transferInput,transferReceipt} from './support-transfer';
+import {transferTargets,type TransferTargetScope} from './support-transfer-targets';
 import {mediaRefundInput,mediaRefundReceipt,mediaRefundContext,mediaRefundImage} from './support-media-refund';
 
 type Pending={kind:'PROCESS';ticketId:string;body:DTO<'SupportProcessRequest'>;key:string}
@@ -66,6 +67,7 @@ export class SupportDeskClient{
       if(this.waiting===pending)this.waiting=undefined;return result;
     }catch(error){if(error instanceof ClientError&&error.status&&error.status>=400&&error.status<500&&this.waiting===pending)this.waiting=undefined;throw error;}
   }
+  async transferTargets(scope:TransferTargetScope,previous?:DTO<'SupportTransferTargets'>,signal?:AbortSignal){const query=new URLSearchParams({limit:'10',...(previous?.next_cursor?{cursor:previous.next_cursor}:{})});return transferTargets(await this.call<DTO<'SupportTransferTargets'>>('/support-tickets/'+encodeURIComponent(scope.ticketId)+'/transfer-targets?'+query,undefined,undefined,signal),scope,previous);}
   transfer(ticketId:string,orderId:string,fromActor:string,body:DTO<'SupportTransferRequest'>):Promise<DTO<'SupportTransferReceipt'>>{
     const value=transferInput(ticketId,orderId,fromActor,body);
     if(this.waiting&&(this.waiting.kind!=='TRANSFER'||this.waiting.ticketId!==ticketId||this.waiting.orderId!==orderId||this.waiting.fromActor!==fromActor||JSON.stringify(this.waiting.body)!==JSON.stringify(value)))return Promise.reject(new ClientError('MANAGEMENT_ORIGINAL_PENDING','请先确认或继续原操作，不要另建转派。'));

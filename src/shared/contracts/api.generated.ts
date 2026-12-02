@@ -2083,6 +2083,24 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        SupportTransferTarget: {
+            actor: string;
+        };
+        SupportTransferTargets: {
+            ticket_id: string;
+            order_id: string;
+            from_actor: string;
+            ticket_revision: number;
+            directory_version: string;
+            /** Format: date-time */
+            observed_at: string;
+            /** Format: date-time */
+            expires_at: string;
+            items: components["schemas"]["SupportTransferTarget"][];
+            next_cursor: string | null;
+            /** @constant */
+            scope: "CONFIGURED_ELIGIBLE_ACTORS_ONLY_NOT_PRESENCE_OR_CONSENT";
+        };
         /** @enum {string} */
         AnalysisState: "QUEUED" | "ANALYZING" | "VALIDATING" | "FAILED" | "READY" | "BLOCKED";
         /** @enum {string} */

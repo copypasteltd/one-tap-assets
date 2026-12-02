@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 持续构建第二十二批 / Configured transfer target directory
+
+| 编号 | 本批验证范围 | 仍待 |
+| --- | --- | --- |
+| C27 / T14部分 | 原接手人受限候选读取、五分钟配置版本分页、明确选择、失效清空与原请求恢复 | 接收确认通知/在线负载/失联接管、追问附件/完整运营真机 |
+| 验证 | 23单元/20原生、11实际Edge/4截图、类型/server/preview PASS | 两次测试时钟失败保持，身份付款配置合成，双端/真机未验 |
+| 兼容 | 原57迁移/旧用例/前21报告保持，原转派POST不改，1只读GET | 无新迁移/主开发生产变更/部署启售，完整58/生产false |
+
+[实施边界](../实施/原工单转派候选目录与明确选择-v1.0.md) · [准确证据](../verification/transfer-targets-progress-2026-12-03.json)
+
 ## 2026-12-03 · 持续构建第二十一批 / Frozen scene and reference mappings
 
 | 编号 | 本批验证范围 | 仍待 |
