@@ -30050,6 +30050,67 @@
           "trace_id"
         ],
         "additionalProperties": false
+      },
+      "PlatformMediaRefundRequest": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "expected_ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "manifest_revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "issue_code": {
+            "type": "string",
+            "enum": [
+              "PRODUCT_VISUAL_FACT",
+              "SPOKEN_PRODUCT_FACT",
+              "EMBEDDED_CAPTION_FACT"
+            ]
+          },
+          "deliverable_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true
+          },
+          "responsibility_ack": {
+            "const": true,
+            "type": "boolean"
+          },
+          "resolution": {
+            "const": "ORIGINAL_FULL_REFUND_NO_REGENERATION",
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "ticket_id",
+          "expected_ticket_revision",
+          "manifest_revision",
+          "issue_code",
+          "deliverable_ids",
+          "responsibility_ack",
+          "resolution",
+          "reason"
+        ],
+        "additionalProperties": false
       }
     }
   },

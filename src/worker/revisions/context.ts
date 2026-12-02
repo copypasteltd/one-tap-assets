@@ -61,7 +61,7 @@ export async function deliveredSource(db:Db,tenantId:string,orderId:string,owner
 }> {
   const order=(await db.query<{deadline_at:Date;private:{contract:FrozenContract;contract_hash:string};data:DTO<'Order'>}>(`SELECT deadline_at,private,data FROM orders
     WHERE tenant_id=$1 AND owner_id=$2 AND id=$3 AND payment_state='CONFIRMED' AND fulfillment_state='DELIVERED'
-    AND NOT(private ? 'media_revoked')`,[tenantId,ownerId,orderId])).rows[0];
+    AND NOT(private ? 'media_revoked') AND NOT EXISTS(SELECT 1 FROM platform_media_refund_decisions d WHERE d.tenant_id=orders.tenant_id AND d.order_id=orders.id)`,[tenantId,ownerId,orderId])).rows[0];
   requireThat(order && order.data.delivery_expires_at && Date.parse(order.data.delivery_expires_at)>Date.now(),'REVISION_ORDER_UNAVAILABLE','该订单未交付、已撤权或已过领取期',410);
   const contract=order.private.contract;requireThat(contract && hash(contract)===order.private.contract_hash,'EXECUTION_CONTRACT_MISMATCH','原订单合同摘要不一致',503);
   const policy=contract.revision_policy;requireThat(policy,'REVISION_CONTRACT_UNAVAILABLE','原订单缺少冻结的受限修改合同，请通过素材问题反馈处理',503);validateRevisionPolicy(policy);

@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T08:16:56.131Z",
+  "scope": "STAFF_CONFIRMED_DELIVERED_MEDIA_FACT_ERROR_ORIGINAL_FULL_REFUND_WITHOUT_REGENERATION",
+  "base_commit": "017977d363749dea323a38a0a1500322109936e1",
+  "source_set_hash": "a56c9da1d7930e9bda2fde470569536f6026c61b2f8e03f55496eab3287f015c",
+  "source_files_total": 670,
+  "source_files": [
+    {
+      "path": "src/api/db/migrations/052_platform_media_refund_decision.sql",
+      "sha256": "59b6907bfa9364f916c8a7355c0959f78f995eaabec403c79ac918c9a062b43f"
+    },
+    {
+      "path": "src/api/modules/order-trace-values.ts",
+      "sha256": "e2838556d8a5902e2364e3a64ad2ba140764f8ddc143bc1a61779373c71f2fd6"
+    },
+    {
+      "path": "src/api/modules/platform-media-refund.ts",
+      "sha256": "30d74c77faf046fd33871f954a7df7ef15fe2c9fb21df66312dda225edf2c0a3"
+    },
+    {
+      "path": "src/api/modules/support-desk.ts",
+      "sha256": "ac102887d17f7fdd3b89f84ed780de30193d82f359f6ee5d3d06957c1cce07d1"
+    },
+    {
+      "path": "src/api/routes/management.ts",
+      "sha256": "36d4b40b51a0e1fe83789dc7a00d5f8b04090cf5d6126030fc5eacee07241155"
+    },
+    {
+      "path": "src/shared/contracts/api.generated.ts",
+      "sha256": "d99fabf921d98d6c2de0f099aada37e1752a344858f5abf4fab379e8bdb2e3ba"
+    },
+    {
+      "path": "src/shared/contracts/management.generated.ts",
+      "sha256": "ac63aa2c013b86368915405f56937d17a49b8c3b607386d2665c45bf99e50bf7"
+    },
+    {
+      "path": "src/worker/revisions/context.ts",
+      "sha256": "06e1f8bacc0b42c6aaaed033ce8fe48c82bc2bc1f17fc2c7af5028352bc94e7b"
+    },
+    {
+      "path": "tests/integration/platform-media-refund.test.ts",
+      "sha256": "eff4614855abfc8079bd9346d4d5026d178419a76ea2df03994754ae91b28f5a"
+    },
+    {
+      "path": "tests/unit/platform-media-refund.test.ts",
+      "sha256": "9e2407fe0c48b3e5c0673dd598611d09384144f17574d9c97b51881c2b904198"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "bf384113b88bc3db85e109364ea063cd6ecab6116f47fb79c2e3819004164d20"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "560756a2df398272ee7fefe0e191f97d398a9272bf9eca2b9594dc35a8990e23"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "4f1e75480b24b56f4904d184b552641e996148e0ff491efd3e9170a77d51eb19"
+    }
+  ],
+  "build_id": "2026-12-02T08-13-05-650Z-40a76e2a",
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/platform-media-refund-2026-12-02/unit-final.json",
+      "sha256": "7246850f7880b1661f2415489dccc60212fa3eff8be1484a82b162f1ce2b878c",
+      "start_time": 1796198958421,
+      "success": true,
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    "native": {
+      "name": "native-final",
+      "path": "docs/verification/platform-media-refund-2026-12-02/native-final.json",
+      "sha256": "75e2b1992e56a2126f842393c21254d715a0edd6482214945b3ebca8265f59ae",
+      "start_time": 1796198957902,
+      "success": true,
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    "types": "PASS",
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 16430,
+          "log_path": "runtime/delivery-builds/2026-12-02T08-13-05-650Z-40a76e2a/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 5800,
+          "log_path": "runtime/delivery-builds/2026-12-02T08-13-05-650Z-40a76e2a/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T08-13-05-650Z-40a76e2a\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T08-13-05-650Z-40a76e2a\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 6659,
+          "log_path": "runtime/delivery-builds/2026-12-02T08-13-05-650Z-40a76e2a/preview.log",
+          "log_sha256": "e7b50b8a377f56874e13ffb5bbd454e8e5763f703e3c27712cb7abeb2a1b4566"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/platform-media-refund-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/platform-media-refund-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/platform-media-refund-2026-12-02/build-exec.log.txt",
+          "sha256": "e7b50b8a377f56874e13ffb5bbd454e8e5763f703e3c27712cb7abeb2a1b4566",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/platform-media-refund-2026-12-02/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/platform-media-refund-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/platform-media-refund-2026-12-02/types-attempt3.log.txt",
+          "sha256": "9d390e983b6a8d771f7a2c70610b8273dfdc8d3c1619d9151c0dfb63e4ba9288",
+          "task": "independent-typecheck",
+          "status": "FAIL_TEST_ORDER_AMOUNT_SOURCE"
+        },
+        {
+          "path": "docs/verification/platform-media-refund-2026-12-02/types-attempt4.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/platform-media-refund-2026-12-02/types-attempt5.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/platform-media-refund-2026-12-02/types-final.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/platform-media-refund-2026-12-02/migration-final.json",
+          "sha256": "e9a10755823eaba1716c5b2e74b7d4f249a93ba0942f4c61649fdd492fb447aa",
+          "task": "051_TO_052_NATIVE_UPGRADE",
+          "status": "PASS"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C05": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: explicit privileged staff-confirmed media fact-error original-channel full-refund branch bound to current ticket/paid order/manifest/actual photo and media bytes, no regeneration or customer allowance use. Existing light corrections remain; actual media/voice regeneration, semantic responsibility detection, refund UI and real-money refund acceptance remain open.",
+    "T08": "PARTIAL: original financial remedy branch implemented and synthetic native ACK-loss/UNKNOWN reconciliation demonstrated. Real defect review/financial execution, media/audio correction within separately approved original contracts and end-to-end operational acceptance still open."
+  },
+  "migration": {
+    "added": "052_platform_media_refund_decision.sql",
+    "published_migrations_unchanged": 51,
+    "independent_replay": {
+      "path": "docs/verification/platform-media-refund-2026-12-02/migration-final.json",
+      "sha256": "e9a10755823eaba1716c5b2e74b7d4f249a93ba0942f4c61649fdd492fb447aa",
+      "task": "051_TO_052_NATIVE_UPGRADE",
+      "status": "PASS"
+    },
+    "only_isolated_test_schemas_migrated": true,
+    "main_development_schema_or_production_migrated": false,
+    "original_order_ticket_unknown_refund_manifest_bytes_unchanged": true,
+    "old_orders_not_retroactively_marked_as_fact_error": true,
+    "new_decision_immutable": true
+  },
+  "contracts": {
+    "new_schema": "PlatformMediaRefundRequest",
+    "new_operation": "requestPlatformMediaRefund",
+    "new_management_route": "/orders/{order_id}/platform-media-refunds",
+    "primary_permission": "finance:compensate",
+    "additional_permission": "support:repair",
+    "caller_selectable_amount_provider_owner": false,
+    "response": "Original Refund DTO; REQUESTED/UNKNOWN/REFUNDED are separate outcomes",
+    "existing_schemas_routes_preserved": true,
+    "old_contract_and_generated_client_bytes_archived": "docs/verification/history/platform-media-refund-2026-12-02/index.json",
+    "no_buyer_paid_route_or_ui_added": true
+  },
+  "asserted_boundaries": [
+    "Only an authenticated management principal holding finance:compensate AND support:repair (or wildcard), assigned to the original PROCESSING fact-error ticket, may request this remedy. Owner/tenant/order relation is derived from the original ticket, never from caller-selected owner/provider/amount.",
+    "The exact request acknowledges platform responsibility and ORIGINAL_FULL_REFUND_NO_REGENERATION. PRODUCT_VISUAL_FACT targets current image/video only; SPOKEN_PRODUCT_FACT/EMBEDDED_CAPTION_FACT target video and spoken errors additionally require the original audio inspection flag. Staff responsibility is a human assertion, not an automatic defect detector or model verdict.",
+    "First decision verifies confirmed paid/delivered original order and matching payment amount/provider, frozen contract/profile/snapshot, complete3-to5 original photo-set digest and actual original photo bytes. Current manifest revision/hash/expiry and selected artifact/private-object registration and actual bytes must match; copy, foreign/stale/changed/revoked/unavailable sources refuse without allocating refund.",
+    "After storage reads, current database product/photo/artifact/manifest/private-write expiry and deletion state are rechecked with clock_timestamp. Expiry during evidence reading refuses the decision without refund or ticket mutation; no widened lifetime or deadline.",
+    "Owner/ticket/order locking serializes concurrent remedy requests with original revision/privacy behavior. Original order/refund unique keys produce a single refund ID and a single original RefundRequested outbox event even across independent management request keys; conflicting decision content never rewrites.",
+    "Active revisions are terminated through existing stopScope: stages fenced, capabilities revoked, instances drain and incomplete candidates marked for existing cleanup; customer allowance is not consumed. Claimed stale revision completion is rejected before its mutation, no new inference/media generation run or repeated purchase.",
+    "Original UNKNOWN revision cost reservation, order spend/reserved/ceiling/private sold contract and original deadlines remain unchanged. Financial refunds do not declare unknown model costs free, settle them or grant new aftercare capacity.",
+    "An immutable platform_media_refund_decisions row records only original IDs/digests/issue/staff responsibility and original refund reference; no raw photo/video, customer message, script or reason body copied. Ticket stays processing, not falsely resolved or marked refund complete.",
+    "Same management idempotency replay invokes live permission/assignment/privacy and original decision/refund verification rather than stale cached financial result; it returns the latest original refund state. Privacy revocation refuses replay without reopening files or changing original financial remedy.",
+    "Refund submission uses unchanged original payment reconciler: durable REQUESTED winner sends at most one original create, ACK loss becomes UNKNOWN, later calls query the same original order/refund ID, wrong trade/amount refuses, successful verified reconciliation appends one original refund ledger entry.",
+    "A selected no-regeneration decision blocks new limited/platform revisions even if the refund later becomes FAILED/CANCELLED; the immutable remedy choice is not a new production authorization. Delivered manifest/download/album history is not automatically deleted or rewritten by financial remedy; separate privacy choices remain.",
+    "052 forward migration preserves original51 migration bytes/hash/times and old order/payment/UNKNOWN refund/ticket/manifest bytes including microseconds. No retroactive fact-error classification or retry/settlement is introduced; new decision UPDATE/DELETE refuses.",
+    "Original light platform-repair, payment recovery and support desk test files remain unchanged. Additive schema/management route only, generated clients synchronized, original compensation and other request/response contracts structurally unchanged. No UI/browser/provider/live-payment/sales/deployment change."
+  ],
+  "attempts": [
+    {
+      "name": "native-attempt1",
+      "path": "docs/verification/platform-media-refund-2026-12-02/native-attempt1.json",
+      "sha256": "72af318f605fd7b9a6ad4d5b82762c181e1efc5f4ca386cfc77f9985bb85ba6d",
+      "start_time": 1796198565911,
+      "success": false,
+      "tests": 5,
+      "passed": 2,
+      "failed": 1,
+      "pending": 0,
+      "failed_suite_count": 1
+    },
+    {
+      "name": "native-attempt2",
+      "path": "docs/verification/platform-media-refund-2026-12-02/native-attempt2.json",
+      "sha256": "04b9f3e66d5d281a44b994df3415411470975d8ee68f7f6507fc64d0e0062431",
+      "start_time": 1796198646806,
+      "success": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    {
+      "name": "native-attempt3",
+      "path": "docs/verification/platform-media-refund-2026-12-02/native-attempt3.json",
+      "sha256": "284992678be661b7205d80612a49c329f9a51b96aaaf7116f196f86df6406323",
+      "start_time": 1796198862796,
+      "success": false,
+      "tests": 5,
+      "passed": 2,
+      "failed": 1,
+      "pending": 0,
+      "failed_suite_count": 1
+    }
+  ],
+  "attempt_source_authority": "Final selected unit/native/type/current build bind frozen source. Early reports retain their actual attempted scope and statuses; no full interim source snapshots are claimed.",
+  "failure_history": [
+    "Independent typecheck attempt3 failed because the new test read amount_fen from Deliverables instead of original orders; corrected test to query the original paid order. API never accepts an amount field.",
+    "Native attempt1:2pass/1fail, later cases not reached. Test selected the default first image as a supposedly changed cover because optional cover_deliverable_id was absent. Corrected to existing second image, original REVISION_NO_CHANGE rule unchanged; attempt2 passed5cases.",
+    "Native attempt3:2pass/1fail. Claimed late revision completion correctly refused earlier with REVISION_NO_LONGER_EXECUTABLE, not expected LEASE_LOST. Exact assertion corrected to actual stronger early rejection, and no mutation/outbox assertions retained. Final6new cases passed with additional in-read expiry control."
+  ],
+  "test_authority": {
+    "actual": [
+      "Native PostgreSQL owner/order locks, immutable decision/foreign keys, conditional stage fencing and concurrent8-way requests",
+      "Actual native delivered PNG/MP4 files and original photo/source hash verification, mutation/refusal and read-time expiry control",
+      "Actual management HTTP/auth/idempotency path and private delivery manifest preservation",
+      "Existing native production/post/QC/dual-review/private-delivery protocol used by fixture to produce real bytes",
+      "Real original payment reconciler request/query selection and refund ledger uniqueness under synthetic adapter transport"
+    ],
+    "synthetic": [
+      "Buyer and staff identities, confirmed original payment/trade",
+      "Staff responsibility assertion that the synthetic media has a packaging fact error; no semantic detector confirms it",
+      "Model/quality PASS, metering/rights and OS-isolation identities",
+      "Active late revision run/capability and UNKNOWN7micro reservation control",
+      "Refund provider ACK loss, wrong amount and success receipt, no real funds or network payment"
+    ],
+    "not_claimed": [
+      "Automatic product/speech/caption fact-error or staff responsibility detection",
+      "New actual media/voice regeneration or approved additional model budget",
+      "Real Alipay/Douyin refund, fund settlement or production compensation operations",
+      "New browser/refund workbench UI or customer notification/appeal lifecycle",
+      "Expired/deleted-source automatic responsibility judgment or all speech variants acceptance",
+      "CompleteC05/T08/full58/real-service/device/production acceptance"
+    ]
+  },
+  "limitations": [
+    "C05/T08 remain partial. This adds a staff-confirmed original financial remedy path only, not semantic defect discovery or actual image/video/voice regeneration. Real responsibility handling and money/refund acceptance remain external gates.",
+    "The new branch intentionally requires available original photos/current delivered bytes to bind responsibility. Expired/deleted/tampered originals refuse here; existing privileged original compensation/reconciliation remains a distinct manual path, not a new autonomous refund decision.",
+    "Audio eligibility reads the artifact inspection bound to exact bytes; it does not independently decode/listen or establish incorrect spoken facts. Real sound/caption/Chinese quality and variant coverage remain separate.",
+    "The minimal immutable IDs/content/photo/contract/reason hashes remain linkable financial audit metadata after privacy deletion. No raw bodies retained, but not anonymization or all-metadata erasure; actual retention/ACL/backup policy still needed.",
+    "Delivered media remains within its original expiry and download rights after financial remedy; this operation does not delete existing user albums or silently rewrite manifests. Further commercial policy or notification UI is not invented.",
+    "Source photos/media are read through the trusted private-storage adapter while a management transaction holds owner/order locks. Size limits exist, but no independent provider-I/O deadline or production-scale throughput/hostile same-UID isolation proof is established.",
+    "Core original-channel refund algorithm is unchanged. Native regression exercises synthetic Alipay transport only; real channel/merchant and Douyin financial validation remain not verified here.",
+    "No new UI/agent/model/payment/sale/cloud switches enabled. Type/server/preview pass; mini builds NOT_RUN and omitted from package, not borrowed old outputs. Original51 migrations unchanged,052 only isolated schemas."
+  ],
+  "resources": {
+    "database": "Owned native foreground PostgreSQL normally fast-stopped; isolated schemas removed and original development data preserved;052 only isolated test schemas",
+    "browser_tabs": 0,
+    "services": "test apps/pools/consumers closed; no persistent deployment"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

@@ -1,5 +1,13 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — Platform media fact-error refund / 持续构建第十三批
+
+- C05/T08新增原退款子项：原工单接手客服须同时具备纠错/财务补偿权限，明确平台责任与不重制全额退款，核对原快照/实拍/当前清单与实际媒体字节，只关联原退款ID/outbox。活动修改终止、租约/能力失效，不耗用户机会、不改原预算截止/UNKNOWN；同key重放复验隐私并返回原退款当前状态。
+- 新增PlatformMediaRefundRequest和独立management操作，金额/渠道/owner不可传入，旧契约/生成客户端原件归档，其余schema/路由保持，052前向不可变证据记录。 / Staff assertion is not automatic semantic defect detection.
+- 实际文件篡改/来源不符/到期/撤权拒绝；8路并发1原退款，ACK丢失后只query同原order/refund，错金额拒绝，一次原退款ledger。 / Payment transport and responsibility verdict remain synthetic, not real funds.
+- 19单元、22原生、类型/server/preview/051→052隔离升级PASS，双端NOT_RUN且不混旧产物；[准确证据](docs/verification/platform-media-refund-progress-2026-12-02.json)保留测试金额字段、默认封面/精确终止错误码失败，不放宽原门禁。
+- C05/T08仍部分：媒体/声音重制、责任识别、退款UI/真实渠道及运营验收待，原交付相册不自动删除、最小财务摘要仍可关联；052只隔离schema，主开发生产未迁移，无UI浏览器/真实购买/部署启售，完整58/生产false。
+
 ## 2026-12-02 — Authenticated admission evidence / 持续构建第十二批
 
 - C13/T15新增可信导入子项：固定独立EVALUATOR/APPROVER双Ed25519签名、发布源码/当前模型费率Skill绑定、26表原已付窗口含失败清单、逐项质量设备故障报告核验、幂等不可变导入与撤销；管理ADMIT/RESUME及原key重放复验，production新报价下单不得凭手填passed/signed_verified放行。导入不自动准入/开售，真实报告/主体/模型/真机与完整验收仍待。

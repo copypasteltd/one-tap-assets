@@ -554,6 +554,21 @@
         "P01-F50"
       ],
       "implementation_status": "DESIGN_NOT_IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/orders/{order_id}/platform-media-refunds",
+      "operation_id": "requestPlatformMediaRefund",
+      "summary": "平台责任媒体事实错误申请原渠道全额退款而不重制",
+      "permission": "finance:compensate",
+      "request_schema": "PlatformMediaRefundRequest",
+      "response_schema": "Refund",
+      "requirements": [
+        "P01-F12",
+        "P01-F14",
+        "P01-F41"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
     }
   ]
 }

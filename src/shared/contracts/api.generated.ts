@@ -4483,6 +4483,19 @@ export interface components {
             data: components["schemas"]["PlusBrowserSession"];
             trace_id: string;
         };
+        PlatformMediaRefundRequest: {
+            ticket_id: string;
+            expected_ticket_revision: number;
+            manifest_revision: number;
+            /** @enum {string} */
+            issue_code: "PRODUCT_VISUAL_FACT" | "SPOKEN_PRODUCT_FACT" | "EMBEDDED_CAPTION_FACT";
+            deliverable_ids: string[];
+            /** @constant */
+            responsibility_ack: true;
+            /** @constant */
+            resolution: "ORIGINAL_FULL_REFUND_NO_REGENERATION";
+            reason: string;
+        };
     };
     responses: never;
     parameters: {

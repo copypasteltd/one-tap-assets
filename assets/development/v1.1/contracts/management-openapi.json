@@ -2537,6 +2537,72 @@
           }
         }
       }
+    },
+    "/orders/{order_id}/platform-media-refunds": {
+      "post": {
+        "operationId": "requestPlatformMediaRefund",
+        "summary": "平台责任媒体事实错误申请原渠道全额退款而不重制",
+        "description": "须原工单接手人同时具备support:repair及finance:compensate；绑定原清单、实际字节与人工事实错误确认，仅申请原退款，不重制，不耗用户修改机会。",
+        "security": [
+          {
+            "managementSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "x-required-permission": "finance:compensate",
+        "x-requirements": [
+          "P01-F12",
+          "P01-F14",
+          "P01-F41"
+        ],
+        "x-implementation-status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING",
+        "x-idempotency-required": true,
+        "responses": {
+          "200": {
+            "description": "持久化的动作/资源结果，异步进展通过返回ID查询；非真实能力证明",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefundResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "鉴权/状态/证据/依赖错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlatformMediaRefundRequest"
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -14642,6 +14708,67 @@
         "required": [
           "data",
           "trace_id"
+        ],
+        "additionalProperties": false
+      },
+      "PlatformMediaRefundRequest": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "expected_ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "manifest_revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "issue_code": {
+            "type": "string",
+            "enum": [
+              "PRODUCT_VISUAL_FACT",
+              "SPOKEN_PRODUCT_FACT",
+              "EMBEDDED_CAPTION_FACT"
+            ]
+          },
+          "deliverable_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "minItems": 1,
+            "maxItems": 5,
+            "uniqueItems": true
+          },
+          "responsibility_ack": {
+            "const": true,
+            "type": "boolean"
+          },
+          "resolution": {
+            "const": "ORIGINAL_FULL_REFUND_NO_REGENERATION",
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "ticket_id",
+          "expected_ticket_revision",
+          "manifest_revision",
+          "issue_code",
+          "deliverable_ids",
+          "responsibility_ack",
+          "resolution",
+          "reason"
         ],
         "additionalProperties": false
       }

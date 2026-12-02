@@ -19,6 +19,7 @@ export async function requestSupportRepair(db:Db,admin:ManagementPrincipal,order
   requireThat(current.revision===request.expected_ticket_revision,'SUPPORT_REVISION_CHANGED','工单已更新，请刷新后处理',409);
   requireThat(current.state==='PROCESSING'&&['PRODUCT_ERROR','GENERATION','OTHER'].includes(current.category),
     'PLATFORM_REPAIR_TICKET_INVALID','请使用处理中且涉及素材错误的原工单',422);
+  requireThat(!evidence.platform_media_refund,'PLATFORM_REFUND_ALREADY_LINKED','该工单已选择原单退款处置，不能重开素材纠错',409);
   requireThat(!evidence.platform_repair,'PLATFORM_REPAIR_ALREADY_LINKED','该工单已关联原纠错请求，请查询原请求进度',409);
   const parent=(await db.query<{data:DTO<'Deliverables'>}>('SELECT data FROM delivery_manifests WHERE tenant_id=$1 AND owner_id=$2 AND order_id=$3 ORDER BY revision DESC LIMIT 1',
     [ticket.tenant_id,ticket.owner_id,orderId])).rows[0]??notFound();

@@ -130,10 +130,12 @@
         "src/worker/revisions/context.ts#L29-L56",
         "src/worker/revisions/media.ts#L42-L60"
       ],
-      "status": "OPEN",
+      "status": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED",
       "tasks": [
         "T08"
-      ]
+      ],
+      "progress_evidence": "docs/verification/platform-media-refund-progress-2026-12-02.json",
+      "remaining_after_update": "新增原接手客服双权限明确平台媒体事实责任、不重制原单全额退款分支，绑定原照片/快照/当前清单实际媒体并隔离活动修改，原退款UNKNOWN/幂等及用户机会规则已原生验证。真正媒体/声音重制、自动责任判定、退款操作UI/真实各平台资金与完整运营验收仍待；过期缺源走原独立财务补偿，不冒充自动修复。"
     },
     {
       "id": "C06",
@@ -2544,14 +2546,16 @@
       "title": "补平台事实性媒体错误纠错与退款",
       "priority": "P0",
       "owner": "后端/媒体/客服",
-      "status": "待开发",
+      "status": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED",
       "refs": [
         "C05"
       ],
       "dependencies": [
         "T07"
       ],
-      "exit": "商品变形/错台词有真正修复或原单退款；不占用户机会"
+      "exit": "商品变形/错台词有真正修复或原单退款；不占用户机会",
+      "progress_evidence": "docs/verification/platform-media-refund-progress-2026-12-02.json",
+      "remaining_after_update": "事实错误人工确认后的原退款安全出口已有；原生文件/锁/回执算法合成验证不证明真实商品错误或真实资金退回，媒体声音真正修复与UI/责任运营/渠道端到端仍待。052仅隔离schema，用户原机会预算截止UNKNOWN保持，不开售。"
     },
     {
       "id": "T09",
@@ -3126,7 +3130,7 @@
     "full_product_verified": false,
     "formal_requirement_closures_in_this_report": 0,
     "completion_percentage": null,
-    "last_progress_update": "AUTHENTICATED_ADMISSION_IMPORT_12"
+    "last_progress_update": "PLATFORM_MEDIA_FACT_REFUND_13"
   },
   "registration": {
     "checked_at": "2026-12-01T10:42:02.113Z",
@@ -4242,6 +4246,24 @@
       "selected_server_preview_passed": true,
       "mini_builds": "NOT_RUN",
       "migration": "050_TO_051_PASS",
+      "formal_requirement_closures": 0,
+      "full_product_verified": false
+    },
+    {
+      "at": "2026-12-02",
+      "batch": "PLATFORM_MEDIA_FACT_REFUND_13",
+      "base_commit": "017977d",
+      "evidence": "docs/verification/platform-media-refund-progress-2026-12-02.json",
+      "build_id": "2026-12-02T08-13-05-650Z-40a76e2a",
+      "updates": {
+        "C05": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: explicit privileged staff-confirmed media fact-error original-channel full-refund branch bound to current ticket/paid order/manifest/actual photo and media bytes, no regeneration or customer allowance use. Existing light corrections remain; actual media/voice regeneration, semantic responsibility detection, refund UI and real-money refund acceptance remain open.",
+        "T08": "PARTIAL: original financial remedy branch implemented and synthetic native ACK-loss/UNKNOWN reconciliation demonstrated. Real defect review/financial execution, media/audio correction within separately approved original contracts and end-to-end operational acceptance still open."
+      },
+      "unit_passed": 19,
+      "native_passed": 22,
+      "selected_server_preview_passed": true,
+      "mini_builds": "NOT_RUN",
+      "migration": "051_TO_052_PASS",
       "formal_requirement_closures": 0,
       "full_product_verified": false
     }

@@ -743,6 +743,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/orders/{order_id}/platform-media-refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 平台责任媒体事实错误申请原渠道全额退款而不重制
+         * @description 须原工单接手人同时具备support:repair及finance:compensate；绑定原清单、实际字节与人工事实错误确认，仅申请原退款，不重制，不耗用户修改机会。
+         */
+        post: operations["requestPlatformMediaRefund"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3124,6 +3144,19 @@ export interface components {
             data: components["schemas"]["PlusBrowserSession"];
             trace_id: string;
         };
+        PlatformMediaRefundRequest: {
+            ticket_id: string;
+            expected_ticket_revision: number;
+            manifest_revision: number;
+            /** @enum {string} */
+            issue_code: "PRODUCT_VISUAL_FACT" | "SPOKEN_PRODUCT_FACT" | "EMBEDDED_CAPTION_FACT";
+            deliverable_ids: string[];
+            /** @constant */
+            responsibility_ack: true;
+            /** @constant */
+            resolution: "ORIGINAL_FULL_REFUND_NO_REGENERATION";
+            reason: string;
+        };
     };
     responses: never;
     parameters: {
@@ -4431,6 +4464,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TrafficClassificationResponse"];
+                };
+            };
+            /** @description 鉴权/状态/证据/依赖错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    requestPlatformMediaRefund: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                order_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlatformMediaRefundRequest"];
+            };
+        };
+        responses: {
+            /** @description 持久化的动作/资源结果，异步进展通过返回ID查询；非真实能力证明 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RefundResponse"];
                 };
             };
             /** @description 鉴权/状态/证据/依赖错误 */
