@@ -81,6 +81,7 @@ export async function managedTicket(db:Db,admin:ManagementPrincipal,ticketId:str
   await audit(db,row.tenant_id,admin.actor,'SUPPORT_DETAIL_READ',row.id,{revision:row.data.revision??0},traceId);
   const assigned=row.private?.assigned_actor===admin.actor,can=(permission:string)=>admin.permissions.has(permission)||admin.permissions.has('*');
   return {summary:summary(row),repair_access:row.content_available&&assigned&&can('support:repair'),
+    media_refund_access:row.content_available&&assigned&&['support:read','support:repair','finance:compensate'].every(can),
     transfer_access:row.content_available&&assigned&&['PROCESSING','RESOLVED'].includes(row.state)&&['support:transfer','support:read','support:write'].every(can),
     process_access:row.content_available&&can('support:write')&&(row.state==='OPEN'?row.private?.assigned_actor==null:assigned&&['PROCESSING','RESOLVED'].includes(row.state)),
     message:row.content_available?String(row.private?.message??'')||null:null,

@@ -27,6 +27,7 @@ import {productInsights,trafficClassification} from '../modules/product-insights
 import {readOrderTrace} from '../modules/order-trace.js';
 import {verifyImportedAdmission} from '../admission/service.js';
 import {requestPlatformMediaRefund} from '../modules/platform-media-refund.js';
+import {supportMediaRefundContext,supportMediaRefundImage} from '../modules/support-media-refund.js';
 import {managedReplyHistory} from '../modules/support-replies.js';
 import {transferSupportTicket,readSupportTransfer} from '../modules/support-transfers.js';
 import {recordSupportLabor,reviewSupportLabor,listSupportLabor,supportLaborSummary} from '../modules/support-labor.js';
@@ -197,6 +198,8 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
   listSupportLabor: async c => listSupportLabor(c.db,c.cfg,c.admin,c.params.ticket_id!,c.query),
   reviewSupportLabor: async c => reviewSupportLabor(c.db,c.admin,c.params.labor_id!,validate('SupportLaborReviewRequest',c.body),c.traceId),
   readSupportLaborSummary: async c => {const value=await supportLaborSummary(c.db,c.query);await audit(c.db,null,c.admin.actor,'SUPPORT_LABOR_SUMMARY_READ','aggregate',{window_start:value.window_start,window_end:value.window_end,traffic_group:value.traffic_group},c.traceId);return value;},
+  readSupportMediaRefundContext:async c=>supportMediaRefundContext(c.db,c.admin,c.params.ticket_id!,c.traceId),
+  readSupportMediaRefundImage:async c=>supportMediaRefundImage(c.db,c.store,c.admin,c.params.ticket_id!,c.params.manifest_revision!,c.params.image_id!,c.traceId),
   requestPlatformMediaRefund: async c => requestPlatformMediaRefund(c.db,c.store,c.admin,c.params.order_id!,validate('PlatformMediaRefundRequest',c.body),c.traceId),
   requestOriginalOrderCompensation: async c => {
     const request = validate('CompensationRequest', c.body); const order = await record<DTO<'Order'>>(c.db, 'orders', c.params.order_id!, true);

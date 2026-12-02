@@ -1,0 +1,869 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T17:45:24.841Z",
+  "scope": "C05_T08_C26_T14_ORIGINAL_ORDER_VISUAL_FACT_REFUND_CONFIRMATION_WORKBENCH",
+  "base_commit": "289053ca541376581d78830da18fc76d36790e55",
+  "source_set_hash": "e90466045a96667e237463e25dc2e768ca4c08983034939be5ca9522b44e308c",
+  "source_files_total": 715,
+  "source_files": [
+    {
+      "path": "src/api/modules/support-desk.ts",
+      "sha256": "55f24b6e45e6df78591701d753ba7bdcad8105d8f3a58f413d8c51e7e3814b14"
+    },
+    {
+      "path": "src/api/modules/support-media-refund.ts",
+      "sha256": "3e48e73f31bbd0e92f2f34f717602d4dbb34c6b59dfd6217b464806d5bc13e2c"
+    },
+    {
+      "path": "src/api/routes/management.ts",
+      "sha256": "70a4d78d0e335ebf7d907848e4f1153e711b63dd524fb47d2438d50300529eae"
+    },
+    {
+      "path": "src/preview/support-main.tsx",
+      "sha256": "eb95140c2e1ba6bad8dcca4a436e6d43c08dafc20d98d211dfbabe666b6535a1"
+    },
+    {
+      "path": "src/preview/support-media-refund.css",
+      "sha256": "42e3bc561e08987d34f41a66a5f8ef69f005b3480052c7c78f82ad3db0ce691a"
+    },
+    {
+      "path": "src/preview/support-media-refund.tsx",
+      "sha256": "5edbc39d03a31a80f19efe37f955891bf48024469e42d53df2a188fd68fb70fc"
+    },
+    {
+      "path": "src/shared/client/support-desk.ts",
+      "sha256": "9650f23c33a43f11bbeca24a7772fcfbf40e183fe64a4e54c5a272d55c631143"
+    },
+    {
+      "path": "src/shared/client/support-media-refund.ts",
+      "sha256": "9bdcfe17d0459ed5f2584e3f7fac3d0a0fc9c1741ae1973d54f0ad1015e68cdc"
+    },
+    {
+      "path": "src/shared/contracts/api.generated.ts",
+      "sha256": "1aad140b775128a01b91f0c6e38a9e4f9491c2c72ee07644f7524780087ec119"
+    },
+    {
+      "path": "src/shared/contracts/management.generated.ts",
+      "sha256": "e9bb8aa3df7485216d9f93856fd8d7f69c5e5c21bed3de6eeb35330af4894234"
+    },
+    {
+      "path": "tests/helpers/media-refund-ui.ts",
+      "sha256": "ade55dbab6327efe84c5b82402f34e11d72aa5929b31dfb19736cd81308fab28"
+    },
+    {
+      "path": "tests/integration/media-refund-ui.test.ts",
+      "sha256": "ebdb99f147835670c64b601b4505ed622fa80c049efc18937eab2a58dfe9fa03"
+    },
+    {
+      "path": "tests/unit/media-refund-ui-client.test.ts",
+      "sha256": "e90dad84c917c2a7ebf804c59abebc2350066b1155a33f7346a56b6668f99341"
+    },
+    {
+      "path": "scripts/record-media-refund.ts",
+      "sha256": "6c7880dac45d8fc153cb2088d865d9218925784528ad459406f760a566dd0ba3"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/agent-stage-result.schema.json",
+      "sha256": "e2b096e294dab003b8f7d7e81b4239c14be5a9bf96d90288a98b49c60cb30969"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/cleanup-receipt.schema.json",
+      "sha256": "eb00e5401cb86166ad288fc19c43002f9997071d2a166ad77ce79cb499781f4c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-contract.schema.json",
+      "sha256": "7038ade984f1bfb2c3662dadd3dcfddeaf4b5cfce7b76783da8f49e4e636b950"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-fixtures.json",
+      "sha256": "b4bf3c18b9751b499c84b9e9cd38d3c2bafed3d2ffeed6117ae380ddfde0285d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-quote-binding.schema.json",
+      "sha256": "45e57cc548dc7d732cb2b313b8d66d80c1e8b3760d5c243371f421d10dc0e84d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/contract-fixtures.json",
+      "sha256": "c860e605ea44358adcbd3cc1e325a09d90f0fe07c1e61240549917dd6af0de62"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoint-catalog.md",
+      "sha256": "c1e92b5c84e0fa32bd459e4f22f1e8d160b1e901175867bfa1dd6170c6289428"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoints.json",
+      "sha256": "f9a4dbba570862189f4e65db0c91822c9cfc9a601363dec89c817a89154311aa"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/execution-snapshot.schema.json",
+      "sha256": "6261f192a6a7c175590fa0120eebac25a651436f2fbda9bb8e8b459bff117c84"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "e54f8cd8cdb8a0f4f1197052272d00b690cfe059b1f62d0ba2e27e6dc483dbb0"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "46650786b2404bb45775684c5ebf2584e507fac9d75cab95eafccc8eef23b27c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "1e8b82d3dc77e902da156d7107d64df20cd7d7623ed03f64a849f4bfd0feb1d7"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/product-identity-lock.schema.json",
+      "sha256": "79bb376aef4fce065f2fba7c7c53fc0b4a18926d02075c1023f3d83aae969334"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/provider-submission.schema.json",
+      "sha256": "20a80e1cbea3b4f22f452504f0eb010aedea577e0b4bc327a447ec0a7a2a5805"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/review-packet.schema.json",
+      "sha256": "c4347c5c8750523e9d52b094bd4d0255e5f44813dd46bc1b65041c65d27ddb73"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/tool-call-intent.schema.json",
+      "sha256": "948f6e97c554a5b7bfaa16641563b887ad00ad4848100864a80b3503df94be45"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/openapi-3.1-schema.json",
+      "sha256": "d822625144137ef68810823f453c39936b011b402e45f0b35a94a6fd91df284b"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/source-record.json",
+      "sha256": "f3907628c3bfb7bef854d9148b607ed97414845d0880d332150a1e663672cb63"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/README.md",
+      "sha256": "2567f644fe7776898a2b8cd65af69de09c3bc27692fe50e61445f36be7233fb9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/registry.json",
+      "sha256": "c2c0421493f3e678e8eb23a5d71b4949c691c01fcd8548961e10fb5160b2a8ab"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-core/SKILL.md",
+      "sha256": "5fa927abe00debc54a5b8e43e2bbf72c9198af1856f81560097f5d52e4bf7e9c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-plan/SKILL.md",
+      "sha256": "d40a92dd93bbc17d4cda06f39f9e389576819fd0ed8d3ecf41672415b7eaf299"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-post/SKILL.md",
+      "sha256": "28ca65e35707a1a4fdf5780c545edd88344a081741b2bcc4010618972f69a5c9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-produce/SKILL.md",
+      "sha256": "a2a2d08de965fe70c03e291d697745a0b62e0b8cbb8d6026100cca05e89d202b"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-facts/SKILL.md",
+      "sha256": "aef04cc89ba1d1c199aeef45b1df0ab9f5d5fea5549845552ac091020d71da99"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-style/SKILL.md",
+      "sha256": "4099debe0afebfa007042d97e7b2a0bdf9860626e8aa32886429a87dcc183604"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-appetite-flash/SKILL.md",
+      "sha256": "5675806b5f8852efc3a86d47e5237f0ce272558eaaa83df69c9f8769c5931130"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-color-pop/SKILL.md",
+      "sha256": "5f5b0cf65e8d19f9cf5b24b183742413a9055ea50f1723dcf0f0f77fee6a7a9d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-feature-cards/SKILL.md",
+      "sha256": "b52ffe606d5ad7a6c6ecc8d4d131387b17e52764f0d40055ac601d24d1b983e1"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-fresh-daily/SKILL.md",
+      "sha256": "e17745b4c39b8380d743510c4503db879202ff709af0017e57ccb60c49e59340"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-home-calm/SKILL.md",
+      "sha256": "8e2e9c2985d940ed1d41a0bcc49fc0abf19e605be72aa8ff28ec67466ef70c5c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-launch-story/SKILL.md",
+      "sha256": "bbcfcf51a9a7315d64d4d6f10d2d03b3121a129539ba8050e71d23dec6fe9b7d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-minimal-clean/SKILL.md",
+      "sha256": "4d314637519ba5e8c65ff730b160a57c726bd70d052ce25ae967f2e109cf9b9a"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-portrait-social/SKILL.md",
+      "sha256": "5e24f216a23c40754dbaca3a599e016b048bbb774959d5d86a67feba63f2ae21"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-quiet-luxury/SKILL.md",
+      "sha256": "da47d4cdabc4e33899b1e1337d521006f1e4e8b57818cad2addc918d1f46ce02"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-warm-handmade/SKILL.md",
+      "sha256": "731183976a401a1273e961b74aa3ddf7d47640a91c7589cb3344bc57772d3632"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-copy/SKILL.md",
+      "sha256": "4445d47acb254472e9952f488bf21a4d89f30fd74d10515b5be96a3f3fc703c5"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-images/SKILL.md",
+      "sha256": "2f31763f4c2738c6e290611115543bd38782fcc70626803b34fb087c4abfb260"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-video/SKILL.md",
+      "sha256": "270aebe5156d7e9f0b2d3799e2e19ec385c9953a4c5319e9efcd7954e33f7404"
+    },
+    {
+      "path": "assets/presets/presets.v3.1.json",
+      "sha256": "a1489fc8d1866a8d8902b210db64e6f168c1d92e9fe59fa349e6fa7d9bcc41cc"
+    },
+    {
+      "path": "assets/blueprints/云端方案映射.v3.1.json",
+      "sha256": "0c4ba7319313aa2bdea826b218300afeaa85b1bd1fe19c7bc9d6ac63038668fa"
+    },
+    {
+      "path": "assets/design/柚子创作社/v1.0/design-tokens.json",
+      "sha256": "00da44c3cecb74ca9b34a746bddb4e83c18d1358dfca206157a104425ad1177e"
+    }
+  ],
+  "build_id": "2026-12-02T17-18-17-996Z-00e07641",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/media-refund-ui-2026-12-03/unit-final.json",
+      "sha256": "d7f579157065014fbed8811fa8abb867f42650a891605dda675a0d9d8743a766",
+      "status": "PASS",
+      "name": "unit-final",
+      "success": true,
+      "tests": 27,
+      "passed": 27,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796231898753,
+      "selected_files": [
+        {
+          "path": "tests/unit/media-refund-ui-client.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-desk-client.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-repair-client.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-reply-history-client.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-transfer-client.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    "native": {
+      "path": "docs/verification/media-refund-ui-2026-12-03/native-final.json",
+      "sha256": "f530bed6a31843af085394b25aee86ef7b5dfbf2c676d7a0ef53888ba3c33a74",
+      "status": "PASS",
+      "name": "native-final",
+      "success": true,
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796231898768,
+      "selected_files": [
+        {
+          "path": "tests/integration/media-refund-ui.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/platform-media-refund.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/support-desk.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    "types": "PASS",
+    "browser": {
+      "path": "docs/verification/media-refund-ui-2026-12-03/browser-final.json",
+      "sha256": "1584b5e3e67b4bd2fef7be7c648148b86484eb34c43b424f383cb0aa11907a13",
+      "status": "PASS",
+      "checks": 10,
+      "screenshots": 4,
+      "actual_browser": "Native Edge project-owned persistent test profile",
+      "transport": "Actual same-origin HTTP/private PNG reads and isolated PG; transfer-style route proxy commits real original refund POST then aborts first ACK",
+      "media_manifest": "docs/media/media-refund-ui/capture-manifest.json"
+    },
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 22355,
+          "log_path": "runtime/delivery-builds/2026-12-02T17-18-17-996Z-00e07641/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 2363,
+          "log_path": "runtime/delivery-builds/2026-12-02T17-18-17-996Z-00e07641/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T17-18-17-996Z-00e07641\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T17-18-17-996Z-00e07641\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 2349,
+          "log_path": "runtime/delivery-builds/2026-12-02T17-18-17-996Z-00e07641/preview.log",
+          "log_sha256": "963ba28feb6e71d4ae6cca26a03bbd0f08e50b72f1b6455a94d0eed612aa278c"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/types-attempt1.log.txt",
+          "sha256": "ec66a83030e4bd282cbf64a752638d2efd880c0795cf5fdad1e21eea01e8c08f",
+          "status": "FAIL",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/types-attempt3.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/types-attempt4.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/types-attempt5.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/build-final-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/build-final-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/build-final-exec.log.txt",
+          "sha256": "963ba28feb6e71d4ae6cca26a03bbd0f08e50b72f1b6455a94d0eed612aa278c",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/2026-12-02T17-05-26-373Z-d3e2ee2d-typecheck.log.txt",
+          "sha256": "27e362f0cfd1ccca0b1b77baa8f29d40bf3f2c036d7c298328082f395225b152",
+          "status": "FAIL",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/2026-12-02T17-05-26-373Z-d3e2ee2d-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/2026-12-02T17-05-26-373Z-d3e2ee2d-exec.log.txt",
+          "sha256": "1add2cf50a73a4336e6078a544060742e6c3e032c479c2d6ace2d4a2c6e7d2d3",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/2026-12-02T17-10-10-366Z-89edeaee-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/2026-12-02T17-10-10-366Z-89edeaee-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/media-refund-ui-2026-12-03/2026-12-02T17-10-10-366Z-89edeaee-exec.log.txt",
+          "sha256": "9ce171cd8e69b604ac0a3cd7dd3571cc4a6e45e1bbdf7ce8acc216945f9419ca",
+          "status": "PASS",
+          "task": "exec"
+        }
+      ]
+    },
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C05": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: existing original full-refund remedy now has scoped image/original-photo read context, explicit staff fact responsibility + no-regeneration confirmation, original key/body ACK recovery and read-only original refund status. Video/spoken/caption human evaluation UI, actual regeneration/automatic liability/real channel funds/full acceptance remain pending.",
+    "C26": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: staff original-image refund workbench subset implemented; no DB-edit operations or second ledger added. Complete operations/admission/resources/finance reconciliation/pause/rollback UI remains open.",
+    "T08": "PARTIAL: original fact-error full-refund backend plus image confirmation UI implemented; actual media/audio regeneration and real channel acceptance remain open.",
+    "T14": "PARTIAL: original support history/transfer/labor and refund workbench subsets; full metrics/complete costs/C26C27 operations still open."
+  },
+  "migration": {
+    "added": null,
+    "published_migrations_unchanged": 56,
+    "no_new_migration": true,
+    "only_existing_migrations_in_isolated_test_schemas": true,
+    "main_development_schema_or_production_migrated": false
+  },
+  "contracts": {
+    "added_schemas": [
+      "SupportMediaRefundPhoto",
+      "SupportMediaRefundImage",
+      "SupportMediaRefundContext",
+      "SupportMediaRefundImageResponse",
+      "SupportMediaRefundContextResponse"
+    ],
+    "new_business_operations": 0,
+    "new_management_operations": [
+      "readSupportMediaRefundContext",
+      "readSupportMediaRefundImage"
+    ],
+    "new_operation_methods": [
+      "GET",
+      "GET"
+    ],
+    "original_refund_post_and_all_other_schemas_required_fields_preserved": true,
+    "optional_detail_permission": "media_refund_access",
+    "generated_business_endpoint_catalog_unchanged": true,
+    "original_contract_type_delivery_archive": "docs/verification/history/media-refund-ui-2026-12-03/index.json",
+    "json_line_endings": "The three modified JSON files were normalized from historical CRLF to LF by existing generator script; exact prior bytes archived, canonical JSON comparison after removing additive fields/routes verifies no existing semantic change."
+  },
+  "policy": {
+    "scope": "Original order PRODUCT_VISUAL_FACT image remedy only, not a new fund transfer or automatic liability judgment",
+    "required_permissions": [
+      "support:read",
+      "support:repair",
+      "finance:compensate"
+    ],
+    "required_assignment": "Current original ticket assignee; missing access flag fails closed in newUI",
+    "confirmation": "All3to5 original photo byte reads, selected actual deliveredPNG reads, at most5selected,10to2000char reason, explicit responsibility plus original-full-refund/no-regeneration/terminate-unfinished-revisions acknowledgement",
+    "refund_amount": "Fixed original fullamount_fen no user-editable money/channel",
+    "unknown": "Receipt confirmation distinct from money completion; UNKNOWN/FAILED/REJECTED not REFUNDED",
+    "pending": "Exact original ticket/order/manifest/version/image selection/reason/body/key and expectedmoney, memory-only; same pending concurrent retries share flight, conflicting process/repair/transfer/refund refuse",
+    "recovery": "Only original POST retry with exact original key/body then readonly original status GET; no second refund on read failure"
+  },
+  "asserted_boundaries": [
+    "Adds two scoped read-only management GETs,3data+2response schemas and one optional permission hint. Original PlatformMediaRefundRequest/Refund/write route and every original management/business operation/schema required list remain unchanged. Existing56migrations,old tests,brand/design/media/previous19batch reports remain original.",
+    "Context requires current assigned actor with read+repair+finance permissions, original confirmed payment/delivered order/fullamount/channel. Returns fixed original amount, ticket revision, original profile,3to5 originalphoto metadata and current bound manifest only; never object keys/tenant/merchant credential data. Linked decision returns exact original refund state without private images/profile or newcan_submit.",
+    "Linked refund binds original decision/ticket/order/payment ID,merchant/provider,exact amount/intention andDTO state. Another-ticket decision is readonly blocked. Existing other original refund blocks newsubmit; can_submit is observed preparation only, server original POST revalidates under existing locks/receipt rules.",
+    "Actual image GET accepts only one original-photo or currentmanifest deliveredPNG ID, exact manifest revision and original owner/product/order. Must have a live registeredINPUT/MEDIA object with expectedSHA. Reads max30MB and fully decodesPNG up to30Mpx, verifies signature/dimensions/size/hash; after read rechecks object/source/manifestexpiry/currentlatestmanifest and original assignment/privacy.",
+    "Client context validates boundticket/order/money/booleans/null shapes/profile photo references/nonduplicateoriginalphotos and currentitems; malformed scopes do not open confirmation. PNG response binds originalticket/order/revision/ID/purpose/mime/size/dimensions/digest. HTTP-compatible pureSHA256 andPNG header comparison verify bytes without WebCrypto; fullPNG decode remains server authority.",
+    "New form onlywith media_refund_access===true. Explicitread,alloriginalphotos+selected actual PNGs must be read before acknowledgement; selection orreason edits reset bothchecks. Requires responsibility and originalfullrefund/no-regeneration/terminateunfinishedrevision acknowledgements with fixedmoney. Read completion not proof of human visual examination, factual error orstaff responsibility; no automatic modeljudge.",
+    "Initial refund request canonicalizes only allowed exactfields, freezes originalbody/key and expectedmoney in current connection memory. Concurrent exactrefunds share oneflight. Changedtarget/money/images/ticket/body or otherpendingwrite refuse; invalid200/network/500 remains pending,definitive4xx clears. Disconnect abort/generation prevents lateoldreply orcleanup clearing newerpending.",
+    "Workbench sharedpending locks refundfields/filter/queue/conflictingrepair/process/transferwrites. Explicitcontinue dispatches only originalMediaRefundretry. Callback stores validatedoriginalreceipt before re-readingdetail; injected503currentread leaves confirmedreceipt displayed,not newrefund. State refresh onlyGETs originalrecord and verifies exactrefundID/order/money.",
+    "All original states REQUESTED/PROCESSING/UNKNOWN/FAILED/REJECTED/REFUNDED accepted; no pseudoSUCCEEDED. UI says applicationconfirmednotfundsarrival. UNKNOWN never free/settled/refunded; FAILED/REJECTED do not createalternativeintent. Original paidamount/budget/deadline/deliverymanifest andone originalrefund/outbox preserved under actualACKloss replay.",
+    "Panel data/image/reason/selection/acks clear on explicitread,hide andunmount; generation suppresses late panelreads. Logout clears credentials/pending/receipt; observed401/403/404/410 ororiginalprivacyresponse clearsparentprivateviews/receipt. No remote revocationpush/backupwipe/OSmemorysanitization claim. Pendingoriginalbody remains memory-only until resolvedorconnectionexit,notdurablecrossreloadrecovery.",
+    "Original platform-media-refund tests unchanged: sharedparentlocks/oneoriginalrefund/active revision stop/no userallowance consumption,UNKNOWN billing and mediaexpiry gates remain. NewreadGETs do not purchase models,allocatecost,makefactverdictorrequestrefund. Original actual3to5photo/postselectedbyte check still runs at POST; missing/expired evidence goes existingfinancialworkflow.",
+    "Actual Edge10checks/4screenshots at finalsource:financepermissiongate/fixedamount/pre-readrequirement/doubleconfirmation/editreset/focus/360px/realcommitACKloss/samekeybody/503currentread/originalUNKNOWNreadonlystatus/budgetdeadlineunchanged/actualprivacyclear/logoutemptystorage. FirstcapturedPASS earlier source retained separately; two final-loadtimeouts remain failed beforebusinessactions,diagnosticload then original10sfullrecheckPASS.",
+    "Original private files+PG+HTTP+decodedPNG+refund decision/outbox are actual; media generation/delivery QC metadata/account roles/payment/factualfault/ACKdrop/UNKNOWN are synthetic. No real customer photo,employee judgment,merchant money transfer,providersemantic ornative-device acceptance."
+  ],
+  "attempts": [
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/unit-attempt1.json",
+      "sha256": "fe98bf399c365cf80eb23714f4c9855611b61d48e1f40c38174c8da807702021",
+      "status": "PASS",
+      "name": "unit-attempt1",
+      "success": true,
+      "tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796230836529,
+      "selected_files": [
+        {
+          "path": "tests/unit/media-refund-ui-client.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-desk-client.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-repair-client.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-transfer-client.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/unit-attempt2.json",
+      "sha256": "3e793df1ed12e76db51a4c000a87e7bb02951799424c81a65e9b3578b22e5ea4",
+      "status": "PASS",
+      "name": "unit-attempt2",
+      "success": true,
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796231784595,
+      "selected_files": [
+        {
+          "path": "tests/unit/media-refund-ui-client.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-desk-client.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-repair-client.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-transfer-client.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/native-attempt1.json",
+      "sha256": "3c80182991fbf90eefb03d7770a32e24429177cdec52fbbb434221cc928fb90b",
+      "status": "FAIL",
+      "name": "native-attempt1",
+      "success": false,
+      "tests": 3,
+      "passed": 0,
+      "failed": 0,
+      "pending": 3,
+      "start_time": 1796230836530,
+      "selected_files": [
+        {
+          "path": "tests/integration/media-refund-ui.test.ts",
+          "status": "failed",
+          "passed": 0,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/native-attempt2.json",
+      "sha256": "bb86d37d45704e0ed60dadc107f21bd34ab3553b63b5043635e84f6331838e65",
+      "status": "PASS",
+      "name": "native-attempt2",
+      "success": true,
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796230996904,
+      "selected_files": [
+        {
+          "path": "tests/integration/media-refund-ui.test.ts",
+          "status": "passed",
+          "passed": 3,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/native-attempt3.json",
+      "sha256": "8e2e5190beb4c3b9a43b76637deab4f605363939ef1f980e1d0d4f838d945d1f",
+      "status": "PASS",
+      "name": "native-attempt3",
+      "success": true,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796231410958,
+      "selected_files": [
+        {
+          "path": "tests/integration/media-refund-ui.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    }
+  ],
+  "build_attempts": [
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/build-2026-12-02T17-05-26-373Z-d3e2ee2d.json",
+      "sha256": "da4cbecf35af5e38f58b3e258c67b429bd69a96558ee9681647fe5de317685c3",
+      "status": "FAIL_SELECTED",
+      "id": "2026-12-02T17-05-26-373Z-d3e2ee2d",
+      "source_set_hash": "7667066ef7efe5dc9662a9ecfa411d25c3aead8189d41b3eb7316d6291c56d61",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/build-2026-12-02T17-10-10-366Z-89edeaee.json",
+      "sha256": "4e89ab07d899f37034761b8be298833f32561e23ec02f001383c85ceaa2b41bb",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T17-10-10-366Z-89edeaee",
+      "source_set_hash": "b76f6113524760860aa0341ef58737b95cd4be03891807ae2dae0325d0da905b",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ]
+    }
+  ],
+  "browser_attempts": [
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/browser-attempt1.log.txt",
+      "sha256": "8a607b627c2076913bdbc6dde988f2a31158bd0079d026480a6d2309c7ff1c61",
+      "status": "PASS_EARLIER_SOURCE",
+      "name": "attempt1"
+    },
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/browser-final.log.txt",
+      "sha256": "2cbe6957b06a68fe4fcf6f2029f16d556591c383bebabb4391a6941b1925d0eb",
+      "status": "FAIL_TIMEOUT",
+      "name": "final"
+    },
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/browser-final-recheck.log.txt",
+      "sha256": "5ce684d66856fb04186285419062a1805a5d32ef85550af0c0760791cf4fe9ae",
+      "status": "FAIL_TIMEOUT",
+      "name": "final-recheck"
+    },
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/browser-diagnostic.log.txt",
+      "sha256": "ffe5ffe0f35081a3a20d1c98757b1cfa179e71e5616a3c95597cffe376f8f404",
+      "status": "PASS_LOAD_DIAGNOSTIC_ONLY",
+      "name": "diagnostic"
+    },
+    {
+      "path": "docs/verification/media-refund-ui-2026-12-03/browser-final-after-diagnostic.log.txt",
+      "sha256": "8a607b627c2076913bdbc6dde988f2a31158bd0079d026480a6d2309c7ff1c61",
+      "status": "PASS_FINAL",
+      "name": "final-after-diagnostic"
+    }
+  ],
+  "earlier_browser_capture": {
+    "path": "docs/verification/media-refund-ui-2026-12-03/browser-attempt1/index.json",
+    "sha256": "f6c1f6ee28b713f0e944cf5d441d996b7c2af4c420aa67683f93bf0f46d95ecd",
+    "status": "PASS_EARLIER_SOURCE"
+  },
+  "media_files": [
+    {
+      "path": "docs/media/media-refund-ui/01-reviewed-double-confirmation.png",
+      "sha256": "e92f9455b2006e6a17a7975b9be09abbe9930c3cb0fe63f4b50f5bf230feebbf",
+      "bytes": 85754
+    },
+    {
+      "path": "docs/media/media-refund-ui/02-confirmation-mobile.png",
+      "sha256": "4b1ccec73e826b3927a967282fa04791478e005fbff7da0132d478c990201009",
+      "bytes": 66017
+    },
+    {
+      "path": "docs/media/media-refund-ui/03-committed-ack-loss-locked.png",
+      "sha256": "1305485f087aadc4d5aabecf6924f2fb38a1ba429c5b0ffbfdf5f12f567be3de",
+      "bytes": 117867
+    },
+    {
+      "path": "docs/media/media-refund-ui/04-confirmed-refund-current-read-pending.png",
+      "sha256": "957b00b50e08237df55dd1ab129db183a3eb908efb5c13dbdeedbf983a71d9cb",
+      "bytes": 89532
+    }
+  ],
+  "load_diagnostic": {
+    "path": "docs/verification/media-refund-ui-2026-12-03/browser-load-diagnostic.json",
+    "sha256": "fc3049166535ce4c591966b075ea6d6b43e3c2a2578e466c21bc98882a6e1b3f",
+    "status": "PASS_LOAD_ONLY"
+  },
+  "diagnostic_image": {
+    "path": "docs/verification/media-refund-ui-2026-12-03/browser-load-diagnostic.png",
+    "sha256": "b220e88d6798c9673f0275749b1708cd20089713d42a4428b51507ae78509d70",
+    "status": "LOAD_DIAGNOSTIC_ONLY"
+  },
+  "failure_history": [
+    "InitialtypecheckfoundexistingDeliverables item.size_bytes canbenull; newservicechecks/narrowingfixed,originalschemaunchanged. Firstselectedbuildfailedtypesonlybecause recorder passednullablefile_name asPlaywrightaccessible label; addedexplicitknownfixture nonnullassertion,types/server/previewlaterPASS. Noearlierfailedbuildrelabeled.",
+    "Nativeattempt1failedsuitebeforeall3tests: oldmediaFixturealreadyhadlow-levelsyntheticphotos,attempttooverwriteviawritePrivateObjecthitexistingsealedOBJECT_PUBLICATION_EXISTS. Newfixtureinsteadregistersexactexistingbyteownershipwithsyntheticlegacy markeranddoesnotPUTagain; productionpublicationguardunchanged. All3testsremainSKIPPEDinthatfailedattempt. Attempt2threePASS; attempt3fourPASSwithactualcorruption/after-readexpirynegative.",
+    "Finalbrowserattemptandrecheckeachfailedpage.goto networkidleafteroriginal10000msbeforelogin/refund,no partialmedia produced. Rootcausenotestablished. Independentload diagnostic samecurrentbuild/nativeHTTPpreflight200in23ms,Edgepagebody/no pendingrequests/nopageerrors andoriginal10sPASS; afterdiagnosticfullsame-script/originaltimechecksPASS. Bothfailedlogsretained,timeoutnotraised,no businesscontrolrelaxed.",
+    "FirstactualbrowserPASS10checks/4screenshotswasatearliersourcebeforefinalcontextstructure/read-timehardening; archiveditsmanifest/PNGs andlogsseparately. Finalcapturemustmatchcurrentbuildsource. No fullintermediate source snapshots fabricated."
+  ],
+  "attempt_source_authority": "Final27unit/21native/currenttype-server-preview and final10Edge/4PNG capture bind the same frozen current source. Earlierattempts retain exactpass/failure/skippedscope andbuildhash,not upgraded as final. Contract oldbytes archived and semantic additive-only check performed despite LFformatnormalization.",
+  "limitations": [
+    "C05/T08remainpartial: onlymanualproductvisualfactPNGrefundUI. Video/spoken/captionfactevidenceUI,actualmedia/audioregeneration,automaticliability andrealplatformrefundacceptanceremainpending. C26/T14fulloperations/finance reconciliation/admission/resource/pause/rollbackworkbenchnotcompleted.",
+    "Read/confirmsteps prove files were fetched and staff assertedresponsibility,not actualvisualattention,correctfaultverdictorcustomerconsent/realemployeeidentity. Refundmoney fixedbyoriginalbackend,notdouble-entry/paymentproviderproof. Originaltrade/financeprivileges remainproductiongates.",
+    "Contextcan_submit/permissionflags are current observations notreservedauthority. Sourcecanchangeafterreads; originalPOSTrevalidatesagainstcurrentticket/manifest/bytesandreturnsstale/refusal. The UIdoesnotguaranteedecodeinstantaneousorrevokeviewswithoutobservedrequests/events.",
+    "Afterlinkedrefund,newcontextreturnsoriginalminimalstatewithoutphotos/profile. Expired/deleted/corruptsourcesbeforedecisiondonotautomaticallyfallovertonewrefund; useexistingfinancialcompensationauthorizationoutsideUI. Anothercurrentassigneemayreadoriginalstatewithrequiredpermissions,not formerassigneepermanentauthority.",
+    "Originalbody/key/currentreceipt/images/reasonareinmemoryonly. Logout/reloadforgetsthependingwrite; re-enterreadsthecurrentoriginalticket/refundlinkbeforeanynewrequest. No durablecrossreloadintentstorageorbackgroundautoresubmit. Parentandclientgenerationguardscovernewreads/refundflight;notafulllegacyworkbenchraceaudit.",
+    "Imagesmax30MB/30Mpx,responsebase64max40Mchars; browserhash/decodeworkcanbesynchronousCPU/memoryheavy. OnecurrentimageheldratherthanallfullPNGs,metadatareadmarkersremainmemory. Nolong-runmobilememory/performanceorfullaccessibilitycertification.",
+    "Newread-onlyauditnamesremainoutsidecurrentordertracefixedwhitelist; actionmetadataissafebuttracecompleteauditlabelprojectionnotextendedhere. Existingadminread/auditdoesnotestablishper-ticketreadACLorfullretention/backupprivacycompliance.",
+    "No new migration;56existingschemasmigratedonlyinisolatedtests,developmentmain/productionunchanged. OriginalpublicminiHTTPSrequirementsandHTTP-onlydeploymentdecisionremainopen,no hostsecurityrelaxed. Bothmini buildsNOT_RUN/excluded;nativeDevices/full58/productionfalse,no deployment/sales."
+  ],
+  "resources": {
+    "database": "Owned native PostgreSQL normally fast-stopped,original development data preserved",
+    "browser": "All owned Native Edge pages/context closed; project-owned profile/temp only",
+    "apps": "Owned HTTP apps/tooltestconnections/pools closed and isolated schemas removed",
+    "deployment": "NONE"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

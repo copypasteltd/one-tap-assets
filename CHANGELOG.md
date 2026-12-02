@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Original image refund workbench / 持续构建第二十批
+
+- C05/T08、C26/T14新增原单事实图片退款工作台：原实拍与当前PNG实际字节核对、固定原金额、平台责任与不重制双确认，原key/body待确认恢复；申请回执和资金状态分开，UNKNOWN/失败不当到账，原费用截止/修改机会与退款POST保持。
+- 2只读管理GET/3data+2response schema/optional media_refund_access；旧required/退款写接口和56迁移/旧用例/前19批证据保持，原合同字节归档。PNG读后重验原范围/最新manifest/到期/接手隐私；客户端HTTP兼容SHA、原金额状态和坏回执拒绝。
+- 27单元/21原生、10实际Edge/4截图、类型/server/preview PASS；[准确证据](docs/verification/media-refund-ui-progress-2026-12-03.json)保留首夹具重复封存失败/未执行3项、可空类型及两次首页10000ms超时。诊断后原时限复查通过，原失败不改标、不放宽门禁。
+- 实际PG/PNG/HTTP/退款事务，责任/照片交付身份付款/ACK故障合成，非真员工判断或资金证明。页面/所属池app关闭、PG正常停开发数据保留；双端NOT_RUN，无新迁移/主开发生产变更、部署启售，C05/C26仍部分。
+
 ## 2026-12-03 — Platform planning fallback / 持续构建第十九批
 
 - C29/T06新增官方无声原图售前文案确定输出失败回退：仅新计划冻结策略，原视觉实拍/回执/身份、已结算原推理及实例释放齐全才封存平台中性规则计划；原Codex run保持FAILED，披露后绑定报价/订单/执行快照，原预算截止UNKNOWN与正式六阶段不改。

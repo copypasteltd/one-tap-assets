@@ -2,20 +2,22 @@ import {requestKey} from './request-key';
 import type {DTO} from '../contracts/types';
 import {ClientError} from './api';
 import {transferInput,transferReceipt} from './support-transfer';
+import {mediaRefundInput,mediaRefundReceipt,mediaRefundContext,mediaRefundImage} from './support-media-refund';
 
 type Pending={kind:'PROCESS';ticketId:string;body:DTO<'SupportProcessRequest'>;key:string}
   |{kind:'REPAIR';ticketId:string;orderId:string;body:DTO<'PlatformErrorRepairRequest'>;key:string}
-  |{kind:'TRANSFER';ticketId:string;orderId:string;fromActor:string;body:DTO<'SupportTransferRequest'>;key:string};
+  |{kind:'TRANSFER';ticketId:string;orderId:string;fromActor:string;body:DTO<'SupportTransferRequest'>;key:string}
+  |{kind:'MEDIA_REFUND';ticketId:string;orderId:string;amount:number;body:DTO<'PlatformMediaRefundRequest'>;key:string};
 /** Management credentials and uncertain writes are memory-only and scoped to one connection. */
 export class SupportDeskClient{
-  private credential='';private generation=0;private waiting:Pending|undefined;private controllers=new Set<AbortController>();private transferFlight:{pending:Pending;work:Promise<DTO<'SupportTransferReceipt'>>}|undefined;
+  private credential='';private generation=0;private waiting:Pending|undefined;private controllers=new Set<AbortController>();private transferFlight:{pending:Pending;work:Promise<DTO<'SupportTransferReceipt'>>}|undefined;private refundFlight:{pending:Pending;work:Promise<DTO<'Refund'>>}|undefined;
   constructor(private transport:typeof fetch=(input,init)=>fetch(input,init)){}
   connect(token:string){this.disconnect();if(!token.trim())throw new ClientError('MANAGEMENT_LOGIN_REQUIRED','请输入独立的客服访问令牌');this.credential=token.trim();}
-  disconnect(){this.generation++;for(const c of this.controllers)c.abort();this.controllers.clear();this.credential='';this.waiting=undefined;this.transferFlight=undefined;}
+  disconnect(){this.generation++;for(const c of this.controllers)c.abort();this.controllers.clear();this.credential='';this.waiting=undefined;this.transferFlight=undefined;this.refundFlight=undefined;}
   get pending(){return this.waiting!==undefined;}
   get pendingKind(){return this.waiting?.kind;}
   get pendingTicketId(){return this.waiting?.ticketId;}
-  private async call<T>(path:string,body?:DTO<'SupportProcessRequest'>|DTO<'PlatformErrorRepairRequest'>|DTO<'SupportTransferRequest'>,key?:string,signal?:AbortSignal):Promise<T>{
+  private async call<T>(path:string,body?:DTO<'SupportProcessRequest'>|DTO<'PlatformErrorRepairRequest'>|DTO<'SupportTransferRequest'>|DTO<'PlatformMediaRefundRequest'>,key?:string,signal?:AbortSignal):Promise<T>{
     if(!this.credential)throw new ClientError('MANAGEMENT_LOGIN_REQUIRED','请先连接客服账户');
     const epoch=this.generation,controller=new AbortController(),abort=()=>controller.abort();this.controllers.add(controller);const timer=setTimeout(abort,20000);signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
     try{
@@ -78,6 +80,18 @@ export class SupportDeskClient{
     }catch(error){if(error instanceof ClientError&&error.status>=400&&error.status<500&&this.waiting===pending)this.waiting=undefined;throw error;}
     finally{if(this.transferFlight?.pending===pending)this.transferFlight=undefined;}})();
     this.transferFlight={pending,work};return work;
+  }
+  async mediaRefundContext(ticketId:string,orderId:string){return mediaRefundContext(await this.call<DTO<'SupportMediaRefundContext'>>('/support-tickets/'+encodeURIComponent(ticketId)+'/media-refund-context'),ticketId,orderId);}
+  async mediaRefundImage(scope:Parameters<typeof mediaRefundImage>[1]){const epoch=this.generation,raw=await this.call<DTO<'SupportMediaRefundImage'>>('/support-tickets/'+encodeURIComponent(scope.ticketId)+'/media-refund-images/'+scope.manifestRevision+'/'+encodeURIComponent(scope.imageId)),result=mediaRefundImage(raw,scope);if(epoch!==this.generation)throw new ClientError('MANAGEMENT_ACCOUNT_CHANGED','客服连接已变化，请重新核对原图片');return result;}
+  mediaRefund(orderId:string,ticketId:string,amount:number,body:DTO<'PlatformMediaRefundRequest'>):Promise<DTO<'Refund'>>{
+    const value=mediaRefundInput(orderId,ticketId,amount,body);
+    if(this.waiting&&(this.waiting.kind!=='MEDIA_REFUND'||this.waiting.orderId!==orderId||this.waiting.ticketId!==ticketId||this.waiting.amount!==amount||JSON.stringify(this.waiting.body)!==JSON.stringify(value)))return Promise.reject(new ClientError('MANAGEMENT_ORIGINAL_PENDING','请先确认原操作，不要换金额、图片或另建退款。'));
+    this.waiting??={kind:'MEDIA_REFUND',orderId,ticketId,amount,body:structuredClone(value),key:'support-media-refund:'+requestKey()};return this.retryMediaRefund();
+  }
+  retryMediaRefund():Promise<DTO<'Refund'>>{
+    const pending=this.waiting;if(pending?.kind!=='MEDIA_REFUND')return Promise.reject(new ClientError('MANAGEMENT_ORIGINAL_MISSING','没有待确认的原退款请求。'));if(this.refundFlight?.pending===pending)return this.refundFlight.work;
+    const work=(async()=>{try{const result=mediaRefundReceipt(await this.call<DTO<'Refund'>>('/orders/'+encodeURIComponent(pending.orderId)+'/platform-media-refunds',pending.body,pending.key),pending.orderId,pending.amount);if(this.waiting===pending)this.waiting=undefined;return result;}
+    catch(error){if(error instanceof ClientError&&error.status>=400&&error.status<500&&this.waiting===pending)this.waiting=undefined;throw error;}finally{if(this.refundFlight?.pending===pending)this.refundFlight=undefined;}})();this.refundFlight={pending,work};return work;
   }
   async repair(orderId:string,ticketId:string,body:DTO<'PlatformErrorRepairRequest'>):Promise<DTO<'Revision'>>{
     if(body.ticket_id!==ticketId)throw new ClientError('MANAGEMENT_REQUEST_INVALID','纠错请求必须关联当前原工单');

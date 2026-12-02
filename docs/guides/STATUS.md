@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 持续构建第二十批 / Original image refund confirmation
+
+| 编号 | 本批验证范围 | 仍待 |
+| --- | --- | --- |
+| C05/T08、C26/T14部分 | 原实拍/交付PNG核对、原金额责任双确认、同key恢复及原退款状态只读查询 | 视频台词/实际重制/自动责任、真实资金与完整运营真机 |
+| 验证 | 27单元/21原生、10Edge/4截图、类型/server/preview PASS | 两次加载超时保持，模型身份付款合成，双端/真机未验 |
+| 兼容/资源 | 原56迁移/退款POST/旧required保持，2只读GET可选权限；所属服务正常退出 | 无新迁移、主开发生产未迁移，无部署启售，完整58/生产false |
+
+[实施边界](../实施/原单事实图片退款核对与同请求恢复-v1.0.md) · [准确证据](../verification/media-refund-ui-progress-2026-12-03.json)
+
 ## 2026-12-03 · 持续构建第十九批 / Original-photo prequote text fallback
 
 | 编号 | 已验证子项 | 仍待 |

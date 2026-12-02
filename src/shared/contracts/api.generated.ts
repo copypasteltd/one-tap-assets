@@ -3857,6 +3857,8 @@ export interface components {
             transfer_access?: boolean;
             /** @description 当前身份可以按原工单状态发起处理，执行时仍重验 */
             process_access?: boolean;
+            /** @description 当前原接手客服具有纠错及原单补偿权限；仅界面提示，执行仍重验 */
+            media_refund_access?: boolean;
         };
         SupportProcessRequest: {
             expected_revision: number;
@@ -4625,6 +4627,48 @@ export interface components {
             transferred_at: string;
             /** @constant */
             scope: "ORIGINAL_TICKET_ASSIGNMENT_ONLY_NO_NEW_WORK_AUTHORITY";
+        };
+        SupportMediaRefundPhoto: {
+            asset_id: string;
+            sha256: string;
+            width: number;
+            height: number;
+            size_bytes: number;
+        };
+        SupportMediaRefundImage: {
+            ticket_id: string;
+            order_id: string;
+            manifest_revision: number;
+            image_id: string;
+            /** @enum {unknown} */
+            purpose: "ORIGINAL_PHOTO" | "DELIVERED_IMAGE";
+            sha256: string;
+            /** @constant */
+            mime_type: "image/png";
+            width: number;
+            height: number;
+            size_bytes: number;
+            bytes_base64: string;
+        };
+        SupportMediaRefundContext: {
+            ticket: components["schemas"]["ManagedSupportTicket"];
+            amount_fen: number;
+            /** @constant */
+            currency: "CNY";
+            manifest: components["schemas"]["Deliverables"] | null;
+            product_profile: components["schemas"]["Profile"] | null;
+            original_photos: components["schemas"]["SupportMediaRefundPhoto"][];
+            refund: components["schemas"]["Refund"] | null;
+            can_submit: boolean;
+            reason_codes: string[];
+        };
+        SupportMediaRefundImageResponse: {
+            data: components["schemas"]["SupportMediaRefundImage"];
+            trace_id: string;
+        };
+        SupportMediaRefundContextResponse: {
+            data: components["schemas"]["SupportMediaRefundContext"];
+            trace_id: string;
         };
     };
     responses: never;

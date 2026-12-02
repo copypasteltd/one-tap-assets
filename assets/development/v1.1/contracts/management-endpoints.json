@@ -667,6 +667,36 @@
         "P01-F16"
       ],
       "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "GET",
+      "path": "/support-tickets/{ticket_id}/media-refund-context",
+      "operation_id": "readSupportMediaRefundContext",
+      "summary": "核对原实拍当前图片原付款与已关联退款",
+      "permission": "support:repair",
+      "request_schema": null,
+      "response_schema": "SupportMediaRefundContext",
+      "requirements": [
+        "P01-F12",
+        "P01-F14",
+        "P01-F16"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "GET",
+      "path": "/support-tickets/{ticket_id}/media-refund-images/{manifest_revision}/{image_id}",
+      "operation_id": "readSupportMediaRefundImage",
+      "summary": "读取原退款核对范围内的实际实拍或交付PNG",
+      "permission": "support:repair",
+      "request_schema": null,
+      "response_schema": "SupportMediaRefundImage",
+      "requirements": [
+        "P01-F12",
+        "P01-F14",
+        "P01-F16"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
     }
   ]
 }

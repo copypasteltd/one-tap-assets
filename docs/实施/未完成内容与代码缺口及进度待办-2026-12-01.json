@@ -134,8 +134,8 @@
       "tasks": [
         "T08"
       ],
-      "progress_evidence": "docs/verification/platform-media-refund-progress-2026-12-02.json",
-      "remaining_after_update": "新增原接手客服双权限明确平台媒体事实责任、不重制原单全额退款分支，绑定原照片/快照/当前清单实际媒体并隔离活动修改，原退款UNKNOWN/幂等及用户机会规则已原生验证。真正媒体/声音重制、自动责任判定、退款操作UI/真实各平台资金与完整运营验收仍待；过期缺源走原独立财务补偿，不冒充自动修复。"
+      "progress_evidence": "docs/verification/media-refund-ui-progress-2026-12-03.json",
+      "remaining_after_update": "原事实责任退款后端与图片核对UI/双确认/同key恢复原状态已有；真正媒体/声音重制、视频台词字幕核对UI、自动责任/真实各渠道资金与完整运营真机待。原修改机会预算截止UNKNOWN保持，过期缺证据走原独立财务流程，不冒充自动修复。"
     },
     {
       "id": "C06",
@@ -615,10 +615,12 @@
         "src/api/routes/management.ts#L130-L168",
         "src/preview/review-main.tsx#L35"
       ],
-      "status": "OPEN",
+      "status": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED",
       "tasks": [
         "T14"
-      ]
+      ],
+      "progress_evidence": "docs/verification/media-refund-ui-progress-2026-12-03.json",
+      "remaining_after_update": "图片事实原单退款工作台子项已有，无新账/DB手改；模型费率Skill准入/资源/完整对账/停售回滚等全运营工作台仍待，真实生产验收未完。"
     },
     {
       "id": "C27",
@@ -2562,8 +2564,8 @@
         "T07"
       ],
       "exit": "商品变形/错台词有真正修复或原单退款；不占用户机会",
-      "progress_evidence": "docs/verification/platform-media-refund-progress-2026-12-02.json",
-      "remaining_after_update": "事实错误人工确认后的原退款安全出口已有；原生文件/锁/回执算法合成验证不证明真实商品错误或真实资金退回，媒体声音真正修复与UI/责任运营/渠道端到端仍待。052仅隔离schema，用户原机会预算截止UNKNOWN保持，不开售。"
+      "progress_evidence": "docs/verification/media-refund-ui-progress-2026-12-03.json",
+      "remaining_after_update": "原事实退款安全出口与图片事实核对操作UI/原请求恢复已验证；视频台词真正修复、责任运营及真实渠道端到端仍待，无新迁移/启售，用户原预算截止UNKNOWN保持。"
     },
     {
       "id": "T09",
@@ -2658,8 +2660,8 @@
       ],
       "dependencies": [],
       "exit": "准确率/人工/完整成本不为null的真实来源；全事件有界分页和管理审计",
-      "progress_evidence": "docs/verification/support-transfer-ui-progress-2026-12-02.json",
-      "remaining_after_update": "C12脱敏trace、C11已记录工时、C27回复历史API/UI与转派后端/确认原请求恢复UI已有；完整真实指标/人工成本、C26/C27全工作台及目录接收通知/追问附件仍待，完整F14/F16/F43/F50未验。无新迁移、55原件保持，生产/完整58false。"
+      "progress_evidence": "docs/verification/media-refund-ui-progress-2026-12-03.json",
+      "remaining_after_update": "trace/已记录工时/回复历史/转派及图片退款工作台子项已有；完整真实指标/人工总成本、C26/C27全工作台/确认通知追问附件与真实运营仍待。56原迁移保持，主开发生产未迁移，完整58false。"
     },
     {
       "id": "T15",
@@ -3138,7 +3140,7 @@
     "full_product_verified": false,
     "formal_requirement_closures_in_this_report": 0,
     "completion_percentage": null,
-    "last_progress_update": "PLATFORM_PLAN_FALLBACK_19"
+    "last_progress_update": "MEDIA_REFUND_WORKBENCH_20"
   },
   "registration": {
     "checked_at": "2026-12-01T10:42:02.113Z",
@@ -4387,6 +4389,28 @@
       "formal_requirement_closures": 0,
       "full_product_verified": false,
       "format_only_source_delta": "2files finalLF removed, original test source retained; new type/server/preview PASS"
+    },
+    {
+      "at": "2026-12-03",
+      "batch": "MEDIA_REFUND_WORKBENCH_20",
+      "base_commit": "289053c",
+      "evidence": "docs/verification/media-refund-ui-progress-2026-12-03.json",
+      "build_id": "2026-12-02T17-18-17-996Z-00e07641",
+      "updates": {
+        "C05": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: existing original full-refund remedy now has scoped image/original-photo read context, explicit staff fact responsibility + no-regeneration confirmation, original key/body ACK recovery and read-only original refund status. Video/spoken/caption human evaluation UI, actual regeneration/automatic liability/real channel funds/full acceptance remain pending.",
+        "C26": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: staff original-image refund workbench subset implemented; no DB-edit operations or second ledger added. Complete operations/admission/resources/finance reconciliation/pause/rollback UI remains open.",
+        "T08": "PARTIAL: original fact-error full-refund backend plus image confirmation UI implemented; actual media/audio regeneration and real channel acceptance remain open.",
+        "T14": "PARTIAL: original support history/transfer/labor and refund workbench subsets; full metrics/complete costs/C26C27 operations still open."
+      },
+      "unit_passed": 27,
+      "native_passed": 21,
+      "browser_checks": 10,
+      "screenshots": 4,
+      "selected_server_preview_passed": true,
+      "mini_builds": "NOT_RUN",
+      "migration": "NO_NEW_MIGRATION_56_PUBLISHED_UNCHANGED",
+      "formal_requirement_closures": 0,
+      "full_product_verified": false
     }
   ],
   "evidence_snapshot_policy": "evidence_files/source_commit/原矩阵保存最初静态盘点时点，不追写成当前证据；看progress_updates和每项progress_evidence获取后续进度。"

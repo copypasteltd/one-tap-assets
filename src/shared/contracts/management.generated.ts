@@ -875,6 +875,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/support-tickets/{ticket_id}/media-refund-context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 核对原实拍当前图片原付款与已关联退款
+         * @description 独立support:repair权限及原接手客服；每次重验撤销、许可、原清单与SHA，私有内容不缓存。可受理不等于保证交付；写入仍重新校验原工单与额度。
+         */
+        get: operations["readSupportMediaRefundContext"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/support-tickets/{ticket_id}/media-refund-images/{manifest_revision}/{image_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 读取原退款核对范围内的实际实拍或交付PNG
+         * @description 独立support:repair权限及原接手客服；每次重验撤销、许可、原清单与SHA，私有内容不缓存。可受理不等于保证交付；写入仍重新校验原工单与额度。
+         */
+        get: operations["readSupportMediaRefundImage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2610,6 +2650,8 @@ export interface components {
             transfer_access?: boolean;
             /** @description 当前身份可以按原工单状态发起处理，执行时仍重验 */
             process_access?: boolean;
+            /** @description 当前原接手客服具有纠错及原单补偿权限；仅界面提示，执行仍重验 */
+            media_refund_access?: boolean;
         };
         SupportProcessRequest: {
             expected_revision: number;
@@ -3378,6 +3420,48 @@ export interface components {
             transferred_at: string;
             /** @constant */
             scope: "ORIGINAL_TICKET_ASSIGNMENT_ONLY_NO_NEW_WORK_AUTHORITY";
+        };
+        SupportMediaRefundPhoto: {
+            asset_id: string;
+            sha256: string;
+            width: number;
+            height: number;
+            size_bytes: number;
+        };
+        SupportMediaRefundImage: {
+            ticket_id: string;
+            order_id: string;
+            manifest_revision: number;
+            image_id: string;
+            /** @enum {unknown} */
+            purpose: "ORIGINAL_PHOTO" | "DELIVERED_IMAGE";
+            sha256: string;
+            /** @constant */
+            mime_type: "image/png";
+            width: number;
+            height: number;
+            size_bytes: number;
+            bytes_base64: string;
+        };
+        SupportMediaRefundContext: {
+            ticket: components["schemas"]["ManagedSupportTicket"];
+            amount_fen: number;
+            /** @constant */
+            currency: "CNY";
+            manifest: components["schemas"]["Deliverables"] | null;
+            product_profile: components["schemas"]["Profile"] | null;
+            original_photos: components["schemas"]["SupportMediaRefundPhoto"][];
+            refund: components["schemas"]["Refund"] | null;
+            can_submit: boolean;
+            reason_codes: string[];
+        };
+        SupportMediaRefundImageResponse: {
+            data: components["schemas"]["SupportMediaRefundImage"];
+            trace_id: string;
+        };
+        SupportMediaRefundContextResponse: {
+            data: components["schemas"]["SupportMediaRefundContext"];
+            trace_id: string;
         };
     };
     responses: never;
@@ -4988,6 +5072,70 @@ export interface operations {
                         data: components["schemas"]["SupportTransferReceipt"];
                         trace_id: string;
                     };
+                };
+            };
+            /** @description 权限、版本或内容撤销错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    readSupportMediaRefundContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 工单状态或受权内容 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportMediaRefundContextResponse"];
+                };
+            };
+            /** @description 权限、版本或内容撤销错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    readSupportMediaRefundImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_id: string;
+                manifest_revision: number;
+                image_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 工单状态或受权内容 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupportMediaRefundImageResponse"];
                 };
             };
             /** @description 权限、版本或内容撤销错误 */
