@@ -2679,6 +2679,8 @@ export interface components {
             next_cursor: string | null;
         };
         ManagedSupportDetail: {
+            /** @description 当前详情可用且身份具备原订单脱敏追踪权限；不是权限授予 */
+            order_trace_access?: boolean;
             summary: components["schemas"]["ManagedSupportTicket"];
             message: string | null;
             attachment_asset_ids: string[];

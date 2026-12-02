@@ -1,0 +1,8 @@
+import{orderTraceEnvironment}from'./order-trace';import{id,sha256}from'../../src/api/lib/crypto';
+/** Existing deep trace fixture contains deliberate synthetic private markers;
+ * only fixed metadata is exercised. No production model/payment claims. */
+export async function orderTraceUiEnvironment(){const e=await orderTraceEnvironment();try{
+ const staff='synthetic-trace-ui-staff',read='synthetic-trace-ui-reader',second='synthetic-trace-ui-second';e.cfg.managementTokens=JSON.stringify([{actor:'trace-ui-staff',token_hash:sha256(staff),permissions:['support:read','support:read_order_trace']},{actor:'trace-ui-reader',token_hash:sha256(read),permissions:['support:read']},{actor:'trace-ui-second',token_hash:sha256(second),permissions:['support:read','support:read_order_trace']}]);
+ const ticket=(await e.db.pool.query('SELECT id FROM support_tickets WHERE order_id=$1',[e.orderId])).rows[0].id;await e.db.pool.query('UPDATE support_tickets SET category=$2,data=$3,private=$4 WHERE id=$1',[ticket,'GENERATION',{ticket_id:ticket,order_id:e.orderId,category:'GENERATION',state:'OPEN',revision:0,updated_at:new Date().toISOString()},{message:'合成追踪支持说明：原订单结果需继续核对。',attachment_asset_ids:[]}]);
+ const otherTicket=id('ticket');await e.db.pool.query('INSERT INTO support_tickets(id,tenant_id,owner_id,order_id,category,state,data,private) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[otherTicket,e.buyer.principal.tenantId,e.buyer.principal.userId,e.sameOrderId,'OTHER','OPEN',{ticket_id:otherTicket,order_id:e.sameOrderId,category:'OTHER',state:'OPEN',revision:0,updated_at:new Date().toISOString()},{message:'合成另一个订单，不可混合追踪。',attachment_asset_ids:[]}]);return{...e,ticket,otherTicket,tokens:{staff,read,second}};
+ }catch(err){await e.close();throw err;}}

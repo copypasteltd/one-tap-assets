@@ -1,0 +1,56 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toHaveCount(expected) failed
+
+Locator:  getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li')
+Expected: 200
+Received: 140
+Timeout:  5000ms
+
+Call log:
+  - Expect "toHaveCount" getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li') with timeout 5000ms
+  - waiting for getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li')
+    3 × locator resolved to 0 elements
+      - unexpected value "0"
+    11 × locator resolved to 140 elements
+       - unexpected value "140"
+
+    at captureRawStack (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright-core@1.64.1\node_modules\playwright-core\lib\coreBundle.js:9282:17)
+    at callMatcherAsStep (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13316:57)
+    at Object.toHaveCount (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13308:23)
+    at <anonymous> (E:\dev\sandbox\支付宝黑客松\一品成片\scripts\record-order-trace.ts:14:106) {
+  matcherResult: {
+    actual: 140,
+    expected: 200,
+    message: 'expect(locator).toHaveCount(expected) failed\n' +
+      '\n' +
+      "Locator:  getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li')\n" +
+      'Expected: 200\n' +
+      'Received: 140\n' +
+      'Timeout:  5000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toHaveCount" getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li') with timeout 5000ms\n` +
+      "  - waiting for getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li')\n" +
+      '    3 × locator resolved to 0 elements\n' +
+      '      - unexpected value "0"\n' +
+      '    11 × locator resolved to 140 elements\n' +
+      '       - unexpected value "140"\n',
+    name: 'toHaveCount',
+    pass: false,
+    log: [
+      `  - Expect "toHaveCount" getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li') with timeout 5000ms`,
+      "  - waiting for getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li')",
+      '    3 × locator resolved to 0 elements',
+      '      - unexpected value "0"',
+      '    11 × locator resolved to 140 elements',
+      '       - unexpected value "140"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: undefined
+  }
+}
+
+Node.js v24.22.1

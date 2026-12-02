@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 持续构建第二十四批 / Redacted original order trace viewer
+
+| 编号 | 本批验证范围 | 仍待 |
+| --- | --- | --- |
+| C12本地 / C26 / T14部分 | 原订单固定元数据主动读取、微秒分页、金额UNKNOWN用途和错误清空 | 完整历史/保留治理、全运营/真实指标与真机 |
+| 验证 | 24单元/21原生、11Edge/4截图、类型/server/preview PASS | headlesshide受控事件、原失败部分图保留，模型身份资金合成 |
+| 兼容 | 原57迁移trace算法用例前23报告品牌媒体保持，详情仅optional flag | 无新API迁移/主开发生产变更/部署启售，双端NOT_RUN，完整58/生产false |
+
+[实施边界](../实施/原订单脱敏追踪界面与有界分页核对-v1.0.md) · [准确证据](../verification/order-trace-ui-progress-2026-12-03.json)
+
 ## 2026-12-03 · 持续构建第二十三批 / Recorded approved support cost subset
 
 | 编号 | 本批验证范围 | 仍待 |

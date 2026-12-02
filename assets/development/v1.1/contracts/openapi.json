@@ -27195,6 +27195,10 @@
       "ManagedSupportDetail": {
         "type": "object",
         "properties": {
+          "order_trace_access": {
+            "type": "boolean",
+            "description": "当前详情可用且身份具备原订单脱敏追踪权限；不是权限授予"
+          },
           "summary": {
             "$ref": "#/components/schemas/ManagedSupportTicket"
           },

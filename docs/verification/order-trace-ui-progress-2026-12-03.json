@@ -1,0 +1,695 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T20:54:24.587Z",
+  "scope": "C12_C26_T14_ORIGINAL_ORDER_REDACTED_TRACE_READONLY_SUPPORT_UI",
+  "base_commit": "2a08601b3398c88f35aab1c42a9355366f45f48c",
+  "source_set_hash": "6f0f5b8a735638314101446c2adb3202bdaa6c232f7620aa5212fcd43733eb13",
+  "source_files_total": 740,
+  "source_files": [
+    {
+      "path": "src/api/modules/support-desk.ts",
+      "sha256": "601e82031ae440fdc0a6da230525672a226d1d1473848936d6da5c13e76f031d"
+    },
+    {
+      "path": "src/preview/support-main.tsx",
+      "sha256": "b980db0aabbc9e247cbf002398679bbc154fac851d5daca03ddc06100639ae5a"
+    },
+    {
+      "path": "src/preview/support-trace.css",
+      "sha256": "536cad431475febed39e5b0b0dd0ef5e0c4d3fd474d2ad150348bb52e16c5ff0"
+    },
+    {
+      "path": "src/preview/support-trace.tsx",
+      "sha256": "e92c4d01276ff947b5487f6cb0b4ca75b09eb51fc9734b5569823b6e19385629"
+    },
+    {
+      "path": "src/shared/client/order-trace.ts",
+      "sha256": "c7d661afa59ee0248593a55168395493e1f34344b018cec8c942d56395785758"
+    },
+    {
+      "path": "src/shared/client/support-desk.ts",
+      "sha256": "a0eca379932155c70d424b68b72801c5ed68e5d44473ebfa939949bfecf0d7ac"
+    },
+    {
+      "path": "src/shared/contracts/api.generated.ts",
+      "sha256": "8626cadb4d6d0e46cd7125472c9416caa0cda0792fd3d42e99b481d33234993b"
+    },
+    {
+      "path": "src/shared/contracts/management.generated.ts",
+      "sha256": "aa3a153961b391e1dcd8e4c8b63788b76c9fe1ab242f49105f79d448ddc18701"
+    },
+    {
+      "path": "tests/helpers/order-trace-ui.ts",
+      "sha256": "3b3708f6ead46d9bf07437ece0cd0ae259cfde395c157603733880ae201df43a"
+    },
+    {
+      "path": "tests/integration/order-trace-ui.test.ts",
+      "sha256": "15ca1a8a10a08fbf9b19ebf0f4a2efd41036079830657ecdf6da974a8ff3dabd"
+    },
+    {
+      "path": "tests/unit/order-trace-ui.test.ts",
+      "sha256": "f084d1667ea39c16929cf3e057a9a0e669945c2f37a78567d8cdc353d7606b65"
+    },
+    {
+      "path": "scripts/record-order-trace.ts",
+      "sha256": "4fe5a8997a920b4f25fe18dddf17af42e02ac14b9becae4b7f7fdab65cb7092c"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/agent-stage-result.schema.json",
+      "sha256": "e2b096e294dab003b8f7d7e81b4239c14be5a9bf96d90288a98b49c60cb30969"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/cleanup-receipt.schema.json",
+      "sha256": "eb00e5401cb86166ad288fc19c43002f9997071d2a166ad77ce79cb499781f4c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-contract.schema.json",
+      "sha256": "7038ade984f1bfb2c3662dadd3dcfddeaf4b5cfce7b76783da8f49e4e636b950"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-fixtures.json",
+      "sha256": "b4bf3c18b9751b499c84b9e9cd38d3c2bafed3d2ffeed6117ae380ddfde0285d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-quote-binding.schema.json",
+      "sha256": "45e57cc548dc7d732cb2b313b8d66d80c1e8b3760d5c243371f421d10dc0e84d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/contract-fixtures.json",
+      "sha256": "c860e605ea44358adcbd3cc1e325a09d90f0fe07c1e61240549917dd6af0de62"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoint-catalog.md",
+      "sha256": "c1e92b5c84e0fa32bd459e4f22f1e8d160b1e901175867bfa1dd6170c6289428"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoints.json",
+      "sha256": "f9a4dbba570862189f4e65db0c91822c9cfc9a601363dec89c817a89154311aa"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/execution-snapshot.schema.json",
+      "sha256": "2950d12bd98c4adb29c22551f0f2ccc644fe6feec6fcb35cc48cea8c0061d51f"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "415f9ac405e9019f0d0971031019d81b46876592697042b8c4010b83cc82932a"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "b52d639bb3b9e59ab4da23e311527199bb34987c49b5190e0a777709f45bb783"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "e357a142fa55a9ce72f9305d4a203c4bbf53f3abfcd5d744905aac9d725463a6"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/product-identity-lock.schema.json",
+      "sha256": "79bb376aef4fce065f2fba7c7c53fc0b4a18926d02075c1023f3d83aae969334"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/provider-submission.schema.json",
+      "sha256": "20a80e1cbea3b4f22f452504f0eb010aedea577e0b4bc327a447ec0a7a2a5805"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/review-packet.schema.json",
+      "sha256": "c4347c5c8750523e9d52b094bd4d0255e5f44813dd46bc1b65041c65d27ddb73"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/tool-call-intent.schema.json",
+      "sha256": "948f6e97c554a5b7bfaa16641563b887ad00ad4848100864a80b3503df94be45"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/openapi-3.1-schema.json",
+      "sha256": "d822625144137ef68810823f453c39936b011b402e45f0b35a94a6fd91df284b"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/source-record.json",
+      "sha256": "f3907628c3bfb7bef854d9148b607ed97414845d0880d332150a1e663672cb63"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/README.md",
+      "sha256": "2567f644fe7776898a2b8cd65af69de09c3bc27692fe50e61445f36be7233fb9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/registry.json",
+      "sha256": "c2c0421493f3e678e8eb23a5d71b4949c691c01fcd8548961e10fb5160b2a8ab"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-core/SKILL.md",
+      "sha256": "5fa927abe00debc54a5b8e43e2bbf72c9198af1856f81560097f5d52e4bf7e9c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-plan/SKILL.md",
+      "sha256": "d40a92dd93bbc17d4cda06f39f9e389576819fd0ed8d3ecf41672415b7eaf299"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-post/SKILL.md",
+      "sha256": "28ca65e35707a1a4fdf5780c545edd88344a081741b2bcc4010618972f69a5c9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-produce/SKILL.md",
+      "sha256": "a2a2d08de965fe70c03e291d697745a0b62e0b8cbb8d6026100cca05e89d202b"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-facts/SKILL.md",
+      "sha256": "aef04cc89ba1d1c199aeef45b1df0ab9f5d5fea5549845552ac091020d71da99"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-style/SKILL.md",
+      "sha256": "4099debe0afebfa007042d97e7b2a0bdf9860626e8aa32886429a87dcc183604"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-appetite-flash/SKILL.md",
+      "sha256": "5675806b5f8852efc3a86d47e5237f0ce272558eaaa83df69c9f8769c5931130"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-color-pop/SKILL.md",
+      "sha256": "5f5b0cf65e8d19f9cf5b24b183742413a9055ea50f1723dcf0f0f77fee6a7a9d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-feature-cards/SKILL.md",
+      "sha256": "b52ffe606d5ad7a6c6ecc8d4d131387b17e52764f0d40055ac601d24d1b983e1"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-fresh-daily/SKILL.md",
+      "sha256": "e17745b4c39b8380d743510c4503db879202ff709af0017e57ccb60c49e59340"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-home-calm/SKILL.md",
+      "sha256": "8e2e9c2985d940ed1d41a0bcc49fc0abf19e605be72aa8ff28ec67466ef70c5c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-launch-story/SKILL.md",
+      "sha256": "bbcfcf51a9a7315d64d4d6f10d2d03b3121a129539ba8050e71d23dec6fe9b7d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-minimal-clean/SKILL.md",
+      "sha256": "4d314637519ba5e8c65ff730b160a57c726bd70d052ce25ae967f2e109cf9b9a"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-portrait-social/SKILL.md",
+      "sha256": "5e24f216a23c40754dbaca3a599e016b048bbb774959d5d86a67feba63f2ae21"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-quiet-luxury/SKILL.md",
+      "sha256": "da47d4cdabc4e33899b1e1337d521006f1e4e8b57818cad2addc918d1f46ce02"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-warm-handmade/SKILL.md",
+      "sha256": "731183976a401a1273e961b74aa3ddf7d47640a91c7589cb3344bc57772d3632"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-copy/SKILL.md",
+      "sha256": "4445d47acb254472e9952f488bf21a4d89f30fd74d10515b5be96a3f3fc703c5"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-images/SKILL.md",
+      "sha256": "2f31763f4c2738c6e290611115543bd38782fcc70626803b34fb087c4abfb260"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-video/SKILL.md",
+      "sha256": "270aebe5156d7e9f0b2d3799e2e19ec385c9953a4c5319e9efcd7954e33f7404"
+    },
+    {
+      "path": "assets/presets/presets.v3.1.json",
+      "sha256": "a1489fc8d1866a8d8902b210db64e6f168c1d92e9fe59fa349e6fa7d9bcc41cc"
+    },
+    {
+      "path": "assets/blueprints/云端方案映射.v3.1.json",
+      "sha256": "0c4ba7319313aa2bdea826b218300afeaa85b1bd1fe19c7bc9d6ac63038668fa"
+    },
+    {
+      "path": "assets/design/柚子创作社/v1.0/design-tokens.json",
+      "sha256": "00da44c3cecb74ca9b34a746bddb4e83c18d1358dfca206157a104425ad1177e"
+    }
+  ],
+  "build_id": "2026-12-02T20-49-41-388Z-e0777dd2",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/order-trace-ui-2026-12-03/unit-final.json",
+      "sha256": "4ce02c988812dab2adb3033068291d23daed490ef43d9cf8f03744a3c14f0245",
+      "status": "PASS",
+      "name": "unit-final",
+      "success": true,
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796244674355,
+      "selected_files": [
+        {
+          "path": "tests/unit/media-refund-ui-client.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/order-trace-ui.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/order-trace.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-desk-client.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-transfer-client.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    "native": {
+      "path": "docs/verification/order-trace-ui-2026-12-03/native-final.json",
+      "sha256": "c8bfe8c2f9f9b00f5d1bff60c77fa580ee2ecf7e6dcc5a0ec55ad27d6c9ac791",
+      "status": "PASS",
+      "name": "native-final",
+      "success": true,
+      "tests": 21,
+      "passed": 21,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796244674351,
+      "selected_files": [
+        {
+          "path": "tests/integration/order-trace-ui.test.ts",
+          "status": "passed",
+          "passed": 3,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/order-trace.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/support-desk.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    "types": "PASS",
+    "browser": {
+      "path": "docs/verification/order-trace-ui-2026-12-03/browser-final.json",
+      "sha256": "c9ea13d3af9140449398e87906156c9d8b93da26f1ac03d2dfe8c7386c1d0846",
+      "status": "PASS",
+      "checks": 11,
+      "screenshots": 4,
+      "actual_browser": "Native Edge project-owned profile, actual loopback HTTP/isolated PG",
+      "media_manifest": "docs/media/order-trace-ui/capture-manifest.json",
+      "visibility": "Headless background tab remained visible; controlled document.visibilityState + visibilitychange tested handler,not real OS hide behavior"
+    },
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 16086,
+          "log_path": "runtime/delivery-builds/2026-12-02T20-49-41-388Z-e0777dd2/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1570,
+          "log_path": "runtime/delivery-builds/2026-12-02T20-49-41-388Z-e0777dd2/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T20-49-41-388Z-e0777dd2\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T20-49-41-388Z-e0777dd2\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 2042,
+          "log_path": "runtime/delivery-builds/2026-12-02T20-49-41-388Z-e0777dd2/preview.log",
+          "log_sha256": "9f6626e91797feb1a395bdfea7a3093e46673d2914851859567f4656b1f17984"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/order-trace-ui-2026-12-03/types-attempt1.log.txt",
+          "sha256": "e4f749bde7f2705d6255ede3be532c2df302f13f46a16a6295b864b4689cb3d1",
+          "status": "FAIL",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/order-trace-ui-2026-12-03/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/order-trace-ui-2026-12-03/build-2026-12-02T20-45-45-958Z-67b59593-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/order-trace-ui-2026-12-03/build-2026-12-02T20-45-45-958Z-67b59593-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/order-trace-ui-2026-12-03/build-2026-12-02T20-45-45-958Z-67b59593-exec.log.txt",
+          "sha256": "8a5c43d382b2e0a942369518216a6b7501d5103e05fe6bd0f97f2b22e199039a",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/order-trace-ui-2026-12-03/build-2026-12-02T20-47-44-197Z-1d235cca-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/order-trace-ui-2026-12-03/build-2026-12-02T20-47-44-197Z-1d235cca-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/order-trace-ui-2026-12-03/build-2026-12-02T20-47-44-197Z-1d235cca-exec.log.txt",
+          "sha256": "04d9ebb1a0ed359d334ee4127dc52bc949280f51e136207999e55035e0983ff2",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/order-trace-ui-2026-12-03/build-final-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/order-trace-ui-2026-12-03/build-final-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/order-trace-ui-2026-12-03/build-final-exec.log.txt",
+          "sha256": "9f6626e91797feb1a395bdfea7a3093e46673d2914851859567f4656b1f17984",
+          "status": "PASS",
+          "task": "exec"
+        }
+      ]
+    },
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "real_model_or_payment_verified": false
+  },
+  "implementation": {
+    "C12": "EXISTING_IMPLEMENTED_FOCUSED_VERIFIED_LOCAL_SCOPE retained; new support viewer reads original trace v2 metadata and keyset pages without broadening backend coverage or claiming complete history.",
+    "C26": "PARTIAL: original support detail now has explicit independent trace access hint and read-only order trace viewer; full operations workbench remains open.",
+    "T14": "PARTIAL: strict metadata display, bounded paging/current-state limitations and UNKNOWN/amount-purpose labels added; full real metrics/complete costs/other operations still pending."
+  },
+  "migration": {
+    "added": null,
+    "no_new_migration": true,
+    "published_migrations_unchanged": 57,
+    "only_existing_migrations_in_isolated_test_schemas": true,
+    "main_development_schema_or_production_migrated": false
+  },
+  "contracts": {
+    "new_endpoints": false,
+    "new_schemas": false,
+    "optional_detail_hint": "ManagedSupportDetail.order_trace_access",
+    "old_required_and_all_other_schemas_operations_preserved": true,
+    "trace_v2_backend_contract_and_query_unchanged": true,
+    "generated_business_endpoint_catalog_unchanged": true,
+    "original_archive": "docs/verification/history/order-trace-ui-2026-12-03/index.json"
+  },
+  "policy": {
+    "endpoint": "GET /orders/{order_id}/trace",
+    "permission": "support:read_order_trace",
+    "support_entry": "Requires existing support:read detail plus explicit order_trace_access===true and live content before each read",
+    "scope": "Original order fixed metadata only; no model/user bodies,objectpaths,provider task IDs,merchant credentials",
+    "paging": "Client20events/page,UI<=200events/currentwalk; original signed15min microsecond cutoff keyset cursor unchanged,never automatic all-page fetch",
+    "ordering": "Preserve exact6microseconddigits/string order,derive originalsource.recordSHA key for safe original IDs; fallback hashed-only IDs cannot independently reconstruct tie key",
+    "money": "Canonical0to19digitstring,originalFEN/MICRO and closedsource amount-purpose mapping,never sum ceilings/price/settledcost; UNKNOWN remains unconfirmed",
+    "history": "history_completefalse/currentmutableobservations,not reconstructed eventlog orDBsnapshot",
+    "cleanup": "Readstart/error/scopechange/collapse/unmount/visibilityevent/logout clear loadedmetadata; generation+abort discardlate panelreads, no persistent storage orpush erasure"
+  },
+  "asserted_boundaries": [
+    "No new management endpoint,trace schema,migration,financial algorithm orwrite action. Original traceSQL/cursor/projection/36sourcecoverage remain exact. Detail adds onlyoptionalorder_trace_access hint andbackend currentpermission/livecontent projection; originalrequired/clientendpointcatalog preserved. Old57migrations/tests/design/media/previous23batchreports unchanged.",
+    "New panel onlywhen detail.order_trace_access===true,existing support:read entry required. Each explicit read/reload/more firstre-reads originalticketdetail andsameorderlink/livecontent/accesshint,then existingtraceGET reauthenticatesindependenttracepermission. ThisstricterUIgate doesnotchange originalglobalmetadatareadACL orprivacyretention.",
+    "Newclient exactv2topfields/coverage36sources/falsehistory/currentstate/keyset/redaction/snapshotstatus required. LegacyminimalDTOremainsservervalidbut not renderablebynewUI; itfailsclosed. Exact20-eventpages and128000characterresponsecap beforeJSONparse,original20s/no-store/omit/redirecterror/disconnectgeneration retained; no pendingwritecreated.",
+    "Each event requires fixed20fields,closedsource/state/phase/action/timebasis,legalIDs/references and6microsecondtimestamps,source-basedkind. event_idmustmatchrelation_ref;safeoriginalrecordIDrecomputessource+IDfingerprint. Parent/traceorigin/correlation,amountunit/sourcepurpose/0to19digitamount andframeboundschecked. Arbitrarynewfields/freeformstatesoractions rejected,not displayed asprivatecontent.",
+    "Continuation binds originalorder/fixedpage_started_at,nondecreasingobservation,unchangedcoverage,newnonemptycursorpage anduniqueevents. Exacttimestampstringdescending preserved beyond JSDate ms precision; originalsafeIDsource+SHAkey enforcesdescendingties. HashedfallbackIDcannot reconstruct originalrecordSHA andtieordering remains unknown for that narrowercase,not fabricated.",
+    "Viewer explicitly shows currentobservedtime,creationcutoff,historynotproved,unavailable/redactedsnapshot not rebuilt. Event rows showclosedsource,state,phase,timebasis/attempt andoptionalshotframe; native details hideslongreferences untilrequested. Originalaudittrace andderivedrecordcorrelation distinguished.",
+    "Money remains exact originalinteger string labelled FEN or MICRO andclosedpurpose (price/payment/refund/ledger/reservedceiling/revisionceiling/runspent/repairceiling). Unknown has explicitunconfirmedwarning. No floating conversionoraggregation; reservedamountnotsettledcost/freeresult/newpurchase authority.",
+    "UI20perclick,max200currentwalk,stopwithunreadolderwarningratherthanallhistoryclaim. No automaticpagination/infinitepoll/write actions. Refreshstartnewwalk;collapse/otherrecorderror/hiddenevent clear currentevents. Failedcontinuation/bad200clearsalloldmetadata ratherthanmixorder/window.",
+    "Parentoperationlock/deskpending disablestracewhileotheruncertainwrites. Newpanelreadepoch/abort/alive handleshide/unmount andlate responses; disconnectclientgenerationprotectsconnection. Eachscope renderswithticket/revisionrefreshkey. Existingoveralllegacyconsolelist/detailraceaudit notexpanded here.",
+    "Observed401/403/404/410 orpreflightlostaccess/privatecontent clearsparentdetail/evidence/messages/receipts andtrace. UIcannotrefillafterlogoutlatetrace response. Originaltraceendpointmaystillreturnminimumtransactionmetadataafterprivacywithdrawal underexistingpermission; new supportviewer hides onprivatecontent gate,notanassertionofglobalmetadataerasure.",
+    "Native21 comprise newUIHTTP3+originaltrace7+supportdesk6+privacy5; actualHTTP/PGwalk>170records/all36sources/no private marker,originalactorscopecursor/permission/retention andmoney/deadlineunchanged. Unit24 comprise new4+trace5+desk5+transfer4+refund6,1000micropositions/36projectiontypes/fixedresponse/money/lateclient constraints.",
+    "ActualEdge11checks/4PNG: explicitpermissiongate/noautoGET,associations,UNKNOWNunsafeintegeroriginalunits,20page/200capunique,503continuationclear/wrongorder200clear,collapse/controlledhide,otherorderunavailablesnapshot360px/keyboard,heldGETlogoutlate,observedrevocation/privatecontentprecheck,originalbudgets/refunds/ledger/outboxunchanged.22traceGETs,realHTTPPG; billing/model/staff/privatepayloadmarkers deliberatelysynthetic."
+  ],
+  "attempts": [
+    {
+      "path": "docs/verification/order-trace-ui-2026-12-03/unit-attempt1.json",
+      "sha256": "543f4d7b760cef501b472a753c0ad9112a8d766fea8ff49527d0ba6ce3468282",
+      "status": "PASS",
+      "name": "unit-attempt1",
+      "success": true,
+      "tests": 14,
+      "passed": 14,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796244164972,
+      "selected_files": [
+        {
+          "path": "tests/unit/order-trace-ui.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/order-trace.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-desk-client.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/order-trace-ui-2026-12-03/native-attempt1.json",
+      "sha256": "2cefdc524f992ba1bcc061792bece983b85c1099cb789ad591b308ad2893f192",
+      "status": "PASS",
+      "name": "native-attempt1",
+      "success": true,
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796244207570,
+      "selected_files": [
+        {
+          "path": "tests/integration/order-trace-ui.test.ts",
+          "status": "passed",
+          "passed": 3,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/order-trace.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    }
+  ],
+  "build_attempts": [
+    {
+      "path": "docs/verification/order-trace-ui-2026-12-03/build-2026-12-02T20-45-45-958Z-67b59593.json",
+      "sha256": "08c87e02038e70cc1c9e12d33cabdb3854031d73c6e0ef4bbc985639a4825d89",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T20-45-45-958Z-67b59593",
+      "source_set_hash": "0afdc6e257e31d4261bfa9afa660940a32aa96f42d0fcd4da5ec83f271667e18"
+    },
+    {
+      "path": "docs/verification/order-trace-ui-2026-12-03/build-2026-12-02T20-47-44-197Z-1d235cca.json",
+      "sha256": "d54284a074b6a961a76540307df1588078b57d669d98c70d5ba7f7caac921783",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T20-47-44-197Z-1d235cca",
+      "source_set_hash": "394cf953c7a0169112c0cca351718c29a2e8389f93f697a5d0febd59dbfaa0f2"
+    },
+    {
+      "path": "docs/verification/order-trace-ui-2026-12-03/build-final.json",
+      "sha256": "9e1484eaa2d1f289add7ec4e4cbea21af71a4792d093843799f28f42bbe37f9f",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T20-49-41-388Z-e0777dd2",
+      "source_set_hash": "6f0f5b8a735638314101446c2adb3202bdaa6c232f7620aa5212fcd43733eb13"
+    }
+  ],
+  "browser_attempts": [
+    {
+      "path": "docs/verification/order-trace-ui-2026-12-03/browser-attempt1.log.txt",
+      "sha256": "145c6ca44e898b0c37178492c57826cfe64b5c4f7907f86166080e3de52b8c58",
+      "status": "FAIL_RECORDER_PAGE_WAIT",
+      "name": "attempt1"
+    },
+    {
+      "path": "docs/verification/order-trace-ui-2026-12-03/browser-attempt2.log.txt",
+      "sha256": "7923c92716933859e06d896e26dd49b16a7c907c17589ff331474c260099730b",
+      "status": "FAIL_HEADLESS_VISIBILITY",
+      "name": "attempt2"
+    },
+    {
+      "path": "docs/verification/order-trace-ui-2026-12-03/browser-attempt3.log.txt",
+      "sha256": "79041fa300163c0f6d6e017018b75d6831f34617c2062f8fb6700fed757005bf",
+      "status": "PASS_FINAL",
+      "name": "attempt3"
+    }
+  ],
+  "partial_browser_attempts": [
+    {
+      "path": "docs/verification/order-trace-ui-2026-12-03/browser-attempt1/index.json",
+      "sha256": "ede8a78ec930b5fab1b30e2a632627bc03fdf68998a697aca487a80ec98a37e6",
+      "status": "PARTIAL_FAIL"
+    },
+    {
+      "path": "docs/verification/order-trace-ui-2026-12-03/browser-attempt2/index.json",
+      "sha256": "efa017c4751f342d4d68cf19e69a7612aef428650b283e6aba887153e797b1ea",
+      "status": "PARTIAL_FAIL"
+    }
+  ],
+  "media_files": [
+    {
+      "path": "docs/media/order-trace-ui/01-original-trace-metadata.png",
+      "sha256": "b76afc1746dee29e6143418ae1d596a943eb4fdc65853967d6e9c73e882ec5b5",
+      "bytes": 115100
+    },
+    {
+      "path": "docs/media/order-trace-ui/02-unknown-reservation-original-units.png",
+      "sha256": "0e412b4334a227775382935b78dbced06ce6b42d6bac856bc947399e414821d8",
+      "bytes": 104330
+    },
+    {
+      "path": "docs/media/order-trace-ui/03-read-failed-cleared-metadata.png",
+      "sha256": "51d91beee123e0b223d88b07783e49e5c999f698f9fe55b9b285318416ab853f",
+      "bytes": 123736
+    },
+    {
+      "path": "docs/media/order-trace-ui/04-unavailable-shot-metadata-mobile.png",
+      "sha256": "00ee546f5b457773c4b0b326965877eb2c21ed45b638511a368cc94cd84278ce",
+      "bytes": 62140
+    }
+  ],
+  "failure_history": [
+    "ToolprogramforfirstUIwritefailedparse beforeanyfilewrite,corrected toolprogram. Typeattempt1failedbecauseDTOintersection retainedoptional eventproperties innewstrictpage; changedtype toOmit-old-events/coverage + requiredv2clientshape,oldpublicschema unchanged. Laterselectedtypes/buildsPASS.",
+    "Browserattempt1hadtwoPNGs thenrecorderlooptestedmorebuttoncountduringreadwhenUIclearsoldpage,exitedprematurelyat140andfailedexpected200. Correctedrecorder toawait exactnextpagecount,notUIcap orcursorrules. ExactfailedPNGs/index retained.",
+    "Browserattempt2passed200cap/errorchecks,threePNGs thenbackgroundtabheadlessvisibility remainedvisible andhidden-clearassertionfailed. Thirdrecorderread actualvisible state andrecordedit,thencontrolled documentvisibility + visibilitychange testedactualcleanuphandler. Not OS/tabhiddenacceptance,limitationexplicit. ExactfailedPNGs/index retained,originalfailure not upgraded.",
+    "Browserattempt3originalpaging/UNKNOWN/cap/error/wrongorder/heldlogout/withdrawalassertionsPASS11checks4PNGs atcurrentbuild. No timeoutsincreasedorfinancial/privacygaterelaxed. Unit/nativeattemptsPASS retainedatownsource; fullintermediate source snapshots notcaptured."
+  ],
+  "attempt_source_authority": "Frozen24unit/21native,currenttype-server-preview and11Edge/4PNG bind the same exactcurrent source. Intermediate failedlogs and5partialPNGs remainoriginalsourcebuildidentity,notcountedas final success.",
+  "limitations": [
+    "C12localbackendcoverage remainsobservedpersistedmetadata,notcompletehistoricaleventlog; C26/T14fulloperations/realmetrics/costs/admission/staffing remainpartial. UIdoesnotadmitproductionorclosefullF14/F16/F43/F50/58.",
+    "Tracemetadataidentifiers/hashrefs remainlinkable evenafterprivateerasure underexistingretentionandglobaltracepermission. UI supportentryrequiresliveprivatecontent,notnew backendper-ticketACL; directexistingAPImetadata policyunchanged. No globalerasure/pushrevocation/OSmemorywipeclaim.",
+    "HeadlessEdgebackgroundtabstilldocumentvisible. Finalcontrolledvisibilityeventtestslistener only,notrealhumanbrowserhide/platformlifecycleorphone. Nativeevent/devicebehaviorstillrequiresactualenvironmentacceptance.",
+    "Clientv2strictenum/source lists mirror existingbackend; future versions mustexplicitlyupdateclientratherthanrenderunknownfields. SafeoriginalIDsallowtiekeyderivation;hashedfallbackIDsarevalidatedasopaqueandtieordernotindependentlyprovable. Cursoropaque/notdecodedclient,backendHMACauthoritative.",
+    "20events/page,200loadedcap and128000characterreplybound areUIlimits,not backendhistoryexhaustionortransportstreammemorycap. Characterboundappliesafterresponse.text readsbody; nostreamingbyte-limit claim. Ifdeletion/backfillchangescontinuation/coverage orreturnsunexpectedemptycontinuation,newUIclears/restartsinsteadofclaiming stablehistoricalsnapshot.",
+    "Actualfixtureuses syntheticmodel/payment/staff/transaction/privatepayloadmetadatawithrealPG/HTTP/querysafety,notrealcustomerorder/fullproductionfailureinvestigation. NewprivatewithdrawalUIcase uses explicitmedia_revokedDBcontrol; originalprivacy-suiteactualdeletionseparatelypassed. Realmodels/payment/rights/OSisolation/devicesstillpending.",
+    "No new migration;57originalsusedonlyisolatedtestschemas,maindevelopment/productionnotmigrated. No buying/correcting/refunding fromtraceviewer. Bothmini buildsNOT_RUN/excluded,fullsuite/realproviderpayments/full58/productionfalse,no deployment/sales."
+  ],
+  "resources": {
+    "database": "OwnednativePostgreSQLnormalfast-stopcomplete,developmentdataretained",
+    "browser": "AllownedEdgepages/contextandunusedtesttabclosed,projectownedprofile/temp",
+    "apps": "OwnedHTTPapps/poolsclosed,isolatedschemasremoved",
+    "deployment": "NONE"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

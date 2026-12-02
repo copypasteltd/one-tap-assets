@@ -1,0 +1,50 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toHaveCount(expected) failed
+
+Locator:  getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li')
+Expected: 0
+Received: 20
+Timeout:  5000ms
+
+Call log:
+  - Expect "toHaveCount" getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li') with timeout 5000ms
+  - waiting for getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li')
+    14 × locator resolved to 20 elements
+       - unexpected value "20"
+
+    at captureRawStack (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright-core@1.64.1\node_modules\playwright-core\lib\coreBundle.js:9282:17)
+    at callMatcherAsStep (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13316:57)
+    at Object.toHaveCount (E:\dev\sandbox\支付宝黑客松\一品成片\node_modules\.pnpm\playwright@1.64.1\node_modules\playwright\lib\matchers\expect.js:13308:23)
+    at <anonymous> (E:\dev\sandbox\支付宝黑客松\一品成片\scripts\record-order-trace.ts:17:313) {
+  matcherResult: {
+    actual: 20,
+    expected: 0,
+    message: 'expect(locator).toHaveCount(expected) failed\n' +
+      '\n' +
+      "Locator:  getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li')\n" +
+      'Expected: 0\n' +
+      'Received: 20\n' +
+      'Timeout:  5000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toHaveCount" getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li') with timeout 5000ms\n` +
+      "  - waiting for getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li')\n" +
+      '    14 × locator resolved to 20 elements\n' +
+      '       - unexpected value "20"\n',
+    name: 'toHaveCount',
+    pass: false,
+    log: [
+      `  - Expect "toHaveCount" getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li') with timeout 5000ms`,
+      "  - waiting for getByRole('region', { name: '原订单脱敏追踪' }).locator('.support-trace-list>li')",
+      '    14 × locator resolved to 20 elements',
+      '       - unexpected value "20"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: undefined
+  }
+}
+
+Node.js v24.22.1

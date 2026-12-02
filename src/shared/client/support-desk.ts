@@ -3,6 +3,7 @@ import type {DTO} from '../contracts/types';
 import {ClientError} from './api';
 import {transferInput,transferReceipt} from './support-transfer';
 import {transferTargets,type TransferTargetScope} from './support-transfer-targets';
+import {validateOrderTrace,type TracePage} from './order-trace';
 import {mediaRefundInput,mediaRefundReceipt,mediaRefundContext,mediaRefundImage} from './support-media-refund';
 
 type Pending={kind:'PROCESS';ticketId:string;body:DTO<'SupportProcessRequest'>;key:string}
@@ -18,7 +19,7 @@ export class SupportDeskClient{
   get pending(){return this.waiting!==undefined;}
   get pendingKind(){return this.waiting?.kind;}
   get pendingTicketId(){return this.waiting?.ticketId;}
-  private async call<T>(path:string,body?:DTO<'SupportProcessRequest'>|DTO<'PlatformErrorRepairRequest'>|DTO<'SupportTransferRequest'>|DTO<'PlatformMediaRefundRequest'>,key?:string,signal?:AbortSignal):Promise<T>{
+  private async call<T>(path:string,body?:DTO<'SupportProcessRequest'>|DTO<'PlatformErrorRepairRequest'>|DTO<'SupportTransferRequest'>|DTO<'PlatformMediaRefundRequest'>,key?:string,signal?:AbortSignal,maximumBytes?:number):Promise<T>{
     if(!this.credential)throw new ClientError('MANAGEMENT_LOGIN_REQUIRED','请先连接客服账户');
     const epoch=this.generation,controller=new AbortController(),abort=()=>controller.abort();this.controllers.add(controller);const timer=setTimeout(abort,20000);signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
     try{
@@ -26,7 +27,7 @@ export class SupportDeskClient{
         headers:{Authorization:`Bearer ${this.credential}`,...(body?{'Content-Type':'application/json','Idempotency-Key':key!}:{})},
         ...(body?{body:JSON.stringify(body)}:{}),signal:controller.signal});
       if(epoch!==this.generation)throw new ClientError('MANAGEMENT_ACCOUNT_CHANGED','客服连接已变化，请重新查看工单');
-      const value=await response.json() as {data?:T;code?:string;message?:string};
+      let value:{data?:T;code?:string;message?:string};if(maximumBytes!==undefined){const raw=await response.text();if(raw.length>maximumBytes)throw new ClientError('MANAGEMENT_RESPONSE_INVALID','追踪回执超过当前读取容量，请重新核对。');value=JSON.parse(raw);}else value=await response.json();
       if(epoch!==this.generation)throw new ClientError('MANAGEMENT_ACCOUNT_CHANGED','客服连接已变化，请重新查看工单');
       if(!response.ok)throw new ClientError(value.code??'MANAGEMENT_REQUEST_FAILED',value.message??'工单请求失败，请刷新状态',response.status);
       if(!value.data||typeof value.data!=='object')throw new ClientError('MANAGEMENT_RESPONSE_INVALID','工单回执不完整，请查询原工单');
@@ -67,6 +68,7 @@ export class SupportDeskClient{
       if(this.waiting===pending)this.waiting=undefined;return result;
     }catch(error){if(error instanceof ClientError&&error.status&&error.status>=400&&error.status<500&&this.waiting===pending)this.waiting=undefined;throw error;}
   }
+  async orderTrace(orderId:string,previous?:TracePage,signal?:AbortSignal){if(!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(orderId))throw new ClientError('MANAGEMENT_REQUEST_INVALID','原订单编号无效');const query=new URLSearchParams({limit:'20',...(previous?.next_cursor?{cursor:previous.next_cursor}:{})}),value=await this.call<DTO<'OrderTrace'>>('/orders/'+encodeURIComponent(orderId)+'/trace?'+query,undefined,undefined,signal,128000);return validateOrderTrace(value,orderId,previous);}
   async transferTargets(scope:TransferTargetScope,previous?:DTO<'SupportTransferTargets'>,signal?:AbortSignal){const query=new URLSearchParams({limit:'10',...(previous?.next_cursor?{cursor:previous.next_cursor}:{})});return transferTargets(await this.call<DTO<'SupportTransferTargets'>>('/support-tickets/'+encodeURIComponent(scope.ticketId)+'/transfer-targets?'+query,undefined,undefined,signal),scope,previous);}
   transfer(ticketId:string,orderId:string,fromActor:string,body:DTO<'SupportTransferRequest'>):Promise<DTO<'SupportTransferReceipt'>>{
     const value=transferInput(ticketId,orderId,fromActor,body);

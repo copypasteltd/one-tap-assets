@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Original redacted order trace viewer / 持续构建第二十四批
+
+- C12/C26/T14新增原订单脱敏追踪只读界面：独立权限可选提示/原工单live复验、严格v2固定元数据、六位微秒分页及关联展开，20条每页/本轮最多200条；UNKNOWN及预留金额用途明确，错误/隐藏事件/退出清空，不把分页结束当完整历史。
+- 原详情只加optional order_trace_access，旧required/其他schema与端点保持。原traceSQL/cursor/36source不变，新client严格scope/时间/固定字段与金额用途、128000字符回执；旧minimal DTO仍服务端有效但新界面failclosed，原安全ID微秒tiekey复算、opaque fallback保留未证实范围。
+- 24单元/21原生、11实际Edge/4截图、类型/server/preview PASS；[证据](docs/verification/order-trace-ui-progress-2026-12-03.json)保留类型冲突、首分页脚本140提前结束及次headlessvisibility仍visible失败和5张部分原图，最终controlledhide不冒称真实OS行为。
+- 实际HTTP/PG/原查询，模型身份付款费用与撤回DB控制合成；原57迁移旧用例前23报告品牌媒体保持，无新API迁移/主开发生产变更，所属页面app池关闭PG正常停数据保留，双端NOT_RUN无部署启售。
+
 ## 2026-12-03 — Recorded support cost subset / 持续构建第二十三批
 
 - C11/C26/T14新增已批准支持成本子集只读展示：复用原工时汇总权限与结束时间/分组窗口，精确微元字符串六位小数、批准时长及待审/批准有效/驳回/作废计数，三项读取全成功才显示，错误/改窗口/断开清旧值；完整成本与真自助仍未知，不把未登记算0。
