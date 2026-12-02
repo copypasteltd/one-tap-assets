@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Independent labor review workbench / 持续构建第二十七批
+
+- C11/C26/T14新增原工时独立复核界面：原申报人/固定费率/审计hash与审批作废依据，批准/驳回/作废明确理由确认和原key/body恢复；自审无动作、冲突决定拒绝，回执先确认再独立读当前状态，撤权与退出迟到清空。
+- 1GET/2schema+optionallabor_review_access；原审批POST/权限/请求/回执逻辑字节保持，仅导出原row/dto复用。13context/3audit闭包SHA校验，历史费率不依赖当前配置，自审原POST403/并发200409一赢家，原批准重放可回当前VOIDED。
+- 29单元/24原生、12Edge/4截图、类型/server/preview PASS；[准确证据](docs/verification/labor-review-ui-progress-2026-12-03.json)保留首两次审计动作类型未收窄失败，修正closedunion不放宽运行白名单。首次页面通过，无超时/断言放宽。
+- 实际HTTPPG审批/作废追加，原工时/order/预算费用ledger不变；人员/过去工时审计费率付款合成，不是真实独立人或劳动工资。原58迁移/旧用例前26报告品牌媒体保持，无新迁移/主开发生产变更，所属页面app池关闭PG正常停数据保留，双端NOT_RUN无部署启售，C11/C26/T14部分。
+
 ## 2026-12-03 — Original labor recording workbench / 持续构建第二十六批
 
 - C11/C26/T14新增原工单工时登记界面：原接手范围与固定费率主动核对、精确金额和已保留工时分页、明确确认及原key/body恢复；费率变化拒绝新登记，已提交回执先确认再独立重查，退出迟到和撤权清空。

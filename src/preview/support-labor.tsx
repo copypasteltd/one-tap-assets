@@ -5,9 +5,10 @@ import {ClientError} from '../shared/client/api';
 import {laborLocalInput} from '../shared/client/support-labor-record';
 import {laborMoney,laborDurationText} from '../shared/client/support-labor-summary';
 import './support-labor.css';
+import {SupportLaborReview} from './support-labor-review';
 const names:Record<string,string>={TICKET_SUPPORT:'工单支持',FACT_ERROR_REVIEW:'事实错误核对',PLATFORM_REPAIR_SUPPORT:'已关联平台纠错支持'};
 const states:Record<string,string>={PENDING:'待独立复核',APPROVED:'已批准',REJECTED:'已驳回',VOIDED:'已作废'};
-export function SupportLaborPanel({desk,detail,locked,run,onRecorded,onUnavailable}:{desk:SupportDeskClient;detail:DTO<'ManagedSupportDetail'>;locked:boolean;run:(fn:()=>Promise<void>)=>Promise<void>;onRecorded:(r:DTO<'SupportLaborRecord'>)=>Promise<void>;onUnavailable:()=>void}){
+export function SupportLaborPanel({desk,detail,locked,run,onRecorded,onReviewed,onUnavailable}:{desk:SupportDeskClient;detail:DTO<'ManagedSupportDetail'>;locked:boolean;run:(fn:()=>Promise<void>)=>Promise<void>;onRecorded:(r:DTO<'SupportLaborRecord'>)=>Promise<void>;onReviewed:(r:DTO<'SupportLaborRecord'>)=>Promise<void>;onUnavailable:()=>void}){
  const [context,setContext]=useState<DTO<'SupportLaborContext'>>(),[list,setList]=useState<DTO<'SupportLaborList'>>(),[selected,setSelected]=useState(''),[start,setStart]=useState(''),[end,setEnd]=useState(''),[ack,setAck]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const epoch=useRef(0),alive=useRef(true),active=useRef<AbortController>(),scope={ticketId:detail.summary.ticket_id,orderId:detail.summary.order_id};
  function clear(){epoch.current++;active.current?.abort();setContext(undefined);setList(undefined);setSelected('');setStart('');setEnd('');setAck(false);setBusy(false);setError('');}
@@ -42,7 +43,7 @@ export function SupportLaborPanel({desk,detail,locked,run,onRecorded,onUnavailab
   </div>
   {busy&&<p role='status'>正在核对原工单工时…</p>}{error&&<p role='alert'>{error}</p>}
   {list&&<><p>已载入 {list.items.length} 条原记录。状态是读取时观测，不是跨页历史快照；金额不能代表完整人工成本。</p>
-   <ol className='support-labor-records'>{list.items.map(r=><li key={r.labor_id}><strong>{names[r.work_kind]} · {states[r.state]}</strong><p>{r.labor_id}<br/>{r.started_at} — {r.ended_at}<br/>{laborDurationText(String(r.duration_ms))}</p><p>登记金额 ¥ {laborMoney(r.cost_micro)} · 每小时 ¥ {laborMoney(r.hourly_rate_micro)}</p><details><summary>核对原费率摘要</summary><p>费率 {r.rate_id}<br/>费率表 {r.ratebook_sha256}<br/>登记于 {r.created_at}</p></details></li>)}</ol>
+   <ol className='support-labor-records'>{list.items.map(r=><li key={r.labor_id}><strong>{names[r.work_kind]} · {states[r.state]}</strong><p>{r.labor_id}<br/>{r.started_at} — {r.ended_at}<br/>{laborDurationText(String(r.duration_ms))}</p><p>登记金额 ¥ {laborMoney(r.cost_micro)} · 每小时 ¥ {laborMoney(r.hourly_rate_micro)}</p><details><summary>核对原费率摘要</summary><p>费率 {r.rate_id}<br/>费率表 {r.ratebook_sha256}<br/>登记于 {r.created_at}</p></details>{detail.labor_review_access===true&&<SupportLaborReview desk={desk} record={r} locked={disabled} run={run} onReviewed={onReviewed} onUnavailable={onUnavailable}/>}</li>)}</ol>
    {!list.items.length&&<p>原工单当前没有已保留的工时记录，不据此推断没有人工工作。</p>}
    {list.next_cursor?(list.items.length<=90?<button className='quiet' disabled={disabled} onClick={()=>void read('LIST',true)}>加载更早工时</button>:<p>本轮最多显示100条，仍有更早记录；不代表历史完整。</p>):<p>当前没有下一页，不代表完整实际劳动已经采集。</p>}
   </>}
@@ -60,4 +61,4 @@ export function SupportLaborPanel({desk,detail,locked,run,onRecorded,onUnavailab
   {desk.pendingKind==='LABOR_RECORD'&&<p role='status'>原工时回执未确认，请使用上方“继续确认原操作”；原时间、费率与请求编号保持，不要另建记录。</p>}
  </section>;
 }
-export function SupportLaborOutcome({value,checking,onRefresh}:{value:DTO<'SupportLaborRecord'>;checking:boolean;onRefresh:()=>void}){return <section className='support-labor-outcome' role='status' aria-label='原工时登记回执'><h3>原工时登记已确认</h3><p>{value.labor_id} · {states[value.state]}<br/>{value.started_at} — {value.ended_at}<br/>原工单 {value.ticket_id}<br/>登记金额 ¥ {laborMoney(value.cost_micro)}</p><p>这是原登记回执，不代表独立批准、工资支付或完整人工成本。当前状态请主动读取原工单已保留记录；重查失败不能重复登记。</p><button className='quiet' disabled={checking} onClick={onRefresh}>重新读取原工单</button></section>;}
+export function SupportLaborOutcome({value,review=false,checking,onRefresh}:{value:DTO<'SupportLaborRecord'>;review?:boolean;checking:boolean;onRefresh:()=>void}){return <section className='support-labor-outcome' role='status' aria-label={review?'原工时复核回执':'原工时登记回执'}><h3>{review?'原工时复核请求已确认':'原工时登记已确认'}</h3><p>{value.labor_id} · {states[value.state]}<br/>{value.started_at} — {value.ended_at}<br/>原工单 {value.ticket_id}<br/>登记金额 ¥ {laborMoney(value.cost_micro)}</p><p>{review?'这是原复核请求回执，当前记录状态另列；不是工资支付或完整人工成本。':'这是原登记回执，不代表独立批准、工资支付或完整人工成本。'}当前状态请主动读取原工单已保留记录；重查失败不能重复登记。</p><button className='quiet' disabled={checking} onClick={onRefresh}>重新读取原工单</button></section>;}

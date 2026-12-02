@@ -5,24 +5,27 @@ import {transferInput,transferReceipt} from './support-transfer';
 import {transferTargets,type TransferTargetScope} from './support-transfer-targets';
 import {validateOrderTrace,type TracePage} from './order-trace';
 import {laborRecord,laborList,laborContext,laborInput,laborReceipt,type LaborScope} from './support-labor-record';
+import {laborReviewContext,laborReviewInput,laborReviewReceipt,type LaborReviewScope} from './support-labor-review';
 import {mediaRefundInput,mediaRefundReceipt,mediaRefundContext,mediaRefundImage} from './support-media-refund';
 
 type Pending={kind:'PROCESS';ticketId:string;body:DTO<'SupportProcessRequest'>;key:string}
   |{kind:'REPAIR';ticketId:string;orderId:string;body:DTO<'PlatformErrorRepairRequest'>;key:string}
   |{kind:'TRANSFER';ticketId:string;orderId:string;fromActor:string;body:DTO<'SupportTransferRequest'>;key:string}
+  |{kind:'LABOR_REVIEW';ticketId:string;orderId:string;record:DTO<'SupportLaborRecord'>;body:DTO<'SupportLaborReviewRequest'>;key:string}
   |{kind:'LABOR_RECORD';ticketId:string;orderId:string;hourly:string;body:DTO<'SupportLaborRecordRequest'>;key:string}
   |{kind:'MEDIA_REFUND';ticketId:string;orderId:string;amount:number;body:DTO<'PlatformMediaRefundRequest'>;key:string};
 /** Management credentials and uncertain writes are memory-only and scoped to one connection. */
 export class SupportDeskClient{
+  private laborReviewFlight:{pending:Pending;work:Promise<DTO<'SupportLaborRecord'>>}|undefined;
   private laborFlight:{pending:Pending;work:Promise<DTO<'SupportLaborRecord'>>}|undefined;
   private credential='';private generation=0;private waiting:Pending|undefined;private controllers=new Set<AbortController>();private transferFlight:{pending:Pending;work:Promise<DTO<'SupportTransferReceipt'>>}|undefined;private refundFlight:{pending:Pending;work:Promise<DTO<'Refund'>>}|undefined;
   constructor(private transport:typeof fetch=(input,init)=>fetch(input,init)){}
   connect(token:string){this.disconnect();if(!token.trim())throw new ClientError('MANAGEMENT_LOGIN_REQUIRED','请输入独立的客服访问令牌');this.credential=token.trim();}
-  disconnect(){this.generation++;for(const c of this.controllers)c.abort();this.controllers.clear();this.credential='';this.waiting=undefined;this.transferFlight=undefined;this.refundFlight=undefined;this.laborFlight=undefined;}
+  disconnect(){this.generation++;for(const c of this.controllers)c.abort();this.controllers.clear();this.credential='';this.waiting=undefined;this.transferFlight=undefined;this.refundFlight=undefined;this.laborFlight=undefined;this.laborReviewFlight=undefined;}
   get pending(){return this.waiting!==undefined;}
   get pendingKind(){return this.waiting?.kind;}
   get pendingTicketId(){return this.waiting?.ticketId;}
-  private async call<T>(path:string,body?:DTO<'SupportProcessRequest'>|DTO<'PlatformErrorRepairRequest'>|DTO<'SupportTransferRequest'>|DTO<'PlatformMediaRefundRequest'>|DTO<'SupportLaborRecordRequest'>,key?:string,signal?:AbortSignal,maximumBytes?:number):Promise<T>{
+  private async call<T>(path:string,body?:DTO<'SupportProcessRequest'>|DTO<'PlatformErrorRepairRequest'>|DTO<'SupportTransferRequest'>|DTO<'PlatformMediaRefundRequest'>|DTO<'SupportLaborRecordRequest'>|DTO<'SupportLaborReviewRequest'>,key?:string,signal?:AbortSignal,maximumBytes?:number):Promise<T>{
     if(!this.credential)throw new ClientError('MANAGEMENT_LOGIN_REQUIRED','请先连接客服账户');
     const epoch=this.generation,controller=new AbortController(),abort=()=>controller.abort();this.controllers.add(controller);const timer=setTimeout(abort,20000);signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
     try{
@@ -71,6 +74,9 @@ export class SupportDeskClient{
       if(this.waiting===pending)this.waiting=undefined;return result;
     }catch(error){if(error instanceof ClientError&&error.status&&error.status>=400&&error.status<500&&this.waiting===pending)this.waiting=undefined;throw error;}
   }
+  async laborReviewContext(scope:LaborReviewScope,signal?:AbortSignal){return laborReviewContext(await this.call<DTO<'SupportLaborReviewContext'>>('/support-labor/'+encodeURIComponent(scope.record.labor_id)+'/review-context',undefined,undefined,signal),scope);}
+  reviewLabor(context:DTO<'SupportLaborReviewContext'>,input:DTO<'SupportLaborReviewRequest'>):Promise<DTO<'SupportLaborRecord'>>{const body=laborReviewInput(context,input),record=structuredClone(context.record),ticketId=record.ticket_id,orderId=record.order_id;if(this.waiting&&(this.waiting.kind!=='LABOR_REVIEW'||this.waiting.record.labor_id!==record.labor_id||JSON.stringify(this.waiting.body)!==JSON.stringify(body)))return Promise.reject(new ClientError('MANAGEMENT_ORIGINAL_PENDING','请先确认原复核决定，不要换工时、动作或理由。'));this.waiting??={kind:'LABOR_REVIEW',ticketId,orderId,record,body:structuredClone(body),key:'support-labor-review:'+requestKey()};return this.retryLaborReview();}
+  retryLaborReview():Promise<DTO<'SupportLaborRecord'>>{const pending=this.waiting;if(pending?.kind!=='LABOR_REVIEW')return Promise.reject(new ClientError('MANAGEMENT_ORIGINAL_MISSING','没有待确认的原工时复核。'));if(this.laborReviewFlight?.pending===pending)return this.laborReviewFlight.work;const work=(async()=>{try{const value=laborReviewReceipt(await this.call<DTO<'SupportLaborRecord'>>('/support-labor/'+encodeURIComponent(pending.record.labor_id)+'/reviews',pending.body,pending.key),pending);if(this.waiting===pending)this.waiting=undefined;return value;}catch(e){if(e instanceof ClientError&&e.status>=400&&e.status<500&&this.waiting===pending)this.waiting=undefined;throw e;}finally{if(this.laborReviewFlight?.pending===pending)this.laborReviewFlight=undefined;}})();this.laborReviewFlight={pending,work};return work;}
   async laborContext(scope:LaborScope&{actor:string;revision:number},signal?:AbortSignal){return laborContext(await this.call<DTO<'SupportLaborContext'>>('/support-tickets/'+encodeURIComponent(scope.ticketId)+'/labor-context',undefined,undefined,signal),scope);}
   async laborList(scope:LaborScope,previous?:DTO<'SupportLaborList'>,signal?:AbortSignal){const q=new URLSearchParams({limit:'10',...(previous?.next_cursor?{cursor:previous.next_cursor}:{})});return laborList(await this.call<DTO<'SupportLaborList'>>('/support-tickets/'+encodeURIComponent(scope.ticketId)+'/labor-records?'+q,undefined,undefined,signal),scope,previous);}
   recordLabor(scope:LaborScope,body:DTO<'SupportLaborRecordRequest'>,hourly:string):Promise<DTO<'SupportLaborRecord'>>{const value=laborInput(scope,body,hourly);if(this.waiting&&(this.waiting.kind!=='LABOR_RECORD'||this.waiting.ticketId!==scope.ticketId||this.waiting.orderId!==scope.orderId||this.waiting.hourly!==hourly||JSON.stringify(this.waiting.body)!==JSON.stringify(value)))return Promise.reject(new ClientError('MANAGEMENT_ORIGINAL_PENDING','请先确认原操作，不要换时段或费率另建工时。'));this.waiting??={kind:'LABOR_RECORD',ticketId:scope.ticketId,orderId:scope.orderId,hourly,body:structuredClone(value),key:'support-labor:'+requestKey()};return this.retryLabor();}

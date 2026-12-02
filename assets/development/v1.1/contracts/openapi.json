@@ -17953,6 +17953,180 @@
       }
     },
     "schemas": {
+      "SupportLaborAuditRef": {
+        "type": "object",
+        "properties": {
+          "audit_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "action": {
+            "enum": [
+              "processSupportTicket",
+              "SUPPORT_DETAIL_READ",
+              "SUPPORT_EVIDENCE_READ",
+              "SUPPORT_REPAIR_CONTEXT_READ",
+              "SUPPORT_REPAIR_IMAGE_READ"
+            ]
+          },
+          "payload_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "audit_id",
+          "action",
+          "payload_sha256"
+        ],
+        "additionalProperties": false
+      },
+      "SupportLaborReviewContext": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "$ref": "#/components/schemas/SupportLaborRecord"
+          },
+          "recorded_by": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "reviewer_actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "assigned_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+          },
+          "ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "rate_snapshot": {
+            "$ref": "#/components/schemas/SupportLaborRate"
+          },
+          "evidence_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "activity": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/SupportLaborAuditRef"
+            }
+          },
+          "review": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+                  },
+                  "decision": {
+                    "enum": [
+                      "APPROVE",
+                      "REJECT"
+                    ]
+                  },
+                  "reason_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+                  }
+                },
+                "required": [
+                  "actor",
+                  "decision",
+                  "reason_sha256",
+                  "created_at"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "void": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+                  },
+                  "reason_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+                  }
+                },
+                "required": [
+                  "actor",
+                  "reason_sha256",
+                  "created_at"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "available_actions": {
+            "type": "array",
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "APPROVE",
+                "REJECT",
+                "VOID"
+              ]
+            }
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+          },
+          "scope": {
+            "const": "ORIGINAL_RECORDED_AUDIT_AND_FIXED_RATE_NOT_CONTINUOUS_WORK_PROOF"
+          }
+        },
+        "required": [
+          "record",
+          "recorded_by",
+          "reviewer_actor",
+          "assigned_at",
+          "ticket_revision",
+          "rate_snapshot",
+          "evidence_hash",
+          "activity",
+          "review",
+          "void",
+          "available_actions",
+          "observed_at",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
       "SupportLaborRate": {
         "type": "object",
         "properties": {
@@ -27287,6 +27461,7 @@
       "ManagedSupportDetail": {
         "type": "object",
         "properties": {
+          "labor_review_access": {"type":"boolean"},
           "labor_read_access": {"type":"boolean"},
           "labor_record_access": {"type":"boolean"},
           "order_trace_access": {

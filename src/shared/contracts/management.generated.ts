@@ -1,4 +1,24 @@
 export interface paths {
+    "/support-labor/{labor_id}/review-context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 核对原工时独立复核依据
+         * @description 仅support:read和support:labor_review读取原申报人、固定费率和审计摘要。可用动作是当前观测，原POST仍独立核验；理由正文不返回。
+         */
+        get: operations["readSupportLaborReviewContext"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/support-tickets/{ticket_id}/labor-context": {
         parameters: {
             query?: never;
@@ -959,6 +979,42 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        SupportLaborAuditRef: {
+            audit_id: string;
+            /** @enum {unknown} */
+            action: "processSupportTicket" | "SUPPORT_DETAIL_READ" | "SUPPORT_EVIDENCE_READ" | "SUPPORT_REPAIR_CONTEXT_READ" | "SUPPORT_REPAIR_IMAGE_READ";
+            payload_sha256: string;
+        };
+        SupportLaborReviewContext: {
+            record: components["schemas"]["SupportLaborRecord"];
+            recorded_by: string;
+            reviewer_actor: string;
+            /** Format: date-time */
+            assigned_at: string;
+            ticket_revision: number;
+            rate_snapshot: components["schemas"]["SupportLaborRate"];
+            evidence_hash: string;
+            activity: components["schemas"]["SupportLaborAuditRef"][];
+            review: {
+                actor: string;
+                /** @enum {unknown} */
+                decision: "APPROVE" | "REJECT";
+                reason_sha256: string;
+                /** Format: date-time */
+                created_at: string;
+            } | null;
+            void: {
+                actor: string;
+                reason_sha256: string;
+                /** Format: date-time */
+                created_at: string;
+            } | null;
+            available_actions: ("APPROVE" | "REJECT" | "VOID")[];
+            /** Format: date-time */
+            observed_at: string;
+            /** @constant */
+            scope: "ORIGINAL_RECORDED_AUDIT_AND_FIXED_RATE_NOT_CONTINUOUS_WORK_PROOF";
+        };
         SupportLaborRate: {
             rate_id: string;
             /** @enum {unknown} */
@@ -2723,6 +2779,7 @@ export interface components {
             next_cursor: string | null;
         };
         ManagedSupportDetail: {
+            labor_review_access?: boolean;
             labor_read_access?: boolean;
             labor_record_access?: boolean;
             /** @description 当前详情可用且身份具备原订单脱敏追踪权限；不是权限授予 */
@@ -3563,6 +3620,40 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    readSupportLaborReviewContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                labor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 原工时复核依据，不证明连续劳动或工资支付 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupportLaborReviewContext"];
+                        trace_id: string;
+                    };
+                };
+            };
+            /** @description 权限、版本或内容撤销错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     readSupportLaborContext: {
         parameters: {
             query?: never;

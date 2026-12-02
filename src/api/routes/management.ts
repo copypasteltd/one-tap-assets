@@ -33,6 +33,7 @@ import {transferSupportTicket,readSupportTransfer} from '../modules/support-tran
 import {listSupportTransferTargets} from '../modules/support-transfer-targets.js';
 import {recordSupportLabor,reviewSupportLabor,listSupportLabor,supportLaborSummary} from '../modules/support-labor.js';
 import {supportLaborContext} from '../modules/support-labor-context.js';
+import {supportLaborReviewContext} from '../modules/support-labor-review-context.js';
 
 interface Endpoint { method: string; path: string; operation_id: string; permission: string; request_schema: SchemaName | null; response_schema: SchemaName }
 interface Context { db: Db; cfg: Config; store:ObjectStorage; admin: ManagementPrincipal; params: Record<string, string>; body: unknown; traceId: string; query: { cursor?: string; limit?: string; state?:string;window_start?:unknown;window_end?:unknown;traffic_group?:unknown } }
@@ -197,6 +198,7 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
   transferSupportTicket:async c=>transferSupportTicket(c.db,c.cfg,c.admin,c.params.ticket_id!,validate('SupportTransferRequest',c.body),c.traceId),
   readSupportTransfer:async c=>readSupportTransfer(c.db,c.admin,c.params.ticket_id!,c.params.transfer_id!,c.traceId),
   readManagedSupportReplyHistory: async c => managedReplyHistory(c.db,c.cfg,c.admin,c.params.ticket_id!,c.query,c.traceId),
+  readSupportLaborReviewContext:async c=>supportLaborReviewContext(c.db,c.admin,c.params.labor_id!,c.traceId),
   readSupportLaborContext:async c=>supportLaborContext(c.db,c.cfg,c.admin,c.params.ticket_id!,c.traceId),
   recordSupportLabor: async c => recordSupportLabor(c.db,c.cfg,c.admin,c.params.ticket_id!,validate('SupportLaborRecordRequest',c.body),c.traceId),
   listSupportLabor: async c => listSupportLabor(c.db,c.cfg,c.admin,c.params.ticket_id!,c.query),

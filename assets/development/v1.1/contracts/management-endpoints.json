@@ -3,6 +3,20 @@
   "endpoints": [
     {
       "method": "GET",
+      "path": "/support-labor/{labor_id}/review-context",
+      "operation_id": "readSupportLaborReviewContext",
+      "permission": "support:labor_review",
+      "request_schema": null,
+      "response_schema": "SupportLaborReviewContext",
+      "summary": "原工时独立复核依据与当前允许动作",
+      "requirements": [
+        "P01-F17",
+        "P01-F50"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "GET",
       "path": "/support-tickets/{ticket_id}/labor-context",
       "operation_id": "readSupportLaborContext",
       "permission": "support:labor_record",

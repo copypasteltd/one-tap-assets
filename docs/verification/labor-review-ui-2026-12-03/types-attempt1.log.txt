@@ -1,0 +1,4 @@
+src/api/modules/support-labor-review-context.ts(15,242): error TS2322: Type '{ audit_id: string; action: string; payload_sha256: string; }[]' is not assignable to type '{ audit_id: string; action: "processSupportTicket" | "SUPPORT_DETAIL_READ" | "SUPPORT_EVIDENCE_READ" | "SUPPORT_REPAIR_CONTEXT_READ" | "SUPPORT_REPAIR_IMAGE_READ"; payload_sha256: string; }[]'.
+  Type '{ audit_id: string; action: string; payload_sha256: string; }' is not assignable to type '{ audit_id: string; action: "processSupportTicket" | "SUPPORT_DETAIL_READ" | "SUPPORT_EVIDENCE_READ" | "SUPPORT_REPAIR_CONTEXT_READ" | "SUPPORT_REPAIR_IMAGE_READ"; payload_sha256: string; }'.
+    Types of property 'action' are incompatible.
+      Type 'string' is not assignable to type '"processSupportTicket" | "SUPPORT_DETAIL_READ" | "SUPPORT_EVIDENCE_READ" | "SUPPORT_REPAIR_CONTEXT_READ" | "SUPPORT_REPAIR_IMAGE_READ"'.

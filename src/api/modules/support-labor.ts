@@ -73,6 +73,7 @@ export async function listSupportLabor(db:Db,cfg:Config,admin:ManagementPrincipa
  const slice=records.slice(0,size),last=slice.at(-1);await audit(db,ticket.tenant_id,admin.actor,'SUPPORT_LABOR_LIST_READ',ticket.id,{returned:slice.length},id('trace'));
  return{items:slice.map(dto),next_cursor:last&&records.length>size?cursor.encode(cfg,{id:last.id,createdAt:last.created_at.toISOString()},scope):null};
 }
+export {dto as laborRecordDto,laborRow as readLaborRow};
 export async function supportLaborSummary(db:Db,query:{window_start?:unknown;window_end?:unknown;traffic_group?:unknown}):Promise<DTO<'SupportLaborSummary'>>{
  requireThat(Object.keys(query).every(k=>['window_start','window_end','traffic_group'].includes(k)),'INVALID_REQUEST','工时统计仅接受时间和流量分组',400);const start=query.window_start,end=query.window_end;requireThat(laborTimestamp(start)&&laborTimestamp(end)&&Date.parse(end)>Date.parse(start)&&Date.parse(end)-Date.parse(start)<=90*86400000,'METRICS_WINDOW_INVALID','工时统计须使用有效UTC毫秒起止时间，单次最多90天',400);const window={window_start:start,window_end:end},group=query.traffic_group??'ALL';
  requireThat(typeof group==='string'&&['ALL','UNCLASSIFIED','INTERNAL_TEST','EXTERNAL'].includes(group),'METRICS_GROUP_INVALID','流量分组无效',400);

@@ -2083,6 +2083,42 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        SupportLaborAuditRef: {
+            audit_id: string;
+            /** @enum {unknown} */
+            action: "processSupportTicket" | "SUPPORT_DETAIL_READ" | "SUPPORT_EVIDENCE_READ" | "SUPPORT_REPAIR_CONTEXT_READ" | "SUPPORT_REPAIR_IMAGE_READ";
+            payload_sha256: string;
+        };
+        SupportLaborReviewContext: {
+            record: components["schemas"]["SupportLaborRecord"];
+            recorded_by: string;
+            reviewer_actor: string;
+            /** Format: date-time */
+            assigned_at: string;
+            ticket_revision: number;
+            rate_snapshot: components["schemas"]["SupportLaborRate"];
+            evidence_hash: string;
+            activity: components["schemas"]["SupportLaborAuditRef"][];
+            review: {
+                actor: string;
+                /** @enum {unknown} */
+                decision: "APPROVE" | "REJECT";
+                reason_sha256: string;
+                /** Format: date-time */
+                created_at: string;
+            } | null;
+            void: {
+                actor: string;
+                reason_sha256: string;
+                /** Format: date-time */
+                created_at: string;
+            } | null;
+            available_actions: ("APPROVE" | "REJECT" | "VOID")[];
+            /** Format: date-time */
+            observed_at: string;
+            /** @constant */
+            scope: "ORIGINAL_RECORDED_AUDIT_AND_FIXED_RATE_NOT_CONTINUOUS_WORK_PROOF";
+        };
         SupportLaborRate: {
             rate_id: string;
             /** @enum {unknown} */
@@ -3890,6 +3926,7 @@ export interface components {
             next_cursor: string | null;
         };
         ManagedSupportDetail: {
+            labor_review_access?: boolean;
             labor_read_access?: boolean;
             labor_record_access?: boolean;
             /** @description 当前详情可用且身份具备原订单脱敏追踪权限；不是权限授予 */

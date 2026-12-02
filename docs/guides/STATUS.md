@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 持续构建第二十七批 / Independent labor review
+
+| 编号 | 本批验证范围 | 仍待 |
+| --- | --- | --- |
+| C11 / C26 / T14部分 | 原依据、独立批准驳回作废/明确确认、原决定恢复与当前重查 | 真实人员劳动/完整成本和全运营 |
+| 验证 | 29单元/24原生、12Edge/4截图、类型/server/preview PASS | 首两类型失败保持，人员审计费率付款合成，真机未验 |
+| 兼容 | 原审批POST/58迁移旧用例及前26报告保持，1GET/2schema/optional扩展 | 无新迁移主开发生产变更/部署启售，双端NOT_RUN，完整58/生产false |
+
+[实施边界](../实施/原工单工时独立复核依据与同决定恢复-v1.0.md) · [准确证据](../verification/labor-review-ui-progress-2026-12-03.json)
+
 ## 2026-12-03 · 持续构建第二十六批 / Original support labor recording
 
 | 编号 | 本批验证范围 | 仍待 |
