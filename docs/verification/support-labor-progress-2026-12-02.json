@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T09:37:15.868Z",
+  "scope": "RECORDED_ORIGINAL_TICKET_SUPPORT_LABOR_INDEPENDENT_REVIEW_AND_EXACT_COST_SUBSET",
+  "base_commit": "982077b7123fe89d065b4971bc7ec22920eb7716",
+  "source_set_hash": "4257a9ccabcb28493dabf15deb886cdf96ad6e95d886b79702fbdf433b5b96cf",
+  "source_files_total": 675,
+  "source_files": [
+    {
+      "path": "src/api/config.ts",
+      "sha256": "a46a7a6435b083f4b3bf412044b00f6d7520bda72f5d6d255f927690ed50602d"
+    },
+    {
+      "path": "src/api/db/migrations/053_support_labor_costs.sql",
+      "sha256": "ba9a609d0a524b7365b85e2897d3e714ca6a88e2eef54a5a3064e0c068dde5c8"
+    },
+    {
+      "path": "src/api/modules/support-desk.ts",
+      "sha256": "74e742eb32df52140cd8f328e2539e2a58678f8d9f8ecb36ee0d1fc3aae4f458"
+    },
+    {
+      "path": "src/api/modules/support-labor-policy.ts",
+      "sha256": "90a33d0b9aabfd0faf676e8164a210e57500d47431711d89fcfe9f4b769c57c6"
+    },
+    {
+      "path": "src/api/modules/support-labor.ts",
+      "sha256": "0e025a14e8bd1196ba552443e7a5d326b28e327818fc96fbf1256dfed9db2e5b"
+    },
+    {
+      "path": "src/api/routes/management.ts",
+      "sha256": "5ca7c317404b558ee27ef738667ba9a5c6fd3a6bc6626f309b1ed3a4d75f7245"
+    },
+    {
+      "path": "src/shared/contracts/api.generated.ts",
+      "sha256": "5cb9a193430eeba973a0d273006ed540be0db85b872e560533c6ad8108e3e970"
+    },
+    {
+      "path": "src/shared/contracts/management.generated.ts",
+      "sha256": "6cdbbbe891fb1709f1234d027744a643b0283d21ec30e7d2147d54b8c1e9d3bb"
+    },
+    {
+      "path": "tests/integration/support-labor.test.ts",
+      "sha256": "5bbb8777462ff13913d18f12ae5744357fc06ba628daf1e24beca3530b7f1949"
+    },
+    {
+      "path": "tests/unit/support-labor.test.ts",
+      "sha256": "bdc4290155b7c6e0837ba6cad829a192174b5a3da66984ec34c87948169f25fd"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "3b68ebe7633e380070e2ff28ea137d55d00db42f7b2c94eb5e1f722aa951b98e"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "88d4c7ddb2d43564d6a9094dc42ac7284d040bd4099548e8aad117ff771ddc2a"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "0826d00fba1420b0e735b7fc657564e8fb3f0d78a9b033be2d4499eb54e10461"
+    }
+  ],
+  "build_id": "2026-12-02T09-34-24-901Z-625b511c",
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/support-labor-2026-12-02/unit-final.json",
+      "sha256": "d9db01c52e71f4c9873a31a6ed2ca5fb927e38926ddf932490f4b789196db73e",
+      "start_time": 1796204039221,
+      "success": true,
+      "tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    "native": {
+      "name": "native-final",
+      "path": "docs/verification/support-labor-2026-12-02/native-final.json",
+      "sha256": "08404502738ba9cd3af3fafeadba3ab2bba634c1ee17cc275e186a7f93027f73",
+      "start_time": 1796204039222,
+      "success": true,
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    "types": "PASS",
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 11508,
+          "log_path": "runtime/delivery-builds/2026-12-02T09-34-24-901Z-625b511c/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1514,
+          "log_path": "runtime/delivery-builds/2026-12-02T09-34-24-901Z-625b511c/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T09-34-24-901Z-625b511c\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T09-34-24-901Z-625b511c\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 6149,
+          "log_path": "runtime/delivery-builds/2026-12-02T09-34-24-901Z-625b511c/preview.log",
+          "log_sha256": "36003f2f849a2a8dfb26d0a52f45ebec62e303e8ae137b5ffd3de38a31abcdde"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/support-labor-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-labor-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-labor-2026-12-02/build-exec.log.txt",
+          "sha256": "36003f2f849a2a8dfb26d0a52f45ebec62e303e8ae137b5ffd3de38a31abcdde",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-labor-2026-12-02/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "NO_DIAGNOSTIC_RETAINED_PROCESS_STATUS_UNAVAILABLE_AFTER_HOST_RESUME"
+        },
+        {
+          "path": "docs/verification/support-labor-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-labor-2026-12-02/types-attempt3.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-labor-2026-12-02/migration-final.json",
+          "sha256": "e70ddb570660512738fae2adba1e8fa469e2df4986bde1c2a7c3b8748900b169",
+          "task": "052_TO_053_NATIVE_UPGRADE",
+          "status": "PASS"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C11": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: original-ticket staff-reported labor with fixed ratebook hash/snapshot, original audit interval binding, exact ceiling micro-CNY, immutable independent approve/reject/void and recorded-cost subset aggregate. Full support/review/infra/failed-run cost, actual intervention completeness, independent labelled recognition accuracy and true automatic-success measures remain unknown.",
+    "T14": "PARTIAL: C12 trace and new recorded support-labor source now available. Complete actual intervention/labelled accuracy/full cost and C26/C27 operational tools still open; no complete F14/F16/F43/F50 acceptance."
+  },
+  "migration": {
+    "added": "053_support_labor_costs.sql",
+    "published_migrations_unchanged": 52,
+    "independent_replay": {
+      "path": "docs/verification/support-labor-2026-12-02/migration-final.json",
+      "sha256": "e70ddb570660512738fae2adba1e8fa469e2df4986bde1c2a7c3b8748900b169",
+      "task": "052_TO_053_NATIVE_UPGRADE",
+      "status": "PASS"
+    },
+    "only_isolated_test_schemas_migrated": true,
+    "main_development_schema_or_production_migrated": false,
+    "no_legacy_work_or_zero_cost_backfilled": true,
+    "new_record_review_void_immutable": true
+  },
+  "contracts": {
+    "new_schemas": [
+      "SupportLaborRecordRequest",
+      "SupportLaborReviewRequest",
+      "SupportLaborRecord",
+      "SupportLaborList",
+      "SupportLaborSummary"
+    ],
+    "new_operations": [
+      "recordSupportLabor",
+      "listSupportLabor",
+      "reviewSupportLabor",
+      "readSupportLaborSummary"
+    ],
+    "new_management_paths": [
+      "/support-tickets/{ticket_id}/labor-records",
+      "/support-labor/{labor_id}/reviews",
+      "/metrics/support-labor"
+    ],
+    "old_product_insights_nulls_unchanged": true,
+    "caller_selectable_actor_money_tenant": false,
+    "existing_schemas_and_routes_preserved": true,
+    "original_contracts_and_clients_archived": "docs/verification/history/support-labor-2026-12-02/index.json",
+    "new_ui": false
+  },
+  "accounting": {
+    "currency": "CNY_MICRO",
+    "duration_unit": "integer milliseconds",
+    "rounding": "CEIL(duration_ms*hourly_rate_micro/3600000) with BigInt; database numeric check repeats exact formula",
+    "max_duration_ms": 28800000,
+    "max_rate_micro_per_hour": "1000000000000",
+    "reported_end_max_age_days": 7,
+    "ratebook_max_bytes": 65536,
+    "ratebook_max_rates": 100,
+    "actual_work_basis": "STAFF_REPORTED_WITH_ORIGINAL_AUDIT_NOT_WORK_OBSERVATION",
+    "summary_basis": "RECORDED_SUPPORT_LABOR_SUBSET_NOT_COMPLETE",
+    "unmeasured_complete_cost": null,
+    "unmeasured_true_automatic_success_ratio": null,
+    "buyer_or_order_budget_charged": false
+  },
+  "asserted_boundaries": [
+    "New optional LABOR_RATEBOOK_PATH/SHA256 default empty; recording fails closed without independently fixed project-local ordinary nonlink ratebook bytes. Exact version/currency/rate IDs/work-kind/hourly integer/effective range are checked; all policy and amount input comes from that frozen rate, not a caller money/actor/tenant field.",
+    "Original CLAIM records assigned_at for future tickets without rewriting historical missing assignment times. Recording requires support:labor_record plus support:write, original current assignee/content available/revision and PROCESSING or RESOLVED state. Missing old assigned_at cannot be inferred or zero-filled.",
+    "UTC millisecond start/end intervals are past, ended within7days,1ms-to8hours and begin after original ticket creation/assignment. Matching original same-actor/ticket audit actions within the interval are required, maximum100; FACT_ERROR_REVIEW and PLATFORM_REPAIR_SUPPORT enforce original issue/repair scope.",
+    "Audit activity is a necessary original link, not proof of continuous work, real duration or actual human intervention. Distinct token actor identities do not prove two natural people; rate pin/independent reviewer identity and payroll semantics need organizational governance.",
+    "Ceiling micro-CNY calculation uses exact BigInt numerator/denominator and database numeric formula, never floating money. Deterministic2000-case valid-domain property controls plus1ms/8h/upper-rate cases verify lower/upper rounding bounds and monotonicity.",
+    "Pending and approved nonvoid intervals reserve the original actor time globally across tenants/tickets. Per-actor transaction advisory locks plus DB insert trigger reject overlap; rejected or voided records may be corrected by a distinct new record while preserving original history. Same exact original actor/ticket/request replays return the original record, no duplicate costs.",
+    "Independent support:labor_review plus support:read actor different from recorder may APPROVE or REJECT once; no state overwritten. Only approved labor can later receive a separate immutable VOID. DB triggers reject self-review/void, incorrect numeric cost, UPDATE/DELETE and overlapping original actor records.",
+    "Concurrent cross-ticket submissions yield one200/one409 and concurrent opposing reviews one immutable winner. Original buyer ledger/order spend,reserved,budget,deadline/private contract unchanged; no fees billed to buyer, no inference purchase or refund mutation.",
+    "Read/list needs support:labor_read plus support:read and original content access. DTO omits recorder/reviewer identity, tenant/owner, raw ratebook/audit/reason details.1-to50 keyset pages use immutable millisecond creation+ID and actor/tenant/owner/ticket-bound HMAC cursor; current review status is mutable observation across pages, not a multi-page snapshot.",
+    "Management record/review idempotency replays rerun live permission/assignment/privacy logic and read current record state; privacy withdrawal refuses details/new review/record without reviving source content. Minimal immutable operational cost metadata remains linkable, not anonymization.",
+    "Single-statement half-open ended_at cohort summary separates pending/approved/rejected/voided, sums only approved nonvoid cost and duration, and uses current traffic classifications. Reclassification/late review/void changes later summaries; not historical state reconstruction or complete labor coverage.",
+    "Summary counts exact recorded support-labor subset only, with complete_cost_micro and automatic_success_ratio null. Old ProductInsights accuracy/review_support_micro/complete_cost_micro/automatic_success_ratio remain unchanged null; no claim that unrecorded orders had zero staff intervention.",
+    "Five additive schemas/four management operations only, generated clients synchronized; original business/management contracts and old tests retained.053 isolated upgrade preserves old52 migrations and old order/ticket/ledger/revision/classification bytes including microseconds; no legacy work or zero-cost backfill.",
+    "No browser/UI/time-tracker/payroll/provider/device operation and no real ratebook configured. All test historical intervals/audits/rates/staff identities are explicitly synthetic controls even though actual HTTP/PG/file/hash/locks/transactions execute."
+  ],
+  "attempts": [
+    {
+      "name": "unit-attempt1",
+      "path": "docs/verification/support-labor-2026-12-02/unit-attempt1.json",
+      "sha256": "4d1a1c26f569f81df0282625d8d57b6f4aceda1d67f699af964ea93dba02d0c6",
+      "start_time": 1796203424551,
+      "success": false,
+      "tests": 4,
+      "passed": 3,
+      "failed": 1,
+      "pending": 0,
+      "failed_suite_count": 1
+    },
+    {
+      "name": "unit-attempt2",
+      "path": "docs/verification/support-labor-2026-12-02/unit-attempt2.json",
+      "sha256": "69cb8d70224812c797f319c6f2032af3e27979c063bfec551ec5eda6bac77789",
+      "start_time": 1796203561985,
+      "success": true,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    {
+      "name": "native-attempt1",
+      "path": "docs/verification/support-labor-2026-12-02/native-attempt1.json",
+      "sha256": "5e3f71fa2de72f4b6e01bcfa3b4970eb8e7d1518d73a7f786fc00aa801221aee",
+      "start_time": 1796203424550,
+      "success": false,
+      "tests": 5,
+      "passed": 2,
+      "failed": 1,
+      "pending": 0,
+      "failed_suite_count": 1
+    },
+    {
+      "name": "native-attempt2",
+      "path": "docs/verification/support-labor-2026-12-02/native-attempt2.json",
+      "sha256": "34d5ecfbd02178e546abcdb70b4b6a707dd22c6d512ca8848c6424ec1a3557e7",
+      "start_time": 1796203561982,
+      "success": false,
+      "tests": 5,
+      "passed": 2,
+      "failed": 1,
+      "pending": 0,
+      "failed_suite_count": 1
+    },
+    {
+      "name": "native-attempt3",
+      "path": "docs/verification/support-labor-2026-12-02/native-attempt3.json",
+      "sha256": "b9422aca75bd8d0a001c1875af84604d8912f54990ed06b1b65b1e7b899d3f79",
+      "start_time": 1796203717084,
+      "success": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    {
+      "name": "native-attempt4",
+      "path": "docs/verification/support-labor-2026-12-02/native-attempt4.json",
+      "sha256": "47305a1f6052bfcb17c03ac88227f7115201db080c41913719c21800afdb9e34",
+      "start_time": 1796203866105,
+      "success": true,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    }
+  ],
+  "attempt_source_authority": "Final selected unit/native and current build bind frozen source; early reports retain actual scope/time/status with no full intermediate source snapshots. Initial empty type log does not establish a collected process success after host resume.",
+  "failure_history": [
+    "Unit attempt1:3pass/1fail because positive pseudo-random hourly generator exceeded the existing1e12 upper bound for a few samples; valid-domain generator corrected via modulo, explicit out-of-bound rejection retained, application rate rule unchanged.",
+    "Native attempt1:2pass/1fail at summary. New millisecond interval query initially reused old second-only metricsWindow and summary wrapper also passed raw Fastify query object to canonical audit. Reports retained; not claimed PASS.",
+    "Native attempt2:2pass/1fail with500 after independent exact-millisecond validation; direct isolated SQL diagnostic returned valid aggregate, localizing remaining error to audit hash of nonplain Fastify query object. Wrapper changed to explicit validated plain window/group fields matching existing safe operational metrics pattern. No quality/fee gate relaxed.",
+    "Prior host background IDs no longer available after resume; actual job list empty and pg_ctl reported no running server. Started a new owned foreground native DB, which reported recovery from a previous improper shutdown; this is execution-state evidence only, not a proved filesystem/financial durability test. Current owned DB was normally fast-stopped and final validations/migration passed."
+  ],
+  "test_authority": {
+    "actual": [
+      "Native PostgreSQL migration/triggers, row/advisory locks, exact numeric formula and concurrent cross-ticket/review transactions",
+      "Real management HTTP auth/idempotency/list/summary/privacy paths and actual unchanged product/operational metrics compatibility",
+      "Bounded fixed-ratebook ordinary file/hash and junction/byte-tamper refusals",
+      "Exact BigInt domain checks2000 deterministic rate/time combinations and boundary cases"
+    ],
+    "synthetic": [
+      "Staff recorder/reviewer names/tokens and fixed ratebook (not payroll)",
+      "Historical work intervals/original audit anchors intentionally seeded after actual CLAIM route to exercise controls",
+      "Buyer/payment/order records and report content; no actual labor or real money",
+      "Operator approval/void decisions and traffic classification labels"
+    ],
+    "not_claimed": [
+      "Actual human time tracking/intervention truth or independent-person organizational identity",
+      "Recognition accuracy or labelled ground truth",
+      "Complete support/review/infra/failed-run total cost or true self-service success",
+      "New UI/browser time-tracker/payroll/OS isolation/device/cloud/full58 acceptance"
+    ]
+  },
+  "limitations": [
+    "C11/T14 remain partial. Staff declarations plus a matching original audit and distinct reviewer can still be wrong or collusive; this is auditable recorded-cost data, not automatic labor observation. Missing/unrecorded work and old missing assignment timestamps remain unmeasured.",
+    "Subset sum0 means no approved nonvoid recorded cost in that query, not zero real labor or complete cost. Old full cost, accuracy and true automatic-success ratios remain null; no failed-run/shared-platform/infra allocation added.",
+    "Minimal immutable actor/order/ticket/interval/rate/audit hashes remain linkable operational accounting metadata after media privacy deletion. Detail and new review/record access blocked but aggregate retained; ACL/legal retention/employee privacy/backup governance still required.",
+    "Summary uses current approval/void and current traffic group on ended_at cohort, not an as-of historical report. Crossing intervals count full cost in ending window; no prorating. Current status may change between list pages, and cursor is original shared signed cursor without expiry—not a stable multi-page DB snapshot.",
+    "Per-actor overlap is based on configured stable management actor string; aliases for one real person or actor recycling cannot be discovered here.1request cannot contain arbitrary costs but production ratebook correctness/identity separation must be independently configured.",
+    "DB constraints protect immutability/formula/independence/overlap, not a malicious DB owner or same-UID attacker able to edit config or source; original ticket and rate/observation evidence still trusted application inputs. No real human/financial provider validation.",
+    "No new frontend or time-record capture; no real ratebook/config secrets or payment/sale flags changed. Type/server/preview pass; both mini builds NOT_RUN/omitted.053 main development/production schema not migrated, only isolated tests."
+  ],
+  "resources": {
+    "database": "New owned native foreground PostgreSQL normally fast-stopped; original data preserved and isolated schemas cleaned;053 only isolated test schemas",
+    "browser_tabs": 0,
+    "services": "test apps/pools closed; no persistent deployment"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

@@ -18,6 +18,7 @@ export interface Config {
   managementTokens: string;
   financialRecovery?:{trustPath:string;trustSha256:string};
   registryAdmission?:{trustPath:string;trustSha256:string;sourceSha256:string;sourcePath?:string};
+  laborRates?:{path:string;sha256:string};
   plusRender:{enabled:boolean;priceFen:number;pricingVersion:string};
   plusVideoRender:{enabled:boolean;priceFen:number;pricingVersion:string;budgetMicro:number;listeningModelVersionId:string};
   samples: { dailyBudgetMicro: number; costCeilingMicro: number; maxConcurrent: number; deadlineSeconds: number };
@@ -55,6 +56,7 @@ export function config(overrides: Partial<Config> = {}): Config {
       ...(text('ASR_BASE_URL')?{speech:{enabled:enabled('ASR_SERVICE_ENABLED'),baseUrl:text('ASR_BASE_URL'),apiKey:text('ASR_API_KEY'),
         allowedHosts:text('ASR_ALLOWED_HOSTS').split(',').map(s=>s.trim()).filter(Boolean)}}:{}) },
     managementTokens: text('MANAGEMENT_TOKENS_JSON'),
+    laborRates:{path:text('LABOR_RATEBOOK_PATH'),sha256:text('LABOR_RATEBOOK_SHA256')},
     financialRecovery:{trustPath:text('FINANCIAL_RECOVERY_TRUST_PATH'),trustSha256:text('FINANCIAL_RECOVERY_TRUST_SHA256')},
     registryAdmission:{trustPath:text('REGISTRY_ADMISSION_TRUST_PATH'),trustSha256:text('REGISTRY_ADMISSION_TRUST_SHA256'),sourceSha256:text('REGISTRY_ADMISSION_SOURCE_SHA256'),sourcePath:text('REGISTRY_ADMISSION_SOURCE_PATH','docs/delivery/current.json')},
     plusRender:{enabled:enabled('PLUS_IMAGE_RENDER_ENABLED'),priceFen:num('PLUS_IMAGE_RENDER_PRICE_FEN',0),pricingVersion:text('PLUS_IMAGE_RENDER_PRICING_VERSION')},

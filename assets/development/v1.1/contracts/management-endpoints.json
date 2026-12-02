@@ -569,6 +569,62 @@
         "P01-F41"
       ],
       "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "POST",
+      "path": "/support-tickets/{ticket_id}/labor-records",
+      "operation_id": "recordSupportLabor",
+      "permission": "support:labor_record",
+      "request_schema": "SupportLaborRecordRequest",
+      "response_schema": "SupportLaborRecord",
+      "summary": "已记录支持人工工时与成本，非完整指标",
+      "requirements": [
+        "P01-F17",
+        "P01-F50"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "GET",
+      "path": "/support-tickets/{ticket_id}/labor-records",
+      "operation_id": "listSupportLabor",
+      "permission": "support:labor_read",
+      "request_schema": null,
+      "response_schema": "SupportLaborList",
+      "summary": "已记录支持人工工时与成本，非完整指标",
+      "requirements": [
+        "P01-F17",
+        "P01-F50"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "POST",
+      "path": "/support-labor/{labor_id}/reviews",
+      "operation_id": "reviewSupportLabor",
+      "permission": "support:labor_review",
+      "request_schema": "SupportLaborReviewRequest",
+      "response_schema": "SupportLaborRecord",
+      "summary": "已记录支持人工工时与成本，非完整指标",
+      "requirements": [
+        "P01-F17",
+        "P01-F50"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "GET",
+      "path": "/metrics/support-labor",
+      "operation_id": "readSupportLaborSummary",
+      "permission": "metrics:read",
+      "request_schema": null,
+      "response_schema": "SupportLaborSummary",
+      "summary": "已记录支持人工工时与成本，非完整指标",
+      "requirements": [
+        "P01-F17",
+        "P01-F50"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
     }
   ]
 }

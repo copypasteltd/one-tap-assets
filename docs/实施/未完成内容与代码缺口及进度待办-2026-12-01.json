@@ -277,10 +277,12 @@
         "src/api/modules/metrics.ts#L23-L25",
         "src/api/modules/metrics.ts#L50-L56"
       ],
-      "status": "OPEN",
+      "status": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED",
       "tasks": [
         "T14"
-      ]
+      ],
+      "progress_evidence": "docs/verification/support-labor-progress-2026-12-02.json",
+      "remaining_after_update": "原工单接手人申报工时/审计/固定费率快照与独立不可变复核作废、防重复相交和精确已记录支持成本子集已有。非实际劳动自动采集、不证明完整人工介入，识别独立标准答案、审核/客服全量工时/基础设施/失败分摊完整成本与真自动成功率仍待；旧字段及新完整字段继续null，不把未登记算0。"
     },
     {
       "id": "C12",
@@ -2650,8 +2652,8 @@
       ],
       "dependencies": [],
       "exit": "准确率/人工/完整成本不为null的真实来源；全事件有界分页和管理审计",
-      "progress_evidence": "docs/verification/order-trace-progress-2026-12-02.json",
-      "remaining_after_update": "C12脱敏固定关系查询分页已有；C11真实准确率/人工介入/审核客服完整成本、C26全运营台与C27深化仍待，完整F14/F16/F43/F50及生产运营验收未关闭。"
+      "progress_evidence": "docs/verification/support-labor-progress-2026-12-02.json",
+      "remaining_after_update": "C12原单脱敏关联查询及C11已记录支持人工工时来源已有；实际准确率/完整人工介入/审核客服平台失败总成本及C26/C27完整运营工作台仍待，完整F14/F16/F43/F50与生产运营未验。053仅隔离schema，不计真实员工工资验收。"
     },
     {
       "id": "T15",
@@ -3130,7 +3132,7 @@
     "full_product_verified": false,
     "formal_requirement_closures_in_this_report": 0,
     "completion_percentage": null,
-    "last_progress_update": "PLATFORM_MEDIA_FACT_REFUND_13"
+    "last_progress_update": "RECORDED_SUPPORT_LABOR_SUBSET_14"
   },
   "registration": {
     "checked_at": "2026-12-01T10:42:02.113Z",
@@ -4264,6 +4266,24 @@
       "selected_server_preview_passed": true,
       "mini_builds": "NOT_RUN",
       "migration": "051_TO_052_PASS",
+      "formal_requirement_closures": 0,
+      "full_product_verified": false
+    },
+    {
+      "at": "2026-12-02",
+      "batch": "RECORDED_SUPPORT_LABOR_SUBSET_14",
+      "base_commit": "982077b",
+      "evidence": "docs/verification/support-labor-progress-2026-12-02.json",
+      "build_id": "2026-12-02T09-34-24-901Z-625b511c",
+      "updates": {
+        "C11": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: original-ticket staff-reported labor with fixed ratebook hash/snapshot, original audit interval binding, exact ceiling micro-CNY, immutable independent approve/reject/void and recorded-cost subset aggregate. Full support/review/infra/failed-run cost, actual intervention completeness, independent labelled recognition accuracy and true automatic-success measures remain unknown.",
+        "T14": "PARTIAL: C12 trace and new recorded support-labor source now available. Complete actual intervention/labelled accuracy/full cost and C26/C27 operational tools still open; no complete F14/F16/F43/F50 acceptance."
+      },
+      "unit_passed": 20,
+      "native_passed": 19,
+      "selected_server_preview_passed": true,
+      "mini_builds": "NOT_RUN",
+      "migration": "052_TO_053_PASS",
       "formal_requirement_closures": 0,
       "full_product_verified": false
     }

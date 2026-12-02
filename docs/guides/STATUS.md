@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-02 · 持续构建第十四批 / Recorded labor cost subset
+
+| 编号 | 本批实际进度 | 未关闭范围 |
+| --- | --- | --- |
+| C11 / T14部分 | 原工单申报、原审计/固定费率快照、独立不可变审批作废、防相交、精确微元子集统计 | 实际劳动完整采集/身份费率治理、独立标注准确率、审核平台失败等完整成本/真自动成功率仍待 |
+| 未知边界 | 原ProductInsights空值保持，新complete_cost/automatic_success继续null，pending不入批准成本 | 没有已记录批准成本不等实际零人工；统计按结束时点/当前状态与分组，不是历史快照 |
+| 本批验证 | 20单元＋19原生、类型/server/preview及052→053隔离升级PASS | 双端NOT_RUN，人工身份/过去时段/审计费率均合成控制，非真实工资劳动验收 |
+
+[实施边界](../实施/原工单人工工时独立复核与已记录成本子集-v1.0.md) · [准确结果/原失败](../verification/support-labor-progress-2026-12-02.json)。原52迁移/前十三批证据/旧用例保持，053仅隔离schema，本轮测试库正常停止数据保留，无UI/部署/启售。
+
 ## 2026-12-02 · 持续构建第十三批 / Original refund for media fact errors
 
 | 编号 | 本批实际进度 | 未关闭范围 |

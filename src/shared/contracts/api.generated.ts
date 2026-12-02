@@ -4496,6 +4496,71 @@ export interface components {
             resolution: "ORIGINAL_FULL_REFUND_NO_REGENERATION";
             reason: string;
         };
+        SupportLaborRecordRequest: {
+            expected_ticket_revision: number;
+            rate_id: string;
+            /** @enum {unknown} */
+            work_kind: "TICKET_SUPPORT" | "FACT_ERROR_REVIEW" | "PLATFORM_REPAIR_SUPPORT";
+            /** Format: date-time */
+            started_at: string;
+            /** Format: date-time */
+            ended_at: string;
+        };
+        SupportLaborReviewRequest: {
+            /** @enum {unknown} */
+            action: "APPROVE" | "REJECT" | "VOID";
+            reason: string;
+        };
+        SupportLaborRecord: {
+            labor_id: string;
+            ticket_id: string;
+            order_id: string;
+            /** @enum {unknown} */
+            work_kind: "TICKET_SUPPORT" | "FACT_ERROR_REVIEW" | "PLATFORM_REPAIR_SUPPORT";
+            /** Format: date-time */
+            started_at: string;
+            /** Format: date-time */
+            ended_at: string;
+            duration_ms: number;
+            rate_id: string;
+            ratebook_sha256: string;
+            hourly_rate_micro: string;
+            cost_micro: string;
+            /** @constant */
+            currency: "CNY_MICRO";
+            /** @enum {unknown} */
+            state: "PENDING" | "APPROVED" | "REJECTED" | "VOIDED";
+            /** @constant */
+            evidence_basis: "STAFF_REPORTED_REVIEWED_NOT_AUTOMATICALLY_OBSERVED";
+            /** Format: date-time */
+            created_at: string;
+        };
+        SupportLaborList: {
+            items: components["schemas"]["SupportLaborRecord"][];
+            next_cursor: string | null;
+        };
+        SupportLaborSummary: {
+            /** Format: date-time */
+            window_start: string;
+            /** Format: date-time */
+            window_end: string;
+            /** @enum {unknown} */
+            traffic_group: "ALL" | "UNCLASSIFIED" | "INTERNAL_TEST" | "EXTERNAL";
+            /** @constant */
+            currency: "CNY_MICRO";
+            /** @constant */
+            coverage: "RECORDED_SUPPORT_LABOR_SUBSET_NOT_COMPLETE";
+            recorded_entries: number;
+            pending_entries: number;
+            approved_entries: number;
+            rejected_entries: number;
+            voided_entries: number;
+            approved_orders: number;
+            approved_duration_ms: string;
+            approved_cost_micro: string;
+            complete_cost_micro: null;
+            automatic_success_ratio: null;
+        };
     };
     responses: never;
     parameters: {

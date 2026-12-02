@@ -30111,6 +30111,274 @@
           "reason"
         ],
         "additionalProperties": false
+      },
+      "SupportLaborRecordRequest": {
+        "type": "object",
+        "properties": {
+          "expected_ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "rate_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "work_kind": {
+            "enum": [
+              "TICKET_SUPPORT",
+              "FACT_ERROR_REVIEW",
+              "PLATFORM_REPAIR_SUPPORT"
+            ]
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+          },
+          "ended_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+          }
+        },
+        "required": [
+          "expected_ticket_revision",
+          "rate_id",
+          "work_kind",
+          "started_at",
+          "ended_at"
+        ],
+        "additionalProperties": false
+      },
+      "SupportLaborReviewRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "APPROVE",
+              "REJECT",
+              "VOID"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "action",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "SupportLaborRecord": {
+        "type": "object",
+        "properties": {
+          "labor_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "ticket_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "order_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "work_kind": {
+            "enum": [
+              "TICKET_SUPPORT",
+              "FACT_ERROR_REVIEW",
+              "PLATFORM_REPAIR_SUPPORT"
+            ]
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+          },
+          "ended_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 28800000
+          },
+          "rate_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "ratebook_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "hourly_rate_micro": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          },
+          "cost_micro": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          },
+          "currency": {
+            "const": "CNY_MICRO"
+          },
+          "state": {
+            "enum": [
+              "PENDING",
+              "APPROVED",
+              "REJECTED",
+              "VOIDED"
+            ]
+          },
+          "evidence_basis": {
+            "const": "STAFF_REPORTED_REVIEWED_NOT_AUTOMATICALLY_OBSERVED"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+          }
+        },
+        "required": [
+          "labor_id",
+          "ticket_id",
+          "order_id",
+          "work_kind",
+          "started_at",
+          "ended_at",
+          "duration_ms",
+          "rate_id",
+          "ratebook_sha256",
+          "hourly_rate_micro",
+          "cost_micro",
+          "currency",
+          "state",
+          "evidence_basis",
+          "created_at"
+        ],
+        "additionalProperties": false
+      },
+      "SupportLaborList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/SupportLaborRecord"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "SupportLaborSummary": {
+        "type": "object",
+        "properties": {
+          "window_start": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+          },
+          "window_end": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+          },
+          "traffic_group": {
+            "enum": [
+              "ALL",
+              "UNCLASSIFIED",
+              "INTERNAL_TEST",
+              "EXTERNAL"
+            ]
+          },
+          "currency": {
+            "const": "CNY_MICRO"
+          },
+          "coverage": {
+            "const": "RECORDED_SUPPORT_LABOR_SUBSET_NOT_COMPLETE"
+          },
+          "recorded_entries": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "pending_entries": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "approved_entries": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "rejected_entries": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "voided_entries": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "approved_orders": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "approved_duration_ms": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          },
+          "approved_cost_micro": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,18})$"
+          },
+          "complete_cost_micro": {
+            "type": "null"
+          },
+          "automatic_success_ratio": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "window_start",
+          "window_end",
+          "traffic_group",
+          "currency",
+          "coverage",
+          "recorded_entries",
+          "pending_entries",
+          "approved_entries",
+          "rejected_entries",
+          "voided_entries",
+          "approved_orders",
+          "approved_duration_ms",
+          "approved_cost_micro",
+          "complete_cost_micro",
+          "automatic_success_ratio"
+        ],
+        "additionalProperties": false
       }
     }
   },

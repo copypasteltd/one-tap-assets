@@ -763,6 +763,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/support-tickets/{ticket_id}/labor-records": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 原工单已记录人工工时成本子集 */
+        get: operations["listSupportLabor"];
+        put?: never;
+        /** 原工单已记录人工工时成本子集 */
+        post: operations["recordSupportLabor"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/support-labor/{labor_id}/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 原工单已记录人工工时成本子集 */
+        post: operations["reviewSupportLabor"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/metrics/support-labor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 原工单已记录人工工时成本子集 */
+        get: operations["readSupportLaborSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3157,6 +3209,71 @@ export interface components {
             resolution: "ORIGINAL_FULL_REFUND_NO_REGENERATION";
             reason: string;
         };
+        SupportLaborRecordRequest: {
+            expected_ticket_revision: number;
+            rate_id: string;
+            /** @enum {unknown} */
+            work_kind: "TICKET_SUPPORT" | "FACT_ERROR_REVIEW" | "PLATFORM_REPAIR_SUPPORT";
+            /** Format: date-time */
+            started_at: string;
+            /** Format: date-time */
+            ended_at: string;
+        };
+        SupportLaborReviewRequest: {
+            /** @enum {unknown} */
+            action: "APPROVE" | "REJECT" | "VOID";
+            reason: string;
+        };
+        SupportLaborRecord: {
+            labor_id: string;
+            ticket_id: string;
+            order_id: string;
+            /** @enum {unknown} */
+            work_kind: "TICKET_SUPPORT" | "FACT_ERROR_REVIEW" | "PLATFORM_REPAIR_SUPPORT";
+            /** Format: date-time */
+            started_at: string;
+            /** Format: date-time */
+            ended_at: string;
+            duration_ms: number;
+            rate_id: string;
+            ratebook_sha256: string;
+            hourly_rate_micro: string;
+            cost_micro: string;
+            /** @constant */
+            currency: "CNY_MICRO";
+            /** @enum {unknown} */
+            state: "PENDING" | "APPROVED" | "REJECTED" | "VOIDED";
+            /** @constant */
+            evidence_basis: "STAFF_REPORTED_REVIEWED_NOT_AUTOMATICALLY_OBSERVED";
+            /** Format: date-time */
+            created_at: string;
+        };
+        SupportLaborList: {
+            items: components["schemas"]["SupportLaborRecord"][];
+            next_cursor: string | null;
+        };
+        SupportLaborSummary: {
+            /** Format: date-time */
+            window_start: string;
+            /** Format: date-time */
+            window_end: string;
+            /** @enum {unknown} */
+            traffic_group: "ALL" | "UNCLASSIFIED" | "INTERNAL_TEST" | "EXTERNAL";
+            /** @constant */
+            currency: "CNY_MICRO";
+            /** @constant */
+            coverage: "RECORDED_SUPPORT_LABOR_SUBSET_NOT_COMPLETE";
+            recorded_entries: number;
+            pending_entries: number;
+            approved_entries: number;
+            rejected_entries: number;
+            voided_entries: number;
+            approved_orders: number;
+            approved_duration_ms: string;
+            approved_cost_micro: string;
+            complete_cost_micro: null;
+            automatic_success_ratio: null;
+        };
     };
     responses: never;
     parameters: {
@@ -4501,6 +4618,159 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RefundResponse"];
+                };
+            };
+            /** @description 鉴权/状态/证据/依赖错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    listSupportLabor: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 已记录工时成本，非实际劳动或完整成本证明 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupportLaborList"];
+                        trace_id: string;
+                    };
+                };
+            };
+            /** @description 鉴权/状态/证据/依赖错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    recordSupportLabor: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupportLaborRecordRequest"];
+            };
+        };
+        responses: {
+            /** @description 已记录工时成本，非实际劳动或完整成本证明 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupportLaborRecord"];
+                        trace_id: string;
+                    };
+                };
+            };
+            /** @description 鉴权/状态/证据/依赖错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    reviewSupportLabor: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                labor_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupportLaborReviewRequest"];
+            };
+        };
+        responses: {
+            /** @description 已记录工时成本，非实际劳动或完整成本证明 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupportLaborRecord"];
+                        trace_id: string;
+                    };
+                };
+            };
+            /** @description 鉴权/状态/证据/依赖错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    readSupportLaborSummary: {
+        parameters: {
+            query: {
+                window_start: string;
+                window_end: string;
+                traffic_group?: "ALL" | "UNCLASSIFIED" | "INTERNAL_TEST" | "EXTERNAL";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 已记录工时成本，非实际劳动或完整成本证明 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupportLaborSummary"];
+                        trace_id: string;
+                    };
                 };
             };
             /** @description 鉴权/状态/证据/依赖错误 */

@@ -27,6 +27,7 @@ import {productInsights,trafficClassification} from '../modules/product-insights
 import {readOrderTrace} from '../modules/order-trace.js';
 import {verifyImportedAdmission} from '../admission/service.js';
 import {requestPlatformMediaRefund} from '../modules/platform-media-refund.js';
+import {recordSupportLabor,reviewSupportLabor,listSupportLabor,supportLaborSummary} from '../modules/support-labor.js';
 
 interface Endpoint { method: string; path: string; operation_id: string; permission: string; request_schema: SchemaName | null; response_schema: SchemaName }
 interface Context { db: Db; cfg: Config; store:ObjectStorage; admin: ManagementPrincipal; params: Record<string, string>; body: unknown; traceId: string; query: { cursor?: string; limit?: string; state?:string;window_start?:unknown;window_end?:unknown;traffic_group?:unknown } }
@@ -187,6 +188,10 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
   requestPlatformErrorRepair: async c => {
     return requestSupportRepair(c.db,c.admin,c.params.order_id!,validate('PlatformErrorRepairRequest',c.body));
   },
+  recordSupportLabor: async c => recordSupportLabor(c.db,c.cfg,c.admin,c.params.ticket_id!,validate('SupportLaborRecordRequest',c.body),c.traceId),
+  listSupportLabor: async c => listSupportLabor(c.db,c.cfg,c.admin,c.params.ticket_id!,c.query),
+  reviewSupportLabor: async c => reviewSupportLabor(c.db,c.admin,c.params.labor_id!,validate('SupportLaborReviewRequest',c.body),c.traceId),
+  readSupportLaborSummary: async c => {const value=await supportLaborSummary(c.db,c.query);await audit(c.db,null,c.admin.actor,'SUPPORT_LABOR_SUMMARY_READ','aggregate',{window_start:value.window_start,window_end:value.window_end,traffic_group:value.traffic_group},c.traceId);return value;},
   requestPlatformMediaRefund: async c => requestPlatformMediaRefund(c.db,c.store,c.admin,c.params.order_id!,validate('PlatformMediaRefundRequest',c.body),c.traceId),
   requestOriginalOrderCompensation: async c => {
     const request = validate('CompensationRequest', c.body); const order = await record<DTO<'Order'>>(c.db, 'orders', c.params.order_id!, true);
@@ -237,7 +242,7 @@ export async function registerManagement(app: FastifyInstance, cfg: Config, pool
           await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [`${admin.actor}:${e.operation_id}:${target}:${key}`]);
           const prior = (await db.query<{ request_hash: string; response: unknown }>('SELECT request_hash,response FROM management_idempotency_records WHERE actor=$1 AND operation=$2 AND target_id=$3 AND key=$4', [admin.actor, e.operation_id, target, key])).rows[0];
           if (prior) { requireThat(prior.request_hash === hash(body), 'IDEMPOTENCY_CONFLICT', '相同管理请求标识不能用于不同内容');
-            if(e.operation_id==='requestPlatformMediaRefund')return handler({db,cfg,store,admin,params,body,traceId:request.id,query:request.query as Context['query']});
+            if(['requestPlatformMediaRefund','recordSupportLabor','reviewSupportLabor'].includes(e.operation_id))return handler({db,cfg,store,admin,params,body,traceId:request.id,query:request.query as Context['query']});
             if((e.operation_id==='decideVariantAdmission'&&(body as DTO<'AdmissionDecisionRequest'>).action==='ADMIT')||(e.operation_id==='changeVariantAvailability'&&(body as DTO<'AvailabilityRequest'>).action==='RESUME')){
               const row=await getVariant(db,params.variant_id!,params.version!,true);
               const evidence=e.operation_id==='decideVariantAdmission'?(body as DTO<'AdmissionDecisionRequest'>).evidence_set_id:row.private.evidence_set_id;
