@@ -322,10 +322,12 @@
         "src/api/routes/management.ts#L143-L152",
         "src/worker/codex/admission.ts#L7-L22"
       ],
-      "status": "OPEN",
+      "status": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED",
       "tasks": [
         "T15"
-      ]
+      ],
+      "progress_evidence": "docs/verification/admission-import-progress-2026-12-02.json",
+      "remaining_after_update": "独立固定公钥双签/当前源码模型Skill与26表原已付窗口/逐项报告绑定、幂等不可变导入撤销及管理交易复验已实现并定向验证。真实原始采集与报告真实性、独立主体/pin部署治理、全14×30/高危/真机/中文质量/权利/模型运行时Skill等完整准入仍待；签名合成测试不认证真实评测。"
     },
     {
       "id": "C14",
@@ -2652,12 +2654,14 @@
       "title": "补准入证据聚合与独立核验导入",
       "priority": "P0",
       "owner": "QA平台/后端",
-      "status": "待开发",
+      "status": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED",
       "refs": [
         "C13"
       ],
       "dependencies": [],
-      "exit": "运行/数据/模型/版本/签名完整链，伪造passed或signed_verified不可充证"
+      "exit": "运行/数据/模型/版本/签名完整链，伪造passed或signed_verified不可充证",
+      "progress_evidence": "docs/verification/admission-import-progress-2026-12-02.json",
+      "remaining_after_update": "可信聚合导入撤销/伪标志拒绝安全子项已有；真实执行采集、原材料追溯/独立核验主体、420整包及真实模型/设备/语义/许可/运行时/全资源准入未完成。051仅隔离schema，不导入生产夹具，不开售。"
     },
     {
       "id": "T16",
@@ -3122,7 +3126,7 @@
     "full_product_verified": false,
     "formal_requirement_closures_in_this_report": 0,
     "completion_percentage": null,
-    "last_progress_update": "NEW_SOLD_RGB_CHANGE_SAMPLING_11"
+    "last_progress_update": "AUTHENTICATED_ADMISSION_IMPORT_12"
   },
   "registration": {
     "checked_at": "2026-12-01T10:42:02.113Z",
@@ -4220,6 +4224,24 @@
           "status": "PASS"
         }
       ],
+      "formal_requirement_closures": 0,
+      "full_product_verified": false
+    },
+    {
+      "at": "2026-12-02",
+      "batch": "AUTHENTICATED_ADMISSION_IMPORT_12",
+      "base_commit": "45a470c",
+      "evidence": "docs/verification/admission-import-progress-2026-12-02.json",
+      "build_id": "2026-12-02T07-28-11-617Z-bcdfc530",
+      "updates": {
+        "C13": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: fixed independent EVALUATOR/APPROVER Ed25519 keyset pin, released-source list verification,26-table original paid-window inventory and per-case signed observation thresholds, idempotent immutable import/revocation, authenticated management/replay and new-sale checks. Real evidence production/independent identities/complete variant-model-device admission remain open.",
+        "T15": "PARTIAL: authenticated evidence aggregation/import/revocation safety tool implemented with synthetic native controls; true independent originals and14x30+quality/device/fault sets, model/runtime/Skill/rights/production admission not achieved."
+      },
+      "unit_passed": 22,
+      "native_passed": 19,
+      "selected_server_preview_passed": true,
+      "mini_builds": "NOT_RUN",
+      "migration": "050_TO_051_PASS",
       "formal_requirement_closures": 0,
       "full_product_verified": false
     }

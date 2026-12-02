@@ -30,6 +30,7 @@ import {freezeOrderListening,verifyListeningLive} from '../../worker/audio/liste
 import {verifyPlusRenderSource} from './plus-render-source.js';
 import {checkPlusVideoReviewCapacity} from '../../worker/review/plus-video-capacity.js';
 import {freezeReviewSampling} from '../../worker/review/sampling-policy.js';
+import {verifyImportedAdmission} from '../admission/service.js';
 export { requestRefundInternal } from './refunds.js';
 
 export async function createQuote(db: Db, cfg: Config, p: Principal, request: DTO<'QuoteRequest'>): Promise<DTO<'Quote'>> {
@@ -43,6 +44,7 @@ export async function createQuote(db: Db, cfg: Config, p: Principal, request: DT
   const current = await getVariant(db, variant.variant_id, variant.version, true);
   requireThat(current.data.sale_enabled && current.data.admission_state === 'ADMITTED' && current.data.price_fen !== null, 'VARIANT_NOT_FOR_SALE', '该制作规格尚未开放购买', 422);
   requireThat(cfg.paymentsEnabled && cfg.codex.enabled, 'SERVICE_NOT_ADMITTED', '制作或交易服务尚未开放', 503);
+  if(current.private.evidence_set_id||cfg.env==='production')await verifyImportedAdmission(db,cfg,current.private.evidence_set_id,current.id,false);
   const privateData = current.private as typeof current.private & { resource_versions?: ResourceBinding[]; repair_ceiling_micro?: number };
   const native=communityNativeBinding(privateData.source,(privateData.commercial_binding as {native_audio?:unknown}|undefined)?.native_audio);
   if(native)requireThat(plan.private?.native_commercial&&hash(plan.private.native_commercial)===hash(native)&&current.data.price_fen===native.price_fen,
@@ -143,6 +145,7 @@ export async function createOrder(db: Db, cfg: Config, p: Principal, request: DT
     && product.data.profile_id === contract.profile.profile_id, 'INPUT_VERSION_CHANGED', '商品输入已更新或过期，请重新获取报价');
   const variant = await getVariant(db, contract.source.variant_id, contract.source.version, true);
   requireThat(variant.data.sale_enabled && variant.data.admission_state === 'ADMITTED', 'VARIANT_NOT_FOR_SALE', '当前方案已暂停销售', 422);
+  if(variant.private.evidence_set_id||cfg.env==='production')await verifyImportedAdmission(db,cfg,variant.private.evidence_set_id,variant.id,false);
   const data: DTO<'Order'> = { order_id: id('order'), quote_id: quote.id, channel: p.platform, currency: 'CNY', amount_fen: quote.data.amount_fen,
     payment_state: 'CREATED', fulfillment_state: 'NOT_STARTED', refund_id: null, job_id: null, payable_until: quote.data.expires_at, delivery_expires_at: null, created_at: iso() };
   await insert(db, 'orders', { id: data.order_id, tenant_id: p.tenantId, owner_id: p.userId, quote_id: quote.id, channel: p.platform, app_id: p.appId, subject_id: p.subjectId,

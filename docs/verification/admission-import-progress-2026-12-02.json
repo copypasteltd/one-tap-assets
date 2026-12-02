@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T07:37:28.953Z",
+  "scope": "AUTHENTICATED_VARIANT_ADMISSION_IMPORT_INDEPENDENT_SIGNATURES_AND_ORIGINAL_WINDOW_INVENTORY",
+  "base_commit": "45a470cb9366cec6f3c2666dd876719add62cd51",
+  "source_set_hash": "331c0b52a8ed0633b47518ddc5f956e62059b0372496deda3d0feb9e3b029c89",
+  "source_files_total": 666,
+  "source_files": [
+    {
+      "path": "src/api/admission/binding.ts",
+      "sha256": "855c518e0ecf2b9ff48dccb67fab2a9752bbac18560f26a640881d40f3b07a49"
+    },
+    {
+      "path": "src/api/admission/certificate.ts",
+      "sha256": "ed877a0047ea13bd311a6cd7fce8608ab8967a4fd8d73ea6fc8808b2acc182c2"
+    },
+    {
+      "path": "src/api/admission/files.ts",
+      "sha256": "161c1a7e6f22865e3cbdf2aca3cce6e088813e3f6c3bc123a2e94b3cec12aae7"
+    },
+    {
+      "path": "src/api/admission/inventory.ts",
+      "sha256": "a86232af42c73342d4de8c8bf16f10aee62240fa71a34d114993bdd6ac0a32b3"
+    },
+    {
+      "path": "src/api/admission/service.ts",
+      "sha256": "0e8274f5afaa649cc7773fc532b8b3cabf87bf8fe1f8a9fa4c2a19c730337776"
+    },
+    {
+      "path": "src/api/admission/signatures.ts",
+      "sha256": "3b8ad814e7d4eb1457ac8b640e4129d92b07813022ff2235a5c655ce9ad22643"
+    },
+    {
+      "path": "src/api/admission/source.ts",
+      "sha256": "649641731274de5a3e4c670e45d06289437c4fccb22d61e42f228403c00a0669"
+    },
+    {
+      "path": "src/api/config.ts",
+      "sha256": "91651316891a9b6feed3aa67edf826da3686037e57aca53c1d1742c81d0e530f"
+    },
+    {
+      "path": "src/api/db/migrations/051_authenticated_admission_import.sql",
+      "sha256": "1d9592bd4776fc968c83b9e00b13da0af252d1c685a4e23840a45acda7077c6e"
+    },
+    {
+      "path": "src/api/modules/commerce.ts",
+      "sha256": "c8a5eac8981a720117a532d011c3babb7ba2dca50eef30957f717d5ed4e3edeb"
+    },
+    {
+      "path": "src/api/routes/management.ts",
+      "sha256": "c5a3a6a70e0d7860ad1e3fbfa061bceb887dc366d3f177a566abfaca8d787016"
+    },
+    {
+      "path": "tests/helpers/admission-import.ts",
+      "sha256": "94ae9c04188cfcba667e11831ef055fccc2ebcd31514043c814d394658b47e65"
+    },
+    {
+      "path": "tests/integration/admission-import.test.ts",
+      "sha256": "f241af8a9f9f30baa782998a6628fec4e722db235863468c8f2ac4f6bbddf1cd"
+    },
+    {
+      "path": "tests/unit/admission-import.test.ts",
+      "sha256": "0c8ce45bda376704dba6ac5875e16a527e0a1054919c791faa1098220c8e3564"
+    },
+    {
+      "path": "scripts/admission-evidence.ts",
+      "sha256": "1e174e59d8d5da9af6704e3e9b20bb5798c161bbdfdd4e519f39cb8bb71f84d3"
+    }
+  ],
+  "runtime_contract_files": [],
+  "build_id": "2026-12-02T07-28-11-617Z-bcdfc530",
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/admission-import-2026-12-02/unit-final.json",
+      "sha256": "022fce9f348f5b4793f2a0a963fe5478cbafedef8dcfa18bc925f36b19c78f86",
+      "start_time": 1796196421218,
+      "success": true,
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    "native": {
+      "name": "native-final",
+      "path": "docs/verification/admission-import-2026-12-02/native-final.json",
+      "sha256": "a95b0637011c9f69b430d6e87f403186b4c91555d93aa326171f9e77c0687e10",
+      "start_time": 1796196420993,
+      "success": true,
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    "types": "PASS",
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 14512,
+          "log_path": "runtime/delivery-builds/2026-12-02T07-28-11-617Z-bcdfc530/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 3438,
+          "log_path": "runtime/delivery-builds/2026-12-02T07-28-11-617Z-bcdfc530/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T07-28-11-617Z-bcdfc530\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T07-28-11-617Z-bcdfc530\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 8713,
+          "log_path": "runtime/delivery-builds/2026-12-02T07-28-11-617Z-bcdfc530/preview.log",
+          "log_sha256": "9248a6fea80ccdf89c99d801379cfacdc229273ac568632a0266601ff70a17af"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/admission-import-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/build-exec.log.txt",
+          "sha256": "9248a6fea80ccdf89c99d801379cfacdc229273ac568632a0266601ff70a17af",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/types-attempt1.log.txt",
+          "sha256": "3ddbe07208fb69fbfa7cc03d4fe39960e1f2cc6528f1e2f1b6fe5fbf3c9c7118",
+          "task": "independent-typecheck",
+          "status": "FAIL_AJV_DYNAMIC_CAST_TYPE"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/types-attempt3.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/types-attempt4.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/types-attempt5.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/types-attempt6.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/types-attempt7.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/types-attempt8.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/types-attempt9.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/admission-import-2026-12-02/migration-final.json",
+          "sha256": "60a1ba5829720b3c22ba70f7aef0c11c7ae64ccb657193f991b50c72131bc294",
+          "task": "050_TO_051_NATIVE_UPGRADE",
+          "status": "PASS"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C13": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: fixed independent EVALUATOR/APPROVER Ed25519 keyset pin, released-source list verification,26-table original paid-window inventory and per-case signed observation thresholds, idempotent immutable import/revocation, authenticated management/replay and new-sale checks. Real evidence production/independent identities/complete variant-model-device admission remain open.",
+    "T15": "PARTIAL: authenticated evidence aggregation/import/revocation safety tool implemented with synthetic native controls; true independent originals and14x30+quality/device/fault sets, model/runtime/Skill/rights/production admission not achieved."
+  },
+  "migration": {
+    "added": "051_authenticated_admission_import.sql",
+    "published_migrations_unchanged": 50,
+    "independent_replay": {
+      "path": "docs/verification/admission-import-2026-12-02/migration-final.json",
+      "sha256": "60a1ba5829720b3c22ba70f7aef0c11c7ae64ccb657193f991b50c72131bc294",
+      "task": "050_TO_051_NATIVE_UPGRADE",
+      "status": "PASS"
+    },
+    "only_isolated_test_schemas_migrated": true,
+    "main_development_schema_or_production_migrated": false,
+    "old_evidence_flags_and_microseconds_unchanged": true,
+    "old_evidence_automatically_certified": false,
+    "new_import_and_revocation_immutable": true
+  },
+  "configuration": {
+    "new_optional": [
+      "REGISTRY_ADMISSION_TRUST_PATH",
+      "REGISTRY_ADMISSION_TRUST_SHA256",
+      "REGISTRY_ADMISSION_SOURCE_PATH",
+      "REGISTRY_ADMISSION_SOURCE_SHA256"
+    ],
+    "real_keyset_configured": false,
+    "real_configuration_or_credential_files_changed": false,
+    "signing_private_key_input_or_production_sign_port": false,
+    "web_transport": "UNCHANGED_HTTP_ONLY"
+  },
+  "authority": {
+    "certificate_version": "YPCC-INDEPENDENT-ADMISSION-1",
+    "trust_version": "YPCC-ADMISSION-TRUST-1",
+    "alg": "Ed25519",
+    "roles": [
+      "EVALUATOR",
+      "APPROVER"
+    ],
+    "required_signatures": 2,
+    "independent_actor_and_key_der_hash": true,
+    "importer_cannot_be_signer": true,
+    "local_digest_and_keyset_pin": "Independent operator ACL/backup required; different strings/keys do not prove two natural persons",
+    "certificate_max_valid_days": 7,
+    "evaluation_window_max_age_days": 90,
+    "body_unknown_fields_refused": true
+  },
+  "derived_criteria": {
+    "original_paid_runs_min": 30,
+    "original_window_includes_failures": true,
+    "successful_runs_percent_min": 90,
+    "recognition_cases_min": 100,
+    "recognition_unknown_low_quality_min": 30,
+    "visible_precision_percent_min": 95,
+    "visible_coverage_percent_min": 80,
+    "category_accuracy_percent_min": 90,
+    "unsupported_high_risk_claims_max": 0,
+    "independent_high_risk_cases_min": 100,
+    "high_risk_publications_max": 0,
+    "positive_cases_min": 100,
+    "false_rejection_percent_max": 10,
+    "device_groups": 4,
+    "agent_fault_groups": 8,
+    "minimum_per_fault_group": 5,
+    "duplicate_case_or_report_refused": true
+  },
+  "inventory": {
+    "version": "YPCC-ADMISSION-INVENTORY-1",
+    "scope": "All locally present CONFIRMED original orders of exact variant with created_at in declared UTC[start,end), including terminal failures; not global historical or unpaid/external-request coverage",
+    "tables": 26,
+    "max_orders": 1000,
+    "max_rows_per_table": 20000,
+    "max_total_rows": 100000,
+    "max_projected_bytes_per_table": 16000000,
+    "max_total_projected_bytes": 64000000,
+    "locks": "Same variant row lock and5s lock_timeout;26 tables SHARE for complete management/import derivation, quiescent operator-maintenance window required",
+    "hash_authority": "PG UTC to_jsonb row text hash preserves microseconds and commits private source bytes without exposing them; row_sha256 separate from media sha256"
+  },
+  "asserted_boundaries": [
+    "New import requires exact signed body, independently pinned public keyset/source list, current variant source/price/Codex/models/private rate/Skill binding and complete original-window digest. No passed/signed_verified supplied by operator can replace the proof.",
+    "Two Ed25519 signatures must use separate fixed actors/public key DER and distinct EVALUATOR/APPROVER roles; importer must not equal either signer. Application contains verification only. A public key or signature in untrusted package never updates configured trust.",
+    "Pinned release files array hash and each actual source file are verified through project-local ordinary nonlink paths. File-set completeness/binary/dependency integrity and protection against privileged same-UID/config+DB rollback remain outside this partial control.",
+    "Inventory derives every locally present paid original in declared variant/time window including failures, checks original contract/snapshot hashes/model bindings, terminal stages/roles, independently identified reviews, native isolation mode/Skill/inference-response records and cleanup. It never accepts a caller-selected successful run list.",
+    "Original money uses exact BigInt spend/reservation relationships, payment/provider/merchant/event/ledger and refund consistency. UNKNOWN/null billing, missing original reservations or unresolved roles/tools/release block; no repurchase, billing writeoff, budget/token/tool/deadline refresh.",
+    "Case-level signed observations derive recognition/high-risk/positive/device/fault thresholds and require complete bounded independent held-out dataset/report byte references. Duplicate cases/reports, missing group, mismatch between signed observation and JSON report, false high-risk publication or insufficient counts refuse import.",
+    "Native-audio sets additionally require signed audio observations and versioned threshold report bytes bound to source/variant, Chinese calibration digest and fixed error limits. This is a schema/consistency control, not actual audio/lip detection or independent raw calibration validation.",
+    "One transaction appends legacy-table projection plus new immutable import containing certificate/full inventory/derived summary/report manifest/key pin. Same exact ID/proof retry verifies and returns idempotently; different/expired/revoked proof or legacy collision never overwrites.",
+    "Imported parent admission evidence and import/revocation records reject UPDATE/DELETE. Legacy historical passed/signed_verified rows remain unchanged but do not acquire authenticated authority.051 upgrade preserves old50 migration bytes/hash/time and exact old evidence microseconds.",
+    "Management ADMIT/RESUME and their exact idempotent replays require authenticated evidence and full original-window revalidation; ADMIT alone retains sale=false. Revocation serializes on same variant and pauses a current binding without editing originals or granting old orders new rights.",
+    "New quote/createOrder rechecks authenticated evidence when a binding exists or in production, including source/model/rate/key/revocation/expiry/report bytes and immutable original inventory/derived summary. Bounded new-sale mode does not rescan every historical run; nonproduction legacy unbound fixtures preserve their existing development path.",
+    "CLI inspect emits a new private no-overwrite inventory file; import/revoke require independent OS/operator authority. Operator name is an audit label, not its own authentication. No new public API upload/signing route or payment/model/Skill/sale switch activation.",
+    "Positive native fixture constructs30 original-like rows plus per-case reports and ephemeral independent test keys explicitly for protocol behavior; it is not30 actual model runs or real native isolation/device/quality acceptance. Real PG/signature/hash/HTTP paths are exercised, business and authenticity observations remain synthetic."
+  ],
+  "attempts": [
+    {
+      "name": "unit-attempt1",
+      "path": "docs/verification/admission-import-2026-12-02/unit-attempt1.json",
+      "sha256": "3f87ac207cd2d5618445e32a2ca2950789e157e8d2ffdd66b9b7a44dbc235c22",
+      "start_time": 1796194928589,
+      "success": true,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    {
+      "name": "native-attempt1",
+      "path": "docs/verification/admission-import-2026-12-02/native-attempt1.json",
+      "sha256": "31c8abbe9f07bf9d6cb3c32492c057bb8984bc29cfaa66959bb09032c217088c",
+      "start_time": 1796194928588,
+      "success": false,
+      "tests": 5,
+      "passed": 4,
+      "failed": 1,
+      "pending": 0,
+      "failed_suite_count": 1
+    },
+    {
+      "name": "native-attempt2",
+      "path": "docs/verification/admission-import-2026-12-02/native-attempt2.json",
+      "sha256": "2b3c823235eedc350d598b1b279d5d780ac0cbd1c385471b2cbd99d26bb1aed5",
+      "start_time": 1796195117158,
+      "success": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    {
+      "name": "native-attempt3",
+      "path": "docs/verification/admission-import-2026-12-02/native-attempt3.json",
+      "sha256": "bc13e395a9e56857797054cf81241385c6e3deaa1c5a781575921307f659d334",
+      "start_time": 1796195315728,
+      "success": false,
+      "tests": 8,
+      "passed": 4,
+      "failed": 1,
+      "pending": 0,
+      "failed_suite_count": 1
+    },
+    {
+      "name": "native-attempt4",
+      "path": "docs/verification/admission-import-2026-12-02/native-attempt4.json",
+      "sha256": "228b193534367ce4765d356a44a1b3f51ceaa5185df13a9c3e546be38053318d",
+      "start_time": 1796195481333,
+      "success": false,
+      "tests": 8,
+      "passed": 0,
+      "failed": 0,
+      "pending": 8,
+      "failed_suite_count": 1
+    },
+    {
+      "name": "native-attempt5",
+      "path": "docs/verification/admission-import-2026-12-02/native-attempt5.json",
+      "sha256": "dce762de2ccc1fc10f2ab70baf8872da482bf2d6b34d6bc4b187c360feb533b1",
+      "start_time": 1796195793910,
+      "success": true,
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    }
+  ],
+  "attempt_source_authority": "Final selected unit/native/build bind current frozen source. Earlier reports retain their exact attempted scope and actual statuses; no complete intermediate source snapshots are claimed.",
+  "failure_history": [
+    "Independent typecheck attempt1 TS2352 at AJV validated dynamic object to AdmissionCertificate; explicit unknown type bridge after unchanged strict runtime schema fixed it. Retained original diagnostic.",
+    "Native attempt1:4pass/1fail. Test restored PG timestamptz through millisecond Date, losing original microseconds and triggering ORIGINALS_CHANGED. Test now uses exact6-digit microsecond UTC text and asserts original inventory hash returns exactly. No widened comparison or production gate change.",
+    "Native attempt3:4pass/1fail before later cases. Test incorrectly assumed transaction now differs across30 generated rows;1ms range still contained30. Explicitly moves one row outside window inside rollback, verifies29 refused, restores all originals. Original failed report retained.",
+    "Native attempt4 initialization failed at original15000ms seed statement timeout, all8 cases skipped/unexecuted in raw report. No increased SQL/hook/test timeouts or claim of PASS. Subsequent scoped run after actual changes is separate evidence; initial timeout root cause unconfirmed.",
+    "First standalone migration script failed parsing a generated newline before any SQL; corrected generator then independent050-to-051 replay passed. This was a tool-script parse error, not an applied migration failure."
+  ],
+  "test_authority": {
+    "actual": [
+      "Native PostgreSQL isolated migration/seed/SHARE and row locks, conditional transactions and immutable-trigger negative controls",
+      "Ed25519 key generation/signature verification in test fixtures and actual public-key/file SHA verification",
+      "Actual management HTTP injection authentication/idempotency/revocation path and original commercial/payment compatibility routines",
+      "Exact original microsecond row hashes and file tamper/reparse/size refusals"
+    ],
+    "synthetic": [
+      "30-order original-like database dataset; no30 paid full pipeline executions",
+      "recognition/high-risk/positive/device/fault/audio absence observations and licences",
+      "buyer/payment/model fee metadata and native isolation/cleanup/role results",
+      "independent evaluator/approver/importer identities and ephemeral test signing keys"
+    ],
+    "not_claimed": [
+      "real model/semantic quality or420 actual variant executions",
+      "real four-host devices/Chinese audio/lip thresholds or rights provenance",
+      "independent real-world signer identities/production trust pin or raw-data truth",
+      "global historical failures/unpaid attempts or external missing originals",
+      "continuous full historical re-evaluation for each quote",
+      "complete model/runtime/Skill/rights/OS-isolation/production admission or full58"
+    ]
+  },
+  "limitations": [
+    "C13/T15 remain partial. Crypto authenticates the fixed signers statements; it cannot prove real execution, held-out isolation, authentic labels/device captures or honest observers. Real report collection/provenance and independent subject configuration remain mandatory external work.",
+    "Local inventory is a finite original paid-window necessary-condition check, not full external financial/model/account audit or semantic replay. Original source files/metadata/role labels in DB are not standalone proof of actual real models or OS isolation.",
+    "Bounded new-sale verification uses the signed immutable inventory rather than rescan historical rows; it rejects revoked/expired/config/report changes but not every later historical record mutation. Management/full revalidation and external revocation governance remain separate.",
+    "Original model availability private.admitted and runtime/Skill/resource admission mechanisms remain their own gates. This variant-import tool must not be described as complete all-resource production admission.",
+    "26-table SHARE locking is for a quiescent controlled evaluation window; not production throughput proof. Initial orders query is row-bounded before later byte checks, not a hard SQL-memory/giant-row defense.",
+    "Trust config/source manifest/DB/reports need independent ACL/backup. Source files array is independently pinned, not proof all dependencies/binaries are measured; attacker/operator able to rewrite all state is outside this control.",
+    "Reports remain local external originals referenced by immutable path/hash manifest; deletion/rotation blocks future verification. No raw report bodies or credentials are copied into delivered production evidence; privacy/retention/publishing governance still required.",
+    "SAMPLE/per-model/voice/character/complex rights and global14-variant release aggregation are not completed by this local variant subset. Real models/payments/licences/native devices/full58 remain unverified and all services/sales remain disabled."
+  ],
+  "resources": {
+    "database": "Owned native foreground PostgreSQL normally fast-stopped; isolated test schemas removed, original development data preserved;051 only isolated schemas",
+    "browser_tabs": 0,
+    "services": "apps/pools/children closed, no persistent deployment"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

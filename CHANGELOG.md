@@ -1,5 +1,13 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — Authenticated admission evidence / 持续构建第十二批
+
+- C13/T15新增可信导入子项：固定独立EVALUATOR/APPROVER双Ed25519签名、发布源码/当前模型费率Skill绑定、26表原已付窗口含失败清单、逐项质量设备故障报告核验、幂等不可变导入与撤销；管理ADMIT/RESUME及原key重放复验，production新报价下单不得凭手填passed/signed_verified放行。导入不自动准入/开售，真实报告/主体/模型/真机与完整验收仍待。
+- 原窗口已付记录/失败/账本/UNKNOWN/阶段/双复核/隔离/Skill/释放关系有界汇总，签名绑定完整inventory/原报告字节，不修改费用/预算/截止或重新采购。 / Local consistency is not external evidence truth.
+- 051新增不可变导入/撤销及关联旧表保护，原50迁移/历史旧标志字节不升级，050→051仅隔离schema，主开发/生产未迁移。
+- 22单元、19原生与类型/server/preview PASS；双端NOT_RUN/不混旧产物；[准确证据](docs/verification/admission-import-progress-2026-12-02.json)保留TS2352、微秒/时点测试错误、seed SQL超时及工具脚本解析失败。 / No weakened deadlines/assertions.
+- C13/T15仍部分，真实原始采集/公钥主体治理、14×30与高危/真机/中文质量/许可/模型等门槛继续；无UI/浏览器/外部付费/部署/启售，完整58/生产false。
+
 ## 2026-12-02 — New-sold RGB change sampling / 持续构建第十一批
 
 - 新video quote冻结review_sampling、snapshot可选hash，原计划/阈值/预算/截止不改，旧订单/旧封存/SAMPLE不自动升级。 / No new route, schema identity, paid flag or migration.

@@ -25,6 +25,7 @@ import {getPublicationReview,readPublicationReviewMedia,readPublicationRightsEvi
 import {operationalSummary} from '../modules/metrics.js';
 import {productInsights,trafficClassification} from '../modules/product-insights.js';
 import {readOrderTrace} from '../modules/order-trace.js';
+import {verifyImportedAdmission} from '../admission/service.js';
 
 interface Endpoint { method: string; path: string; operation_id: string; permission: string; request_schema: SchemaName | null; response_schema: SchemaName }
 interface Context { db: Db; cfg: Config; store:ObjectStorage; admin: ManagementPrincipal; params: Record<string, string>; body: unknown; traceId: string; query: { cursor?: string; limit?: string; state?:string;window_start?:unknown;window_end?:unknown;traffic_group?:unknown } }
@@ -145,8 +146,7 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
     if (request.action === 'ADMIT') {
       if(row.private.source.community_binding){const commercial=row.private.commercial_binding as {source_hash?:string}|undefined;
         requireThat(commercial?.source_hash===hash(row.private.source),'COMMERCIAL_CONFIGURATION_REQUIRED','社区规格须先由平台冻结商业配置，再独立完成准入',422);}
-      const evidence = (await c.db.query<{ passed: boolean; variant_version_id: string; data: { full_pack_runs: number; includes_failures: boolean; critical_negative_misses: number; device_groups_passed: number; codex_fault_cases: number; signed_verified: boolean } }>('SELECT * FROM admission_evidence WHERE id=$1 AND kind=$2', [request.evidence_set_id, 'FULL_ADMISSION_SET'])).rows[0];
-      requireThat(evidence?.variant_version_id === row.id && evidence.passed && evidence.data.signed_verified && evidence.data.full_pack_runs >= 30 && evidence.data.includes_failures && evidence.data.critical_negative_misses === 0 && evidence.data.device_groups_passed === 4 && evidence.data.codex_fault_cases >= 40, 'ADMISSION_EVIDENCE_INSUFFICIENT', '缺少完整实测、真机、隔离与成本准入证据', 422);
+      await verifyImportedAdmission(c.db,c.cfg,request.evidence_set_id,row.id);
       requireThat(row.data.price_fen !== null && row.private.codex_contract && row.private.model_version_ids?.length, 'ADMISSION_CONFIGURATION_INCOMPLETE', '价格、模型和Codex合同尚未完成冻结', 422);
     }
     const data: DTO<'Variant'> = { ...row.data, admission_state: request.action === 'ADMIT' ? 'ADMITTED' : 'REJECTED', sale_enabled: false, reason_codes: request.action === 'ADMIT' ? [] : ['ADMISSION_REJECTED'] };
@@ -158,6 +158,7 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
     const row = await getVariant(c.db, c.params.variant_id!, c.params.version!, true);
     requireThat(row.revision === request.expected_revision, 'REVISION_CONFLICT', '销售记录已更新'); const sale = request.action === 'RESUME';
     requireThat(!sale || (row.data.admission_state === 'ADMITTED' && row.data.price_fen !== null && c.cfg.paymentsEnabled && c.cfg.codex.enabled), 'ADMISSION_REQUIRED', '当前规格不满足开售条件', 422);
+    if(sale)await verifyImportedAdmission(c.db,c.cfg,row.private.evidence_set_id,row.id);
     const data: DTO<'Variant'> = { ...row.data, sale_enabled: sale, reason_codes: sale ? [] : ['SALE_SUSPENDED'] };
     await update(c.db, 'execution_variants', row.id, { data, sale_enabled: sale, revision: request.expected_revision + 1 }); return action(c, row.id, 'SALE_STATUS', 'COMPLETED');
   },
@@ -233,7 +234,12 @@ export async function registerManagement(app: FastifyInstance, cfg: Config, pool
           requireThat(typeof key === 'string' && /^[A-Za-z0-9._:-]{8,128}$/.test(key), 'IDEMPOTENCY_REQUIRED', '管理操作需要幂等标识', 400);
           await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [`${admin.actor}:${e.operation_id}:${target}:${key}`]);
           const prior = (await db.query<{ request_hash: string; response: unknown }>('SELECT request_hash,response FROM management_idempotency_records WHERE actor=$1 AND operation=$2 AND target_id=$3 AND key=$4', [admin.actor, e.operation_id, target, key])).rows[0];
-          if (prior) { requireThat(prior.request_hash === hash(body), 'IDEMPOTENCY_CONFLICT', '相同管理请求标识不能用于不同内容'); return prior.response; }
+          if (prior) { requireThat(prior.request_hash === hash(body), 'IDEMPOTENCY_CONFLICT', '相同管理请求标识不能用于不同内容');
+            if((e.operation_id==='decideVariantAdmission'&&(body as DTO<'AdmissionDecisionRequest'>).action==='ADMIT')||(e.operation_id==='changeVariantAvailability'&&(body as DTO<'AvailabilityRequest'>).action==='RESUME')){
+              const row=await getVariant(db,params.variant_id!,params.version!,true);
+              const evidence=e.operation_id==='decideVariantAdmission'?(body as DTO<'AdmissionDecisionRequest'>).evidence_set_id:row.private.evidence_set_id;
+              await verifyImportedAdmission(db,cfg,evidence,row.id);
+            }return prior.response; }
         }
         const data = await handler({ db, cfg, store, admin, params, body, traceId: request.id, query: request.query as Context['query'] }); validate(e.response_schema, data, true);
         if (mutates) {
