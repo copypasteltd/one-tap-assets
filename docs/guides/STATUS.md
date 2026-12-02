@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-02 · 持续构建第十七批 / Original-ticket assignment handoff
+
+| 编号 | 本批实际进度 | 未关闭范围 |
+| --- | --- | --- |
+| C27 / T14部分 | 原接手多权限/当前唯一读写目标、assignment-only转派和不可变历史回执、同事务校验 | UI/目录/接收确认、强制接管、追问与举报申诉附件/完整运营仍待 |
+| 原单保持 | 原reply/labor/repair/refund关联及订单预算截止保持，旧回执不重派 | 不证明目标可用性/自然人独立，原全局read未被转派撤销；元数据留存治理独立 |
+| 验证 | 15单元/27原生、类型/server/preview/054→055隔离升级PASS | 双端NOT_RUN，身份付款/工时关联合成，055仅隔离schema，非真实客服交接验收 |
+
+[实施边界](../实施/原工单接手客服转派与不可变历史回执-v1.0.md) · [准确证据](../verification/support-transfer-progress-2026-12-02.json)。原54迁移/前十六批证据/旧用例保持，所属测试库正常停数据保留，无UI/部署启售。
+
 ## 2026-12-02 · 持续构建第十六批 / Read-only reply history UI
 
 | 编号 | 本批实际进度 | 未关闭范围 |

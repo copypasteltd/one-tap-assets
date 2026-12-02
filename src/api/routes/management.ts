@@ -28,6 +28,7 @@ import {readOrderTrace} from '../modules/order-trace.js';
 import {verifyImportedAdmission} from '../admission/service.js';
 import {requestPlatformMediaRefund} from '../modules/platform-media-refund.js';
 import {managedReplyHistory} from '../modules/support-replies.js';
+import {transferSupportTicket,readSupportTransfer} from '../modules/support-transfers.js';
 import {recordSupportLabor,reviewSupportLabor,listSupportLabor,supportLaborSummary} from '../modules/support-labor.js';
 
 interface Endpoint { method: string; path: string; operation_id: string; permission: string; request_schema: SchemaName | null; response_schema: SchemaName }
@@ -189,6 +190,8 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
   requestPlatformErrorRepair: async c => {
     return requestSupportRepair(c.db,c.admin,c.params.order_id!,validate('PlatformErrorRepairRequest',c.body));
   },
+  transferSupportTicket:async c=>transferSupportTicket(c.db,c.cfg,c.admin,c.params.ticket_id!,validate('SupportTransferRequest',c.body),c.traceId),
+  readSupportTransfer:async c=>readSupportTransfer(c.db,c.admin,c.params.ticket_id!,c.params.transfer_id!,c.traceId),
   readManagedSupportReplyHistory: async c => managedReplyHistory(c.db,c.cfg,c.admin,c.params.ticket_id!,c.query,c.traceId),
   recordSupportLabor: async c => recordSupportLabor(c.db,c.cfg,c.admin,c.params.ticket_id!,validate('SupportLaborRecordRequest',c.body),c.traceId),
   listSupportLabor: async c => listSupportLabor(c.db,c.cfg,c.admin,c.params.ticket_id!,c.query),
@@ -244,7 +247,7 @@ export async function registerManagement(app: FastifyInstance, cfg: Config, pool
           await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [`${admin.actor}:${e.operation_id}:${target}:${key}`]);
           const prior = (await db.query<{ request_hash: string; response: unknown }>('SELECT request_hash,response FROM management_idempotency_records WHERE actor=$1 AND operation=$2 AND target_id=$3 AND key=$4', [admin.actor, e.operation_id, target, key])).rows[0];
           if (prior) { requireThat(prior.request_hash === hash(body), 'IDEMPOTENCY_CONFLICT', '相同管理请求标识不能用于不同内容');
-            if(['requestPlatformMediaRefund','recordSupportLabor','reviewSupportLabor'].includes(e.operation_id))return handler({db,cfg,store,admin,params,body,traceId:request.id,query:request.query as Context['query']});
+            if(['requestPlatformMediaRefund','recordSupportLabor','reviewSupportLabor','transferSupportTicket'].includes(e.operation_id))return handler({db,cfg,store,admin,params,body,traceId:request.id,query:request.query as Context['query']});
             if((e.operation_id==='decideVariantAdmission'&&(body as DTO<'AdmissionDecisionRequest'>).action==='ADMIT')||(e.operation_id==='changeVariantAvailability'&&(body as DTO<'AvailabilityRequest'>).action==='RESUME')){
               const row=await getVariant(db,params.variant_id!,params.version!,true);
               const evidence=e.operation_id==='decideVariantAdmission'?(body as DTO<'AdmissionDecisionRequest'>).evidence_set_id:row.private.evidence_set_id;

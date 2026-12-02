@@ -3003,6 +3003,178 @@
           }
         }
       }
+    },
+    "/support-tickets/{ticket_id}/transfers": {
+      "post": {
+        "operationId": "transferSupportTicket",
+        "summary": "原接手客服转派原工单",
+        "security": [
+          {
+            "managementSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "x-required-permission": "support:transfer",
+        "x-requirements": [
+          "P01-F12",
+          "P01-F16"
+        ],
+        "x-design-pages": [
+          "D06",
+          "D10",
+          "D11",
+          "D14",
+          "D15",
+          "D21",
+          "D23"
+        ],
+        "x-implementation-status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING",
+        "x-idempotency-required": true,
+        "description": "原接手人、版本和隐私权限核对后变更接手人；不重开制作或改变预算，回执不是当前接手状态。",
+        "responses": {
+          "200": {
+            "description": "工单状态或受权内容",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SupportTransferReceipt"
+                    },
+                    "trace_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "trace_id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "权限、版本或内容撤销错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupportTransferRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/support-tickets/{ticket_id}/transfers/{transfer_id}": {
+      "get": {
+        "operationId": "readSupportTransfer",
+        "summary": "读取原工单不可变转派回执",
+        "security": [
+          {
+            "managementSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          }
+        ],
+        "x-required-permission": "support:read",
+        "x-requirements": [
+          "P01-F12",
+          "P01-F16"
+        ],
+        "x-design-pages": [
+          "D06",
+          "D10",
+          "D11",
+          "D14",
+          "D15",
+          "D21",
+          "D23"
+        ],
+        "x-implementation-status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING",
+        "x-idempotency-required": false,
+        "description": "独立管理身份；正文与附件读取审计且不缓存，原版本/接手人限制写入。处理完成不代表退款、修复或重新交付。",
+        "responses": {
+          "200": {
+            "description": "工单状态或受权内容",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/SupportTransferReceipt"
+                    },
+                    "trace_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "trace_id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "权限、版本或内容撤销错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -15529,6 +15701,98 @@
           "retained_entries_total",
           "legacy_gap",
           "coverage"
+        ],
+        "additionalProperties": false
+      },
+      "SupportTransferRequest": {
+        "type": "object",
+        "properties": {
+          "expected_ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "target_actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1000
+          },
+          "acknowledge_original_scope": {
+            "const": true
+          }
+        },
+        "required": [
+          "expected_ticket_revision",
+          "target_actor",
+          "reason",
+          "acknowledge_original_scope"
+        ],
+        "additionalProperties": false
+      },
+      "SupportTransferReceipt": {
+        "type": "object",
+        "properties": {
+          "transfer_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "ticket_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "order_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "from_actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "to_actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "from_ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "to_ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "previous_assigned_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "transferred_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+          },
+          "scope": {
+            "const": "ORIGINAL_TICKET_ASSIGNMENT_ONLY_NO_NEW_WORK_AUTHORITY"
+          }
+        },
+        "required": [
+          "transfer_id",
+          "ticket_id",
+          "order_id",
+          "from_actor",
+          "to_actor",
+          "from_ticket_revision",
+          "to_ticket_revision",
+          "previous_assigned_at",
+          "transferred_at",
+          "scope"
         ],
         "additionalProperties": false
       }

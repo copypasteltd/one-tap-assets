@@ -30652,6 +30652,98 @@
           "coverage"
         ],
         "additionalProperties": false
+      },
+      "SupportTransferRequest": {
+        "type": "object",
+        "properties": {
+          "expected_ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "target_actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1000
+          },
+          "acknowledge_original_scope": {
+            "const": true
+          }
+        },
+        "required": [
+          "expected_ticket_revision",
+          "target_actor",
+          "reason",
+          "acknowledge_original_scope"
+        ],
+        "additionalProperties": false
+      },
+      "SupportTransferReceipt": {
+        "type": "object",
+        "properties": {
+          "transfer_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "ticket_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "order_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "from_actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "to_actor": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+          },
+          "from_ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "to_ticket_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "previous_assigned_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "transferred_at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$"
+          },
+          "scope": {
+            "const": "ORIGINAL_TICKET_ASSIGNMENT_ONLY_NO_NEW_WORK_AUTHORITY"
+          }
+        },
+        "required": [
+          "transfer_id",
+          "ticket_id",
+          "order_id",
+          "from_actor",
+          "to_actor",
+          "from_ticket_revision",
+          "to_ticket_revision",
+          "previous_assigned_at",
+          "transferred_at",
+          "scope"
+        ],
+        "additionalProperties": false
       }
     }
   },

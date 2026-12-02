@@ -835,6 +835,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/support-tickets/{ticket_id}/transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 原接手客服转派原工单
+         * @description 原接手人、版本和隐私权限核对后变更接手人；不重开制作或改变预算，回执不是当前接手状态。
+         */
+        post: operations["transferSupportTicket"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/support-tickets/{ticket_id}/transfers/{transfer_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 读取原工单不可变转派回执
+         * @description 独立管理身份；正文与附件读取审计且不缓存，原版本/接手人限制写入。处理完成不代表退款、修复或重新交付。
+         */
+        get: operations["readSupportTransfer"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -3313,6 +3353,28 @@ export interface components {
             /** @constant */
             coverage: "RETAINED_STAFF_REPLIES_ONLY_NOT_FULL_TICKET_TRANSCRIPT";
         };
+        SupportTransferRequest: {
+            expected_ticket_revision: number;
+            target_actor: string;
+            reason: string;
+            /** @constant */
+            acknowledge_original_scope: true;
+        };
+        SupportTransferReceipt: {
+            transfer_id: string;
+            ticket_id: string;
+            order_id: string;
+            from_actor: string;
+            to_actor: string;
+            from_ticket_revision: number;
+            to_ticket_revision: number;
+            /** Format: date-time */
+            previous_assigned_at: string | null;
+            /** Format: date-time */
+            transferred_at: string;
+            /** @constant */
+            scope: "ORIGINAL_TICKET_ASSIGNMENT_ONLY_NO_NEW_WORK_AUTHORITY";
+        };
     };
     responses: never;
     parameters: {
@@ -4845,6 +4907,81 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: components["schemas"]["SupportReplyHistory"];
+                        trace_id: string;
+                    };
+                };
+            };
+            /** @description 权限、版本或内容撤销错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    transferSupportTicket: {
+        parameters: {
+            query?: never;
+            header: {
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupportTransferRequest"];
+            };
+        };
+        responses: {
+            /** @description 工单状态或受权内容 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupportTransferReceipt"];
+                        trace_id: string;
+                    };
+                };
+            };
+            /** @description 权限、版本或内容撤销错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    readSupportTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_id: string;
+                transfer_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 工单状态或受权内容 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupportTransferReceipt"];
                         trace_id: string;
                     };
                 };

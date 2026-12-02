@@ -4600,6 +4600,28 @@ export interface components {
             /** @constant */
             coverage: "RETAINED_STAFF_REPLIES_ONLY_NOT_FULL_TICKET_TRANSCRIPT";
         };
+        SupportTransferRequest: {
+            expected_ticket_revision: number;
+            target_actor: string;
+            reason: string;
+            /** @constant */
+            acknowledge_original_scope: true;
+        };
+        SupportTransferReceipt: {
+            transfer_id: string;
+            ticket_id: string;
+            order_id: string;
+            from_actor: string;
+            to_actor: string;
+            from_ticket_revision: number;
+            to_ticket_revision: number;
+            /** Format: date-time */
+            previous_assigned_at: string | null;
+            /** Format: date-time */
+            transferred_at: string;
+            /** @constant */
+            scope: "ORIGINAL_TICKET_ASSIGNMENT_ONLY_NO_NEW_WORK_AUTHORITY";
+        };
     };
     responses: never;
     parameters: {

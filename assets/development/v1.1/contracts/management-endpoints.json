@@ -639,6 +639,34 @@
         "P01-F16"
       ],
       "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "POST",
+      "path": "/support-tickets/{ticket_id}/transfers",
+      "operation_id": "transferSupportTicket",
+      "permission": "support:transfer",
+      "request_schema": "SupportTransferRequest",
+      "response_schema": "SupportTransferReceipt",
+      "summary": "原工单接手人转派与不可变回执",
+      "requirements": [
+        "P01-F14",
+        "P01-F16"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "GET",
+      "path": "/support-tickets/{ticket_id}/transfers/{transfer_id}",
+      "operation_id": "readSupportTransfer",
+      "permission": "support:read",
+      "request_schema": null,
+      "response_schema": "SupportTransferReceipt",
+      "summary": "原工单接手人转派与不可变回执",
+      "requirements": [
+        "P01-F14",
+        "P01-F16"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
     }
   ]
 }

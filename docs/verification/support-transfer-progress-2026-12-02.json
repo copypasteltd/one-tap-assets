@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T14:10:45.818Z",
+  "scope": "ASSIGNEE_ONLY_ORIGINAL_TICKET_TRANSFER_WITH_IMMUTABLE_HISTORICAL_RECEIPT",
+  "base_commit": "67139d77f4872c5d058f382c0bf3fc7ed7c3acb4",
+  "source_set_hash": "d624eb9e6edafd3640568ed029ce14811cce7012329234f9a483e9a093eb06e1",
+  "source_files_total": 692,
+  "source_files": [
+    {
+      "path": "src/api/db/migrations/055_support_ticket_transfers.sql",
+      "sha256": "9cc6e5ee96312734b6a7d808195b43b63bd2d8e51a9455ff240ddf8825f176fe"
+    },
+    {
+      "path": "src/api/modules/order-trace-values.ts",
+      "sha256": "82421c81d4ca34cdad0b8a6d6cd20306697543d5901fedb7a57574324e55104e"
+    },
+    {
+      "path": "src/api/modules/support-transfer-policy.ts",
+      "sha256": "eee38d409eef83ac08b8f5271e052dd5416c22d14b79f6a2a38247f57808628d"
+    },
+    {
+      "path": "src/api/modules/support-transfers.ts",
+      "sha256": "3231bb8b48c022a6aedd46b2e54e2cdb82f94489b28438aacaefcd8e57f26e97"
+    },
+    {
+      "path": "src/api/routes/management.ts",
+      "sha256": "323d6c4a2f5de5312a4f5aa39615b7cd1b13d293bf7b4572f3c8f4709140cbdc"
+    },
+    {
+      "path": "src/shared/contracts/api.generated.ts",
+      "sha256": "8532456ad5a9f6a9d500a9fd460ef9182f8c4c24fa64240185e0beff1e09a055"
+    },
+    {
+      "path": "src/shared/contracts/management.generated.ts",
+      "sha256": "bd78d02f19e9cb8e63fcc50b3f0a65b6ad0e143de76434cce1fc5b8500c9c787"
+    },
+    {
+      "path": "tests/integration/support-transfer.test.ts",
+      "sha256": "c01190b6433c4393684a660bf0cf870bd17ab9a533fd7e7f6a2d1ccbbfcc5a64"
+    },
+    {
+      "path": "tests/unit/support-transfer.test.ts",
+      "sha256": "46e21b5ee675202963cec41686bd8a3e07ed9a6bb4cee264cb14274883b73a1d"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "c46a386ca26de187c03a1cbd6bb159cfe4d2412f847938bcccc844c96d6b2f7c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "5ba6c460825b2a6762baa0892407f17238fcba5cfe2396263726eefa12d1abe4"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "5ae5814d06736bc61de62777c3af9b33d6413669275d90ace77c8c7bd093c72a"
+    }
+  ],
+  "build_id": "2026-12-02T14-05-57-951Z-e889f851",
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/support-transfer-2026-12-02/unit-final.json",
+      "sha256": "99f81ce9692c4593739cbda2b4dbf14ca18b40b1463e5b68a3f954dd9a7f3ac8",
+      "start_time": 1796220177377,
+      "success": true,
+      "tests": 15,
+      "passed": 15,
+      "failed": 0,
+      "pending": 0
+    },
+    "native": {
+      "name": "native-final",
+      "path": "docs/verification/support-transfer-2026-12-02/native-final.json",
+      "sha256": "fde3e4ebe3e4d0cc4e21ecf528358655de98a91b5df5430f218dd6b60f5b4900",
+      "start_time": 1796220177212,
+      "success": true,
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "pending": 0
+    },
+    "native_privacy": {
+      "name": "privacy-final",
+      "path": "docs/verification/support-transfer-2026-12-02/privacy-final.json",
+      "sha256": "fb4cbe927826e5a2478cc7d5c60a9b128507ca413822e187886367fca62c5b87",
+      "start_time": 1796220358405,
+      "success": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "pending": 0
+    },
+    "native_total_passed": 27,
+    "types": "PASS",
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 27301,
+          "log_path": "runtime/delivery-builds/2026-12-02T14-05-57-951Z-e889f851/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 3173,
+          "log_path": "runtime/delivery-builds/2026-12-02T14-05-57-951Z-e889f851/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T14-05-57-951Z-e889f851\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T14-05-57-951Z-e889f851\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 6144,
+          "log_path": "runtime/delivery-builds/2026-12-02T14-05-57-951Z-e889f851/preview.log",
+          "log_sha256": "577318ed4ab569af8738e052eff24d4d40b9f981c95d715950af9c3b16f42fe5"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/support-transfer-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-2026-12-02/build-exec.log.txt",
+          "sha256": "577318ed4ab569af8738e052eff24d4d40b9f981c95d715950af9c3b16f42fe5",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-2026-12-02/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/support-transfer-2026-12-02/types-final.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C27": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: current original assignee may transfer an unclosed ticket to a unique current configured read/write staff actor using separate transfer/read/write permissions; immutable assignment-only receipt, next revision and new assignment start, historical replay/privacy/concurrency checks. Transfer UI/recipient acceptance/directory, buyer followups, report-appeal attachments and complete collaboration remain open.",
+    "T14": "PARTIAL: original trace, recorded support labor, retained replies/UI and backend assignment-only transfer now exist. Complete real metrics/full cost/C26 workbench and remaining C27 UI/workflows/production acceptance remain open."
+  },
+  "migration": {
+    "added": "055_support_ticket_transfers.sql",
+    "published_migrations_unchanged": 54,
+    "independent_replay": {
+      "path": "docs/verification/support-transfer-2026-12-02/migration-final.json",
+      "sha256": "77536c1a78a98035ce0f7b33a16433352a4aab9ff0d3962bf1dc4f45b9e26561",
+      "task": "054_TO_055_NATIVE_UPGRADE",
+      "status": "PASS"
+    },
+    "only_isolated_test_schemas_migrated": true,
+    "main_development_schema_or_production_migrated": false,
+    "old_order_ticket_reply_labor_financial_bytes_microseconds_unchanged_on_upgrade": true,
+    "no_legacy_assignment_backfill": true
+  },
+  "contracts": {
+    "new_schemas": [
+      "SupportTransferRequest",
+      "SupportTransferReceipt"
+    ],
+    "new_management_operations": [
+      "transferSupportTicket",
+      "readSupportTransfer"
+    ],
+    "write_route": "/support-tickets/{ticket_id}/transfers",
+    "read_route": "/support-tickets/{ticket_id}/transfers/{transfer_id}",
+    "primary_permission": "support:transfer",
+    "additional_write_permissions": [
+      "support:read",
+      "support:write"
+    ],
+    "buyer_transfer_route": false,
+    "original_process_reply_labor_refund_schemas_unchanged": true,
+    "original_contract_client_delivery_archive": "docs/verification/history/support-transfer-2026-12-02/index.json",
+    "new_ui": false
+  },
+  "policy": {
+    "target_config_max_bytes": 131072,
+    "target_config_max_rows": 1000,
+    "target_actor_max_characters": 128,
+    "target_must_have": [
+      "support:read",
+      "support:write"
+    ],
+    "target_actor_single_row": true,
+    "target_hash_not_shared_with_other_row": true,
+    "transfer_states": [
+      "PROCESSING",
+      "RESOLVED"
+    ],
+    "caller_must_be_current_assignee": true,
+    "lock_timeout_ms": 5000,
+    "time_source": "database clock_timestamp truncated to milliseconds",
+    "transfer_scope": "ORIGINAL_TICKET_ASSIGNMENT_ONLY_NO_NEW_WORK_AUTHORITY",
+    "receipt_is": "Immutable historical outcome, not current ticket assignment or workload authorisation",
+    "reason_storage": "canonical reason hash only; no reason body copied into transfer table"
+  },
+  "asserted_boundaries": [
+    "Only support:transfer plus support:read plus support:write (or wildcard) and the original current assigned actor may create a new handoff. Original owner/ticket locks serialize privacy/transfer/reply; expected_ticket_revision and actual/data state must match PROCESSING or RESOLVED. OPEN/closed/self/wrong-assignee/stale requests refuse.",
+    "Target is resolved from current bounded management credential config, never supplied authority: one valid actor row, valid unique token digest not shared with any other row, current read/write permissions or wildcard. Missing/duplicate/partial-permission/shared-digest/malformed configs refuse; credential values/digests and unrelated rows never enter DTO/audit.",
+    "Transfer is one atomic original-ticket update plus an immutable minimal receipt: from/to actor, original tenant/owner/order/ticket, previous/current revision, original assignment timestamp(if actually present), DB current millisecond transfer time and request/reason hashes. Missing legacy assignment is null, never guessed or backfilled.",
+    "Original ticket state and all nonassignment fields stay exactly equal except revision/updated time; private response, entire reply_history and original platform_repair/platform_media_refund bindings are preserved byte-for-byte as JSON. No execution, refund, outbox, provider purchase or new aftercare is created.",
+    "Original active assignee changes immediately. Existing process, repair/refund and labor gates consult current actor, so old actor cannot perform new protected writes. Target staff does not inherit extra finance/repair/labor permissions and must pass original endpoint gates independently.",
+    "New assigned_at marks only recipient current interval, not original order deadlines or total work start. Existing labor entries/rates/costs are immutable and preserved; former actor cannot newly submit old interval after handoff, new actor cannot predate current assignment. Old unsubmitted labor must be recorded before transfer; this does not claim all prior work was zero.",
+    "Eight concurrent exact original requests using independent management keys return one immutable transfer ID and one ticket revision. Opposing transfers or transfer/reply at same old revision yield one winner; losers do not overwrite history or reassign twice.",
+    "Same original request after later reply or second handoff returns original receipt only. Management same-key replay reruns current permissions/privacy and original-receipt lookup instead of stale cached current assignment; changed same-key content409. Historical replay never reassigns or resets assigned_at; target config is not a regrant on read-only historical result.",
+    "055 DB enforces exact original assignee/revision/relations, immutable receipt and same-transaction assigned row at commit. Raw actor update without receipt, orphan receipt commit, mutations to private reply/links with assignment and later assigned_at rewrite for transferred tickets refuse. Receipt checks protect normal DB writes, not malicious owner/source/config changes.",
+    "Original receipt-authorized whole-private-field redaction remains permitted: after actual privacy withdrawal new transfer/replay/detail reads410, original private replies erased and cannot restore; minimal immutable transfer IDs/actors/times/hashes remain linkable accounting/security metadata, not all-metadata anonymization.",
+    "GET receipt needs support:read and original ticket/privacy context, exact ticket/transfer binding; different ticket404, buyer management401. DTO has no reason/request hashes, private message, full permissions or token material. Audit stores fixed action/IDs/hash only; original trace whitelist adds fixed transfer actions without a new unbounded source.",
+    "Two schemas/two management operations are additive; original business routes/process/reply/labor/refund response structures and existing tests/migrations unchanged. Actual existing privacy-redaction and support/labor/reply tests pass; original budgets/deadlines/unknown costs/album policies are untouched.",
+    "054-to-055 isolated upgrade preserves original54 migration hashes/times and old order/ticket/reply/labor/ledger/refund/revision bytes including microseconds, creates no inferred assignments or old transfer records. Native DB rejects unauthenticated relation swaps and same-transaction evidence omissions; no main-development/production migration."
+  ],
+  "attempts": [
+    {
+      "name": "unit-attempt1",
+      "path": "docs/verification/support-transfer-2026-12-02/unit-attempt1.json",
+      "sha256": "0c2a116a0b9420cb7db94bac86dacdce5e9e9c420aeae3c5d6ce62c1f1f49c49",
+      "start_time": 1796220032318,
+      "success": true,
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "native-attempt1",
+      "path": "docs/verification/support-transfer-2026-12-02/native-attempt1.json",
+      "sha256": "d7bad44acf1e0bbe6211b7e800581bfee887d6dfeb940eae6425436079db5dc3",
+      "start_time": 1796220032317,
+      "success": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "pending": 0
+    }
+  ],
+  "attempt_source_authority": "Final selected unit/native/privacy/type/current build bind frozen source. Earlier positive reports keep actual attempted scope/status; no full intermediate source snapshot or true staff identity certification is claimed.",
+  "failure_history": [],
+  "test_authority": {
+    "actual": [
+      "Native PostgreSQL row/advisory transaction/append immutability/deferred constraint/forward migration and exact byte/microsecond controls",
+      "Actual Fastify management/buyer auth/idempotency/current ticket/read scope/privacy paths",
+      "Original actor source permissions, exact target configuration parser and complete1-to128actor-length controls",
+      "Existing labor exact rate/cost rows retained, original reply history and privacy receipt projections"
+    ],
+    "synthetic": [
+      "Buyer and staff identities/credential config roles, separate actor strings not real people",
+      "Original payment/order and staff work interval/audit/rate/transfer reason data",
+      "Opaque synthetic platform repair/refund linked identifiers used to test preservation, not verified execution or paid refunds",
+      "Original reply/privacy semantic contents"
+    ],
+    "not_claimed": [
+      "Target human availability, notification/recipient acceptance, staffing organization or identity independence",
+      "Transfer UI/directory/supervisor forced takeover or lost-assignee recovery",
+      "Completion of active linked media repair/refund after actual real handoff",
+      "Real provider/payment/rights/native isolation/device/production/full58 acceptance"
+    ]
+  },
+  "limitations": [
+    "C27/T14 remain partial: this is backend current-assignee handoff and historical receipt only. No transfer form/client/UI, staff directory or recipient approval/notification, forced supervisor takeover, missing-staff recovery, buyer followups or report/appeal attachment workflow.",
+    "Actor/permission/token-hash config is trusted current application policy. Separate tokens/actor names do not prove two independent natural persons or employee availability; aliases/token rotation and credential governance need organization controls. No real credentials changed or exported.",
+    "Former assigned staff with general support:read/evidence privileges retains whatever original global read permission already granted; this only changes current-assignee write gates, not a per-ticket read ACL. Do not claim old staff loses all read access or employee privacy is solved.",
+    "Transfer receipts remain minimal but linkable employee/customer/order metadata after body privacy deletion. Detail/replay closes after withdrawal, but raw table hash/ID/actor/time retention is not anonymization and still requires ACL/legal retention/backups governance.",
+    "Historical replay returns original receipt despite later assignment/config changes and closed state, subject to live caller permissions/privacy, because it performs no write. Consumers must re-read current original ticket to know actual assignee; receipt to_actor is not current assignment or fresh authority.",
+    "Current assigned_at intentionally prevents recipient billing earlier work and former actor late submission; unsubmitted prior work is not inferred or converted to zero. There is no retroactive time-sheet transfer/recovery or refresh of order/deadline/aftercare capacity.",
+    "New DB guard leaves original first CLAIM path intact and does not rewrite previously missing old assignment timestamps. Deferred receipt commit requires exact ticket revision/assignee in same transaction; composing a transfer plus another ticket action inside one manual transaction is not the supported public workflow.",
+    "Tests preserve opaque original synthetic repair/refund links without executing them. Existing runtime remains bound to original staff evidence, but an end-to-end real active repair/refund handoff was not newly certified; actual operational continuity needs separate validation.",
+    "55th migration only isolated schemas. Types/server/preview PASS; both mini builds NOT_RUN/excluded. No browser/UI/native device/real staff/real payment/cloud/sale change. Full local P0 and real external prerequisites remain open."
+  ],
+  "resources": {
+    "database": "Owned native foreground PostgreSQL normally fast-stopped; isolated test schemas/apps/pools closed and original development data preserved;055 isolated schemas only",
+    "browser_tabs": 0,
+    "services": "No persistent deployment"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

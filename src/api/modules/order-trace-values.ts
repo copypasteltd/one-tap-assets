@@ -10,5 +10,5 @@ export function traceId(value:unknown):string|null{return typeof value==='string
 export function traceMoney(value:unknown):string|null{if(typeof value!=='string'||!/^(?:0|[1-9][0-9]{0,18})$/.test(value))return null;return value;}
 export const traceReference=(source:string,value:string)=>'ref_'+sha256(source+':'+value);
 
-const auditActions=new Set(['requestOriginalOrderCompensation','requestPlatformErrorRepair','requestPlatformMediaRefund','PLATFORM_MEDIA_REFUND_REQUESTED','ORDER_CREATED','ORDER_CANCELLED','PAYMENT_CONFIRMED','REFUND_REQUESTED','REFUND_CONFIRMED','DELIVERED','ORDER_STOPPED']);
+const auditActions=new Set(['transferSupportTicket','SUPPORT_TICKET_TRANSFERRED','requestOriginalOrderCompensation','requestPlatformErrorRepair','requestPlatformMediaRefund','PLATFORM_MEDIA_REFUND_REQUESTED','ORDER_CREATED','ORDER_CANCELLED','PAYMENT_CONFIRMED','REFUND_REQUESTED','REFUND_CONFIRMED','DELIVERED','ORDER_STOPPED']);
 export function traceAuditAction(value:unknown):string{return typeof value==='string'&&auditActions.has(value)?value:'UNRECOGNIZED';}
