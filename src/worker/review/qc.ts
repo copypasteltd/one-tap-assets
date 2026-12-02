@@ -22,6 +22,10 @@ import { assertLease, PendingExternal, type StageLease } from '../queue/leases.j
 import type { StageCommit } from '../runtime.js';
 import { validateMediaStageResult } from '../tool-gateway/production-tools.js';
 import { extractEvidenceFrames, FRAME_SAMPLING_POLICY } from './evidence.js';
+import {extractChangeAwareFrames} from './change-evidence.js';
+import {frozenReviewSampling,CHANGE_FRAME_POLICY} from './sampling-policy.js';
+import {verifySamplingEvidence,assertSamplingVisualBudget,type SamplingEvidence} from './sampling-evidence.js';
+import {checkReviewImage} from '../codex/review-images.js';
 import { assertSealedPacket, packetHash, reviewHash, REVIEW_HASH_ALGORITHM } from './packet.js';
 import {nativeAudioQc,nativeQcWrites,nativeQcResources,verifyNativeAudioEvidence,type NativeQcBundle} from './native-audio.js';
 import {plusRenderBinding} from '../../shared/domain/plus-render.js';
@@ -83,8 +87,10 @@ export async function verifySealedEvidence(db: Db, store: ObjectStorage, packet:
   for (const row of rows){
     const bytes=await store.get(row.object_key,30_000_000);
     requireThat(sha256(bytes)===row.sha256,'REVIEW_EVIDENCE_CHANGED','封存审查证据字节已变化',503);
-    if([NATIVE_AUDIO_QC_POLICY,PLUS_VIDEO_QC].includes(packet.qc_policy_version))nativeBytes.set(row.id,bytes);
+    if([NATIVE_AUDIO_QC_POLICY,PLUS_VIDEO_QC].includes(packet.qc_policy_version)||row.kind==='CONTRACT')nativeBytes.set(row.id,bytes);
   }
+  const contracts=rows.filter(r=>r.kind==='CONTRACT');requireThat(contracts.length===1&&nativeBytes.has(contracts[0]!.id),'REVIEW_CONTRACT_MISSING','封存合同缺失或重复',503);
+  verifySamplingEvidence(packet,rows,nativeBytes.get(contracts[0]!.id)!);
   if(packet.qc_policy_version===NATIVE_AUDIO_QC_POLICY)verifyNativeAudioEvidence(packet,rows,nativeBytes);
   if(packet.qc_policy_version===PLUS_VIDEO_QC)verifyPlusVideoEvidence(packet,rows,nativeBytes);
   return rows;
@@ -137,13 +143,21 @@ export class QualityControlService {
       const audio:NativeQcBundle|undefined=native?await nativeAudioQc(this.pool,this.cfg,this.store,context,production.receipt,post.receipt,join(directory,'audio'),signal):undefined;
       const videoBundle=videoEdit?await plusVideoQc(this.cfg,this.store,context,post.receipt,join(directory,'plus-video'),signal):undefined;
       const evidence: ReviewEvidence[] = [];
-      const nativeBytes=native||videoEdit?new Map<string,Buffer>():null;
+      const sampling=frozenReviewSampling(context.contract),samplingEvidence:SamplingEvidence[]=[];
+      if(sampling&&videoBundle?.source_sampling)samplingEvidence.push(videoBundle.source_sampling);
+      let visualCount=0,visualBytes=0;
+      const visual=async(bytes:Buffer,asset_id:string)=>{if(!sampling)return;const inspection=await inspectImage(bytes,30_000_000);
+        await checkReviewImage({asset_id,bytes,sha256:sha256(bytes),width:inspection.width!,height:inspection.height!},context.contract.runtime_binding!.admission);
+        assertSamplingVisualBudget(context.contract,++visualCount,visualBytes+=bytes.length);};
+      const plusSource=plusRenderBinding(context.contract.source);for(const[asset_id,bytes]of photos)if(!plusSource||asset_id!==plusSource.source_artifact_id)await visual(bytes,asset_id);
+      const nativeBytes=native||videoEdit||sampling?new Map<string,Buffer>():null;
       const save = async (kind: ReviewEvidence['kind'], bytes: Buffer, artifactId: string | null, data: Record<string, unknown>, frame: number | null = null,mimeType?:string): Promise<void> => {
         assertMediaAlive(context, signal);
         requireThat(evidence.length < 1000, 'REVIEW_EVIDENCE_LIMIT', '完整审查材料超过容量', 422);
         const digest = sha256(bytes); const evidenceId = `evidence_${hash({ packetId, kind, artifactId, frame, digest }).slice(0, 40)}`;
         const mime = mimeType??(kind === 'CONTRACT' ? 'application/json' : kind === 'COPY' ? 'text/plain; charset=utf-8' : 'image/png');
         const key = `${context.tenantId}/review/${context.orderId}/${packetId}/${evidenceId}`;
+        if(kind==='VIDEO_FRAME'||kind==='CANDIDATE_IMAGE')await visual(bytes,evidenceId);
         if (await this.store.exists(key)) requireThat(sha256(await this.store.get(key, 30_000_000)) === digest,
           'REVIEW_EVIDENCE_CHANGED', '已有封存证据不能覆盖重建', 503);
         else await writePrivateObject(this.pool, this.store, { tenantId: context.tenantId, ownerId: context.ownerId,
@@ -165,10 +179,12 @@ export class QualityControlService {
           const inspection = artifact.spec.inspection;
           requireThat('frames' in inspection && inspection.frames, 'REVIEW_VIDEO_INVALID', '缺少实际视频帧数', 503);
           const boundaries = [...context.snapshot.timeline.shots.flatMap(s => [s.start_frame, s.end_frame - 1]),...(audio?.caption_frames??[]),...(videoBundle?.caption_frames??[])];
-          const frames = await extractEvidenceFrames(this.cfg, path, join(directory, artifact.id), inspection.frames, boundaries, context.snapshot.deadline_at, signal);
+          const changed=sampling?await extractChangeAwareFrames(this.cfg,path,join(directory,artifact.id),inspection.frames,boundaries,context.snapshot.deadline_at,signal,sampling):null;
+          const frames=changed?.frames??await extractEvidenceFrames(this.cfg,path,join(directory,artifact.id),inspection.frames,boundaries,context.snapshot.deadline_at,signal);
+          if(changed)samplingEvidence.push({purpose:'OUTPUT_VIDEO',artifact_id:artifact.id,boundaries,proof:changed.proof});
           for (const frame of frames) {
             await inspectImage(frame.bytes);
-            await save('VIDEO_FRAME', frame.bytes, artifact.id, { sampling_policy: FRAME_SAMPLING_POLICY, actual_frames: inspection.frames }, frame.index);
+            await save('VIDEO_FRAME', frame.bytes, artifact.id, { sampling_policy: sampling?CHANGE_FRAME_POLICY:FRAME_SAMPLING_POLICY, actual_frames: inspection.frames }, frame.index);
           }
         } else await save(artifact.spec.kind === 'image' ? 'CANDIDATE_IMAGE' : 'COPY', bytes, artifact.id, { slot_id: artifact.slot_id });
       }
@@ -177,7 +193,8 @@ export class QualityControlService {
       if(videoBundle)for(const item of videoBundle.files)await save(item.kind,item.bytes,item.artifact_id,
         {plus_video_binding_hash:hash(videoEdit)},null,item.mime_type);
       await save('CONTRACT', Buffer.from(JSON.stringify({ version: policy, snapshot: context.snapshot, profile: context.contract.profile,
-        creative_plan: context.contract.creative, resources: context.snapshot.resource_versions, sampling_policy: FRAME_SAMPLING_POLICY,
+        creative_plan: context.contract.creative, resources: context.snapshot.resource_versions, sampling_policy: sampling?CHANGE_FRAME_POLICY:FRAME_SAMPLING_POLICY,
+        ...(sampling?{review_sampling:sampling,sampling_evidence:samplingEvidence}:{}),
         ...(plus?{plus_render:{binding:plus,user_input_status:'USER_PROVIDED_UNVERIFIED',review_instruction:'核对所选原图、裁切、完整文字与规格。用户品牌/事实仅是补充，必须由原商品证据支持，不能提升为观察事实；源图的AI属性须保留。'}}:{}),
         ...(videoEdit?{plus_video:{binding:videoEdit,user_input_status:'USER_PROVIDED_UNVERIFIED',review_instruction:'逐项核对原片选段、裁切、真实封面和定时字幕；SUBTITLE必须与实际声音一致，ON_SCREEN_COPY须符合商品证据。保留声音时两位复核者须消费已结算的独立听音。'}}:{}),
         ...(context.repair?{repair_binding:{authorization_id:context.repair.authorization_id,source_packet_id:context.repair.source_packet_id,
@@ -195,6 +212,7 @@ export class QualityControlService {
         production_thread_ids: identities.map(i => i.thread_id), production_process_refs: identities.map(i => i.process_ref),
         reports: [], deterministic_pass: true, evidence_complete: true, unknown_paid_calls: 0, publication_decision: 'PENDING' };
       packet.packet_hash = packetHash(packet); assertSealedPacket(packet); assertMediaAlive(context, signal);
+      if(sampling&&nativeBytes){const contract=evidence.find(e=>e.kind==='CONTRACT')!;verifySamplingEvidence(packet,evidence,nativeBytes.get(contract.id)!);}
       if(native&&nativeBytes)verifyNativeAudioEvidence(packet,evidence,nativeBytes);
       if(videoEdit&&nativeBytes)verifyPlusVideoEvidence(packet,evidence,nativeBytes);
       return async db => {
@@ -220,6 +238,12 @@ export class QualityControlService {
           for(const item of [...production.receipt.artifacts,...post.receipt.artifacts,...evidence])
             requireThat(sha256(await this.store.get(item.object_key,512000000))===item.sha256,'REVIEW_EVIDENCE_CHANGED','视频编辑候选或封存文件已变化',503);
         }
+        if(sampling){
+          await nativeQcWrites(db,context,[...production.receipt.artifacts,...post.receipt.artifacts,...evidence]);
+          for(const item of [...production.receipt.artifacts,...post.receipt.artifacts,...evidence])
+            requireThat(sha256(await this.store.get(item.object_key,512000000))===item.sha256,'REVIEW_EVIDENCE_CHANGED','变化取帧候选或封存文件在提交前已变化',503);
+          const contract=evidence.find(e=>e.kind==='CONTRACT')!;verifySamplingEvidence(packet,evidence,await this.store.get(contract.object_key,30000000));
+        }
         requireThat(await unsettledOrderCalls(db, context) === 0, 'QC_PAID_CALL_UNRESOLVED', '提交时仍有未决付费调用', 409);
         for (const old of [production, post]) {
           const current = await operationArtifacts(db, context, old.operation.phase);
@@ -238,6 +262,7 @@ export class QualityControlService {
             order_id: context.orderId, artifact_id: artifact.id, ruleset_version: policy, decision: 'PASS',
             data: { packet_id: packetId, packet_hash: packet.packet_hash, sha256: artifact.sha256, inspection: artifact.spec.inspection,
               checked: ['FULL_DECODE', 'EXACT_SLOTS', 'SPEC', 'SOLD_PROVENANCE', 'RESOURCE_LICENSE', 'FULL_TIMELINE_EVIDENCE',
+                ...(sampling?['FROZEN_RGB_TILE_SCAN','ALL_DETECTED_CHANGE_NEIGHBORS','ORIGINAL_VISUAL_CAPACITY']:[]),
                 ...(audio?['FULL_NATIVE_TRACK','ORIGINAL_SETTLED_ASR','RECONSTRUCTED_NATIVE_MIX','CAPTION_TIMECODE_FRAMES']:[]),
                 ...(videoEdit?['ORIGINAL_VIDEO_SELECTION','CAPTION_TIMELINE','AUDIO_MODE','ACTUAL_FIRST_FRAME_COVER']:[])],
               semantic_review: 'PENDING',...(audio||videoBundle?.files.some(f=>f.kind==='NATIVE_AUDIO')?{independent_listening:'REQUIRED'}:{}) } });

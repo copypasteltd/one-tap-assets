@@ -8,6 +8,7 @@ import type { FrozenContract, Snapshot } from './snapshot.js';
 import {frozenNativeAudio,verifyNativeAudioLive} from '../audio/contract.js';
 import {frozenOrderListening} from '../audio/listening-contract.js';
 import {frozenAiDisclosure} from './disclosure.js';
+import {frozenReviewSampling} from '../review/sampling-policy.js';
 import {plusWorkBinding} from '../../shared/domain/plus-work.js';
 import {verifyPlusRenderSource} from '../../api/modules/plus-render-source.js';
 import {repairExecutionContext,type RepairContext} from '../repair/context.js';
@@ -42,6 +43,8 @@ export async function executionContext(db: pg.Pool | pg.PoolClient, tenantId: st
   requireThat(hash(body) === profile_hash, 'PROFILE_HASH_MISMATCH', '商品档案摘要不一致', 503);
   validateCreativePlan(contract.creative, contract.profile, contract.source);
   frozenAiDisclosure(contract);
+  const sampling=frozenReviewSampling(contract);
+  requireThat(snapshot.review_sampling_hash===(sampling?hash(sampling):undefined),'EXECUTION_SAMPLING_MISMATCH','取帧策略与原订单快照不一致',503);
   const plus=plusWorkBinding(contract.source);if(plus)await verifyPlusRenderSource(db,tenantId,order.owner_id,plus);
   const audio=frozenNativeAudio(contract);
   const listening=frozenOrderListening(contract);

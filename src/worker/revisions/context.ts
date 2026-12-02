@@ -16,6 +16,7 @@ import {validateGenerationExecution} from '../generation/contracts.js';
 import {verifyNativeAudioLive} from '../audio/contract.js';
 import {frozenOrderListening} from '../audio/listening-contract.js';
 import {checkImageText} from './image-text.js';
+import {frozenReviewSampling} from '../review/sampling-policy.js';
 
 export interface RevisionRow {
   id:string;tenant_id:string;owner_id:string;order_id:string;state:DTO<'Revision'>['state'];deadline_at:Date;input_hash:string;
@@ -75,6 +76,7 @@ export async function deliveredSource(db:Db,tenantId:string,orderId:string,owner
     && snapshot.data.photo_set_hash===contract.photo_set_hash && snapshot.data.engine===contract.source.engine && snapshot.data.variant_id===contract.source.variant_id
     && hash(snapshot.data.codex_contract)===hash(contract.codex_contract) && hash(snapshot.data.resource_versions)===hash(contract.resource_versions)
     && hash(snapshot.data.model_versions)===hash(contract.model_versions)
+    && snapshot.data.review_sampling_hash===(frozenReviewSampling(contract)?hash(contract.review_sampling):undefined)
     && snapshot.data.revision_policy_hash===hash(policy),'EXECUTION_SNAPSHOT_MISMATCH','原订单执行快照与修改合同不一致',503);
   const product=await db.query(`SELECT id FROM product_drafts WHERE tenant_id=$1 AND owner_id=$2 AND id=$3 AND deleted_at IS NULL AND expires_at>clock_timestamp()`,
     [tenantId,ownerId,contract.product.product_id]);requireThat(product.rowCount===1,'MEDIA_REVOKED','原商品输入已删除或过期',410);

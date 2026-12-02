@@ -1,0 +1,468 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T06:10:44.241Z",
+  "scope": "NEW_SOLD_FROZEN_RGB_TILE_CHANGE_SUPPLEMENT_WITH_ORIGINAL_VISUAL_BOUNDS",
+  "base_commit": "1ddc207f3c106f37a5fabe8191b68626642dfc18",
+  "source_set_hash": "0fdfc0bd1630d2cf37736175ea05ebb281ede92ecefdb59f4642d6979ae5524c",
+  "source_files_total": 654,
+  "source_files": [
+    {
+      "path": "src/api/modules/commerce.ts",
+      "sha256": "d4328ba6b0b2798abdaecb395dfc9358bed6e37a826001d90291dc9946f3deb0"
+    },
+    {
+      "path": "src/worker/compiler/order-context.ts",
+      "sha256": "24c242e46e6c49b2db4b9814a2299e06e9cd366b32769f6934c454a432420213"
+    },
+    {
+      "path": "src/worker/compiler/snapshot.ts",
+      "sha256": "ef3b71580d723e0570ec973708e0b7737a8efa7b7a2209d37e43583397c00a41"
+    },
+    {
+      "path": "src/worker/review/change-evidence.ts",
+      "sha256": "f423715cb7223bce51958273f9a8074c8964f5aad22c09c596ac658ef72885e3"
+    },
+    {
+      "path": "src/worker/review/frame-changes.ts",
+      "sha256": "a18deea42bf0d0f50e69ce5c6bbdd486bae9c36119baefe6feb5263a6da6dfcc"
+    },
+    {
+      "path": "src/worker/review/plus-video.ts",
+      "sha256": "74eda3c1581eaee75a4118aada78db1e56ba642c049b68a18103113592da9540"
+    },
+    {
+      "path": "src/worker/review/qc.ts",
+      "sha256": "ebf3bded54522b152d54f4ea18889a8ff9ee2b6fe031bf63e052a69928114f08"
+    },
+    {
+      "path": "src/worker/review/sampling-evidence.ts",
+      "sha256": "8038d3d55e36de0e0669f48ad429e1df1c74e086869ca092c76a1497074b8c4d"
+    },
+    {
+      "path": "src/worker/review/sampling-policy.ts",
+      "sha256": "c39a8ec6b5c29c4eb50161fe5eeaf7ecb97b3bd58a334d149f16e643a80784ee"
+    },
+    {
+      "path": "src/worker/revisions/context.ts",
+      "sha256": "29aa75e366823221ef1688702c5d9433fc81b5ca00d1dc703b58bab754292d5f"
+    },
+    {
+      "path": "tests/integration/risk-sampling-qc.test.ts",
+      "sha256": "96a67a8fa78d6755ae58aebf21f309bfc52f4a80cc1414e2f0b614542f56cd96"
+    },
+    {
+      "path": "tests/integration/risk-sampling.test.ts",
+      "sha256": "7b683af1fa2c82925dbd7666957fa2625b2271c57a76a24ab3f4c0ab5f9212d8"
+    },
+    {
+      "path": "tests/unit/risk-sampling.test.ts",
+      "sha256": "4001da2a30d62fe65b84361f3246ad5467a60587182eedf1bf36ec2a0403cb06"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/execution-snapshot.schema.json",
+      "sha256": "4322020530747496a609fb8249021f3d1333f20dfd61b87263a8768f3f02ff33"
+    }
+  ],
+  "build_id": "2026-12-02T05-41-46-372Z-4e856072",
+  "checks": {
+    "unit": {
+      "name": "unit-final",
+      "path": "docs/verification/risk-sampling-2026-12-02/unit-final.json",
+      "sha256": "58791551e24a698824cb7a3637bbfb3d68ce49ccc151f793bc9720bcf3fc0648",
+      "start_time": 1796190090531,
+      "success": true,
+      "tests": 26,
+      "passed": 26,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    "native": {
+      "name": "native-final-recheck",
+      "path": "docs/verification/risk-sampling-2026-12-02/native-final-recheck.json",
+      "sha256": "03a8b7f9c801180acaa156d6f77d941541e29d3480cd1518abf35e42a10445c7",
+      "start_time": 1796190964803,
+      "success": true,
+      "tests": 36,
+      "passed": 36,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    "initial_native_candidate": {
+      "name": "native-final",
+      "path": "docs/verification/risk-sampling-2026-12-02/native-final.json",
+      "sha256": "901998c7170aaf3195d7cd29d837c3de03f9ff348af5e990b49b6cc03c3a3251",
+      "start_time": 1796190090400,
+      "success": false,
+      "tests": 7,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "failed_suite_count": 1
+    },
+    "types": "PASS",
+    "build": {
+      "status": "PARTIAL_PASS_ALIPAY_TIMEOUT",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "TIMEOUT"
+        },
+        {
+          "name": "douyin",
+          "status": "PASS",
+          "artifact_validation": {
+            "status": "PASS",
+            "page_count": 17,
+            "file_count": 70,
+            "javascript_files_parsed": 22,
+            "local_dependencies_checked": 21,
+            "project_configuration": "project.config.json",
+            "host_launch_verified": false,
+            "real_device_verified": false
+          }
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 136976,
+          "log_path": "runtime/delivery-builds/2026-12-02T05-41-46-372Z-4e856072/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 3583,
+          "log_path": "runtime/delivery-builds/2026-12-02T05-41-46-372Z-4e856072/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T05-41-46-372Z-4e856072\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T05-41-46-372Z-4e856072\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 40982,
+          "log_path": "runtime/delivery-builds/2026-12-02T05-41-46-372Z-4e856072/preview.log",
+          "log_sha256": "86728b68d5c659be237af002d7b20d7de6e0a63d9074b4a7336f4f218702bd4e"
+        },
+        {
+          "task": "build:alipay",
+          "command": "node scripts/build-mini.cjs alipay",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "alipay"
+          ],
+          "shell": false,
+          "status": "TIMEOUT",
+          "exit_code": 1,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 362181,
+          "log_path": "runtime/delivery-builds/2026-12-02T05-41-46-372Z-4e856072/alipay.log",
+          "log_sha256": "4a9e92cd872267b7c666f951719a287ff73311b07039818969e11a9cece88b33"
+        },
+        {
+          "task": "build:douyin",
+          "command": "node scripts/build-mini.cjs tt",
+          "argv": [
+            "scripts/build-mini.cjs",
+            "tt"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 360000,
+          "elapsed_ms": 155422,
+          "log_path": "runtime/delivery-builds/2026-12-02T05-41-46-372Z-4e856072/douyin.log",
+          "log_sha256": "f52a09deb65e70c4dc4a8acd875e469851356e0d4ca5ba2cdb02080a20f79a05"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/risk-sampling-2026-12-02/build-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/risk-sampling-2026-12-02/build-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "build:server",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/risk-sampling-2026-12-02/build-exec.log.txt",
+          "sha256": "86728b68d5c659be237af002d7b20d7de6e0a63d9074b4a7336f4f218702bd4e",
+          "task": "exec",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/risk-sampling-2026-12-02/build-build-alipay.log.txt",
+          "sha256": "4a9e92cd872267b7c666f951719a287ff73311b07039818969e11a9cece88b33",
+          "task": "build:alipay",
+          "status": "TIMEOUT"
+        },
+        {
+          "path": "docs/verification/risk-sampling-2026-12-02/build-build-douyin.log.txt",
+          "sha256": "f52a09deb65e70c4dc4a8acd875e469851356e0d4ca5ba2cdb02080a20f79a05",
+          "task": "build:douyin",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/risk-sampling-2026-12-02/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/risk-sampling-2026-12-02/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/risk-sampling-2026-12-02/types-attempt3.log.txt",
+          "sha256": "c1eb892d79523eab50e19f632f6a392319b66ee831fdc91bc5de0269d559e369",
+          "task": "independent-typecheck",
+          "status": "FAIL_TEST_TUPLE_TYPE"
+        },
+        {
+          "path": "docs/verification/risk-sampling-2026-12-02/types-attempt4.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/risk-sampling-2026-12-02/types-attempt5.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        },
+        {
+          "path": "docs/verification/risk-sampling-2026-12-02/types-final.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "task": "independent-typecheck",
+          "status": "PASS"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "external_paid_provider_or_payment": false
+  },
+  "implementation": {
+    "C19": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: new quotes freeze all-confirmed-frame96x96 RGB tile change supplement, retain original uniform/boundary/scene frames, include every detected change and neighbors or reject capacity. This is not subject/ROI/OCR/semantic risk detection or real quality threshold admission.",
+    "T11": "PARTIAL: deterministic local-change evidence supplement and immutable proof/visual-budget checks implemented. Subject/semantic risk calibration, true high-risk100-set/false-positive results, native Chinese sound/caption/lip-sync and real quality still open."
+  },
+  "migration": {
+    "added": null,
+    "published_migrations_unchanged": 50,
+    "main_development_schema_or_production_migrated": false
+  },
+  "contracts": {
+    "snapshot_schema": "assets/development/v1.1/contracts/execution-snapshot.schema.json",
+    "optional_field_added": "review_sampling_hash",
+    "schema_additions": 0,
+    "new_routes": 0,
+    "old_schema_and_delivery_bytes_retained": "docs/verification/history/risk-sampling-2026-12-02/index.json",
+    "all_other_public_contracts_unchanged": true,
+    "new_quotes_only": true,
+    "old_sold_contracts_or_sealed_packets_upgraded": false,
+    "new_contract_property": "review_sampling",
+    "policies": [
+      "YPCC-RGB-TILE-CHANGE-1",
+      "YPCC-FULL-TIMELINE-1S-SCENE-025-RGBTILE-1",
+      "YPCC-SELECTED-RANGE-1S-SCENE-025-RGBTILE-1"
+    ]
+  },
+  "algorithm": {
+    "domain": "96x96 RGB24 bilinear whole-frame thumbnail;6x6 tiles, not inferred object or text regions",
+    "width": 96,
+    "height": 96,
+    "channels": 3,
+    "tiles": 36,
+    "tile_pixels": 256,
+    "pixel_delta": 48,
+    "adjacent_tile_mean": 12,
+    "adjacent_changed_pixels": 16,
+    "second_anchor_mean": 24,
+    "second_anchor_changed_pixels": 32,
+    "neighbor_radius": 1,
+    "all_confirmed_frames_required": true,
+    "scan_max_frames": 3600,
+    "scan_max_bytes": 100000000,
+    "max_selected_png_frames": 900,
+    "max_selected_png_bytes": 128000000,
+    "source_max_bytes": 512000000,
+    "raw_retained": false,
+    "raw_hash_retained": true
+  },
+  "asserted_boundaries": [
+    "FreezeReviewSampling runs only during a new video quote; it binds the completed original plan_hash and exact thresholds/capacities. Known complete target>3600 frames refuses presale. Existing contracts with absent field continue the original legacy extractor; no historical strategy overwrite.",
+    "Execution snapshot optional policy hash commits the full new-sold contract. Original execution, repair/aftercare context and sealed snapshot hash checks reject changed/removed strategy; no old budget/call/token/tool/deadline replenishment.",
+    "RGB scan decodes exactly all confirmed range frames, checks fixed byte length and source digest before/after, honors abort/original absolute deadline/native120s cap. Source is hashed in64KiB chunks and raw data read with stable file stats/bounds; temporary raw scan folder removed on success/failure.",
+    "Adjacent-frame and original second-anchor integer RGB tile differences identify transitions. Every detected index plus previous/current/next are unioned with original every-second/last/planned boundaries, then the unchanged scene>0.25 extractor adds actual PNG frames. No ranking/thinning/reduced scene rule or frame omission to fit capacity.",
+    "Selected source ranges trim before scanning; absolute source indices/timecodes and selected boundary/last frames remain. Outside-range changes never become source evidence for this choice.",
+    "Evidence closure binds policy/source/frame count/range/full raw hash/required indices/all detected tile and neighbor indices and actual selected PNG SHA/timecodes. Each output video and Plus selected original source need one closure; missing/mutated frames, proof or snapshot-policy removal rejects sealing/reading.",
+    "Snapshot/output list/slot/kind/SHA must match all packet outputs, so changing/removing the video kind cannot bypass its closure. Submitted QC rereads original candidate and actual evidence bytes and current registered private writes before commit.",
+    "New-policy QC prechecks each original/output/reference/frame PNG against original per-image pixels/bytes and cumulative max_images/total bytes/minimum image-token bound. Capacity shortage fails before a new packet; full context/request/cumulative cost still checked by original inference gateway. No automatic reduced detail, extra provider/ASR/listening/role purchase.",
+    "A single32x32 localized frame15 patch in384x384 real MP4 is absent from legacy1s/scene evidence but present with14/15/16 under new policy; actual PNG RGB is inspected and all old selected indices remain. Pixel-domain positions, gradual anchor control and near-equal-luma chromatic changes tested.",
+    "Dense changes/more-than900 evidence, incomplete/extra raw byte counts, known scan overflow, wrong source, abort/deadline, missing proof or dropped risk PNG fail closed. Detection thresholds/legacy tests/timeouts were never relaxed.",
+    "Actual new-sold photo media/QC seals risk frames, complete images are fed to read-only material and no semantic report is invented. Changed actual output bytes after scan refuse QC commit and no packet persists; exact original bytes permit only retry of that same commit. Original contract/budget/deadline remain.",
+    "Plus source/result proof policy switches only on frozen hash. Independent full original/final WAV/listening and true private source rights stay required; source trim/captions/sound choices and parent manifest not changed.",
+    "Old QC/Plus range/native audio-repair/aftercare code retains its original sold strategy. SAMPLE continues its original extractor; no claim that every old or community sample has the new change scan.",
+    "All50 existing migrations and original business APIs unchanged. Snapshot schema adds only an optional64-hex digest; original schema archived. No new paid flags, UI/browser/device/production deployment or sales."
+  ],
+  "attempts": [
+    {
+      "name": "unit-attempt1",
+      "path": "docs/verification/risk-sampling-2026-12-02/unit-attempt1.json",
+      "sha256": "080505c56759dbe32ec9993e18332522c9d4584332f094363694b57e5129a0f6",
+      "start_time": 1796166262392,
+      "success": true,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    {
+      "name": "native-attempt1",
+      "path": "docs/verification/risk-sampling-2026-12-02/native-attempt1.json",
+      "sha256": "4cbb151fb8c53023fafba90eefc8704368140ac644e65ae313872fe315e3e118",
+      "start_time": 1796166262391,
+      "success": true,
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    {
+      "name": "qc-attempt1",
+      "path": "docs/verification/risk-sampling-2026-12-02/qc-attempt1.json",
+      "sha256": "5105ee0f4efdab16c31250587acf4db3a6964862ed6b027392e977a54871748d",
+      "start_time": 1796166410447,
+      "success": true,
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    {
+      "name": "plus-attempt1",
+      "path": "docs/verification/risk-sampling-2026-12-02/plus-attempt1.json",
+      "sha256": "dfaf13f3a6354d1b4ca9a057c64ef0975fcf166cd13f2b92719a05af4eb88631",
+      "start_time": 1796166602939,
+      "success": true,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "pending": 0,
+      "failed_suite_count": 0
+    },
+    {
+      "name": "native-final",
+      "path": "docs/verification/risk-sampling-2026-12-02/native-final.json",
+      "sha256": "901998c7170aaf3195d7cd29d837c3de03f9ff348af5e990b49b6cc03c3a3251",
+      "start_time": 1796190090400,
+      "success": false,
+      "tests": 7,
+      "passed": 0,
+      "failed": 1,
+      "pending": 0,
+      "failed_suite_count": 1
+    }
+  ],
+  "attempt_source_authority": "Final unit/current build and final original-timeout recheck bind frozen source. Early native/QC/Plus passes retain only their executed scope and timing; no full intermediate source snapshot claimed. Initial final native failure is not overwritten by recheck.",
+  "failure_history": [
+    "Independent typecheck attempt3 failed on test loop arrays inferred as number|undefined; corrected test arrays to readonly tuples without changing application assertions or budgets.",
+    "First selected final native run failed in the original review-qc beforeEach preparation at the existing60000ms hook limit, before its QC assertion; unexecuted cases/pending retained. Root cause not proven. The same frozen candidate selected command was rerun once without parallel compilation, under unchanged hook/test/native deadlines and assertions. Later PASS is not proof of the first failure cause.",
+    "Alipay current native build hit its existing360000ms command cap. Type/server/preview/Douyin passed, full build remains failed/partial. No retry or higher timeout and no previous Alipay output included in the new package."
+  ],
+  "test_authority": {
+    "actual": [
+      "native FFmpeg raw RGB decode/all-confirmed-frame byte count and actual MP4/PNG inputs",
+      "actual legacy-vs-change-supplement single-frame local patch comparison and RGB pixel inspection",
+      "native PostgreSQL/private object writes/immutable snapshots and QC commit rollback/retry",
+      "new quote Plus range/original sound or explicit mute with actual full audio/visual evidence",
+      "original-timeout selected QC/repair/revision compatibility recheck"
+    ],
+    "synthetic": [
+      "self-drawn colored product/video images and small transient patch as detector controls",
+      "role/model vision/semantic PASS/usage and buyer payment metadata",
+      "native role isolation process identities and licences in protocol fixtures"
+    ],
+    "not_claimed": [
+      "subject tracking/segmentation/true text-brand-small-label ROI or semantic full-frame review",
+      "validated real threshold/quality/F41/F55 acceptance or high-risk100-set false-positive results",
+      "all movement/lighting sequences fitting original image/token/cost/deadline budget",
+      "raw thumbnail stream retained for independent later recomputation",
+      "real provider/payment/licence/OS-isolation/native-device/cloud/full58 acceptance"
+    ]
+  },
+  "resources": {
+    "database": "Owned native foreground PostgreSQL normally stopped after selected checks; original development data preserved, test schemas cleaned",
+    "browser_tabs": 0,
+    "services": "selected apps/pools/role children closed; no persistent deployment"
+  },
+  "limitations": [
+    "C19/T11 remain partial. Thresholded low-resolution tile changes are nonsemantic sampling candidates, neither defect判决 nor trustworthy absence of defects. Very small/low-contrast/subpixel changes can be missed; lighting/motion/captions can trigger false positives.",
+    "900 selected frames and original vision/token/bytes/cost/absolute deadline stay bounded. Vigorous motion may reject an otherwise valid new order rather than thin frames; capacity/fee admission remains separate.",
+    "Only raw stream hash and producer closure are retained; raw thumbnails are discarded after extraction. Later verification checks closure/actual selected PNGs but does not independently rerun all pixel/scene thresholds.",
+    "Legacy and SAMPLE retain their original extractors, and no historical order/packet is certified as having the new scan.",
+    "Initial selected native hook timeout remains failed. Current build partial with Alipay TIMEOUT, not all-four-pass. Package includes only successful current server/preview/Douyin outputs and complete source, no old Alipay binaries.",
+    "Real semantic quality/calibration/Chinese audio-lip-caption thresholds/providers/rights/host-device and full58/product/production still open; paid/cloud/sales remain disabled."
+  ],
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

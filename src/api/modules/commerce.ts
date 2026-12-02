@@ -29,6 +29,7 @@ import {PLUS_VIDEO_VERSION,PLUS_VIDEO_QC,plusVideoNeedsListening} from '../../sh
 import {freezeOrderListening,verifyListeningLive} from '../../worker/audio/listening-contract.js';
 import {verifyPlusRenderSource} from './plus-render-source.js';
 import {checkPlusVideoReviewCapacity} from '../../worker/review/plus-video-capacity.js';
+import {freezeReviewSampling} from '../../worker/review/sampling-policy.js';
 export { requestRefundInternal } from './refunds.js';
 
 export async function createQuote(db: Db, cfg: Config, p: Principal, request: DTO<'QuoteRequest'>): Promise<DTO<'Quote'>> {
@@ -97,6 +98,7 @@ export async function createQuote(db: Db, cfg: Config, p: Principal, request: DT
   }
   contract.revision_policy=freezeRevisionPolicy(contract,skill.payload.variant_id);
   freezeAiDisclosure(contract);
+  freezeReviewSampling(contract);
   requireThat(creativePlanHash(contract.creative)===contract.plan_hash,'PLAN_CHANGED','报价的完整文案与原规划摘要不一致',409);
   validateCreativePlan(contract.creative,contract.profile,contract.source);
   await validatePlanLayout(contract.creative,contract.source,contract.request.preset_id,font,contract.ai_disclosure_contract);

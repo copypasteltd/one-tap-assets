@@ -13,11 +13,14 @@ import {compareEncodedMix} from '../media/native-audio-post.js';
 import {extractEvidenceFrames,requiredEvidenceFrameIndices,RANGE_FRAME_SAMPLING_POLICY,type EvidenceFrame} from './evidence.js';
 import {nativeReviewWav} from './native-audio.js';
 import type {ReviewEvidence} from './qc.js';
+import {frozenReviewSampling,CHANGE_RANGE_POLICY} from './sampling-policy.js';
+import {extractChangeAwareFrames} from './change-evidence.js';
+import type {SamplingEvidence} from './sampling-evidence.js';
 
 const VERSION='YPCC-PLUS-VIDEO-EVIDENCE-2';
 const LEGACY_VERSION='YPCC-PLUS-VIDEO-EVIDENCE-1';
 type Kind='NATIVE_AUDIO'|'FINAL_AUDIO'|'CAPTION_SCRIPT'|'AUDIO_QC';
-export interface PlusVideoQcBundle{files:{kind:Kind;bytes:Buffer;artifact_id:string|null;mime_type:string}[];source_frames:EvidenceFrame[];caption_frames:number[]}
+export interface PlusVideoQcBundle{files:{kind:Kind;bytes:Buffer;artifact_id:string|null;mime_type:string}[];source_frames:EvidenceFrame[];caption_frames:number[];source_sampling?:SamplingEvidence}
 export function plusVideoCaptionFrames(b:PlusVideoBinding):number[]{
   return [...new Set(b.settings.captions.flatMap(c=>[c.start_frame,Math.floor((c.start_frame+c.end_frame-1)/2),c.end_frame-1]))].sort((a,b)=>a-b);
 }
@@ -35,8 +38,9 @@ export async function plusVideoQc(cfg:Config,store:ObjectStorage,c:ExecutionCont
     'PLUS_SOURCE_BYTES_CHANGED','原片审查来源已变化',503);
   const sourcePath=join(directory,'source.mp4');await writeFile(sourcePath,source,{flag:'wx'});
   const caption_frames=plusVideoCaptionFrames(b);
-  const source_frames=await extractEvidenceFrames(cfg,sourcePath,join(directory,'source-frames'),b.source_frames,
-    caption_frames.map(n=>n+b.settings.trim.start_frame),c.snapshot.deadline_at,signal,b.settings.trim);
+  const sampling=frozenReviewSampling(c.contract),boundaries=caption_frames.map(n=>n+b.settings.trim.start_frame);
+  const changed=sampling?await extractChangeAwareFrames(cfg,sourcePath,join(directory,'source-frames'),b.source_frames,boundaries,c.snapshot.deadline_at,signal,sampling,b.settings.trim):null;
+  const source_frames=changed?.frames??await extractEvidenceFrames(cfg,sourcePath,join(directory,'source-frames'),b.source_frames,boundaries,c.snapshot.deadline_at,signal,b.settings.trim);
   const script=Buffer.from(JSON.stringify({version:VERSION,binding_hash:hash(b),
     target_frames:c.snapshot.timeline.target_frames,captions:b.settings.captions,user_input_status:'USER_PROVIDED_UNVERIFIED',
     instruction:'SUBTITLE须与实际声音逐句核对；ON_SCREEN_COPY是画面文案，仍须核对商品证据。没有自动转写或已验证台词的承诺。'}));
@@ -56,12 +60,12 @@ export async function plusVideoQc(cfg:Config,store:ObjectStorage,c:ExecutionCont
   }
   files.push({kind:'AUDIO_QC',artifact_id:video.id,mime_type:'application/json',bytes:Buffer.from(JSON.stringify({version:VERSION,binding_hash:hash(b),
     snapshot_hash:c.snapshotHash,source_sha256:b.source_sha256,encoded_video_sha256:video.sha256,target_frames:c.snapshot.timeline.target_frames,
-    source_review:{sampling_policy:RANGE_FRAME_SAMPLING_POLICY,range:b.settings.trim,source_frames:b.source_frames,
+    source_review:{sampling_policy:sampling?CHANGE_RANGE_POLICY:RANGE_FRAME_SAMPLING_POLICY,range:b.settings.trim,source_frames:b.source_frames,
       frames:source_frames.map(f=>({index:f.index,time_ms:f.timeMs,sha256:sha256(f.bytes)}))},
     audio_mode:b.settings.audio_mode,source_has_audio:b.source_has_audio,comparison,caption_script_sha256:sha256(script),
     files:files.map(f=>({kind:f.kind,sha256:sha256(f.bytes),size_bytes:f.bytes.length})),semantic_review:'PENDING',
     independent_listening:plusVideoNeedsListening(c.contract.source)?'REQUIRED':'NOT_APPLICABLE'}))});
-  return {files,source_frames,caption_frames};
+  return {files,source_frames,caption_frames,...(changed?{source_sampling:{purpose:'PLUS_VIDEO_SOURCE_REFERENCE' as const,artifact_id:null,boundaries,proof:changed.proof}}:{})};
 }
 export function verifyPlusVideoEvidence(packet:DTO<'ReviewPacket'>,rows:ReviewEvidence[],bytes:Map<string,Buffer>):void{
   const unique=(kind:string)=>{const list=rows.filter(r=>r.kind===kind);requireThat(list.length===1&&bytes.has(list[0]!.id),
@@ -87,7 +91,7 @@ export function verifyPlusVideoEvidence(packet:DTO<'ReviewPacket'>,rows:ReviewEv
   if(report.version===VERSION){
     const source=report.source_review as {sampling_policy:string;range:unknown;source_frames:number;frames:{index:number;time_ms:number;sha256:string}[]}|undefined;
     const references=rows.filter(r=>r.kind==='CANDIDATE_IMAGE'&&r.data.purpose==='PLUS_VIDEO_SOURCE_REFERENCE').sort((a,c)=>a.frame_index!-c.frame_index!);
-    requireThat(source?.sampling_policy===RANGE_FRAME_SAMPLING_POLICY&&hash(source.range)===hash(b.settings.trim)&&source.source_frames===b.source_frames
+    requireThat(source?.sampling_policy===(contract.snapshot.review_sampling_hash?CHANGE_RANGE_POLICY:RANGE_FRAME_SAMPLING_POLICY)&&hash(source.range)===hash(b.settings.trim)&&source.source_frames===b.source_frames
       &&Array.isArray(source.frames)&&source.frames.length===references.length&&new Set(source.frames.map(f=>f.index)).size===source.frames.length,
       'PLUS_VIDEO_SOURCE_EVIDENCE_INVALID','原片参考帧的选段、策略或数量与冻结合同不一致',503);
     for(const [i,frame] of source.frames.entries()){

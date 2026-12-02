@@ -1,5 +1,13 @@
 # 更新记录 / Changelog
 
+## 2026-12-02 — New-sold RGB change sampling / 持续构建第十一批
+
+- 新video quote冻结review_sampling、snapshot可选hash，原计划/阈值/预算/截止不改，旧订单/旧封存/SAMPLE不自动升级。 / No new route, schema identity, paid flag or migration.
+- 原96×96全帧RGB分块相邻/秒锚点变化及邻帧补证，原每秒/边界/scene不减，原片确认选段保留绝对时间；容量不足拒绝不抽稀/增购。 / Thumbnail-domain transitions are not subject, OCR or semantic defect detection.
+- 封存原视频/策略/检测索引/PNG闭包，新QC提交与读取/发布复验，缺风险帧/降级策略/候选字节变化拒绝；原修复/售后保持已售摘要。 / Full-context costs still use original gateways.
+- 26相关单元、36原生原时限复查PASS；原首次QC60000ms准备超时FAIL与支付宝360000ms构建TIMEOUT保留。类型/server/preview/抖音PASS，包排除超时支付宝且不借旧二进制，非完整四目标绿灯。
+- [准确证据](docs/verification/risk-sampling-progress-2026-12-02.json)区分原生像素/PG/文件与合成模型语义；C19/T11仍部分，主体/ROI/真实质量/高危100集/中文阈值及完整58/真机/生产继续，无UI浏览器/部署/启售。
+
 ## 2026-12-02 — Local sealed original publication / 持续构建第十批
 
 - 新默认local v2：原数据库WRITING→独占claim/open→payload和proof同步关闭→整体sealed→同目录原子final；维护器只验证/移动原字节，不重PUT/重分配。 / Old v1 and OSS behavior remain separate, unsealed evidence never grants recovery.

@@ -12,10 +12,12 @@ import {frozenNativeAudio,type NativeAudioContract} from '../audio/contract.js';
 import {frozenOrderListening} from '../audio/listening-contract.js';
 import type {ListeningContract} from '../providers/omni-listening.js';
 import {frozenAiDisclosure} from './disclosure.js';
+import {frozenReviewSampling,type ReviewSamplingContract} from '../review/sampling-policy.js';
 
 export interface ModelBinding { provider: string; actual_model: string; registry_version: string; roles: ('VISION_ANALYSIS' | 'IMAGE' | 'VIDEO' | 'SPEECH' | 'QC')[]; capability_hash: string; rate_snapshot_id: string }
 export interface ResourceBinding { resource_version_id: string; license_record_id: string; hash: string }
 export interface Snapshot {
+  review_sampling_hash?:string;
   revision_policy_hash?:string;
   native_audio_contract_hash?:string;
   listening_contract_hash?:string;
@@ -32,6 +34,7 @@ export interface Snapshot {
   fulfillable_at: string; deadline_at: string; policy_version: string; codex_contract: DTO<'CodexContract'>;
 }
 export interface FrozenContract {
+  review_sampling?:ReviewSamplingContract;
   native_sale_contract?:import('../audio/commerce.js').NativeSaleContract;
   ai_disclosure_contract?:import('./disclosure.js').AiDisclosureContract;
   native_audio_contract?:NativeAudioContract;
@@ -47,6 +50,7 @@ export interface FrozenContract {
 }
 export function bindSnapshot(order: DTO<'Order'>, tenantId: string, contract: FrozenContract, now: string): Snapshot {
   frozenAiDisclosure(contract);
+  const sampling=frozenReviewSampling(contract);
   const audio=frozenNativeAudio(contract);
   const listening=frozenOrderListening(contract);
   const speech = contract.source.audio_policy.speech !== 'none';
@@ -67,6 +71,7 @@ export function bindSnapshot(order: DTO<'Order'>, tenantId: string, contract: Fr
     fulfillable_at: now, deadline_at: deadline, policy_version: 'YPCC-EXECUTION-3.1', codex_contract: contract.codex_contract,
   };
   snapshot.outputs.push({ slot_id: 'copy', kind: 'copy', count: 1, width: null, height: null, fps: null, duration_frames: null, format: 'text' });
+  if(sampling)snapshot.review_sampling_hash=hash(sampling);
   if(listening)snapshot.listening_contract_hash=hash(listening);
   if(contract.revision_policy)snapshot.revision_policy_hash=hash(contract.revision_policy);
   if(audio)snapshot.native_audio_contract_hash=hash(audio);
