@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Recorded support cost subset / 持续构建第二十三批
+
+- C11/C26/T14新增已批准支持成本子集只读展示：复用原工时汇总权限与结束时间/分组窗口，精确微元字符串六位小数、批准时长及待审/批准有效/驳回/作废计数，三项读取全成功才显示，错误/改窗口/断开清旧值；完整成本与真自助仍未知，不把未登记算0。
+- 新readSupportLabor沿用metrics:read的现有只读接口，校验原scope/固定coverage/null/计数分区，BigInt精确19位微元不经Number。旧ProductInsights完整字段null保持；三接口不是跨请求DB快照，不混加费用窗口。
+- 15单元/15原生、9实际Edge/4截图、类型/server/preview PASS；[准确证据](docs/verification/labor-summary-ui-progress-2026-12-03.json)保留首轮录制evaluate的__name错误，修正脚本日期表达式后通过，不放宽断言/时限。
+- 实际原工时登记/审批/汇总API与HTTP/PG，过去劳动审计/身份费率付款合成，非真实工资或完整人工。原后端合同/57迁移/旧用例前22报告/品牌媒体保持，所属页面app池退出PG正常停数据保留，双端NOT_RUN，无主开发生产迁移/部署启售。
+
 ## 2026-12-03 — Scoped transfer targets / 持续构建第二十二批
 
 - C27/T14新增原工单转派候选目录与明确选择：当前接手人及读写转派权限限定、原配置唯一独立读写actor筛选，五分钟原配置/工单版本签名分页；只读actor不代表在线或接收同意，刷新到期失败清候选确认，原key/body回执恢复保持。

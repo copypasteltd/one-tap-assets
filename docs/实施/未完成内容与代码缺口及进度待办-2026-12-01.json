@@ -281,8 +281,8 @@
       "tasks": [
         "T14"
       ],
-      "progress_evidence": "docs/verification/support-labor-progress-2026-12-02.json",
-      "remaining_after_update": "原工单接手人申报工时/审计/固定费率快照与独立不可变复核作废、防重复相交和精确已记录支持成本子集已有。非实际劳动自动采集、不证明完整人工介入，识别独立标准答案、审核/客服全量工时/基础设施/失败分摊完整成本与真自动成功率仍待；旧字段及新完整字段继续null，不把未登记算0。"
+      "progress_evidence": "docs/verification/labor-summary-ui-progress-2026-12-03.json",
+      "remaining_after_update": "原申报审计费率/独立复核作废后端与已批准支持成本子集运营展示已有，原窗口分组/微元精度和失败清空已验证；仍非实际劳动自动全采集或完整人工，独立标准答案/审核客服全量工时/基础设施失败分摊与真自助待，完整字段继续null不把未登记当0。"
     },
     {
       "id": "C12",
@@ -621,8 +621,8 @@
       "tasks": [
         "T14"
       ],
-      "progress_evidence": "docs/verification/media-refund-ui-progress-2026-12-03.json",
-      "remaining_after_update": "图片事实原单退款工作台子项已有，无新账/DB手改；模型费率Skill准入/资源/完整对账/停售回滚等全运营工作台仍待，真实生产验收未完。"
+      "progress_evidence": "docs/verification/labor-summary-ui-progress-2026-12-03.json",
+      "remaining_after_update": "原图片退款/转派目录及已批准支持成本只读工作台子项已有，无新账DB手改；工时登记/复核UI、模型费率Skill准入资源/完整对账/停售回滚与真实全运营仍待。"
     },
     {
       "id": "C27",
@@ -2664,8 +2664,8 @@
       ],
       "dependencies": [],
       "exit": "准确率/人工/完整成本不为null的真实来源；全事件有界分页和管理审计",
-      "progress_evidence": "docs/verification/transfer-targets-progress-2026-12-03.json",
-      "remaining_after_update": "原trace/已记工时/回复历史、转派/候选目录和图片退款工作台子项已有；完整真实指标/人工总成本、C26/C27全工作台/接收通知强接管追问附件与真实运营仍待。57原迁移保持，无主开发生产变更/部署启售，完整58false。"
+      "progress_evidence": "docs/verification/labor-summary-ui-progress-2026-12-03.json",
+      "remaining_after_update": "trace/已记工时API和已批准成本子集展示、回复历史/转派目录及图片退款子项已有；完整真实指标/人工总成本、C26/C27全工作台/接收通知强接管追问附件与实际运营仍待。57迁移保持无主开发生产变更/部署启售，完整58false。"
     },
     {
       "id": "T15",
@@ -3144,7 +3144,7 @@
     "full_product_verified": false,
     "formal_requirement_closures_in_this_report": 0,
     "completion_percentage": null,
-    "last_progress_update": "TRANSFER_TARGET_DIRECTORY_22"
+    "last_progress_update": "SUPPORT_COST_SUMMARY_UI_23"
   },
   "registration": {
     "checked_at": "2026-12-01T10:42:02.113Z",
@@ -4447,6 +4447,27 @@
       "unit_passed": 23,
       "native_passed": 20,
       "browser_checks": 11,
+      "screenshots": 4,
+      "selected_server_preview_passed": true,
+      "mini_builds": "NOT_RUN",
+      "migration": "NO_NEW_MIGRATION_57_PUBLISHED_UNCHANGED",
+      "formal_requirement_closures": 0,
+      "full_product_verified": false
+    },
+    {
+      "at": "2026-12-03",
+      "batch": "SUPPORT_COST_SUMMARY_UI_23",
+      "base_commit": "64eedda",
+      "evidence": "docs/verification/labor-summary-ui-progress-2026-12-03.json",
+      "build_id": "2026-12-02T20-18-11-801Z-b8139478",
+      "updates": {
+        "C11": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: existing independently approved nonvoid support-labor subset now visible on metrics page with original end-time window/group binding, exact19digitmicro/6decimal money, millisecond duration and pending/approved/rejected/void counts. Complete labor/review/infrastructure costs/true self-service/independent recognition accuracy still unmeasured.",
+        "C26": "PARTIAL: read-only recorded-support-cost summary card added to existing metrics console, not labor record/review UI or full operations workbench.",
+        "T14": "PARTIAL: existing support-labor APIs connected to strict metrics read UI; full real measurements, staff governance, complete costs and remaining operations/trace scope remain open."
+      },
+      "unit_passed": 15,
+      "native_passed": 15,
+      "browser_checks": 9,
       "screenshots": 4,
       "selected_server_preview_passed": true,
       "mini_builds": "NOT_RUN",

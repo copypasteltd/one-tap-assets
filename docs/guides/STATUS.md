@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 持续构建第二十三批 / Recorded approved support cost subset
+
+| 编号 | 本批验证范围 | 仍待 |
+| --- | --- | --- |
+| C11 / C26 / T14部分 | 原已批准支持成本只读展示、微元精度、原窗口分组及失败清空 | 真实全量人工/完整成本准确率真自助、工时操作UI/完整运营真机 |
+| 验证 | 15单元/15原生、9实际Edge/4截图、类型/server/preview PASS | 首轮录制__name失败保留，工作身份费率付款合成，双端/真机未验 |
+| 兼容 | 原57迁移后端合同旧用例前22报告/品牌媒体保持 | 无新迁移API/主开发生产变更/部署启售，完整58/生产false |
+
+[实施边界](../实施/已批准支持成本子集展示与原窗口只读核对-v1.0.md) · [准确证据](../verification/labor-summary-ui-progress-2026-12-03.json)
+
 ## 2026-12-03 · 持续构建第二十二批 / Configured transfer target directory
 
 | 编号 | 本批验证范围 | 仍待 |

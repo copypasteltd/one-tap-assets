@@ -1,5 +1,6 @@
 import type {DTO} from '../contracts/types';
 import {ClientError} from './api';
+import {supportLaborSummary} from './support-labor-summary';
 
 export interface MetricsRange {window_start:string;window_end:string}
 const routes=['PHOTO_LAYOUT','PER_SHOT_AI','REFERENCE_FILM'] as const;
@@ -67,6 +68,10 @@ export class MetricsClient {
   async readInsights(start:string,end:string,group:Group='ALL'):Promise<DTO<'ProductInsights'>>{
     if(!['ALL','UNCLASSIFIED','INTERNAL_TEST','EXTERNAL'].includes(group))throw new ClientError('METRICS_GROUP_INVALID','请选择有效流量分组');
     const range=metricsRange(start,end);return insights(await this.request('/metrics/product-insights',{...range,traffic_group:group}),range,group);
+  }
+  async readSupportLabor(start:string,end:string,group:Group='ALL'):Promise<DTO<'SupportLaborSummary'>>{
+    if(!['ALL','UNCLASSIFIED','INTERNAL_TEST','EXTERNAL'].includes(group))throw new ClientError('METRICS_GROUP_INVALID','请选择有效流量分组');
+    const range=metricsRange(start,end);return supportLaborSummary(await this.request('/metrics/support-labor',{...range,traffic_group:group}),range,group);
   }
   private async request(path:string,query:Record<string,string>):Promise<unknown>{
     if(!this.token)throw new ClientError('MANAGEMENT_LOGIN_REQUIRED','请先连接运营账户');

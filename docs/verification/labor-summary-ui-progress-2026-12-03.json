@@ -1,0 +1,632 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-02T20:24:19.056Z",
+  "scope": "C11_C26_T14_RECORDED_APPROVED_SUPPORT_COST_SUBSET_READONLY_UI",
+  "base_commit": "64eedda49cf0f1431df8bf7ba7abd8a6c06be871",
+  "source_set_hash": "b029e15486654b1ee85551b0693b622e7e7082521b545554c9c79dbb3724d1bc",
+  "source_files_total": 733,
+  "source_files": [
+    {
+      "path": "src/preview/metrics-insights.tsx",
+      "sha256": "3de0c74b5b1aeb9a296dff628fc4b0eb30874bf4926d5d0703d347b200162a2c"
+    },
+    {
+      "path": "src/preview/metrics-labor.tsx",
+      "sha256": "36a95ee9c8344159468bc1ee82294267eb3c0eafd7789a1ed704a4bb9f2a28d6"
+    },
+    {
+      "path": "src/preview/metrics-main.tsx",
+      "sha256": "9a9ba64c1f1842e89aa2f32ca8afc29669cfac8946369046de4a6b278e5e892f"
+    },
+    {
+      "path": "src/preview/metrics.css",
+      "sha256": "cea394cdde0c9bf4a8e48b366efd8883d6dd068eeac3edbb3d07a9d299f28c6a"
+    },
+    {
+      "path": "src/shared/client/metrics.ts",
+      "sha256": "4a49f2e63bb2e183658c8df5d0841541de3bf2f93b245da7b1ed22823ae492fd"
+    },
+    {
+      "path": "src/shared/client/support-labor-summary.ts",
+      "sha256": "43aae60cae717a42abf83fdae2dd506d6543fb0b9b9072763e147ecefc8ec01a"
+    },
+    {
+      "path": "tests/helpers/labor-summary-ui.ts",
+      "sha256": "1568f37a36caa3ee359d17951a10d17b3dac3a877031730dfcdbb99836ce9a61"
+    },
+    {
+      "path": "tests/integration/labor-summary-ui.test.ts",
+      "sha256": "802b8b43e0eb192838c46d0bfc89222f0da5096a581a5082dc591b48c9fb5a3d"
+    },
+    {
+      "path": "tests/unit/labor-summary-ui.test.ts",
+      "sha256": "8c5dbb3d72469913a1fbfee87ed471406c7e6eb64bfe0fc85866e2764a3b73bc"
+    },
+    {
+      "path": "scripts/record-labor-summary.ts",
+      "sha256": "137f7f019d805b6faadbc88ba7e28472b667d12ae54c7e107b3be523a664c26a"
+    }
+  ],
+  "runtime_contract_files": [
+    {
+      "path": "assets/development/v1.1/contracts/agent-stage-result.schema.json",
+      "sha256": "e2b096e294dab003b8f7d7e81b4239c14be5a9bf96d90288a98b49c60cb30969"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/cleanup-receipt.schema.json",
+      "sha256": "eb00e5401cb86166ad288fc19c43002f9997071d2a166ad77ce79cb499781f4c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-contract.schema.json",
+      "sha256": "7038ade984f1bfb2c3662dadd3dcfddeaf4b5cfce7b76783da8f49e4e636b950"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-fixtures.json",
+      "sha256": "b4bf3c18b9751b499c84b9e9cd38d3c2bafed3d2ffeed6117ae380ddfde0285d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/codex-quote-binding.schema.json",
+      "sha256": "45e57cc548dc7d732cb2b313b8d66d80c1e8b3760d5c243371f421d10dc0e84d"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/contract-fixtures.json",
+      "sha256": "c860e605ea44358adcbd3cc1e325a09d90f0fe07c1e61240549917dd6af0de62"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoint-catalog.md",
+      "sha256": "c1e92b5c84e0fa32bd459e4f22f1e8d160b1e901175867bfa1dd6170c6289428"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/endpoints.json",
+      "sha256": "f9a4dbba570862189f4e65db0c91822c9cfc9a601363dec89c817a89154311aa"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/execution-snapshot.schema.json",
+      "sha256": "2950d12bd98c4adb29c22551f0f2ccc644fe6feec6fcb35cc48cea8c0061d51f"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-endpoints.json",
+      "sha256": "415f9ac405e9019f0d0971031019d81b46876592697042b8c4010b83cc82932a"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/management-openapi.json",
+      "sha256": "ceb66524a015db8e9b71bda811bfab154daa078882ecadeac48617c8be3811c6"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/openapi.json",
+      "sha256": "8643f53842c65241b7c980143c607423ab18f78df2178bae1e282afbc9e7862c"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/product-identity-lock.schema.json",
+      "sha256": "79bb376aef4fce065f2fba7c7c53fc0b4a18926d02075c1023f3d83aae969334"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/provider-submission.schema.json",
+      "sha256": "20a80e1cbea3b4f22f452504f0eb010aedea577e0b4bc327a447ec0a7a2a5805"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/review-packet.schema.json",
+      "sha256": "c4347c5c8750523e9d52b094bd4d0255e5f44813dd46bc1b65041c65d27ddb73"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/tool-call-intent.schema.json",
+      "sha256": "948f6e97c554a5b7bfaa16641563b887ad00ad4848100864a80b3503df94be45"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/openapi-3.1-schema.json",
+      "sha256": "d822625144137ef68810823f453c39936b011b402e45f0b35a94a6fd91df284b"
+    },
+    {
+      "path": "assets/development/v1.1/contracts/vendor/source-record.json",
+      "sha256": "f3907628c3bfb7bef854d9148b607ed97414845d0880d332150a1e663672cb63"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/README.md",
+      "sha256": "2567f644fe7776898a2b8cd65af69de09c3bc27692fe50e61445f36be7233fb9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/registry.json",
+      "sha256": "c2c0421493f3e678e8eb23a5d71b4949c691c01fcd8548961e10fb5160b2a8ab"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-core/SKILL.md",
+      "sha256": "5fa927abe00debc54a5b8e43e2bbf72c9198af1856f81560097f5d52e4bf7e9c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-plan/SKILL.md",
+      "sha256": "d40a92dd93bbc17d4cda06f39f9e389576819fd0ed8d3ecf41672415b7eaf299"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-post/SKILL.md",
+      "sha256": "28ca65e35707a1a4fdf5780c545edd88344a081741b2bcc4010618972f69a5c9"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-produce/SKILL.md",
+      "sha256": "a2a2d08de965fe70c03e291d697745a0b62e0b8cbb8d6026100cca05e89d202b"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-facts/SKILL.md",
+      "sha256": "aef04cc89ba1d1c199aeef45b1df0ab9f5d5fea5549845552ac091020d71da99"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-review-style/SKILL.md",
+      "sha256": "4099debe0afebfa007042d97e7b2a0bdf9860626e8aa32886429a87dcc183604"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-appetite-flash/SKILL.md",
+      "sha256": "5675806b5f8852efc3a86d47e5237f0ce272558eaaa83df69c9f8769c5931130"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-color-pop/SKILL.md",
+      "sha256": "5f5b0cf65e8d19f9cf5b24b183742413a9055ea50f1723dcf0f0f77fee6a7a9d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-feature-cards/SKILL.md",
+      "sha256": "b52ffe606d5ad7a6c6ecc8d4d131387b17e52764f0d40055ac601d24d1b983e1"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-fresh-daily/SKILL.md",
+      "sha256": "e17745b4c39b8380d743510c4503db879202ff709af0017e57ccb60c49e59340"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-home-calm/SKILL.md",
+      "sha256": "8e2e9c2985d940ed1d41a0bcc49fc0abf19e605be72aa8ff28ec67466ef70c5c"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-launch-story/SKILL.md",
+      "sha256": "bbcfcf51a9a7315d64d4d6f10d2d03b3121a129539ba8050e71d23dec6fe9b7d"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-minimal-clean/SKILL.md",
+      "sha256": "4d314637519ba5e8c65ff730b160a57c726bd70d052ce25ae967f2e109cf9b9a"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-portrait-social/SKILL.md",
+      "sha256": "5e24f216a23c40754dbaca3a599e016b048bbb774959d5d86a67feba63f2ae21"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-quiet-luxury/SKILL.md",
+      "sha256": "da47d4cdabc4e33899b1e1337d521006f1e4e8b57818cad2addc918d1f46ce02"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-style-warm-handmade/SKILL.md",
+      "sha256": "731183976a401a1273e961b74aa3ddf7d47640a91c7589cb3344bc57772d3632"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-copy/SKILL.md",
+      "sha256": "4445d47acb254472e9952f488bf21a4d89f30fd74d10515b5be96a3f3fc703c5"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-images/SKILL.md",
+      "sha256": "2f31763f4c2738c6e290611115543bd38782fcc70626803b34fb087c4abfb260"
+    },
+    {
+      "path": "assets/skills/ypcc/v1.0/ypcc-target-video/SKILL.md",
+      "sha256": "270aebe5156d7e9f0b2d3799e2e19ec385c9953a4c5319e9efcd7954e33f7404"
+    },
+    {
+      "path": "assets/presets/presets.v3.1.json",
+      "sha256": "a1489fc8d1866a8d8902b210db64e6f168c1d92e9fe59fa349e6fa7d9bcc41cc"
+    },
+    {
+      "path": "assets/blueprints/云端方案映射.v3.1.json",
+      "sha256": "0c4ba7319313aa2bdea826b218300afeaa85b1bd1fe19c7bc9d6ac63038668fa"
+    },
+    {
+      "path": "assets/design/柚子创作社/v1.0/design-tokens.json",
+      "sha256": "00da44c3cecb74ca9b34a746bddb4e83c18d1358dfca206157a104425ad1177e"
+    }
+  ],
+  "build_id": "2026-12-02T20-18-11-801Z-b8139478",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/labor-summary-ui-2026-12-03/unit-final.json",
+      "sha256": "ba6d3081cbbc9ee8660b4b627dc527073fd72d4a87e7c7918bcfe13bcd67a656",
+      "status": "PASS",
+      "name": "unit-final",
+      "success": true,
+      "tests": 15,
+      "passed": 15,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796242784094,
+      "selected_files": [
+        {
+          "path": "tests/unit/labor-summary-ui.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/metrics-client.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/product-insights-client.test.ts",
+          "status": "passed",
+          "passed": 3,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/support-labor.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    "native": {
+      "path": "docs/verification/labor-summary-ui-2026-12-03/native-final.json",
+      "sha256": "96d89a660074a1a215969fdf77e3aaae2c9007b902972349b6e0d4e4a5724e3e",
+      "status": "PASS",
+      "name": "native-final",
+      "success": true,
+      "tests": 15,
+      "passed": 15,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796242831043,
+      "selected_files": [
+        {
+          "path": "tests/integration/labor-summary-ui.test.ts",
+          "status": "passed",
+          "passed": 2,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/metrics.test.ts",
+          "status": "passed",
+          "passed": 3,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/support-labor.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/usage-insights.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    "types": "PASS",
+    "browser": {
+      "path": "docs/verification/labor-summary-ui-2026-12-03/browser-final.json",
+      "sha256": "eb3130d4ba9ef9425d2779afb661600fbc0d87434b9bf7c083f8248f95ce8541",
+      "status": "PASS",
+      "checks": 9,
+      "screenshots": 4,
+      "actual_browser": "Native Edge project-owned persistent profile, actual loopback HTTP/isolated PG and original labor record/review/summary APIs",
+      "media_manifest": "docs/media/labor-summary-ui/capture-manifest.json"
+    },
+    "build": {
+      "status": "PASS_SELECTED_SERVER_AND_PREVIEW",
+      "all_four_passed": false,
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "commands": [
+        {
+          "task": "typecheck",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc --noEmit",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\typescript\\bin\\tsc",
+            "--noEmit"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 13160,
+          "log_path": "runtime/delivery-builds/2026-12-02T20-18-11-801Z-b8139478/typecheck.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "build:server",
+          "command": "node --import tsx scripts/build-server.ts",
+          "argv": [
+            "--import",
+            "tsx",
+            "scripts/build-server.ts"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1203,
+          "log_path": "runtime/delivery-builds/2026-12-02T20-18-11-801Z-b8139478/server.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "task": "exec",
+          "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T20-18-11-801Z-b8139478\\runtime\\build\\preview",
+          "argv": [
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
+            "build",
+            "--config",
+            "src/preview/vite.config.ts",
+            "--outDir",
+            "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-02T20-18-11-801Z-b8139478\\runtime\\build\\preview"
+          ],
+          "shell": false,
+          "status": "PASS",
+          "exit_code": 0,
+          "signal": null,
+          "timeout_ms": 180000,
+          "elapsed_ms": 1199,
+          "log_path": "runtime/delivery-builds/2026-12-02T20-18-11-801Z-b8139478/preview.log",
+          "log_sha256": "be0248aa6b0b42d9b190a92b625daa24752dc0d542f3cab5377951c0a6f924e2"
+        }
+      ],
+      "retained_logs": [
+        {
+          "path": "docs/verification/labor-summary-ui-2026-12-03/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/labor-summary-ui-2026-12-03/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "independent-typecheck"
+        },
+        {
+          "path": "docs/verification/labor-summary-ui-2026-12-03/build-2026-12-02T20-16-49-179Z-d2ec747e-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/labor-summary-ui-2026-12-03/build-2026-12-02T20-16-49-179Z-d2ec747e-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/labor-summary-ui-2026-12-03/build-2026-12-02T20-16-49-179Z-d2ec747e-exec.log.txt",
+          "sha256": "ee54569b586a2a7dfdff77bae42da189e1c4ddb7f8f8dd6249fd6de7e351f0d2",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/labor-summary-ui-2026-12-03/build-final-typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/labor-summary-ui-2026-12-03/build-final-build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/labor-summary-ui-2026-12-03/build-final-exec.log.txt",
+          "sha256": "be0248aa6b0b42d9b190a92b625daa24752dc0d542f3cab5377951c0a6f924e2",
+          "status": "PASS",
+          "task": "exec"
+        }
+      ]
+    },
+    "native_device": "NOT_RUN",
+    "full_suite_executed": false,
+    "real_staff_work_or_payment_verified": false
+  },
+  "implementation": {
+    "C11": "PARTIAL_IMPLEMENTED_FOCUSED_VERIFIED: existing independently approved nonvoid support-labor subset now visible on metrics page with original end-time window/group binding, exact19digitmicro/6decimal money, millisecond duration and pending/approved/rejected/void counts. Complete labor/review/infrastructure costs/true self-service/independent recognition accuracy still unmeasured.",
+    "C26": "PARTIAL: read-only recorded-support-cost summary card added to existing metrics console, not labor record/review UI or full operations workbench.",
+    "T14": "PARTIAL: existing support-labor APIs connected to strict metrics read UI; full real measurements, staff governance, complete costs and remaining operations/trace scope remain open."
+  },
+  "migration": {
+    "added": null,
+    "no_new_migration": true,
+    "published_migrations_unchanged": 57,
+    "only_existing_migrations_in_isolated_test_schemas": true,
+    "main_development_schema_or_production_migrated": false
+  },
+  "contracts": {
+    "new_endpoints": false,
+    "public_and_management_contracts_unchanged": true,
+    "generated_types_and_all_required_fields_unchanged": true,
+    "backend_and_original_labor_algorithms_unchanged": true,
+    "original_delivery_archive": "docs/verification/history/labor-summary-ui-2026-12-03/index.json"
+  },
+  "policy": {
+    "endpoint": "GET /metrics/support-labor",
+    "permission": "metrics:read",
+    "currency": "CNY_MICRO",
+    "coverage": "RECORDED_SUPPORT_LABOR_SUBSET_NOT_COMPLETE",
+    "window": "Existing halfopen startedinclusive/endexclusive query window applied to laborended_at",
+    "counting": "Only independentAPPROVE andnotvoid sums; pending/rejected/voided remain visiblecounts",
+    "precision": "Original0to19digit canonical decimalstrings,BigInt whole/remainder formatting,exact6fractiondigits,msduration preserved",
+    "nulls": "complete_cost_micro andautomatic_success_ratio must remainnull; oldProductInsights review_support_micro staysnull",
+    "read_consistency": "Existing3sequentialGETs use same canonical window/group; UI publishes resultstogetheronlyafterallsucceed,not a cross-API DBsnapshot",
+    "credentials": "Originalsameoriginnocookies/no-store/redirecterror20s/16384charbound+generationguards; memoryonly"
+  },
+  "asserted_boundaries": [
+    "No newserverAPI/schema/migration/permission/ledger. Existing metrics:read support-labor route audited and window/group semantics unchanged. Original57migrations,alloldtestfiles,contracts/generatedclients,deli scripts,brand/design/media andprevious22progressreports retainoriginalbytes.",
+    "MetricsClient readSupportLabor uses originalcanonicalMetricsRange and closed4trafficgroups,existing fixedsameoriginGET transport,no cookies/no-store/redirecterror/20s/16384charreply bound. Invalidgroup/range rejects beforeIO; onlycurrentconnection/querygeneration acceptsresponse. No labor-record/review/void/payment/modelwrites exposed in UI.",
+    "Newparser requires exact15summaryfields,originalwindow/group,CNY_MICRO/fixedcoverage,canonical0to19digitcost/durationstrings,legalcountbounds andcompletecost/selfservicesuccessnull. Pending+approved+rejected+voidedmustpartitionrecorded; approvedordersboundedbynonvoidapprovedentries;zerovalidapprovalsrequirezeroapprovedamountdurationorders. Nonemptydurationmatchesoriginal1msto8hperentryrange.",
+    "Exactmoney usesBigInt quotient/remainder at1million and6digits; neverNumber(cost)/float rounding. ValuesaboveNumber.MAX_SAFE_INTEGER and19digitmaxformatwithoutlosingmicrocurrency. Durationdisplayshours/minutes/secondswith3milliseconddigits ratherthanroundingtominutes. UIzero appliesonlyrecordedapprovedsubset,not allunknownstaffcost.",
+    "MetricsUI waitsoriginalsummary,ProductInsights andsupportlaborGETs insequence,checkingepochaftereach. Itpublishes3results onlyafter3pass,andclearsdata/labor/readtimestampbeforeload. FailurethirdGET/wrong200/permissionrefusalshowsnooldorpartialnumbers; retryreads sameinputwindow/group. SeparateGETs remaincurrentindependentDBobservations,not globalhistoricalsnapshot.",
+    "Explicitrangechanges,trafficgroupreads,disconnect andpagehide clearlaboralongwitholdmetrics. Queryepochpreventsolderloadpublishingafterchanges; originalclientdisconnectabortsandgenerationrejectsignoring-abortlatereplies. No local/sessionstorage orpersistentoperatorcredentials added,notremoteimmediaterevocationpush/OSmemorysanitize.",
+    "Costcardlabels employee-reported originalaudit+independentreview,not actualcontinuousworkobservation. Showsrecordedcounts,pending/effectiveapproved/rejected/voided,approvedorders/precisetime/cost,coverage andmissingcompletecost/trueautomaticrate. Emptyrecorded andpending-only cases statezeroisnotproofnocost/nohumanintervention.",
+    "Original laborended_at halfopenwindow andcurrentservergroup reused. Ordercreationcost/platformreservationwindowsremainseparate; card explicitlyrefusesadditionasfullcost. Markedexternalnotproofrealcustomer; currentapprovals/groupsnotpasthistoricalstate. Original fullProductInsights.costs.review_support_micro/complete_cost_micro andaccuracy/selfservice keepnull.",
+    "Newnativefixture usesrealoriginalticketclaim,laborrecord/independentreview APIs withsyntheticpastaudittime/rate/identity/payment controls.5records:EXTERNALapproved1pending1rejected1void1 plusINTERNALapproved1. RealHTTPsummary returnsall5.000001yuan/external1.666667/internal3.333334;3minapprovedduration. Originalorders/reviewrows/budgetdeadlineunchangedbyreads,norefund/ledger/outboxsideeffects.",
+    "Frozen15unit comprise new4+originalmetrics4+insights3+laborpolicy4; boundaries10power±1through18/unsafeinteger/19digitmaxandexactcountwindowNULL checks. Frozen15native comprise newHTTP2+oldlabor6+metrics3+usageinsights4,coverrealAPIgroup/halfopenendtime/permission/noprivateIDs andoriginalfinancialrules.",
+    "ActualEdge9checks/4PNG covermetricspermission,exactoriginalapprovals/groupcounts,differentorderwindow/endedwindow,empty/pendingonly,networkabortclear+samewindowretry,bad200fabricatedcompletecostrefusal,360px/keyboard,disconnectwhilethirdGETheld andlatereplycannotrefill,originallaborapproval/orderunchanged.14originalsupport-laborGETs,realHTTP/PGprotocol butfakeworkandstaffnotproductionlaborproof."
+  ],
+  "attempts": [
+    {
+      "path": "docs/verification/labor-summary-ui-2026-12-03/unit-attempt1.json",
+      "sha256": "9a2eed1eb402ec16c64545783bde584b41be6ba8038e0eb037a2cca3d022f786",
+      "status": "PASS",
+      "name": "unit-attempt1",
+      "success": true,
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796242412750,
+      "selected_files": [
+        {
+          "path": "tests/unit/labor-summary-ui.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/metrics-client.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/unit/product-insights-client.test.ts",
+          "status": "passed",
+          "passed": 3,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/labor-summary-ui-2026-12-03/native-attempt1.json",
+      "sha256": "830e9b89a8881fc933b934716521b370988fc8cc0707e71469dc272549065a46",
+      "status": "PASS",
+      "name": "native-attempt1",
+      "success": true,
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "pending": 0,
+      "start_time": 1796242421968,
+      "selected_files": [
+        {
+          "path": "tests/integration/labor-summary-ui.test.ts",
+          "status": "passed",
+          "passed": 2,
+          "failed": 0,
+          "pending": 0
+        },
+        {
+          "path": "tests/integration/support-labor.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "pending": 0
+        }
+      ]
+    }
+  ],
+  "build_attempts": [
+    {
+      "path": "docs/verification/labor-summary-ui-2026-12-03/build-2026-12-02T20-16-49-179Z-d2ec747e.json",
+      "sha256": "4a5a6e927d0d744d244ee33fc346168026a405196c35492ddd1b2844efcdf9b3",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T20-16-49-179Z-d2ec747e",
+      "source_set_hash": "5dc238a4c9bf337e2f2a4d9eac4cdd03f1387498b76173963625c48b0ec77944"
+    },
+    {
+      "path": "docs/verification/labor-summary-ui-2026-12-03/build-final.json",
+      "sha256": "407865ab69db47e4b7d17d73ada770bfd2e37e68e59d2cd321e9da66c6cf80df",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-02T20-18-11-801Z-b8139478",
+      "source_set_hash": "b029e15486654b1ee85551b0693b622e7e7082521b545554c9c79dbb3724d1bc"
+    }
+  ],
+  "browser_attempts": [
+    {
+      "path": "docs/verification/labor-summary-ui-2026-12-03/browser-attempt1.log.txt",
+      "sha256": "ce9cec2bd52727f645ecf2e289b1062a2b7c7dc984f50ae3cbbb41464b76fdf1",
+      "status": "FAIL_RECORDER_EVALUATE",
+      "name": "attempt1"
+    },
+    {
+      "path": "docs/verification/labor-summary-ui-2026-12-03/browser-attempt2.log.txt",
+      "sha256": "eb2dc1f921b90f9a54703a7c1821016c2fc2e87fee85d0634b47a71183c1dd09",
+      "status": "PASS_FINAL",
+      "name": "attempt2"
+    }
+  ],
+  "media_files": [
+    {
+      "path": "docs/media/labor-summary-ui/01-approved-subset-exact-cost.png",
+      "sha256": "290c2772cbb4a4c40f00e8d8c537e614ac13dcd78fb52a06e860b646e6589d82",
+      "bytes": 126348
+    },
+    {
+      "path": "docs/media/labor-summary-ui/02-failed-read-no-stale-amount.png",
+      "sha256": "008510743f36769eaa6a2cc4c7a23a32d198c4ac05d1d13c98415d437e4f62c9",
+      "bytes": 78860
+    },
+    {
+      "path": "docs/media/labor-summary-ui/03-empty-recorded-subset.png",
+      "sha256": "9feb7e8c06c7cfd368794c1469ec757c9e7b04f4e95aa8e036d81863f2d5ac96",
+      "bytes": 131809
+    },
+    {
+      "path": "docs/media/labor-summary-ui/04-subset-mobile.png",
+      "sha256": "8039fa06da234d105509664e8f079f59433d641aab5317b969dfcd369fa35f1d",
+      "bytes": 89922
+    }
+  ],
+  "failure_history": [
+    "Firstbrowserattempt failedbeforewindowvalidationbecausepage.evaluate nestedarrowformatter wastransformedbytsxwith __name helpernotpresentinbrowserisolatedworld. Failedrecorderscriptnotcostclient/backend. Replacednestedfunctionwithdirectsynchronousdateexpressions,selectednewbuild; secondcapture9checks/4PNGpassed. Firstattempt noPNG/finalmanifest,logretained,timeout/assertionsnotweakened.",
+    "Allactualselectedunit/native/typeandbuildattemptsPASS; originalunit11/native8atfirstsourcekeptseparatefromfrozenfinal15/15. No broaderfullsuiteclaim. Earlierbuild/currentrollingbaseline archivedexactfrombaseGit,nofabricatedintermediatesourcehistory.",
+    "UIUXskillcataloglookupfornull/zero guidancehadnoverifiedspecificmatchafterboundedretry; genericchartrecommendationsnotappliedorpersistedasauthority. ExistingC/06design andplaintextlabelsused,screenshotsindependentlyinspected."
+  ],
+  "attempt_source_authority": "Final15unit/15native,currentselectedtype-server-preview and9Edge/4PNG bind exactsame frozen current source. Intermediatepassandrecorderfailurekeep their ownlog/buildidentity,fullintermediatesnapshotsnotcaptured orclaimed equivalent.",
+  "limitations": [
+    "C11/T14remainpartial. UIshowsrecordedandapprovedsupportcostsubset,notallstaffwork/reviewtime/infrastructure/failureallocation/fullplatformcost orcertifiedwages. Actualworkeridentity/time/ratebookapproval andcompletehumaninterventioncapture remainexternalgovernancegates; recognitionaccuracy/trueautomaticselfservice stillnull.",
+    "C26fulloperationsandlaborrecord/reviewUI notimplementedhere. CostreadAPIalreadyexisted; no automaticrecording,inferredhours,zerocostforunloggedwork,newpayments,financepostingsorstaffapprovalauthority. No newcostcollector introduced.",
+    "All3metricGETs happen insequence anddisplaytogether; not transactionallyconsistentglobalDBsnapshot. Approvals/groupingmaychangebetweenreads. Renderingdoesnotaddorequatefigureswithdifferentwindowcohorts. AdditionalGETfailurehidesotherstatisticsuntilsuccessfulretrybyexplicitchoice; readlatencymaygrow,noproductionthroughputclaim.",
+    "Aggregateprivacy follows original metrics:read authority andminimalretainedfinancialmetadata. Reads omit actors/orderIDs/customercontent,while audit/underlyingcostrecordsremainlinkable. No newretention/allmetadataerasure/pushrevocationclaim. Browserpagehide/disconnectclears,notvisibilityhiddenorpastclipboardOSmemorysanitization.",
+    "19digitformatting verified inunitdomains; actualbrowserdata smallrepresentativeapprovedvalues,not10quintillionapprovedreallaborrecords. UI maywrapverylongfigures,nofullaccessibilitycertification/largedataproductionstress. Nativebrowserchecksareweb,notmini/devices.",
+    "No newmigration;57originalsschematestedonlyisolation,maindevelopment/productionunchanged. Backend/contracts/oldtests/design/historicalmediaunchanged. Doublemini buildsNOT_RUN/excluded,fullsuite/realmodels/payment/devices/full58/productionfalse,no deployment/sales."
+  ],
+  "resources": {
+    "database": "OwnednativePostgreSQLnormalfast-stopcomplete,developmentdataretained",
+    "browser": "AllownedEdgepages/contextclosed,projectownedprofile/temp",
+    "apps": "OwnedHTTPapps/poolsclosed,isolatedschemasremoved",
+    "deployment": "NONE"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}
