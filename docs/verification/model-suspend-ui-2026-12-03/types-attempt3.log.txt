@@ -1,0 +1,18 @@
+tests/integration/model-suspend-ui.test.ts(2,582): error TS2322: Type 'unknown' is not assignable to type 'InjectPayload | undefined'.
+tests/integration/model-suspend-ui.test.ts(4,806): error TS2345: Argument of type '{ action: string; expected_revision: number; reason: string; evidence_set_id: string; expected_impact_hash: string; }' is not assignable to parameter of type '{ expected_revision: number; action: "SUSPEND" | "RESUME"; reason: string; evidence_set_id: string; expected_impact_hash?: string; }'.
+  Types of property 'action' are incompatible.
+    Type 'string' is not assignable to type '"SUSPEND" | "RESUME"'.
+tests/integration/model-suspend-ui.test.ts(4,1186): error TS2339: Property 'statusCode' does not exist on type 'void & Promise<Response> & Chain'.
+tests/integration/model-suspend-ui.test.ts(4,1197): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(actual: any, message?: string | undefined): Assertion<void, any>', gave the following error.
+    Argument of type '(body: InjectPayload) => Chain' is not assignable to parameter of type 'string'.
+  Overload 2 of 2, '(val: any, message?: string | undefined): Assertion', gave the following error.
+    Argument of type '(body: InjectPayload) => Chain' is not assignable to parameter of type 'string'.
+tests/integration/model-suspend-ui.test.ts(4,1224): error TS2339: Property 'json' does not exist on type 'void & Promise<Response> & Chain'.
+tests/integration/model-suspend-ui.test.ts(7,2688): error TS2339: Property 'statusCode' does not exist on type 'void & Promise<Response> & Chain'.
+tests/integration/model-suspend-ui.test.ts(7,2699): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(actual: any, message?: string | undefined): Assertion<void, any>', gave the following error.
+    Argument of type '(body: InjectPayload) => Chain' is not assignable to parameter of type 'string'.
+  Overload 2 of 2, '(val: any, message?: string | undefined): Assertion', gave the following error.
+    Argument of type '(body: InjectPayload) => Chain' is not assignable to parameter of type 'string'.
+tests/integration/model-suspend-ui.test.ts(7,2736): error TS2339: Property 'json' does not exist on type 'void & Promise<Response> & Chain'.

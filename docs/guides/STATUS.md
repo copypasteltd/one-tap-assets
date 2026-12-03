@@ -1,5 +1,9 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 用户暂停检查点29
+
+模型完整直接关联停售/摘要漂移拒绝与原请求恢复已定向验证：15单元/19原生/11Edge4PNG、类型serverpreview通过，双端NOT_RUN。目标已暂停，仅源码检查点，无新ZIP，现有归档仍批28；无生产迁移/部署启售，完整58false。[当前缺口](../实施/暂停检查点与当前推进缺口-2026-12-03.md) · [证据](../verification/model-suspend-ui-progress-2026-12-03.json)。
+
 ## 2026-12-03 · 持续构建第二十八批 / Exact variant SUSPEND
 
 | 编号 | 本批验证范围 | 仍待 |

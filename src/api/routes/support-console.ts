@@ -14,6 +14,8 @@ export function registerSupportConsole(app:FastifyInstance){
     try{return reply.type('text/html; charset=utf-8').send(await read('review.html'));}catch{return reply.code(503).send({code:'REVIEW_UI_NOT_BUILT',message:'请先构建并配置当前审核页面'});}});
   app.get('/ops/metrics',async(_request,reply)=>{reply.header('Cache-Control','no-store').header('Referrer-Policy','no-referrer');
     try{return reply.type('text/html; charset=utf-8').send(await read('metrics.html'));}catch{return reply.code(503).send({code:'METRICS_UI_NOT_BUILT',message:'请先构建并配置当前运营页面'});}});
+  app.get('/ops/models',async(_request,reply)=>{reply.header('Cache-Control','no-store').header('Referrer-Policy','no-referrer');
+    try{return reply.type('text/html; charset=utf-8').send(await read('models.html'));}catch{return reply.code(503).send({code:'MODELS_UI_NOT_BUILT',message:'请先构建并配置当前模型页面'});}});
   app.get('/ops/versions',async(_request,reply)=>{reply.header('Cache-Control','no-store').header('Referrer-Policy','no-referrer');
     try{return reply.type('text/html; charset=utf-8').send(await read('versions.html'));}catch{return reply.code(503).send({code:'VERSIONS_UI_NOT_BUILT',message:'请先构建并配置当前规格页面'});}});
   app.get('/plus',async(_request,reply)=>reply.redirect('/plus/'));

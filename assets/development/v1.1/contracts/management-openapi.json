@@ -17,6 +17,72 @@
     }
   ],
   "paths": {
+    "/model-versions/{model_version_id}/suspend-impact": {
+      "get": {
+        "operationId": "readModelSuspendImpact",
+        "summary": "读取原模型停售完整直接关联影响",
+        "security": [
+          {
+            "managementSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "model_version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          }
+        ],
+        "x-required-permission": "registry:read",
+        "x-requirements": [
+          "P01-F42",
+          "P01-F50"
+        ],
+        "x-implementation-status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING",
+        "x-idempotency-required": false,
+        "description": "单个SQL观测最多200个直接模型绑定版本；超限拒绝而不截断。含原模型和全部将增加修订并关闭新售的版本，不证明真实准入。",
+        "responses": {
+          "200": {
+            "description": "原模型完整有界直接影响观测，非真实能力证明",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ModelSuspendImpact"
+                    },
+                    "trace_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "trace_id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "权限、版本或内容撤销错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/support-labor/{labor_id}/review-context": {
       "get": {
         "operationId": "readSupportLaborReviewContext",
@@ -776,7 +842,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AvailabilityRequest"
+                "$ref": "#/components/schemas/ModelAvailabilityRequest"
               }
             }
           }
@@ -3589,6 +3655,157 @@
       }
     },
     "schemas": {
+      "ModelAffectedVariant": {
+        "type": "object",
+        "properties": {
+          "resource_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "variant_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "sale_enabled": {
+            "type": "boolean"
+          },
+          "admission_state": {
+            "$ref": "#/components/schemas/AdmissionState"
+          },
+          "price_fen": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_version_ids": {
+            "type": "array",
+            "maxItems": 30,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          },
+          "evidence_set_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "resource_id",
+          "variant_id",
+          "version",
+          "revision",
+          "sale_enabled",
+          "admission_state",
+          "price_fen",
+          "model_version_ids",
+          "evidence_set_id"
+        ],
+        "additionalProperties": false
+      },
+      "ModelSuspendImpact": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "const": "YPCC-MODEL-SUSPEND-IMPACT-1"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ManagedVersion"
+          },
+          "variants": {
+            "type": "array",
+            "maxItems": 200,
+            "items": {
+              "$ref": "#/components/schemas/ModelAffectedVariant"
+            }
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "coverage": {
+            "const": "ALL_DIRECT_MODEL_BINDINGS_MAX_200"
+          },
+          "effect": {
+            "const": "SUSPEND_MODEL_AND_DISABLE_ALL_LISTED_VARIANT_NEW_SALES"
+          },
+          "impact_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "version",
+          "model",
+          "variants",
+          "observed_at",
+          "coverage",
+          "effect",
+          "impact_hash"
+        ],
+        "additionalProperties": false
+      },
+      "ModelAvailabilityRequest": {
+        "type": "object",
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "action": {
+            "enum": [
+              "SUSPEND",
+              "RESUME"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "evidence_set_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "expected_impact_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "action",
+          "reason",
+          "evidence_set_id"
+        ],
+        "additionalProperties": false
+      },
       "SupportLaborAuditRef": {
         "type": "object",
         "properties": {

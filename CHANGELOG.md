@@ -1,5 +1,9 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Paused source checkpoint29
+
+模型完整直接关联影响、可选摘要复验、5s关系锁/model NOWAIT与原请求恢复已完成相关验证：15unit/19native/11Edge4PNG/type-server-preview PASS。旧请求保留语义并采用新锁序；生产吞吐和真实准入未验。用户要求立即暂停功能修改，仅封存源码和准确证据并推送，未生成新ZIP；现有包仍批28。[当前缺口](docs/实施/暂停检查点与当前推进缺口-2026-12-03.md)。
+
 ## 2026-12-03 — Exact variant suspension workbench / 持续构建第二十八批
 
 - C26/T14新增单规格版本精确停售工作台：主动读取原variant/version/revision与证据编号，明确理由/完整资源编号/确认后停止新售，原key/body恢复；历史回执与当前可售状态分开，错版/旧修订/撤权清空，其他版本模型和原单费用期限不改。

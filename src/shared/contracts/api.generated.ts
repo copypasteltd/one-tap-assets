@@ -2083,6 +2083,38 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        ModelAffectedVariant: {
+            resource_id: string;
+            variant_id: string;
+            version: string;
+            revision: number;
+            sale_enabled: boolean;
+            admission_state: components["schemas"]["AdmissionState"];
+            price_fen: number | null;
+            model_version_ids: string[];
+            evidence_set_id: string | null;
+        };
+        ModelSuspendImpact: {
+            /** @constant */
+            version: "YPCC-MODEL-SUSPEND-IMPACT-1";
+            model: components["schemas"]["ManagedVersion"];
+            variants: components["schemas"]["ModelAffectedVariant"][];
+            /** Format: date-time */
+            observed_at: string;
+            /** @constant */
+            coverage: "ALL_DIRECT_MODEL_BINDINGS_MAX_200";
+            /** @constant */
+            effect: "SUSPEND_MODEL_AND_DISABLE_ALL_LISTED_VARIANT_NEW_SALES";
+            impact_hash: string;
+        };
+        ModelAvailabilityRequest: {
+            expected_revision: number;
+            /** @enum {unknown} */
+            action: "SUSPEND" | "RESUME";
+            reason: string;
+            evidence_set_id: string;
+            expected_impact_hash?: string;
+        };
         SupportLaborAuditRef: {
             audit_id: string;
             /** @enum {unknown} */

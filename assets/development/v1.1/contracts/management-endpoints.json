@@ -3,6 +3,20 @@
   "endpoints": [
     {
       "method": "GET",
+      "path": "/model-versions/{model_version_id}/suspend-impact",
+      "operation_id": "readModelSuspendImpact",
+      "permission": "registry:read",
+      "request_schema": null,
+      "response_schema": "ModelSuspendImpact",
+      "summary": "原模型直接关联版本的完整有界停售影响",
+      "requirements": [
+        "P01-F42",
+        "P01-F50"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "GET",
       "path": "/support-labor/{labor_id}/review-context",
       "operation_id": "readSupportLaborReviewContext",
       "permission": "support:labor_review",
@@ -159,7 +173,7 @@
       "operation_id": "changeModelAvailability",
       "summary": "模型能力版本停售或重验恢复",
       "permission": "registry:availability",
-      "request_schema": "AvailabilityRequest",
+      "request_schema": "ModelAvailabilityRequest",
       "response_schema": "ManagementResult",
       "requirements": [
         "P01-F42",

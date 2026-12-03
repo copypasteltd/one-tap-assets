@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-03T00:54:51.839Z",
+  "status": "PAUSED_SOURCE_CHECKPOINT_FOCUSED_VERIFIED",
+  "scope": "C26_T14_MODEL_DIRECT_BINDING_IMPACT_AND_GUARDED_SUSPEND",
+  "base_commit": "5cf2b36df4704df6257ac25e6482cf15598bda60",
+  "source_set_hash": "41a29ed2da9fff020e7abc344ea824faa4e44fb1532edf0b696059af60579b9f",
+  "source_files_total": 776,
+  "build_id": "2026-12-03T00-48-06-610Z-1ab991b2",
+  "checks": {
+    "unit_passed": 15,
+    "native_passed": 19,
+    "browser_checks": 11,
+    "screenshots": 4,
+    "types": "PASS",
+    "server": "PASS",
+    "preview": "PASS",
+    "alipay": "NOT_RUN",
+    "douyin": "NOT_RUN",
+    "full_suite_executed": false
+  },
+  "retained": [
+    {
+      "path": "docs/verification/model-suspend-ui-2026-12-03/unit-final.json",
+      "sha256": "1ba4c116f3d409b116549d1d647ba62de0c935d3b430593c290d84d6ae6c2e04",
+      "status": "PASS",
+      "passed": 15,
+      "selected_files": [
+        "tests/unit/admission-import.test.ts",
+        "tests/unit/model-suspend-ui.test.ts",
+        "tests/unit/variant-suspend-ui.test.ts"
+      ]
+    },
+    {
+      "path": "docs/verification/model-suspend-ui-2026-12-03/native-final.json",
+      "sha256": "48eedba1aea2016aeeaa0ad85f209b043aa5838eb9aae2c19b33d7c1d41ab33c",
+      "status": "PASS",
+      "passed": 19,
+      "selected_files": [
+        "tests/integration/admission-import.test.ts",
+        "tests/integration/model-suspend-ui.test.ts",
+        "tests/integration/variant-suspend-ui.test.ts"
+      ]
+    },
+    {
+      "path": "docs/verification/model-suspend-ui-2026-12-03/types-attempt3.log.txt",
+      "sha256": "f90f0fe57e57a1ae56d47db87cb5f313ee3a0a0268d7f00dd8dc6ec710c723d7",
+      "status": "FAIL_NEW_TEST_TYPES"
+    },
+    {
+      "path": "docs/verification/model-suspend-ui-2026-12-03/types-attempt4.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/model-suspend-ui-2026-12-03/browser-attempt1.log.txt",
+      "sha256": "1452c7b13da39fa71c16dd0cc65b569de846317395a40ba4976e13e0af6b0fae",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/model-suspend-ui-2026-12-03/browser-final.json",
+      "sha256": "3517aaf26b5b47ef0457180e38a667aebb46e822535420de665a6468e47659ac",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/model-suspend-ui-2026-12-03/build-final.json",
+      "sha256": "b9f366a122ab051ec4e90064ddfba99c28e4bece2b7c0ee8619c917f2dac62ed",
+      "status": "PASS_SELECTED"
+    },
+    {
+      "path": "docs/verification/model-suspend-ui-2026-12-03/typecheck.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/model-suspend-ui-2026-12-03/build-server.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/model-suspend-ui-2026-12-03/exec.log.txt",
+      "sha256": "24dd7181d831f321fe32a21b93a0b1b93c4c1af38c65bb075acfb12d08a64646",
+      "status": "PASS"
+    }
+  ],
+  "media_files": [
+    {
+      "path": "docs/media/model-suspend-ui/01-model-complete-direct-impact.png",
+      "sha256": "17e890f5df7d62ffe4abc34846ac00de7e98fa3f15ddf1cd4ed07649882740af",
+      "bytes": 113638
+    },
+    {
+      "path": "docs/media/model-suspend-ui/02-model-impact-confirmation-mobile.png",
+      "sha256": "a98f9383a739dc25b061f3c9fc021585d0c47063a001f8a5ca266d4bb64d21b8",
+      "bytes": 73167
+    },
+    {
+      "path": "docs/media/model-suspend-ui/03-model-suspend-ack-loss.png",
+      "sha256": "4ebccfbaec26e96dae6d2c658e77bbdcc8f25ba1bef1628c403a6c71d77d4d91",
+      "bytes": 112154
+    },
+    {
+      "path": "docs/media/model-suspend-ui/04-model-confirmed-current-read-pending.png",
+      "sha256": "0b7128b9feeec922ec004278c7c3a79bdee79125b32a4bf1f195f892ef05907b",
+      "bytes": 108904
+    }
+  ],
+  "implementation": [
+    "One registry:read GET returns complete single-SQL current direct model bindings,0to200 sorted versions;201 refuses,not partial. Includes already-closed sale versions because original bulk update increments every matching revision.",
+    "New ModelAvailabilityRequest preserves all old fields and permits optional expected_impact_hash. New SUSPEND rechecks exact model/revision/original evidence ID/complete scope hash. Drift409 before effects. Old requests remain accepted without hash.",
+    "All model availability writes now lock execution_variants EXCLUSIVE with5s lock timeout before model NOWAIT lock. This blocks variant writes and new FOR UPDATE readers while complete scope is rechecked and original bulk update runs. Unrelated plain SELECT reads remain available. Busy model row refuses immediately rather than forming lock cycle. This is a deliberate concurrency change including old requests.",
+    "/ops/models shows model,all direct variants,current-open/closed distinction,original evidence index and explicit effect,reason/full typed model/ack. Memory-only original key/body/hash recovery,history receipt before currentGET503,observed revocation/disconnect late response guards.",
+    "Original model status and directly matching variant sale flags/revisions update through existing handler. No automatic RESUME or model re-admission; original RESUME admitted flag requirement remains. Other models/variants/order/UNKNOWN/funds rows unchanged in isolated tests."
+  ],
+  "limitations": [
+    "Direct binding means original execution_variants.private.model_version_ids membership only;no inferred indirect or unregistered dependency.200cap/30modelIDs each and exact projection consistency bounds. No production-scale latency/capacity claim.",
+    "Impact hash is consistency precondition,not independent signature/current certificate or truth of admission. Actual model/evidence indexes/sale/admission/payment and UNKNOWN cost in fixtures are synthetic controls.",
+    "EXCLUSIVE relation lock briefly serializes registry variant writes/row-lock reads for both guarded and legacy model operations.5s lock-timeout/NOWAIT may reject under contention;production throughput/online rollout is not verified.",
+    "Frozen15unit/19native/11Edge under one source hash. Capacity0/200/201,drift/add/remove,permissions,lock rejection/release,one original action after concurrent retries,old requests and historical replay,unchanged consumer tests passed. No real model/payment/rights/device/full58 acceptance.",
+    "Source checkpoint pushed at direct user request to pause. No new ZIP packaged: docs/delivery/package.json intentionally still points to previous batch28 archive. Current source and server/preview build belong to this checkpoint. No deploy/sales/main development or production migration."
+  ],
+  "failure_history": [
+    "Initial contract preparation archived originals and wrote public schemas,then failed on management response shape. Inspected partial state and completed missing contract pieces with corrected existing envelope;did not replay initial mutations.",
+    "Typeattempt3 failed only new native helper unknownpayload/string action overload inference. Typed helper to generated DTO and preserved literal action;type4 andbuilds passed. Earlier type1/2 passed.",
+    "Original first UI browser attempt passed11checks4PNG,no failed screenshot relabel. Native attempts1to4 passed at their own scopes;final19includes original variant and admission consumers."
+  ],
+  "resources": {
+    "goal": "PAUSED_AT_USER_REQUEST",
+    "database": "OwnednativePostgreSQLnormallyfast-stopped;developmentdataretained",
+    "browser": "OwnedEdgepages/contextclosed",
+    "apps": "OwnedHTTPapps/poolsclosed;isolatedschemasremoved"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

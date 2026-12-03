@@ -34,6 +34,7 @@ import {listSupportTransferTargets} from '../modules/support-transfer-targets.js
 import {recordSupportLabor,reviewSupportLabor,listSupportLabor,supportLaborSummary} from '../modules/support-labor.js';
 import {supportLaborContext} from '../modules/support-labor-context.js';
 import {supportLaborReviewContext} from '../modules/support-labor-review-context.js';
+import {readModelSuspendImpact,guardModelSuspend} from '../modules/model-suspend-impact.js';
 
 interface Endpoint { method: string; path: string; operation_id: string; permission: string; request_schema: SchemaName | null; response_schema: SchemaName }
 interface Context { db: Db; cfg: Config; store:ObjectStorage; admin: ManagementPrincipal; params: Record<string, string>; body: unknown; traceId: string; query: { cursor?: string; limit?: string; state?:string;window_start?:unknown;window_end?:unknown;traffic_group?:unknown } }
@@ -142,6 +143,7 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
     return { suspend_access:c.admin.permissions.has('registry:availability')||c.admin.permissions.has('*'),resource_id: row.id, kind: 'VARIANT', revision: row.revision ?? 0, version: row.data.version, admission_state: row.data.admission_state, sale_enabled: row.data.sale_enabled,
       price_fen: row.data.price_fen, actual_model: null, model_version_ids: row.private.model_version_ids ?? [], evidence_set_id: typeof row.private.evidence_set_id === 'string' ? row.private.evidence_set_id : null, reason_codes: row.data.reason_codes } satisfies DTO<'ManagedVersion'>;
   },
+  readModelSuspendImpact:async c=>readModelSuspendImpact(c.db,c.admin,c.params.model_version_id!,c.traceId),
   getManagedModelVersion: async c => {
     const row = (await c.db.query<{ id: string; actual_model: string; status: DTO<'AdmissionState'>; version: string; private: { revision?: number; evidence_set_id?: string } }>('SELECT * FROM provider_model_versions WHERE id=$1', [c.params.model_version_id])).rows[0] ?? notFound();
     return { resource_id: row.id, kind: 'MODEL', revision: row.private.revision ?? 0, version: row.version, admission_state: row.status, sale_enabled: row.status === 'ADMITTED', price_fen: null, actual_model: row.actual_model, model_version_ids: [row.id], evidence_set_id: row.private.evidence_set_id ?? null, reason_codes: [] } satisfies DTO<'ManagedVersion'>;
@@ -171,7 +173,7 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
     await update(c.db, 'execution_variants', row.id, { data, sale_enabled: sale, revision: request.expected_revision + 1 }); return action(c, row.id, 'SALE_STATUS', 'COMPLETED');
   },
   changeModelAvailability: async c => {
-    const request = validate('AvailabilityRequest', c.body); const row = (await c.db.query<{ id: string; status: string; private: { revision?: number; admitted?: boolean } }>('SELECT * FROM provider_model_versions WHERE id=$1 FOR UPDATE', [c.params.model_version_id])).rows[0] ?? notFound();
+    const request = validate('ModelAvailabilityRequest', c.body);await guardModelSuspend(c.db,c.admin,c.params.model_version_id!,request); const row = (await c.db.query<{ id: string; status: string; private: { revision?: number; admitted?: boolean } }>('SELECT * FROM provider_model_versions WHERE id=$1 FOR UPDATE', [c.params.model_version_id])).rows[0] ?? notFound();
     requireThat((row.private.revision ?? 0) === request.expected_revision, 'REVISION_CONFLICT', '模型记录已更新');
     requireThat(request.action !== 'RESUME' || row.private.admitted === true, 'ADMISSION_REQUIRED', '模型尚未通过能力与成本准入', 422);
     await update(c.db, 'provider_model_versions', row.id, { status: request.action === 'SUSPEND' ? 'SUSPENDED' : 'ADMITTED', private: { ...row.private, revision: request.expected_revision + 1 } });

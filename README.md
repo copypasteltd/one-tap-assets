@@ -1,5 +1,7 @@
 # 一品成片 · One Tap Assets
 
+**2026-12-03 用户要求暂停：源码检查点29。** 模型完整直接影响停售与漂移复验已定向验证（15单元/19原生/11Edge/4图，类型serverpreview通过）；持续目标已暂停。[当前缺口](docs/实施/暂停检查点与当前推进缺口-2026-12-03.md) · [证据](docs/verification/model-suspend-ui-progress-2026-12-03.json)。仅提交源码检查点，未重打ZIP，现有包仍为批28；无部署启售，完整58/生产false。
+
 **2026-12-03 持续构建第二十八批：精确规格版本停售。** C26/T14新增单规格版本精确停售工作台：主动读取原variant/version/revision与证据编号，明确理由/完整资源编号/确认后停止新售，原key/body恢复；历史回执与当前可售状态分开，错版/旧修订/撤权清空，其他版本模型和原单费用期限不改。10单元/12原生、11实际Edge/4截图及类型/server/preview PASS。[实施边界](docs/实施/精确规格版本停售核对与原请求恢复-v1.0.md) · [准确证据/原失败](docs/verification/variant-suspend-ui-progress-2026-12-03.json)。复用原API，仅ManagedVersion可选权限提示，58迁移保持；模型联动停售/恢复销售/回滚和真实运营仍待。双端NOT_RUN，无部署启售，完整58/生产false。
 
 **2026-12-03 持续构建第二十七批：原工时独立复核。** C11/C26/T14新增原工时独立复核界面：原申报人/固定费率/审计hash与审批作废依据，批准/驳回/作废明确理由确认和原key/body恢复；自审无动作、冲突决定拒绝，回执先确认再独立读当前状态，撤权与退出迟到清空。29单元/24原生、12实际Edge/4截图及类型/server/preview PASS。[实施边界](docs/实施/原工单工时独立复核依据与同决定恢复-v1.0.md) · [准确证据/原类型失败](docs/verification/labor-review-ui-progress-2026-12-03.json)。1只读GET/2data schemas和optional权限提示，原POST/58迁移不改；配置actor不同非真实人员独立认证，完整劳动/成本和全运营待。双端NOT_RUN，无部署启售，完整58/生产false。

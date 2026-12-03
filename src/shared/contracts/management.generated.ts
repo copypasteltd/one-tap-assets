@@ -1,4 +1,24 @@
 export interface paths {
+    "/model-versions/{model_version_id}/suspend-impact": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 读取原模型停售完整直接关联影响
+         * @description 单个SQL观测最多200个直接模型绑定版本；超限拒绝而不截断。含原模型和全部将增加修订并关闭新售的版本，不证明真实准入。
+         */
+        get: operations["readModelSuspendImpact"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/support-labor/{labor_id}/review-context": {
         parameters: {
             query?: never;
@@ -979,6 +999,38 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        ModelAffectedVariant: {
+            resource_id: string;
+            variant_id: string;
+            version: string;
+            revision: number;
+            sale_enabled: boolean;
+            admission_state: components["schemas"]["AdmissionState"];
+            price_fen: number | null;
+            model_version_ids: string[];
+            evidence_set_id: string | null;
+        };
+        ModelSuspendImpact: {
+            /** @constant */
+            version: "YPCC-MODEL-SUSPEND-IMPACT-1";
+            model: components["schemas"]["ManagedVersion"];
+            variants: components["schemas"]["ModelAffectedVariant"][];
+            /** Format: date-time */
+            observed_at: string;
+            /** @constant */
+            coverage: "ALL_DIRECT_MODEL_BINDINGS_MAX_200";
+            /** @constant */
+            effect: "SUSPEND_MODEL_AND_DISABLE_ALL_LISTED_VARIANT_NEW_SALES";
+            impact_hash: string;
+        };
+        ModelAvailabilityRequest: {
+            expected_revision: number;
+            /** @enum {unknown} */
+            action: "SUSPEND" | "RESUME";
+            reason: string;
+            evidence_set_id: string;
+            expected_impact_hash?: string;
+        };
         SupportLaborAuditRef: {
             audit_id: string;
             /** @enum {unknown} */
@@ -3621,6 +3673,40 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    readModelSuspendImpact: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_version_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 原模型完整有界直接影响观测，非真实能力证明 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ModelSuspendImpact"];
+                        trace_id: string;
+                    };
+                };
+            };
+            /** @description 权限、版本或内容撤销错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     readSupportLaborReviewContext: {
         parameters: {
             query?: never;
@@ -3991,7 +4077,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["AvailabilityRequest"];
+                "application/json": components["schemas"]["ModelAvailabilityRequest"];
             };
         };
         responses: {
