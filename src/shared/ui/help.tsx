@@ -8,6 +8,8 @@ import {SupportSubmission,supportCategories,ticketStates} from '../client/suppor
 import {client} from './runtime';
 import {Action,More,Notice,Panel,ResourceState,navigate,useAction,usePagedResource,useResource} from './base';
 import {BuyerReplyHistory} from './support-reply-history';
+import {BuyerFollowups} from './support-followups';
+import {BuyerFollowupSubmission} from '../client/support-followups';
 
 export function Help(){
   const route=useRouter();const orderId=route.params.order_id;
@@ -27,6 +29,9 @@ export function Help(){
 function SupportCenter({buyer,order}:{buyer:string;order:DTO<'Order'>|null}){
   const action=useAction(),alive=useRef(true);const [category,setCategory]=useState<DTO<'TicketRequest'>['category']>('OTHER');
   const [text,setText]=useState(''),[photos,setPhotos]=useState<LocalPhoto[]>([]),[locked,setLocked]=useState(false),[sent,setSent]=useState<DTO<'Ticket'>>();
+  const followups=useRef(new Map<string,BuyerFollowupSubmission>()),[followupEpoch,setFollowupEpoch]=useState(0);
+  const followupFor=(ticket:DTO<'Ticket'>)=>{let value=followups.current.get(ticket.ticket_id);if(!value){value=new BuyerFollowupSubmission(client(),{ticketId:ticket.ticket_id,orderId:ticket.order_id},()=>{if([...followups.current.entries()].some(([id,s])=>id!==ticket.ticket_id&&s.pending))throw new ClientError('SUPPORT_ORIGINAL_REQUIRED','另一张原工单的追问仍待确认，请先继续原请求。');});followups.current.set(ticket.ticket_id,value);}return value;};
+  useEffect(()=>{const clear=()=>{for(const s of followups.current.values())s.dispose();followups.current.clear();setDetail(undefined);setFollowupEpoch(n=>n+1);};const off=client().api.observeIdentity(clear);return()=>{off();for(const s of followups.current.values())s.dispose();followups.current.clear();};},[buyer]);
   const [detail,setDetail]=useState<DTO<'Ticket'>>();const [unavailable,setUnavailable]=useState(false);const [view,setView]=useState<'all'|'order'>(order?'order':'all');
   const scope=()=>{if(!alive.current||client().api.userId!==buyer)throw new ClientError('ACCOUNT_CHANGED','请回到当前账户的原反馈记录继续');};
   const submission=useRef<SupportSubmission>();
@@ -53,6 +58,7 @@ function SupportCenter({buyer,order}:{buyer:string;order:DTO<'Order'>|null}){
       <Action secondary disabled={action.busy} onClick={()=>navigate('order',{order_id:order.order_id})}>查看原订单与退款</Action>
     </Panel>:<Notice>从原订单或素材领取页进入，可反馈具体问题；下面可查看本账户已有记录。</Notice>}
     {action.error&&<Notice error>{action.error}</Notice>}{unavailable&&<Notice error>原回复已不可查看，已清空当前内容。请重新查询原反馈与隐私状态。</Notice>}
+    {[...followups.current.entries()].filter(([,s])=>s.pending).map(([ticketId])=><Notice key={'pending-followup:'+ticketId}>原追问仍待确认：{ticketId}。请打开这张原反馈记录继续确认，不能换正文另发。</Notice>)}
     <Text className='section-title'>我的反馈记录</Text>{order&&<View className='filters'><Button className={`filter ${view==='order'?'selected':''}`} onClick={()=>setView('order')}>这笔订单</Button><Button className={`filter ${view==='all'?'selected':''}`} onClick={()=>setView('all')}>全部订单</Button></View>}
     <Action secondary disabled={history.busy||action.busy} onClick={()=>{setDetail(undefined);history.reload();}}>刷新反馈记录</Action><ResourceState {...history} retry={history.reload}/>
     {history.loaded&&!records.length&&<Text className='secondary'>{history.next?'当前这页暂无匹配记录，可继续加载。':'还没有匹配的反馈记录。'}</Text>}
@@ -60,7 +66,7 @@ function SupportCenter({buyer,order}:{buyer:string;order:DTO<'Order'>|null}){
       <Text className='caption'>反馈编号：{ticket.ticket_id}</Text><Text className='caption'>关联订单：{ticket.order_id}</Text><Text className='caption'>更新于 {new Date(ticket.updated_at).toLocaleString()}</Text>
       <Action secondary disabled={action.busy} onClick={()=>void action.run(async()=>{scope();setDetail(undefined);setUnavailable(false);const current=await client().api.call('getSupportTicket',{params:{ticket_id:ticket.ticket_id}});scope();if(current.ticket_id!==ticket.ticket_id||current.order_id!==ticket.order_id)throw new ClientError('SUPPORT_RESULT_INVALID','反馈记录已变化，请重新查询');setDetail(current);})}>查询最新处理状态</Action>
       {detail?.ticket_id===ticket.ticket_id&&<><Notice>最新状态：{ticketStates[detail.state]??'请稍后查询'}。{detail.state==='RESOLVED'?'处理记录已更新，退款与素材请查询原订单。':'如需查看退款或领取素材，请进入关联订单。'}</Notice>
-        {detail.response&&<View className='support-reply'><Text className='card-title'>客服回复</Text><Text>{detail.response.message}</Text><Text className='caption'>回复于 {new Date(detail.response.updated_at).toLocaleString()}</Text></View>}<BuyerReplyHistory key={ticket.ticket_id+':'+(detail.revision??0)} ticketId={ticket.ticket_id} buyer={buyer} onUnavailable={()=>{setDetail(undefined);setUnavailable(true);}}/></>}
+        {detail.response&&<View className='support-reply'><Text className='card-title'>客服回复</Text><Text>{detail.response.message}</Text><Text className='caption'>回复于 {new Date(detail.response.updated_at).toLocaleString()}</Text></View>}<BuyerReplyHistory key={ticket.ticket_id+':'+(detail.revision??0)} ticketId={ticket.ticket_id} buyer={buyer} onUnavailable={()=>{setDetail(undefined);setUnavailable(true);}}/><BuyerFollowups key={'followups:'+buyer+':'+ticket.ticket_id} buyer={buyer} originalScope={{ticketId:ticket.ticket_id,orderId:ticket.order_id}} submission={followupFor(ticket)} locked={[...followups.current.entries()].some(([id,s])=>id!==ticket.ticket_id&&s.pending)} onPending={()=>setFollowupEpoch(n=>n+1)} onUnavailable={()=>{followups.current.get(ticket.ticket_id)?.dispose();followups.current.delete(ticket.ticket_id);setDetail(undefined);setUnavailable(true);}}/></>}
       <Action secondary disabled={action.busy} onClick={()=>navigate('order',{order_id:ticket.order_id})}>查看关联订单</Action>
     </Panel>)}<More {...history}/>
   </>;

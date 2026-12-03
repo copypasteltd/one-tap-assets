@@ -1,5 +1,7 @@
 # 一品成片 · One Tap Assets
 
+**2026-12-03持续构建第三十三批：** 原工单追问两侧界面：买家主动读取原范围/修订、编辑重置确认、原key/body待确认恢复，客服只读追问；回执先确认再查当前，撤权/隐藏/退出清空，迟到不回填。21单元/25原生/12实际Edge及4截图，类型serverpreviewPASS。[实施范围](docs/实施/原工单追问确认恢复与双方记录界面-v1.0.md) · [准确证据](docs/verification/support-followups-ui-progress-2026-12-03.json)。无新API/schema/migration，59原件保持；通知接收附件归档/完整协作和真机待，双端本批NOT_RUN，无部署启售，完整58false。
+
 **2026-12-03持续构建第三十二批：** 原工单买家文本追问后端：精确本人范围/原revision追加，双方读取已保留历史；原key/body只追加一次，已解决回原接手人处理中，关闭/隐私撤销拒绝新写，原费用预算截止不改。13单元/33原生、类型serverpreview及058→059非空升级PASS。[实施范围](docs/实施/原工单买家文本追问与私有追加撤回-v1.0.md) · [准确证据](docs/verification/support-followups-progress-2026-12-03.json)。新4schema/3operation，059仅隔离schema，原58迁移旧用例保持；买家/客服追问UI、通知附件归档及真实验收仍待，本批双端NOT_RUN，无部署启售，完整58false。
 
 **2026-12-03持续构建第三十一批：发布清单固定排序。** 修复本地与GitHub逐文件相同但总摘要因语言排序不同的缺口。新清单按完整路径原始UTF-16顺序，旧报告/签名/Release原件保持。15项测试、独立Python100组/784源码、两份真实旧包解析及类型/server/preview PASS。[实施范围](docs/实施/发布清单固定排序与历史交付摘要兼容-v1.0.md) · [准确证据](docs/verification/deterministic-inventory-progress-2026-12-03.json)。Windows四LANG实际均zh-CN，另以四显式collator验证，不冒称四OS；双端本批NOT_RUN，无部署启售，完整58false。

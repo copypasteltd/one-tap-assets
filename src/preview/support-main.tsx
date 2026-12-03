@@ -6,6 +6,7 @@ import {ClientError} from '../shared/client/api';
 import {supportCategories,ticketStates} from '../shared/client/support';
 import {SupportRepairPanel} from './support-repair';
 import {ManagedReplyHistory} from './support-history';
+import {ManagedFollowups} from './support-followups';
 import {SupportOrderTrace} from './support-trace';
 import {SupportLaborPanel,SupportLaborOutcome} from './support-labor';
 import {SupportTransferPanel,SupportTransferOutcome} from './support-transfer';
@@ -46,6 +47,7 @@ function SupportConsole(){
             <h3>用户说明</h3><p className="desk-message">{detail.message??'暂无说明'}</p><div className="desk-evidence">{detail.attachment_asset_ids.map((id,index)=><button className="quiet" disabled={busy} key={id} onClick={()=>void run(async()=>{setImage('');const proof=await desk.current.evidence(detail.summary.ticket_id,id);if(proof.asset_id!==id||proof.mime_type!=='image/png')throw new Error('证明回执不匹配');setImage(`data:image/png;base64,${proof.bytes_base64}`);})}>查看证明图片 {index+1}</button>)}</div>
             {image&&<figure><img src={image} alt="当前工单的授权证明图片"/><button className="quiet" onClick={()=>setImage('')}>收起证明图片</button></figure>}
             {detail.response&&<div className="desk-response"><h3>最近一次客服回复</h3><p className="desk-message">{detail.response.message}</p><small>{new Date(detail.response.updated_at).toLocaleString()}</small></div>}
+            <ManagedFollowups key={'buyer-followups:'+detail.summary.ticket_id+':'+detail.summary.revision+':'+repairRefresh} desk={desk.current} ticketId={detail.summary.ticket_id} orderId={detail.summary.order_id} locked={busy||pending} onUnavailable={()=>{setTransferReceipt(undefined);setRefundResult(undefined);setLaborReceipt(undefined);setDetail(undefined);setImage('');setMessage('');setError('原工单追问已不可查看，已清空当前私有内容。');}}/>
             <ManagedReplyHistory key={'history:'+detail.summary.ticket_id+':'+detail.summary.revision+':'+repairRefresh} desk={desk.current} ticketId={detail.summary.ticket_id} locked={busy||pending} onUnavailable={()=>{setTransferReceipt(undefined);setRefundResult(undefined);setLaborReceipt(undefined);setDetail(undefined);setImage('');setMessage('');setError('原工单回复已不可查看，已清空当前私有内容。请重新查询账户与隐私状态。');}}/>
             <SupportLaborPanel key={'labor:'+detail.summary.ticket_id+':'+detail.summary.revision+':'+repairRefresh} desk={desk.current} detail={detail} locked={busy||pending} run={run} onRecorded={afterLabor} onReviewed={value=>afterLabor(value,true)} onUnavailable={()=>{setLaborReceipt(undefined);setTransferReceipt(undefined);setRefundResult(undefined);setDetail(undefined);setImage('');setMessage('');setError('原工时内容或权限已不可用，已清空当前私有内容。');}}/>
             <SupportOrderTrace key={'trace:'+detail.summary.ticket_id+':'+detail.summary.revision+':'+repairRefresh} desk={desk.current} detail={detail} locked={busy||pending} run={run} onUnavailable={()=>{setTransferReceipt(undefined);setRefundResult(undefined);setLaborReceipt(undefined);setDetail(undefined);setImage('');setMessage('');setError('原工单或追踪权限已不可用，已清空当前内容。');}}/>

@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-03T06:09:11.596Z",
+  "scope": "C27_T14_ORIGINAL_TICKET_BUYER_FOLLOWUP_UI_AND_STAFF_READONLY",
+  "base_commit": "aabb8ee9520e3a6090d1b683f492fbd4a1191475",
+  "source_set_hash": "96440c77037ee678577895e38299ba39e58bb674af990d59e63c6d44eecf6703",
+  "source_files_total": 796,
+  "build_id": "2026-12-03T06-05-22-878Z-365de403",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/support-followups-ui-2026-12-03/unit-final.json",
+      "sha256": "b2d4c2c84c8679bef62cb5ed49ab3a57dcbb634014035f56aa1017d65bc1695a",
+      "status": "PASS",
+      "name": "unit-final",
+      "success": true,
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/unit/support-desk-client.test.ts",
+          "status": "passed",
+          "passed": 5
+        },
+        {
+          "path": "tests/unit/support-followups-ui.test.ts",
+          "status": "passed",
+          "passed": 7
+        },
+        {
+          "path": "tests/unit/support-followups.test.ts",
+          "status": "passed",
+          "passed": 3
+        },
+        {
+          "path": "tests/unit/support-reply-history-client.test.ts",
+          "status": "passed",
+          "passed": 6
+        }
+      ]
+    },
+    "native": {
+      "path": "docs/verification/support-followups-ui-2026-12-03/native-final.json",
+      "sha256": "179cb5a805c3774532e3f80d371f3964a1c960b96dcf132d6338c462070dd1cf",
+      "status": "PASS",
+      "name": "native-final",
+      "success": true,
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 5
+        },
+        {
+          "path": "tests/integration/support-desk.test.ts",
+          "status": "passed",
+          "passed": 6
+        },
+        {
+          "path": "tests/integration/support-followups-ui.test.ts",
+          "status": "passed",
+          "passed": 3
+        },
+        {
+          "path": "tests/integration/support-followups.test.ts",
+          "status": "passed",
+          "passed": 6
+        },
+        {
+          "path": "tests/integration/support-replies.test.ts",
+          "status": "passed",
+          "passed": 5
+        }
+      ]
+    },
+    "browser": {
+      "status": "PASS",
+      "path": "docs/media/support-followups-ui/capture-manifest.json",
+      "sha256": "8dc4424c7be40ab362988f53222446acd07e90d641cf0597ba240aa596040b88",
+      "checks": 12,
+      "screenshots": [
+        {
+          "path": "docs/media/support-followups-ui/01-buyer-original-followup-confirmation.png",
+          "sha256": "9ce2fa5867f1f978f17e4a8e718f3320fb936aa77e0419a225574d49e47266d5",
+          "bytes": 73161
+        },
+        {
+          "path": "docs/media/support-followups-ui/02-buyer-followup-mobile.png",
+          "sha256": "27142d188ab2a7e83643ff34ed87d2f3f6fdf5eb08caffead953a71405efe40e",
+          "bytes": 57037
+        },
+        {
+          "path": "docs/media/support-followups-ui/03-original-ack-recovered-read-pending.png",
+          "sha256": "db268fae75e008d7a192c809f860d50d6e242c6f98664728b268553cfa4420de",
+          "bytes": 74406
+        },
+        {
+          "path": "docs/media/support-followups-ui/04-staff-original-followup-readonly.png",
+          "sha256": "d87c1b08c14949b716aca630d18bb9b92af9062d5eeae91e1abe14ea7fa01122",
+          "bytes": 98407
+        }
+      ],
+      "UI_posts": 4
+    },
+    "types": "PASS",
+    "server": "PASS",
+    "preview": "PASS",
+    "alipay": "NOT_RUN",
+    "douyin": "NOT_RUN",
+    "full_suite_executed": false
+  },
+  "attempts": [
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/unit-attempt1.json",
+      "sha256": "92d09a3bd96727c17dfbf8b52040647e512134f89fa7fb54c0018e238276270b",
+      "status": "PASS",
+      "name": "unit-attempt1",
+      "success": true,
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/unit/support-followups-ui.test.ts",
+          "status": "passed",
+          "passed": 5
+        },
+        {
+          "path": "tests/unit/support-followups.test.ts",
+          "status": "passed",
+          "passed": 3
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/unit-attempt2.json",
+      "sha256": "e5fbbec441e9ee64dc974b59b7627318e9dc8e06deb8f64579b1f7cd484d484b",
+      "status": "PASS",
+      "name": "unit-attempt2",
+      "success": true,
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/unit/support-followups-ui.test.ts",
+          "status": "passed",
+          "passed": 6
+        },
+        {
+          "path": "tests/unit/support-followups.test.ts",
+          "status": "passed",
+          "passed": 3
+        },
+        {
+          "path": "tests/unit/support-reply-history-client.test.ts",
+          "status": "passed",
+          "passed": 6
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/unit-frozen.json",
+      "sha256": "3dffa7dfc5a95e22b9fcd9b90b2fe29fd99455423eaba5e1d4baf332c88d3be0",
+      "status": "PASS",
+      "name": "unit-frozen",
+      "success": true,
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/unit/support-desk-client.test.ts",
+          "status": "passed",
+          "passed": 5
+        },
+        {
+          "path": "tests/unit/support-followups-ui.test.ts",
+          "status": "passed",
+          "passed": 6
+        },
+        {
+          "path": "tests/unit/support-followups.test.ts",
+          "status": "passed",
+          "passed": 3
+        },
+        {
+          "path": "tests/unit/support-reply-history-client.test.ts",
+          "status": "passed",
+          "passed": 6
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/native-attempt1.json",
+      "sha256": "f9d926c441e591f14f29dcbaf48783c951b1adb66540836304aa7b40e1546103",
+      "status": "PASS",
+      "name": "native-attempt1",
+      "success": true,
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/integration/support-followups-ui.test.ts",
+          "status": "passed",
+          "passed": 3
+        },
+        {
+          "path": "tests/integration/support-followups.test.ts",
+          "status": "passed",
+          "passed": 6
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/native-frozen.json",
+      "sha256": "17a5235b08e628ddc4aff6540997bf8748a1851839bddc39450560a10c77ef5a",
+      "status": "PASS",
+      "name": "native-frozen",
+      "success": true,
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 5
+        },
+        {
+          "path": "tests/integration/support-desk.test.ts",
+          "status": "passed",
+          "passed": 6
+        },
+        {
+          "path": "tests/integration/support-followups-ui.test.ts",
+          "status": "passed",
+          "passed": 3
+        },
+        {
+          "path": "tests/integration/support-followups.test.ts",
+          "status": "passed",
+          "passed": 6
+        },
+        {
+          "path": "tests/integration/support-replies.test.ts",
+          "status": "passed",
+          "passed": 5
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-attempt1.json",
+      "sha256": "be1a8b4735b5737a0577b80821ee95b243a453d70582fb99c62bb73d0fd66212",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-03T05-57-20-423Z-e433daee",
+      "source_set_hash": "15904037f2805b30a730ea8ff46043beb2807477f4b1e3907471273b40068d24"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-attempt2.json",
+      "sha256": "74976617a373c6d8af8db79e1a8597b03cf201c141ecfef9abeeb00241a23b4c",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-03T05-59-18-917Z-24ec6f8a",
+      "source_set_hash": "12f4fbe5201da95444ad7643e6152895ccab31ce13f3a26e1c9e00fa89e74f54"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-final.json",
+      "sha256": "673140abc3ce5a63628bb991f7912a18d603d478603261284e4b65b61ba39c4c",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-03T06-05-22-878Z-365de403",
+      "source_set_hash": "96440c77037ee678577895e38299ba39e58bb674af990d59e63c6d44eecf6703"
+    }
+  ],
+  "retained": [
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/types-attempt1.log.txt",
+      "sha256": "96c1d32f446439c7e56e52d29b32b6a40b8d3ddb4504480c25c1ecce2a8878b2",
+      "status": "FAIL_TS2454_FIXED"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/types-attempt2.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/types-attempt3.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/browser-attempt1.log.txt",
+      "sha256": "53a6e075ce33b2a839d6fde4760166383060fec6ad55f9c8fad31218487fb26c",
+      "status": "FAIL_RETAINED"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/browser-attempt2.log.txt",
+      "sha256": "073ae0b804eb288770e4475b6717fffb2e18473f8a7d89adf5303c2e9dfcb200",
+      "status": "PASS_EARLIER_SOURCE"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/browser-final.log.txt",
+      "sha256": "f865cd00a6fd6726f46a32d9e1f97f669cf65e2324779f0f68bff065831eb3c5",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/capture-final.json",
+      "sha256": "8dc4424c7be40ab362988f53222446acd07e90d641cf0597ba240aa596040b88",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-attempt1-typecheck.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-attempt1-build-server.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-attempt1-exec.log.txt",
+      "sha256": "f04a04fe06c71b2d9be8c8a49e58978ee8de4aea2a11e7a5b42b48db6000e339",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-attempt2-typecheck.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-attempt2-build-server.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-attempt2-exec.log.txt",
+      "sha256": "b24f35471278d39ca23d1701133688c7c7e4f9ae27730f905a851f8665cc76ae",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-final-typecheck.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-final-build-server.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-ui-2026-12-03/build-final-exec.log.txt",
+      "sha256": "9ef5b74dfcce17e26c2ed1271327810b0af8dc8e34b45a77a5132ea4671030b7",
+      "status": "PASS"
+    }
+  ],
+  "historical_media": [
+    {
+      "path": "docs/media/support-followups-ui/partial-attempt1/01-buyer-original-followup-confirmation.png",
+      "sha256": "504a1cb447a0c250805cbf1a35b1da2d9f3488aa1860f18bd0ff8b471e18259b",
+      "bytes": 73335
+    },
+    {
+      "path": "docs/media/support-followups-ui/partial-attempt1/02-buyer-followup-mobile.png",
+      "sha256": "e883ba142e5e57067c0fa0627ae8a36bf2b7201214fc3921d9f7c5de2c073e91",
+      "bytes": 56740
+    },
+    {
+      "path": "docs/media/support-followups-ui/partial-attempt1/manifest.json",
+      "sha256": "e1a8ba04472de0f43ff5982cd34e0b347a54f08cba5840c009b27f43cb589d4c"
+    },
+    {
+      "path": "docs/media/support-followups-ui/earlier-pass-attempt2/01-buyer-original-followup-confirmation.png",
+      "sha256": "7b553a2f7537a70e85b946b3c856ba9efa87436bf7a139fdcda249687c7f3c52",
+      "bytes": 73863
+    },
+    {
+      "path": "docs/media/support-followups-ui/earlier-pass-attempt2/02-buyer-followup-mobile.png",
+      "sha256": "38652d2924187a84007afc9c0d9d82faf60e6cdf47a7e5d35c40e28609359aa1",
+      "bytes": 57270
+    },
+    {
+      "path": "docs/media/support-followups-ui/earlier-pass-attempt2/03-original-ack-recovered-read-pending.png",
+      "sha256": "78846c6448411339a2552282d36b0cfbed7c39b1418bfa70e7205b2f11eb8057",
+      "bytes": 74450
+    },
+    {
+      "path": "docs/media/support-followups-ui/earlier-pass-attempt2/04-staff-original-followup-readonly.png",
+      "sha256": "e49e056d4cfddc9753fd224bacd856b2a2fdb3480fa935aa9a975a7e4795965c",
+      "bytes": 99752
+    },
+    {
+      "path": "docs/media/support-followups-ui/earlier-pass-attempt2/capture-manifest.json",
+      "sha256": "eb7208ddb55e19b79da21034ef6c611629d9a30785ee47dd253471535a116b5a",
+      "bytes": 2653
+    },
+    {
+      "path": "docs/media/support-followups-ui/earlier-pass-attempt2/retained-originals.json",
+      "sha256": "f5d1db47e741496aa4022bf2f4202e0fe9052b8d8b66223557c9c0d11aec5e1b"
+    }
+  ],
+  "implementation": {
+    "C27": "PARTIAL: buyer original-thread text followup UI and staff explicitly read-only retained-followup display now connected; notifications/receipt acceptance/attachments/archival/full collaboration still pending.",
+    "T14": "PARTIAL: exact scope/revision confirmation and same-request recovery added; full operations/model recovery/rollback/reconciliation/governance/real metrics still open."
+  },
+  "boundaries": [
+    "No new API/schema/migration/backend/paid contract: original059 followup POST and buyer/staffGET used. BuyerSharedMiniHelp shows explicit read,originalscope,100boundedretainedrows,currentrevision/remainingcap,1to2000text,confirmresetonedits;C/06creamgreen44pxfocus360pixel evidence. Staffonlyexplicitread/refresh/collapse,originalglobalreadACL unchanged.",
+    "Sharedclient validates exact7historyfields and5itemfields,originalticket/order/0to100/seq1toN/strictascendingrevision<=current/state/trimmed1to2000codepointUTCms/coverage/remain100-count;clonesprojection. Receipt exact7metadatabindsoriginalrequestrevision+1/seq+1/expectedstate,notnewcurrentstate. Originalscope copiedfrozen,callerobjectmutationcannotretargetrequest orreader.",
+    "BuyerFollowupSubmission captureoriginalaccountIDandidentitygeneration,samebodyrevision deterministickeyfromoriginalintent,immutablebody/requestscope/validatedpriorhistory copy,sharedsingleflight. Network5xx/bad2xxpendingoriginal,specific4xxends. ExactoriginalsamekeybodyretryaftercommitdropsonlyoneDBentry;freshanotherbody/scopeblocked. FullpendingprivatebodyandprevioushistoryonlycurrentHelp memory,no localstorage,notfullsecurememoryerase.",
+    "Help ownsperticket submissionmapandcross-ticketpendingguard:otheroriginalfollowupcannotpostwhileoneuncertain,returningoriginalticketcanretry. Openingotherdetail/refresh/hideunmountclearsdisplaybutkeepsoriginalpendinginhelpmap;identitychange/helpunmountdisposesmap. Thisguardonlyfollowupwriteswithinhelp,notglobalnewticket/otherbusinessoperationmutex orcrossreloadpersistence.",
+    "Submit receipt storedbeforeindependenthistoryGET;GET503clearscurrentlistbutkeepsconfirmedreceiptandnoautomaticPOST. Newsubmitclearsoldreceipt. Stale409clearsdraft/historypendingthenrequiresoriginalGET. Wrongscopebad200clearsretainedbodies. Closed/capfullnogrowthform,originalbackendrevisioncapacityremainsauthority.Noautomaticpolling/read-onmount orposting.",
+    "Buyerreader usesgenerationAbortController/localidentitychecks;pauseclearsloadedhistory,abortslatereads,showrequiresfreshmanualread. Draft/ack/receipt clearonhide/identity,unmountdoesnotrefilllatecommits;pendingoriginalinparenthelp persistsintentionallyonhide. Observed401403404410 clearsparentdetailanddisposespendingfororiginalticket;no serverpush/sessionwallclocktimer/OSphysicalwipeclaim.",
+    "Customerpendingformsendhasownlock;successanderrorresponsesrequiresalive/visible/epoch;logoutactualcommittedheldresponsecannotrefill. ParenthelpnowobservesoriginalApiClientidentityandclearsdetail/map. Existinglegacyhelpnewticket/listlatestclaimraceoutsidefollowupscopeunchangedandnotclaimedgloballyfixed.",
+    "Staffreadonly usesSupportDeskClientcalloriginal20s/no-store/credentialsomit/redirecterror/cancelgeneration,additional160000characterresponseboundaftertextbeforeJSON,notstreamingbytecap. Newbuyerhistoryvalidation160000charactersafteroriginaltransportJSON,notnetworkbytes. ExistingsharedApiClient30stimerunaltered.",
+    "FinalnativeEdge12checks4PNG4UIbuyerPOST=originalpair2(oneentry),stale409one,heldcommitone;realstaffreadHTTPandbuyerminiApiClientcontrolledlocalbindingtoactualFastifyPG. Seed12originalfollowups→13afterpair→14held,realclaimstalesrevision;originalordersquotespaymentsbudgetsledgerrefundoutboxstagebytesunchangedduringfollowups. Actualprivacyrequestlatercaninvokeoriginalfinanciallifecycle,notafollowupfee.",
+    "Browsercontrolswrongorder200/GET503/ACK503/heldreply/accountlogout/readpermissionrevocation,actualprivacyrequeststaff410andoriginalbuyerreplay410. VisibilitywasactuallyvisibleonheadlessEdge;controlleddocumentvisibilityeventonlytestsregisteredlistener,draft/list/ackcleared,noOS/tab/miniapphidecertification.",
+    "Final21unit=newUI7/backendfollowup3/oldreplyhistoryclient6/deskclient5;25native=newUI3/backendfollowup6/desk6/replies5/privacy5. Whole0to100domainplus100sequencechanges,invalidreceipts,readerlate/errors,uncertain5xxbad200/409410,identitygeneration/caller-ownedscopemutation andcross-ticketmutex. ActualUI12rowsnot100rowbrowserperformanceclaim."
+  ],
+  "failure_history": [
+    "Typesattempt1 TS2454 asyncworkreferencedbeforeassignment;changedPromise.resolve().then before finallyflightidentitycheck,typeslaterPASS. One large run_code parse errorbeforeexecution;readactualstate then splitmutations. No earlier test assertion/timeouts weakened.",
+    "Browserattempt1 retainedFAIL expected13received12 with2partialPNG. Controlled buyerbindingmissedPOSTapplication/json andcheckedpendingbuttonvisiblebeforeHTTPcompletion. Fixedbridgeheader,assertactual201andwaitforACKerror+enabledretry,original13entryassertionand10000mslimitkept. InitialactualPOSTresponsewasnotretainedasstatussoexacttimingversusparsercontributionisunknown;notclaimedproductionbackendbug.",
+    "Browserattempt2 earlier-sourcePASS11checks4PNGretainedexactunder earlier-pass-attempt2. Finalreviewfoundcallerscopereferencecouldmutateinput;copied/frozeoriginalscopeandaddedunit,thenfinalbuildand12checkbrowserincludingcontrolledvisibilityPASS. Final21unit25nativecodepluscurrentbuildmatch;earliertestsetskeptasprevioussourceonly."
+  ],
+  "limitations": [
+    "C27/T14partial:notifications/receivingconsent,attachment/abuseappealextensions,archivecapacity/fullcollaborationpending. Retainedbuyerfollowuphistoryandstaffreplyhistoryseparate,notfulltranscriptorautomaticpairedanswer. UIexposesoriginaltechnicalIDs/revisionsforreviewingexacttarget;notordinarychatreadreceipt.",
+    "NativeEdgebrowserreplayusesactualAPI/PGbutidentity/paidorder/textandfailurecontrolsare synthetic;buyerminihostthroughscopedlocalbinding,staffsamerealHTTP. NoAlipay/Douyindevice/actualpayment/realmodel/employeeconsentacceptance. Mini buildsNOT_RUNexcluded,originalhostTLSproductionpolicyunchanged.",
+    "No crossreloadpersistent originalbodyrecovery,notification/push/OSmemorywipe/sessionexpiryimmediatetimerclaim;hiddenpendingkepthelp-memorybydesign. Existingnewticketformandlegacyparentasyncracesnotgloballyrewritten. Currentfollowupmapgrowswithvisitedticketsinhelpbutdisposesonidentity/helpunmount;onependingguardonlyfollowupactions.",
+    "No newmigration,59publishedmigrationbytes/APIcontracts/runtimebackendunchanged;main developmentandproductionnotmigrated. OriginalorderbudgetdeadlinesUNKNOWNnotchanged. Newfullyloadedhistoryfinite100recordsnotvirtualized,pagedorarchived;capacityfailsclosedbackend. Sourcecodevalidation160000charisnotstreamingnetworkbytecap.",
+    "No deployment/sales orReleasev0.1.0assetoverwrite. Complete58,realservices/licence/protocoldecision/hostdevicegatesremainopen."
+  ],
+  "prior_progress_reports_preserved": 33,
+  "migrations_unchanged": 59,
+  "resources": {
+    "database": "OWNED_NATIVE_POSTGRES_NORMAL_FAST_STOP_DEVELOPMENT_DATA_RETAINED",
+    "apps": "OWNED_HTTP_APPS_POOLS_CLOSED",
+    "browser": "OWNED_EDGE_CONTEXT_AND_TABS_CLOSED"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

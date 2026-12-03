@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Original-ticket followup UI / 持续构建第三十三批
+
+- 原工单追问两侧界面：买家主动读取原范围/修订、编辑重置确认、原key/body待确认恢复，客服只读追问；回执先确认再查当前，撤权/隐藏/退出清空，迟到不回填。
+- 严格7字段history/5字段item和7字段receipt，原scope复制冻结，帮助页追问跨工单pending互斥；原后端/合同/59迁移字节保持，不扩权限。
+- 21单元/25原生/12实际Edge/4PNG及类型serverpreviewPASS；首types TS2454和首browser13/12FAIL两图保留，录制桥JSON/完成等待修正后原断言10000ms通过，较早11check原件另留。隐藏是受控listener非OS/宿主认证。
+- [证据](docs/verification/support-followups-ui-progress-2026-12-03.json)绑定796源码；原33progress/旧tests/品牌媒体Release保持。无新迁移主开发生产变更，所属Edge/app/pools关闭PG正常停数据保留；通知接收附件归档全协作仍待，双端NOT_RUN无部署启售，完整58false。
+
 ## 2026-12-03 — Original-ticket buyer text followups / 持续构建第三十二批
 
 - 原工单买家文本追问后端：精确本人范围/原revision追加，双方读取已保留历史；原key/body只追加一次，已解决回原接手人处理中，关闭/隐私撤销拒绝新写，原费用预算截止不改。

@@ -1,6 +1,7 @@
 import {requestKey} from './request-key';
 import type {DTO} from '../contracts/types';
 import {ClientError} from './api';
+import {followupHistory,type FollowupScope} from './support-followups';
 import {transferInput,transferReceipt} from './support-transfer';
 import {transferTargets,type TransferTargetScope} from './support-transfer-targets';
 import {validateOrderTrace,type TracePage} from './order-trace';
@@ -44,6 +45,7 @@ export class SupportDeskClient{
   list(state?:DTO<'Ticket'>['state'],cursor?:string){const q=new URLSearchParams({limit:'20',...(state?{state}:{}),...(cursor?{cursor}:{})});return this.call<DTO<'ManagedSupportTicketList'>>(`/support-tickets?${q}`);}
   detail(ticketId:string){return this.call<DTO<'ManagedSupportDetail'>>(`/support-tickets/${encodeURIComponent(ticketId)}`);}
   replyHistory(ticketId:string,cursor?:string,signal?:AbortSignal){const query=new URLSearchParams({limit:'10',...(cursor?{cursor}:{})});return this.call<DTO<'SupportReplyHistory'>>('/support-tickets/'+encodeURIComponent(ticketId)+'/reply-history?'+query,undefined,undefined,signal);}
+  async followups(scope:FollowupScope,signal?:AbortSignal){return followupHistory(await this.call<DTO<'SupportFollowupHistory'>>('/support-tickets/'+encodeURIComponent(scope.ticketId)+'/followups',undefined,undefined,signal,160000),scope);}
   evidence(ticketId:string,assetId:string){return this.call<DTO<'SupportEvidence'>>(`/support-tickets/${encodeURIComponent(ticketId)}/evidence/${encodeURIComponent(assetId)}`);}
   async repairContext(ticketId:string){
     const value=await this.call<DTO<'SupportRepairContext'>>(`/support-tickets/${encodeURIComponent(ticketId)}/repair-context`);
