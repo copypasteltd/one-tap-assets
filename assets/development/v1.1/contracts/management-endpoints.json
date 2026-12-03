@@ -3,6 +3,21 @@
   "endpoints": [
     {
       "method": "GET",
+      "path": "/variants/{variant_id}/versions/{version}/resume-context",
+      "operation_id": "readVariantResumeContext",
+      "summary": "核验原规格恢复新售依据与当前条件",
+      "permission": "registry:read",
+      "request_schema": null,
+      "response_schema": "VariantResumeContext",
+      "requirements": [
+        "P01-F14",
+        "P01-F42",
+        "P01-F50"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "GET",
       "path": "/model-versions/{model_version_id}/suspend-impact",
       "operation_id": "readModelSuspendImpact",
       "permission": "registry:read",
@@ -158,7 +173,7 @@
       "operation_id": "changeVariantAvailability",
       "summary": "精确停新售或经重验恢复",
       "permission": "registry:availability",
-      "request_schema": "AvailabilityRequest",
+      "request_schema": "VariantAvailabilityRequest",
       "response_schema": "ManagementResult",
       "requirements": [
         "P01-F14",

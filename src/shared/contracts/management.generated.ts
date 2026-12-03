@@ -1,4 +1,24 @@
 export interface paths {
+    "/variants/{variant_id}/versions/{version}/resume-context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 核验原规格恢复新售依据与当前条件
+         * @description 复用原双签证据、报告、当前绑定及原评测窗口核验；只返回必要摘要，不自动开售。
+         */
+        get: operations["readVariantResumeContext"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/model-versions/{model_version_id}/suspend-impact": {
         parameters: {
             query?: never;
@@ -999,6 +1019,47 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        VariantResumeEvidence: {
+            evidence_id: string;
+            evidence_sha256: string;
+            source_sha256: string;
+            binding_sha256: string;
+            inventory_sha256: string;
+            trust_sha256: string;
+            dataset_sha256: string;
+            /** Format: date-time */
+            window_start: string;
+            /** Format: date-time */
+            window_end: string;
+            /** Format: date-time */
+            issued_at: string;
+            /** Format: date-time */
+            expires_at: string;
+            signer_actor_ids: string[];
+            full_pack_runs: number;
+            successful_pack_runs: number;
+            failed_pack_runs: number;
+        };
+        VariantResumeContext: {
+            /** @constant */
+            version: "YPCC-VARIANT-RESUME-CONTEXT-1";
+            variant: components["schemas"]["ManagedVersion"];
+            evidence: components["schemas"]["VariantResumeEvidence"];
+            can_resume: boolean;
+            resume_access: boolean;
+            blockers: ("ALREADY_SELLING" | "VARIANT_NOT_ADMITTED" | "PRICE_NOT_FIXED" | "PAYMENTS_DISABLED" | "CODEX_DISABLED" | "REVISION_EXHAUSTED")[];
+            /** Format: date-time */
+            observed_at: string;
+            precondition_hash: string;
+        };
+        VariantAvailabilityRequest: {
+            expected_revision: number;
+            /** @enum {unknown} */
+            action: "SUSPEND" | "RESUME";
+            reason: string;
+            evidence_set_id: string;
+            expected_resume_hash?: string;
+        };
         ModelAffectedVariant: {
             resource_id: string;
             variant_id: string;
@@ -3673,6 +3734,41 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    readVariantResumeContext: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                variant_id: string;
+                version: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 已通过原证据核验的当前恢复条件；提交仍需重验 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["VariantResumeContext"];
+                        trace_id: string;
+                    };
+                };
+            };
+            /** @description 权限、版本或内容撤销错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     readModelSuspendImpact: {
         parameters: {
             query?: never;
@@ -4040,7 +4136,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["AvailabilityRequest"];
+                "application/json": components["schemas"]["VariantAvailabilityRequest"];
             };
         };
         responses: {

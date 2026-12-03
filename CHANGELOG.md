@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Verified original admission resume / 恢复持续构建第三十批
+
+- 恢复持续构建第三十批：C26/T14新增原有效准入依据恢复单规格新售。主动核对原双签/报告字节/26表原评测窗口与当前源码模型Skill绑定，明确原版本修订理由确认，条件变化拒绝、原key/body恢复，历史回执与当前状态分开；实际撤销拒绝旧恢复，不改已售金额预算截止。
+- 1只读GET/3schema；VariantAvailabilityRequest保旧required及可选expected_resume_hash，原AvailabilityRequest不改；带摘要新提交/重放绑定原证据，原服务/许可/准入复验保持。
+- 19单元/25原生、12Edge/4图/类型serverpreviewPASS；[准确证据](docs/verification/variant-resume-ui-progress-2026-12-03.json)保留首native新错误码断言失败与工具补丁拒绝/UTF16日志原件。58迁移旧测试品牌媒体保持。
+- 实际PGHTTP签名报告校验，30原单/语义付款人员设备为合成；非真实准入/完整58。C26T14仍部分，模型恢复rollback全运营待。所属服务关闭PG正常停数据保留，双端本批NOT_RUN，无部署启售。
+
 ## 2026-12-03 — v0.1.0 release delivery
 
 按用户要求准备正式GitHub Release。暂停源码eb2f2cb保持，四目标重新构建PASS、双端各17页；新增仅版本标签触发的原生Windows构建与独立归档校验发布工作流，上传源码产物ZIP/清单/校验和/构建报告。全产品及生产准入不随发布改变。功能开发保持暂停，无生产部署。[发布说明](docs/releases/v0.1.0.md)。

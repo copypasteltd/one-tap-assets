@@ -2083,6 +2083,47 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        VariantResumeEvidence: {
+            evidence_id: string;
+            evidence_sha256: string;
+            source_sha256: string;
+            binding_sha256: string;
+            inventory_sha256: string;
+            trust_sha256: string;
+            dataset_sha256: string;
+            /** Format: date-time */
+            window_start: string;
+            /** Format: date-time */
+            window_end: string;
+            /** Format: date-time */
+            issued_at: string;
+            /** Format: date-time */
+            expires_at: string;
+            signer_actor_ids: string[];
+            full_pack_runs: number;
+            successful_pack_runs: number;
+            failed_pack_runs: number;
+        };
+        VariantResumeContext: {
+            /** @constant */
+            version: "YPCC-VARIANT-RESUME-CONTEXT-1";
+            variant: components["schemas"]["ManagedVersion"];
+            evidence: components["schemas"]["VariantResumeEvidence"];
+            can_resume: boolean;
+            resume_access: boolean;
+            blockers: ("ALREADY_SELLING" | "VARIANT_NOT_ADMITTED" | "PRICE_NOT_FIXED" | "PAYMENTS_DISABLED" | "CODEX_DISABLED" | "REVISION_EXHAUSTED")[];
+            /** Format: date-time */
+            observed_at: string;
+            precondition_hash: string;
+        };
+        VariantAvailabilityRequest: {
+            expected_revision: number;
+            /** @enum {unknown} */
+            action: "SUSPEND" | "RESUME";
+            reason: string;
+            evidence_set_id: string;
+            expected_resume_hash?: string;
+        };
         ModelAffectedVariant: {
             resource_id: string;
             variant_id: string;

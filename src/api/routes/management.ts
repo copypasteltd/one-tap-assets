@@ -35,6 +35,7 @@ import {recordSupportLabor,reviewSupportLabor,listSupportLabor,supportLaborSumma
 import {supportLaborContext} from '../modules/support-labor-context.js';
 import {supportLaborReviewContext} from '../modules/support-labor-review-context.js';
 import {readModelSuspendImpact,guardModelSuspend} from '../modules/model-suspend-impact.js';
+import {readVariantResumeContext,guardVariantResume} from '../modules/variant-resume-context.js';
 
 interface Endpoint { method: string; path: string; operation_id: string; permission: string; request_schema: SchemaName | null; response_schema: SchemaName }
 interface Context { db: Db; cfg: Config; store:ObjectStorage; admin: ManagementPrincipal; params: Record<string, string>; body: unknown; traceId: string; query: { cursor?: string; limit?: string; state?:string;window_start?:unknown;window_end?:unknown;traffic_group?:unknown } }
@@ -138,6 +139,7 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
     const data: DTO<'Publication'> = { ...publication.data, revision: publication.data.revision + 1, state: 'PUBLISHED', public_sample_state: 'PUBLISHED', preset_id: presetId, published_version: version, sale_enabled: false };
     await update(c.db, 'publications', publication.id, { data, review_state: 'PUBLISHED', published_version_id: versionId, revision: data.revision, updated_at: iso() }, publication.tenant_id); return data;
   },
+  readVariantResumeContext:async c=>{await lockActiveCommunityLicense(c);return readVariantResumeContext(c.db,c.cfg,c.admin,c.params.variant_id!,c.params.version!,c.traceId);},
   getManagedVariantVersion: async c => {
     const row = await getVariant(c.db, c.params.variant_id!, c.params.version!);
     return { suspend_access:c.admin.permissions.has('registry:availability')||c.admin.permissions.has('*'),resource_id: row.id, kind: 'VARIANT', revision: row.revision ?? 0, version: row.data.version, admission_state: row.data.admission_state, sale_enabled: row.data.sale_enabled,
@@ -163,11 +165,13 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
     await update(c.db, 'execution_variants', row.id, { data, admission_state: data.admission_state, sale_enabled: false, revision: request.expected_revision + 1, private: { ...row.private, evidence_set_id: request.evidence_set_id } }); return action(c, row.id, 'ADMISSION', 'COMPLETED');
   },
   changeVariantAvailability: async c => {
-    const request = validate('AvailabilityRequest', c.body);
+    const request = validate('VariantAvailabilityRequest', c.body);
+    requireThat(request.expected_resume_hash===undefined||request.action==='RESUME','VARIANT_RESUME_ACTION_INVALID','恢复摘要仅用于恢复新售',422);
     if (request.action === 'RESUME') await lockActiveCommunityLicense(c);
     const row = await getVariant(c.db, c.params.variant_id!, c.params.version!, true);
     requireThat(row.revision === request.expected_revision, 'REVISION_CONFLICT', '销售记录已更新'); const sale = request.action === 'RESUME';
     requireThat(!sale || (row.data.admission_state === 'ADMITTED' && row.data.price_fen !== null && c.cfg.paymentsEnabled && c.cfg.codex.enabled), 'ADMISSION_REQUIRED', '当前规格不满足开售条件', 422);
+    if(request.expected_resume_hash!==undefined)await guardVariantResume(c.db,c.cfg,c.admin,c.params.variant_id!,c.params.version!,request);
     if(sale)await verifyImportedAdmission(c.db,c.cfg,row.private.evidence_set_id,row.id);
     const data: DTO<'Variant'> = { ...row.data, sale_enabled: sale, reason_codes: sale ? [] : ['SALE_SUSPENDED'] };
     await update(c.db, 'execution_variants', row.id, { data, sale_enabled: sale, revision: request.expected_revision + 1 }); return action(c, row.id, 'SALE_STATUS', 'COMPLETED');
@@ -262,6 +266,7 @@ export async function registerManagement(app: FastifyInstance, cfg: Config, pool
             if((e.operation_id==='decideVariantAdmission'&&(body as DTO<'AdmissionDecisionRequest'>).action==='ADMIT')||(e.operation_id==='changeVariantAvailability'&&(body as DTO<'AvailabilityRequest'>).action==='RESUME')){
               const row=await getVariant(db,params.variant_id!,params.version!,true);
               const evidence=e.operation_id==='decideVariantAdmission'?(body as DTO<'AdmissionDecisionRequest'>).evidence_set_id:row.private.evidence_set_id;
+              if(e.operation_id==='changeVariantAvailability'&&(body as DTO<'VariantAvailabilityRequest'>).expected_resume_hash!==undefined)requireThat(evidence===(body as DTO<'VariantAvailabilityRequest'>).evidence_set_id,'VARIANT_RESUME_CHANGED','原恢复依据已变化，请独立核对当前状态',409);
               await verifyImportedAdmission(db,cfg,evidence,row.id);
             }return prior.response; }
         }

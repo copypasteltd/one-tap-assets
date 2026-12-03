@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
-  "created_at": "2026-12-03T01:34:45.076Z",
-  "id": "2026-12-03T01-24-59-285Z-c9d64e4f",
-  "package_id": "2026-12-03T01-34-45-076Z-cbb99f2d",
-  "source_set_hash": "41a29ed2da9fff020e7abc344ea824faa4e44fb1532edf0b696059af60579b9f",
-  "archive_path": "runtime/releases/one-tap-assets-2026-12-03T01-34-45-076Z-cbb99f2d/one-tap-assets-source-and-builds.zip",
-  "archive_sha256": "3a1f867bdac09dcf71e2c066b4ce4dc6398cecec9d57f93a8db2d37bce7c414d",
-  "archive_bytes": 213458574,
-  "source_files": 3503,
-  "build_files": 193,
+  "created_at": "2026-12-03T04:44:54.332Z",
+  "id": "2026-12-03T04-32-58-171Z-d7d10114",
+  "package_id": "2026-12-03T04-44-54-332Z-2684a8ef",
+  "source_set_hash": "b53e90272ccc0cb6413750c1d3e5701c80bb12d4efa237c947a41c4495867c43",
+  "archive_path": "runtime/releases/one-tap-assets-2026-12-03T04-44-54-332Z-2684a8ef/one-tap-assets-source-and-builds.zip",
+  "archive_sha256": "6a70e9372cd33883ce2d0ec2df0cb55739404d2c9dedac8591d724caa26b0d4e",
+  "archive_bytes": 213726924,
+  "source_files": 3545,
+  "build_files": 52,
   "archive_metadata_files": 1,
   "embedded_descriptor": "docs/delivery/package.json",
   "components": [
@@ -22,26 +22,32 @@
     },
     {
       "name": "alipay",
-      "status": "PASS"
+      "status": "NOT_RUN"
     },
     {
       "name": "douyin",
-      "status": "PASS"
+      "status": "NOT_RUN"
     }
   ],
-  "manifest_path": "runtime/releases/one-tap-assets-2026-12-03T01-34-45-076Z-cbb99f2d/manifest.json",
+  "manifest_path": "runtime/releases/one-tap-assets-2026-12-03T04-44-54-332Z-2684a8ef/manifest.json",
   "full_suite_executed": false,
   "full_suite_required_for_packaging": false,
   "full_product_verified": false,
   "production_admitted": false,
   "independent_archive_verification": {
     "status": "PASS",
+    "checked_at": "2026-12-03T04:45:34.838763+00:00",
     "method": "INDEPENDENT_PYTHON_ZIPFILE_CRC_AND_SHA256",
-    "archive_sha256": "3a1f867bdac09dcf71e2c066b4ce4dc6398cecec9d57f93a8db2d37bce7c414d",
-    "archive_entries": 3698,
-    "payload_files_verified": 3697,
-    "all_four_builds_passed": true,
-    "full_product_verified": false,
-    "production_admitted": false
+    "archive_sha256": "6a70e9372cd33883ce2d0ec2df0cb55739404d2c9dedac8591d724caa26b0d4e",
+    "payload_files_verified": 3598,
+    "archive_entries": 3599,
+    "workspace_source_and_build_payload_bytes_matched": true,
+    "generated_embedded_descriptor_verified": true,
+    "private_runtime_and_credentials_excluded": true,
+    "successful_build_components_verified": [
+      "server",
+      "preview"
+    ],
+    "full_product_verified": false
   }
 }

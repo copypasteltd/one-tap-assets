@@ -17,6 +17,82 @@
     }
   ],
   "paths": {
+    "/variants/{variant_id}/versions/{version}/resume-context": {
+      "get": {
+        "operationId": "readVariantResumeContext",
+        "summary": "核验原规格恢复新售依据与当前条件",
+        "security": [
+          {
+            "managementSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "variant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          }
+        ],
+        "x-required-permission": "registry:read",
+        "x-requirements": [
+          "P01-F42",
+          "P01-F50"
+        ],
+        "x-implementation-status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING",
+        "x-idempotency-required": false,
+        "description": "复用原双签证据、报告、当前绑定及原评测窗口核验；只返回必要摘要，不自动开售。",
+        "responses": {
+          "200": {
+            "description": "已通过原证据核验的当前恢复条件；提交仍需重验",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/VariantResumeContext"
+                    },
+                    "trace_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "trace_id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "权限、版本或内容撤销错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/model-versions/{model_version_id}/suspend-impact": {
       "get": {
         "operationId": "readModelSuspendImpact",
@@ -777,7 +853,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AvailabilityRequest"
+                "$ref": "#/components/schemas/VariantAvailabilityRequest"
               }
             }
           }
@@ -3655,6 +3731,188 @@
       }
     },
     "schemas": {
+      "VariantResumeEvidence": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "binding_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "inventory_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "trust_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "dataset_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "window_start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "window_end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "signer_actor_ids": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,180}$"
+            }
+          },
+          "full_pack_runs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "successful_pack_runs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "failed_pack_runs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          }
+        },
+        "required": [
+          "evidence_id",
+          "evidence_sha256",
+          "source_sha256",
+          "binding_sha256",
+          "inventory_sha256",
+          "trust_sha256",
+          "dataset_sha256",
+          "window_start",
+          "window_end",
+          "issued_at",
+          "expires_at",
+          "signer_actor_ids",
+          "full_pack_runs",
+          "successful_pack_runs",
+          "failed_pack_runs"
+        ],
+        "additionalProperties": false
+      },
+      "VariantResumeContext": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "const": "YPCC-VARIANT-RESUME-CONTEXT-1"
+          },
+          "variant": {
+            "$ref": "#/components/schemas/ManagedVersion"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/VariantResumeEvidence"
+          },
+          "can_resume": {
+            "type": "boolean"
+          },
+          "resume_access": {
+            "type": "boolean"
+          },
+          "blockers": {
+            "type": "array",
+            "maxItems": 6,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "ALREADY_SELLING",
+                "VARIANT_NOT_ADMITTED",
+                "PRICE_NOT_FIXED",
+                "PAYMENTS_DISABLED",
+                "CODEX_DISABLED",
+                "REVISION_EXHAUSTED"
+              ]
+            }
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "precondition_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "version",
+          "variant",
+          "evidence",
+          "can_resume",
+          "resume_access",
+          "blockers",
+          "observed_at",
+          "precondition_hash"
+        ],
+        "additionalProperties": false
+      },
+      "VariantAvailabilityRequest": {
+        "type": "object",
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "action": {
+            "enum": [
+              "SUSPEND",
+              "RESUME"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "evidence_set_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "expected_resume_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "action",
+          "reason",
+          "evidence_set_id"
+        ],
+        "additionalProperties": false
+      },
       "ModelAffectedVariant": {
         "type": "object",
         "properties": {

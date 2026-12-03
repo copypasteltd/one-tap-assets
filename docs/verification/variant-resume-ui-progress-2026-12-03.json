@@ -1,0 +1,376 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-03T04:37:35.073Z",
+  "scope": "C26_T14_ORIGINAL_VERIFIED_ADMISSION_VARIANT_RESUME_AND_SAME_REQUEST_RECOVERY",
+  "base_commit": "6deac4751fc6b9c7fe1a3ce2911800d2e0033d49",
+  "source_set_hash": "b53e90272ccc0cb6413750c1d3e5701c80bb12d4efa237c947a41c4495867c43",
+  "source_files_total": 782,
+  "build_id": "2026-12-03T04-32-58-171Z-d7d10114",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/variant-resume-ui-2026-12-03/unit-frozen.json",
+      "sha256": "5d907129210f06cd2c2d9858ee9b801a37c818fcf605801ea60a041bdf20b778",
+      "status": "PASS",
+      "name": "unit-frozen",
+      "success": true,
+      "passed": 19,
+      "failed": 0,
+      "pending": 0,
+      "total": 19,
+      "files": [
+        {
+          "path": "tests/unit/admission-import.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "not_run": []
+        },
+        {
+          "path": "tests/unit/model-suspend-ui.test.ts",
+          "status": "passed",
+          "passed": 5,
+          "failed": 0,
+          "not_run": []
+        },
+        {
+          "path": "tests/unit/variant-resume-ui.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "not_run": []
+        },
+        {
+          "path": "tests/unit/variant-suspend-ui.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "not_run": []
+        }
+      ]
+    },
+    "native": {
+      "path": "docs/verification/variant-resume-ui-2026-12-03/native-frozen.json",
+      "sha256": "e07d5b99b496af97f219e8310521021da8b39933368be019b06515592e58deb8",
+      "status": "PASS",
+      "name": "native-frozen",
+      "success": true,
+      "passed": 25,
+      "failed": 0,
+      "pending": 0,
+      "total": 25,
+      "files": [
+        {
+          "path": "tests/integration/admission-import.test.ts",
+          "status": "passed",
+          "passed": 8,
+          "failed": 0,
+          "not_run": []
+        },
+        {
+          "path": "tests/integration/model-suspend-ui.test.ts",
+          "status": "passed",
+          "passed": 7,
+          "failed": 0,
+          "not_run": []
+        },
+        {
+          "path": "tests/integration/variant-resume-ui.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "not_run": []
+        },
+        {
+          "path": "tests/integration/variant-suspend-ui.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "not_run": []
+        }
+      ]
+    },
+    "types": "PASS",
+    "browser": {
+      "path": "docs/verification/variant-resume-ui-2026-12-03/browser-final.json",
+      "sha256": "76bc804ec7027b83c626819d87f6ceb2b07bf1cc8fdf8e15852b1b385ba57650",
+      "status": "PASS",
+      "checks": 12,
+      "screenshots": 4,
+      "media_manifest": "docs/media/variant-resume-ui/capture-manifest.json"
+    },
+    "build": {
+      "path": "docs/verification/variant-resume-ui-2026-12-03/build-final.json",
+      "sha256": "b0e6dbed0d4dc393b0dbeab92e7a994e919168f14779376e113be305744cfa8d",
+      "status": "PASS_SELECTED",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ],
+      "logs": [
+        {
+          "path": "docs/verification/variant-resume-ui-2026-12-03/types-attempt1.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/variant-resume-ui-2026-12-03/types-attempt2.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/variant-resume-ui-2026-12-03/types-attempt3.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/variant-resume-ui-2026-12-03/build-summary-original.utf16le.bin",
+          "sha256": "0a454233b8e7893cd524f2e7b1e27c9789d2f9ce8bf025dbb83ebbe899ce6b9a",
+          "status": "PASS_UTF16LE_ORIGINAL"
+        },
+        {
+          "path": "docs/verification/variant-resume-ui-2026-12-03/build-summary.log.txt",
+          "sha256": "c45dfec060e625fedfe14368b796a4fb3959235754b4e54677f2b1f90c7a35d3",
+          "status": "PASS_DECODED_UTF8"
+        },
+        {
+          "path": "docs/verification/variant-resume-ui-2026-12-03/typecheck.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "typecheck"
+        },
+        {
+          "path": "docs/verification/variant-resume-ui-2026-12-03/build-server.log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "status": "PASS",
+          "task": "build:server"
+        },
+        {
+          "path": "docs/verification/variant-resume-ui-2026-12-03/exec.log.txt",
+          "sha256": "0ceb2aa2d0b461f1d468313534dafa081dc454b29c715ef230ba96e301042b50",
+          "status": "PASS",
+          "task": "exec"
+        },
+        {
+          "path": "docs/verification/variant-resume-ui-2026-12-03/browser-attempt1.log.txt",
+          "sha256": "d9ba2f9821e3dc3b3b9f05dd8c4a7297f7ac712b7d186897997d4f5e0ef8186c",
+          "status": "PASS"
+        }
+      ]
+    },
+    "full_suite_executed": false,
+    "real_device_verified": false
+  },
+  "contracts": {
+    "new_readonly_GET": 1,
+    "new_schemas": [
+      "VariantResumeEvidence",
+      "VariantResumeContext",
+      "VariantAvailabilityRequest"
+    ],
+    "original_AvailabilityRequest_unchanged": true,
+    "variant_POST_uses_compatible_VariantAvailabilityRequest": true,
+    "optional_new_field": "expected_resume_hash",
+    "old_required_and_other_schemas_paths_preserved": true,
+    "old_model_POST_unchanged": true,
+    "history_index": "docs/verification/history/variant-resume-ui-2026-12-03/index.json"
+  },
+  "migration": {
+    "new_migration": false,
+    "published_migrations_unchanged": 58,
+    "main_development_or_production_migrated": false
+  },
+  "implementation": {
+    "C26": "PARTIAL: original imported dual-signature evidence/window/config precheck,explicit one-version RESUME UI and same-request recovery implemented;model recovery/rollback and full operations remain open.",
+    "T14": "PARTIAL: verified evidence and observed sale conditions displayed without automatically granting sale;full real metrics/complete costs/operational governance still pending."
+  },
+  "boundaries": [
+    "New GET requires registry:read and follows original community-license-before-variant lock order. It calls original verifyImportedAdmission with full original26table paid-window inventory recheck,report bytes,independent signatures/trust expiry,current source/model/rate/Skill bindings. A successful read does not mutate sale flags or originals,only minimal audit.",
+    "Projection8context fields and15evidence fields:original evidenceID/hash/source/binding/inventory/trust/dataset digests,evaluation window,issued/expiry,two signer actor IDs,30+original runs/success/failure counts;original ManagedVersion unchanged. No report payloads/paths/private keys/signature bytes/model secrets/customer bodies. can_resume requires originalpermission plus no closed blockers,not certificate truth assertion.",
+    "Original ADMITTED state/price/services/currentrevision and evidence verified. Incomplete price/model/Skill/source/evidence may fail original verifier before a blockerprojection;blockedservice/readonly still shows valid evidence but no submit. Client safeIDsubset and exact UTCms/closedfields/blockerconsistency/counts1to10000000/window/signers/canonicalSHA failclosed.",
+    "New VariantAvailabilityRequest keeps all old requiredfields andoptional expected_resume_hash;originalAvailabilityRequest unchanged. New hash onlyRESUME,requiresregistryread plusoriginalregistryavailability,locksoriginalversionandcallsfullcontext guard beforeoriginal verifyImportedAdmission. Hash binds originalresource/revision/saleflag/admission/price/modelIDs/evidence andserviceblockers;model/Skilldata changescaughtbyoriginal bindingproof. Reads neverauthorize orreserve laterstate.",
+    "Existing mutation algorithm still increments exactlytargetrevision,sets originalsale flag/reasons andusesoriginalmanagement idempotency/audit. Original paymentsEnabled/codex.enabled andcommunitylicense/ADMITTED price guardsremain. Noactual service flag changed outsideisolatedfixture,nomodelresumeornewproviderpurchase/fees/deadline/orderedcontractchange.",
+    "FreshhashedRESUME requires exactoriginalevidenceID. SuccessfuloriginalhashedRESUME replay also requirescurrentrecordusesoriginalevidenceID andreruns originaladmission verifier;later SUSPEND returnshistoricalsuccesswithoutre-enabling. Revoked/tampered/expired/currentbindingchangedproofstillrefused. Legacywithoutnewhash retainsoriginalrequestandpermissionsemantics.",
+    "Existing VariantAvailabilityClient now shares oneSUSPEND/RESUME pendingmutex;explicitoriginalscope/action/revision/reason/evidence/hash/body/keyfrozeninconnectionmemory,concurrentretrysharesflight. Network5xxbad200keepsoriginal,definite4xxends;disconnectepoch/abortlatepreventrefill. No crossreloadpersistence. Transportoriginal20s,no-store/omit/redirecterror,32768characteraftertext-beforeJSON boundnotstreambytecap.",
+    "UIexplicitreadproof,showsoriginalsignerIDs/windowcounts/hash/expiry/currentblockers,typedfullresource/reason4to2000/ack;editreset,expirytimeclearsproof/form. ReceiptstoredfirstthenGETcurrentstate;GET503keepsoriginalcompletionreceiptandclearsoldcurrentprojection. Historysuccessnotpermanentsale;observed401403404410/currentreadhintrevoke/disconnectclearsprivatecontext. HiddenlistenernotrealOS/pushmemorywipecertification.",
+    "ActualEdge12checks4PNG4UIposts=originalresume+retry2(1action),service-disabledrejection1,heldcommit1. SeparateactualAPI SUSPEND andactual revoke used,oldoriginalrequest replay afterrevocation422. Other variants/models/30originalorders/quotes/budgetsdeadlines/ledgerrefundoutbox unchanged. Certificate/report/case/device/model/paymenttruth allsyntheticcontrols,no realindependent evaluation ortransactions.",
+    "Frozen19unit=resume4/suspend6/model5/admission4;25native=resume6/suspend4/model7/admission8 undercurrentbuild.4identicalconcurrentresumes1action,legacyrequests,wronghash/revision/ID,modelratechange/reporttamper/serviceoff/actualrevocation/historicalreplay tested. FinalfirstEdgepassed noassertion/timeoutrelaxation.19unit includes100revisionmutations butnotfullsuite."
+  ],
+  "attempts": [
+    {
+      "path": "docs/verification/variant-resume-ui-2026-12-03/unit-attempt1.json",
+      "sha256": "6b327318123d6513466475c67f5c768fbf133a0b08c49d74e55f00a4bf89829e",
+      "status": "PASS",
+      "name": "unit-attempt1",
+      "success": true,
+      "passed": 10,
+      "failed": 0,
+      "pending": 0,
+      "total": 10,
+      "files": [
+        {
+          "path": "tests/unit/variant-resume-ui.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "not_run": []
+        },
+        {
+          "path": "tests/unit/variant-suspend-ui.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "not_run": []
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/variant-resume-ui-2026-12-03/native-attempt1.json",
+      "sha256": "bd8361ed9d1b37668253db3168764de5e9e02aa5c697d34bb83eb0c95004e1a5",
+      "status": "FAIL",
+      "name": "native-attempt1",
+      "success": false,
+      "passed": 2,
+      "failed": 1,
+      "pending": 0,
+      "total": 6,
+      "files": [
+        {
+          "path": "tests/integration/variant-resume-ui.test.ts",
+          "status": "failed",
+          "passed": 2,
+          "failed": 1,
+          "not_run": [
+            {
+              "title": "commits onlyoriginaltarget once across concurrentidenticalrequests and preserves originalordersbudgetsdeadlinesandledger",
+              "status": "pending"
+            },
+            {
+              "title": "old request without precondition stayscompatible,hashedSUSPENDrefused and historicalresume replay doesnot undo laterstop",
+              "status": "pending"
+            },
+            {
+              "title": "actualevidencerevocation disablescurrent sale and refuses context and exactoriginalresume replay without re-enabling",
+              "status": "pending"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/variant-resume-ui-2026-12-03/native-attempt2.json",
+      "sha256": "5ba4fa998ce370dfe93d655eb1fae50a4d59e7a6d43734ae0f218e98350d75c6",
+      "status": "PASS",
+      "name": "native-attempt2",
+      "success": true,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "total": 6,
+      "files": [
+        {
+          "path": "tests/integration/variant-resume-ui.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "not_run": []
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/variant-resume-ui-2026-12-03/native-attempt3.json",
+      "sha256": "def5faa6323cd1011bdaa2000e72a84d07851ec40faabcdde91aff8da06454ec",
+      "status": "PASS",
+      "name": "native-attempt3",
+      "success": true,
+      "passed": 18,
+      "failed": 0,
+      "pending": 0,
+      "total": 18,
+      "files": [
+        {
+          "path": "tests/integration/admission-import.test.ts",
+          "status": "passed",
+          "passed": 8,
+          "failed": 0,
+          "not_run": []
+        },
+        {
+          "path": "tests/integration/variant-resume-ui.test.ts",
+          "status": "passed",
+          "passed": 6,
+          "failed": 0,
+          "not_run": []
+        },
+        {
+          "path": "tests/integration/variant-suspend-ui.test.ts",
+          "status": "passed",
+          "passed": 4,
+          "failed": 0,
+          "not_run": []
+        }
+      ]
+    }
+  ],
+  "failure_history": [
+    "Nativeattempt1:2passed,thirdfailed because newtest expected ADMISSION_CONFIGURATION_CHANGED but full original-window recheck correctlyreturned ADMISSION_ORIGINALS_CHANGED;remaining3notrun. Changedonlynewtestexactexpectedcode;attempt2all6PASS,attempt3originalconsumers18PASS,frozen25PASS. No originalerrororverificationgateweakened.",
+    "OriginalCSSreadlongline truncated2000chars,wideeditrefused;nextambiguous.nav2match refused;thirdnarrowheaderanchor editapplied. AdditionalUIpatchmarkerusedcurrentvs epoch variant anddidnotmatch;readactualstateandnarroweditedwithoutreplayingcompletedmutations. No functionalrulesrelaxed.",
+    "Grepescapedparenthesisnotpreservedbytoolregex rejected once;correctedtoidentifieronly/readrange. NativePowerShell *> buildsummaryUTF16LE readtoolclassifiedbinary;retainedoriginalbytes anddecodedUTF8separate,rawtypeemptylogsunchanged. No failedbuildinferred.",
+    "AllthreeindependenttypechecksandcurrentserverpreviewbuildPASS. Browserattempt1PASS12checks4screenshots. No fabricatedreal-modelorproductionacceptance."
+  ],
+  "limitations": [
+    "C26/T14stillpartial:modelrecovery,rollback,fullmodel/rate/Skill/resourceadmission/reconciliationandgovernance;realcostmetrics/whole58/productionstillopen. Releasev0.1.0anditsassetsremainimmutable;currentincrementnotautomaticallydeployedorsold.",
+    "Originalfullwindowverificationlocks26tablesSHAREandvariant/model/Skillrowswith5slocktimeout,inheritedresourcebounds;readprecheckandhashguardcanrepeatcostlyinventoryverificationplusoriginalPOSTverification. Intendedquietmaintenanceflow,notvalidatedhigh-throughputproductionAPI. Currentconfig couldchangeoutsideDBduringrequest;explicitobservedconditionsarenotglobalatomicconfigurationcommit.",
+    "Fixedsignatureactors/publicpin certifystatements/bytesnotrealmodelquality/independenthuman/physicaldevice. Fixtureimports30syntheticpaidorders29delivery1failure/refundwithsyntheticsemantic/isolation/paymentmetadata;actualPG/HTTP/signaturealgorithms/reportbyteverificationnot420realpackacceptance.",
+    "UIusesoriginalsafe128charIDsubset,closedreasoncodes/currentbinding20modelcapandclientprojection30modelcap,exactUTCmillisecondproofstamps;otherhistoricalidentityformatsoutsideUIlimitsrefuse. Newexpiryreadcheckcannotprovefuturestate. PaperPRICE_NOT_FIXED blockerusuallyrejectedearlierbyoriginalproofbinding ratherthandisplayed.",
+    "No newmigration58originalsunchanged;oldtestcases/brandmedia/priorprogressreports preserved. Onlyisolatedschema seed/import/admit/resume/revoke touched. Main development/productionconfigurationnotchanged,ownedPGnormalfast-stopanddevdataretained. MinisNOT_RUNexcluded,no realdevices/fulldelivery/productiondeployment."
+  ],
+  "prior_progress_reports_preserved": 30,
+  "media_files": [
+    {
+      "path": "docs/media/variant-resume-ui/01-original-verified-resume-evidence.png",
+      "sha256": "b617968bb4263af3bd6e580c0856916e845474b2d4e60a9d73c6755db304e42e",
+      "bytes": 162850
+    },
+    {
+      "path": "docs/media/variant-resume-ui/02-original-resume-mobile.png",
+      "sha256": "7d97540e5ab0bdf457a9f87fcc453a967437fd1fce15cb5f9eb287c6bc223292",
+      "bytes": 74330
+    },
+    {
+      "path": "docs/media/variant-resume-ui/03-original-resume-ack-loss.png",
+      "sha256": "985a4d2017f79e05a4de163c115805732ec785b55c245fb07ee4f8c88a5e7f4a",
+      "bytes": 152423
+    },
+    {
+      "path": "docs/media/variant-resume-ui/04-resume-confirmed-current-read-pending.png",
+      "sha256": "293cd72e16cbf74022e1e7d5caee56b5112ad305f3208c51c7ed9b28aeadc8fd",
+      "bytes": 104642
+    }
+  ],
+  "resources": {
+    "database": "OWNED_NATIVE_POSTGRES_NORMAL_FAST_STOP_DATA_RETAINED",
+    "browser": "OWNED_EDGE_CONTEXT_AND_PAGES_CLOSED",
+    "apps": "OWNED_HTTP_APPS_POOLS_CLOSED"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}
