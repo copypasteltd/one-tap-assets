@@ -70,7 +70,7 @@ export async function buildApp(deps: AppDependencies): Promise<FastifyInstance> 
     }
     const handler = businessHandlers[e.operation_id]; if (!handler) throw new Error(`Missing operation implementation: ${e.operation_id}`);
     app.route({ ...(e.operation_id.includes('Plus')?{config:{rateLimit:{max:e.operation_id==='createPlusLink'?15:e.operation_id==='pollPlusLink'?60:30,timeWindow:'1 minute'}}}:{}), method: e.method as HTTPMethods, url: `/v1/p01${e.path.replaceAll(/\{([^}]+)\}/g, ':$1')}`, handler: async (request, reply) => {
-      if(e.operation_id.includes('Plus')||['getSupportTicket','getSupportReplyHistory','listSupportTickets','recommendPresets','recordRecommendationEvent','getUsageFeedback','setUsageFeedback'].includes(e.operation_id))reply.header('Cache-Control','private, no-store').header('Referrer-Policy','no-referrer');
+      if(e.operation_id.includes('Plus')||['getSupportTicket','getSupportReplyHistory','getSupportFollowups','appendSupportFollowup','listSupportTickets','recommendPresets','recordRecommendationEvent','getUsageFeedback','setUsageFeedback'].includes(e.operation_id))reply.header('Cache-Control','private, no-store').header('Referrer-Policy','no-referrer');
       const principal: Principal | null = e.auth_policy.startsWith('public') ? null : await authenticate(pool, request.headers.authorization, cfg);
       if (e.request_schema) validate(e.request_schema, request.body);
       const params = request.params as Record<string, string>;

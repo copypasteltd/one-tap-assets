@@ -1,5 +1,21 @@
 // Generated from the v1.1 endpoint contract; do not edit.
 export const endpoints = {
+  "getSupportFollowups": {
+    "method": "GET",
+    "path": "/tickets/{ticket_id}/followups",
+    "authenticated": true,
+    "idempotency": false,
+    "request": null,
+    "response": "SupportFollowupHistory"
+  },
+  "appendSupportFollowup": {
+    "method": "POST",
+    "path": "/tickets/{ticket_id}/followups",
+    "authenticated": true,
+    "idempotency": true,
+    "request": "SupportFollowupRequest",
+    "response": "SupportFollowupReceipt"
+  },
   "createPlatformSession": {
     "method": "POST",
     "path": "/sessions/platform",

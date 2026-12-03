@@ -1,4 +1,24 @@
 export interface paths {
+    "/support-tickets/{ticket_id}/followups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 客服读取原工单买家文本追问
+         * @description 只读本人或获准客服原工单，最新回复接口保持；不重建已经覆盖的早期历史，隐私撤回后拒绝。
+         */
+        get: operations["getManagedSupportFollowups"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/variants/{variant_id}/versions/{version}/resume-context": {
         parameters: {
             query?: never;
@@ -1019,6 +1039,41 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        SupportFollowupRequest: {
+            expected_revision: number;
+            message: string;
+        };
+        SupportFollowupReceipt: {
+            ticket_id: string;
+            order_id: string;
+            followup_sequence: number;
+            previous_revision: number;
+            ticket_revision: number;
+            /** @enum {unknown} */
+            state: "OPEN" | "PROCESSING";
+            /** Format: date-time */
+            submitted_at: string;
+        };
+        SupportFollowupItem: {
+            sequence: number;
+            ticket_revision: number;
+            /** @enum {unknown} */
+            state: "OPEN" | "PROCESSING";
+            message: string;
+            /** Format: date-time */
+            submitted_at: string;
+        };
+        SupportFollowupHistory: {
+            ticket_id: string;
+            order_id: string;
+            items: components["schemas"]["SupportFollowupItem"][];
+            current_ticket_revision: number;
+            /** @enum {string} */
+            current_state: "OPEN" | "PROCESSING" | "RESOLVED" | "CLOSED";
+            capacity_remaining: number;
+            /** @constant */
+            coverage: "RETAINED_BUYER_FOLLOWUPS_ONLY_NOT_FULL_TICKET_TRANSCRIPT";
+        };
         VariantResumeEvidence: {
             evidence_id: string;
             evidence_sha256: string;
@@ -3734,6 +3789,39 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    getManagedSupportFollowups: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ticket_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 工单状态或受权内容 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SupportFollowupHistory"];
+                    };
+                };
+            };
+            /** @description 权限、版本或内容撤销错误 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
     readVariantResumeContext: {
         parameters: {
             query?: never;

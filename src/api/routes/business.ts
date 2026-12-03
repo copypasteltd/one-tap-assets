@@ -16,6 +16,7 @@ import { getDeliverables, createDownloadLink, createSaveSession, recordSaveRecei
 import { HELP_ARTICLES, createTicket, requestDeletion } from '../modules/support.js';
 import {listBuyerTickets,getBuyerTicket} from '../modules/support-desk.js';
 import {buyerReplyHistory} from '../modules/support-replies.js';
+import {appendSupportFollowup,buyerSupportFollowups} from '../modules/support-followups.js';
 import * as community from '../modules/community.js';
 import { license, licenses } from '../modules/licenses.js';
 import { deletionJournal } from '../privacy/journal.js';
@@ -121,6 +122,8 @@ export const businessHandlers: Record<string, BusinessHandler> = {
   listSupportTickets: async c => listBuyerTickets(c.db,c.cfg,principal(c),c.query),
   getSupportReplyHistory: async c => buyerReplyHistory(c.db,c.cfg,principal(c),param(c,'ticket_id'),c.query,c.traceId),
   getSupportTicket: async c => getBuyerTicket(c.db,principal(c),param(c,'ticket_id')),
+  appendSupportFollowup:async c=>appendSupportFollowup(c.db,principal(c),param(c,'ticket_id'),validate('SupportFollowupRequest',c.body),c.traceId),
+  getSupportFollowups:async c=>buyerSupportFollowups(c.db,principal(c),param(c,'ticket_id'),c.query),
   listHelpArticles: async () => ({ items: HELP_ARTICLES, next_cursor: null }),
   requestPrivacyDeletion: async c => requestDeletion(c.db, principal(c), validate('PrivacyDeletionRequest', c.body), { journal: deletionJournal(c.cfg) }),
   getPrivacyDeletion: async c => (await owned<DTO<'PrivacyDeletion'>>(c.db, 'privacy_deletions', param(c, 'deletion_id'), principal(c))).data,

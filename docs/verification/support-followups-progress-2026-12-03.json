@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-03T05:30:09.344Z",
+  "scope": "C27_T14_ORIGINAL_TICKET_BUYER_TEXT_FOLLOWUPS_BACKEND",
+  "base_commit": "8b6cc1d92145a1bc703d90d11abc78aef36646b4",
+  "source_set_hash": "6af8e42b0096f0e0dc7ce9bd12fb927ebcc110f5dedcfec6200b4ab92f53cfe1",
+  "source_files_total": 788,
+  "build_id": "2026-12-03T05-25-51-369Z-7e1691c0",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/support-followups-2026-12-03/unit-final.json",
+      "sha256": "c67636df3bfae9c85fafe0df271ccc67df1e15080e9b3ac6438eb4ade4b4f866",
+      "status": "PASS",
+      "name": "unit-final",
+      "success": true,
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/unit/support-followups.test.ts",
+          "status": "passed",
+          "passed": 3
+        },
+        {
+          "path": "tests/unit/support-labor.test.ts",
+          "status": "passed",
+          "passed": 4
+        },
+        {
+          "path": "tests/unit/support-replies.test.ts",
+          "status": "passed",
+          "passed": 3
+        },
+        {
+          "path": "tests/unit/support-transfer.test.ts",
+          "status": "passed",
+          "passed": 3
+        }
+      ]
+    },
+    "native": {
+      "path": "docs/verification/support-followups-2026-12-03/native-final.json",
+      "sha256": "efb5959bcddbc297ba244d4c7f1835f25821874fb3c32c9aa7d6d6bdc6aaeb0d",
+      "status": "PASS",
+      "name": "native-final",
+      "success": true,
+      "total": 28,
+      "passed": 28,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/integration/support-desk.test.ts",
+          "status": "passed",
+          "passed": 6
+        },
+        {
+          "path": "tests/integration/support-followups.test.ts",
+          "status": "passed",
+          "passed": 6
+        },
+        {
+          "path": "tests/integration/support-labor.test.ts",
+          "status": "passed",
+          "passed": 6
+        },
+        {
+          "path": "tests/integration/support-replies.test.ts",
+          "status": "passed",
+          "passed": 5
+        },
+        {
+          "path": "tests/integration/support-transfer.test.ts",
+          "status": "passed",
+          "passed": 5
+        }
+      ]
+    },
+    "privacy": {
+      "path": "docs/verification/support-followups-2026-12-03/privacy-final.json",
+      "sha256": "ddcfda0f0c6116a8f8e62725a3934cf6835bd8d5257ef1b3865b43157bc53832",
+      "status": "PASS",
+      "name": "privacy-final",
+      "success": true,
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/integration/privacy-redaction.test.ts",
+          "status": "passed",
+          "passed": 5
+        }
+      ]
+    },
+    "native_total_passed": 33,
+    "types": "PASS",
+    "upgrade": {
+      "path": "docs/verification/support-followups-2026-12-03/upgrade-058-059.json",
+      "sha256": "c7ff4868dc853393e4965ec6b62f7406a3cd5e4866274635c2bc9fd0d4d50e9b",
+      "status": "PASS",
+      "from": 58,
+      "to": 59,
+      "nonempty_old_tickets": 2,
+      "old_staff_replies": 1
+    },
+    "build": {
+      "path": "docs/verification/support-followups-2026-12-03/build-final.json",
+      "sha256": "2b37ae3372826af1eb88f4e4473db43823a1d7f5c1468b12261946ee402f5fb6",
+      "status": "PASS_SELECTED",
+      "components": [
+        {
+          "name": "server",
+          "status": "PASS"
+        },
+        {
+          "name": "preview",
+          "status": "PASS"
+        },
+        {
+          "name": "alipay",
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "douyin",
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    "browser": "NOT_RUN_NO_UI_CHANGE",
+    "real_device": "NOT_RUN",
+    "full_suite_executed": false
+  },
+  "attempts": [
+    {
+      "path": "docs/verification/support-followups-2026-12-03/unit-attempt1.json",
+      "sha256": "0c4a480a346b57b0fc5460c9d99da9caf9525e2a0e25584ef1576bee67686b92",
+      "status": "PASS",
+      "name": "unit-attempt1",
+      "success": true,
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/unit/support-followups.test.ts",
+          "status": "passed",
+          "passed": 3
+        },
+        {
+          "path": "tests/unit/support-replies.test.ts",
+          "status": "passed",
+          "passed": 3
+        }
+      ]
+    },
+    {
+      "path": "docs/verification/support-followups-2026-12-03/native-attempt1.json",
+      "sha256": "8ef67a0fb659acff3a1e90a480c7fd539feeaa2fcc2edf3e2bebede7bf49a834",
+      "status": "PASS",
+      "name": "native-attempt1",
+      "success": true,
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "pending": 0,
+      "files": [
+        {
+          "path": "tests/integration/support-followups.test.ts",
+          "status": "passed",
+          "passed": 6
+        }
+      ]
+    }
+  ],
+  "retained": [
+    {
+      "path": "docs/verification/support-followups-2026-12-03/upgrade-058-059.json",
+      "sha256": "c7ff4868dc853393e4965ec6b62f7406a3cd5e4866274635c2bc9fd0d4d50e9b",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-2026-12-03/types-attempt1.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-2026-12-03/types-attempt2.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-2026-12-03/typecheck.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-2026-12-03/build-server.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/support-followups-2026-12-03/exec.log.txt",
+      "sha256": "40e00ff0bf8bf852b3e6b588b3f931e169abc2f0c9cfad6527ea5162955d6e9c",
+      "status": "PASS"
+    }
+  ],
+  "migration": {
+    "new": "059_private_buyer_followups.sql",
+    "old_001_058_bytes_unchanged": true,
+    "nonempty_058_to_059_upgrade_and_repeat_PASS": true,
+    "isolated_schema_only": true,
+    "main_development_or_production_migrated": false
+  },
+  "contracts": {
+    "new_data_schemas": [
+      "SupportFollowupRequest",
+      "SupportFollowupReceipt",
+      "SupportFollowupItem",
+      "SupportFollowupHistory"
+    ],
+    "business_operations": [
+      "appendSupportFollowup",
+      "getSupportFollowups"
+    ],
+    "management_operations": [
+      "getManagedSupportFollowups"
+    ],
+    "old_schemas_required_paths_and_catalogs_preserved": true,
+    "old_contract_archive": "docs/verification/history/support-followups-2026-12-03/index.json"
+  },
+  "implementation": {
+    "C27": "PARTIAL: exact-owner text followups append immutably to originalprivate ticket history,authorized buyer/staffread andoriginal receipt recovery. Buyer/staffUI,notification,attachments andfull collaboration remain pending.",
+    "T14": "PARTIAL: backend original-thread continuation added without changing funds or contract deadlines;full operations/governance and realmetrics remain open."
+  },
+  "boundaries": [
+    "New append/get buyeroperations require originalauthenticatedsession and exacttenant/owner ticket/order. staffGET uses originalsupport:read andsameoriginalglobalmanagementACL. No new cross-ticketstaffisolation implied. Noqueryrangeoverrideorpagination:returns all retained followups up to original bounded100/128000bytes.",
+    "Buyertext stays onlysupport_tickets.private.buyer_followups,version/entries. Eachentry binds sequence,ticket_revision,state,message,UTCmssubmittedtime andrequest_hash;publicreceipt only7metadatafields,no message/hash/actor. Buyer/staffhistory itemonly5fields,removesrequest_hash. Original initialmessage andstaffreply_history notmergedorbackfilled,explicitcoverage retainedbuyerfollowupsonlynotfulltranscript.",
+    "Freshwrite accepts exactexpectedrevision andtrimmed1to2000Unicodecodepointmessage,capacity100;both JSONUTF8 and PostgreSQLjsonbtextoctetlength128000checked beforewrite,triggerindependentlyenforcesDBlimit. Overcaprefuseswithouttruncationorprefixreplacement. Existingwholeprivatefieldsizebeyondbuyerhistorynotnewgloballimit.",
+    "Originalowneradvisorylock andticketrowlockserializes buyerfollowup,staffprocess/transfersandprivacy. Sameexpectedrevisiondifferenttext competingrequestsyield onecommit/409. Samebody+expectedrevisionrequesthashdedupreturnsoriginalreceipt evenwithanotherkey,currentrevisionlaterorCLOSED;newmessageclosedrefused. Samekeydifferentbodyoriginal409 preserved.",
+    "Businessidempotency re-executes onlynew appendSupportFollowup handler onpriorresponse so liveprivacyandoriginalentrymuststillmatch;oldallotheroperationlogicpreserved. Re-executionfindsoriginalentryfirst,doesnotupdate/reopen/re-audit. Genericoldrevokedreceiptstill410. Requesthash is one-waycorrelationnotplaintext orindependent authenticity.",
+    "OPENstaysOPEN;PROCESSINGstaysPROCESSING;RESOLVEDgoesPROCESSING withoriginalassigned_actor/assigned_at/lateststaffresponse/replyhistory untouched. Nocustomassignment,no neworder/model/financial/productiontask ornotification. Staffoldrevisionrespond/closeconflict409,thenoriginalstaffREPLY/RESOLVE/CLOSEflowcontinues. ExistingstaffCLOSEafteranewresolvedversionusesoriginalrules.",
+    "059forwardtriggerguardsINSERTbackfill/UPDATE/DELETE:exact2fieldhistory,6fieldentry,typednumericsequence/ascendingrevision/texttimeandhashstructure,immutableprefix/metadata,no remove/delete,oneappendnextoriginalticketrevision andonlystate/timestamp/privatehistorychanges. Originalreceipt-authorizedwholeprivateerasureexceptionpreserved. OrdinaryDBadminnotauthenticationboundary:triggerdoesnotcryptographicallyrecomputerequesthashorproveauthoridentity;applicationvalidateshashclosure.",
+    "Buyer/staffreadslockoriginalowner/liveprivacyandexplicitprojection;Cache-Controlprivate,no-store buyerwrite/read andexistingmanagementno-store. Textnotmanagementidempotency/replyreceipt/auditpayloadbody;newauditstoresonlyhash/count/revision. Genericbusinessidempotency responsemetadata stilllinkableafterdeletion,notanonymousallmetadatapurging.",
+    "Actualprivacyrequestrejectsbothreadsandoriginalsamekey/anotherkeyreplay410 immediately. OriginalredactPrivateContentreceipt removeswholeprivatebuyerhistorywithreplyhistory andpreventsrawrestore. No newprivatecontenttable;financialUNKNOWNcleanupgatesretainoriginalsemantics. Notall-backup/providercopiesphysicalerasecertification.",
+    "13unit=buyer3/replies3/transfer3/labor4,0to100historydomain+100hashchanges/UTF8cap.33native=followups6/replies5/desk6/transfer5/labor6+privacy5,actualAPI/PG/concurrency/trigger/state/100rowandbytecapacity/actualprivacy.5samekeyrequestsoneentry,anotherkeyidenticalbodyoriginalreceipt,closedhistoryandstaleversions verified. Orders/quotes/payments/budgets/ledgerrefundoutboxstage_rows unchangedduringfollowups.",
+    "058isolatednonemptytwooriginalticketswithoneexistingstaffreply upgraded059:oldticket/orderbytes and58migrationSHA/appliedtimestamps unchanged;repeatmigrate unchanged;newresolvedfollowupafterupgradepreservesoriginalstaffreplyandassignment. Current59migrationsonlyisolatedtests,notdevelopmentmainorproduction. Types/serverpreviewPASS,minisNOT_RUNexcluded."
+  ],
+  "failure_history": [
+    "Initialcontractgeneratorarchivedoriginals thenstoppedatnonexistent /replies path,beforecontractwrites. Readactual /reply-history template. Recoverygeneratorfailednode--checksyntaxbeforeexecution;no mutations. Directcorrectedgeneratorwroteadditivecontractssuccessfully,buttypesgeneratorfailednewTicketStaterefnotpresentinoldschema;inlinedoriginalfourstatesthenregeneratedsuccessfully. Oldschemasneverloosened.",
+    "Onenoopedit old/newidentical rejectedbytool;grepregexescapingbraces rejected;bothreadcorrectedwithoutchangingbusinessrules. Originalpartialeffectsinspectedbeforecontinuing. No unit/native/assertion/timeoutfailureinimplementedfollowupchecks.",
+    "Initialunit6/native6precedednumericsequencetriggercheckadded;retainedaspreviousattemptsource,final13unit/28native+5privacy/currentbuildbindnewsource. Combinednativecommandincluded nonexistentprivacy.test.ts,actual5files28passed,notclaimedasprivacyPASS;separatelyfoundandranrealprivacy-redaction5casesPASS. Nofalsefullsuiteclaim."
+  ],
+  "limitations": [
+    "C27/T14remainpartial:buyerinputandstafffollowupUI/sharedclientnotifications/acceptance/attachments/archivecapacityandfullcollaborationstillpending. ExistingstaffcanreadviaAPIbutnoin-pagewidgetthisbatch. No newbrowserorimageevidence. No receivingack/onlinepresence/queuepriorityguarantee.",
+    "Only100retainedbuyerfollowups/128000jsonbbytes underoriginalprivatefield;noautomaticarchive,truncationorfailuredeletedhistory. Fulltranscriptnotassembledwithstaffreplyhistory/initialmessage. Sequenceandticketrevisionallowinterleavingbutnoautomaticpairedresponse-to-questionbinding.",
+    "CurrentstaffglobalACLnotperticket/isolation;actor/sessionconfigurationverificationdoesnotproverealemployeeconsent. Model/paidorder/identity/textsemanticfixturecontrols synthetic,actualnativeHTTPPG/privacyalgorithmtested.No realcustomerpaymentproviderorphysicaldeviceacceptance.",
+    "059DBguardsfiniteappendandprefixbutrawDBrolecanstillforgeallowedmetadatahashstructureinsideownprivilegedsession;applicationowner/auth/hashvalidationremainsauthority,notindependentcryptographicledger. ExistingmetadataIDs/audit/requesthashlinkableafterprivateerasure,retentiongovernancestillseparate.",
+    "No newUI/fullsuite/realmodellicense/devices/capacityperformanceacceptance. Main developmentandproductionnotmigrated,old58exactbytespreserved. Publishedv0.1.0immutable,no deployment/sales. Currentserverpreviewbuildonly,minisNOT_RUN."
+  ],
+  "prior_progress_reports_preserved": 32,
+  "resources": {
+    "database": "OWNED_NATIVE_POSTGRES_NORMAL_FAST_STOP_DEVELOPMENT_DATA_RETAINED",
+    "apps": "OWNED_HTTP_APPS_POOLS_CLOSED",
+    "browser": "NOT_USED"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false,
+  "sales_enabled": false
+}

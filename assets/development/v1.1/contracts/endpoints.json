@@ -2,6 +2,38 @@
   "status": "DESIGN_NOT_IMPLEMENTED",
   "endpoints": [
     {
+      "method": "GET",
+      "path": "/tickets/{ticket_id}/followups",
+      "operation_id": "getSupportFollowups",
+      "summary": "原工单已保留买家追问",
+      "auth_policy": "user",
+      "request_schema": null,
+      "response_schema": "SupportFollowupHistory",
+      "idempotency_required": false,
+      "success_status": 200,
+      "requirements": [
+        "P01-F14",
+        "P01-F50"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "POST",
+      "path": "/tickets/{ticket_id}/followups",
+      "operation_id": "appendSupportFollowup",
+      "summary": "原工单追加买家文本追问",
+      "auth_policy": "user",
+      "request_schema": "SupportFollowupRequest",
+      "response_schema": "SupportFollowupReceipt",
+      "idempotency_required": true,
+      "success_status": 201,
+      "requirements": [
+        "P01-F14",
+        "P01-F50"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
       "method": "POST",
       "path": "/sessions/platform",
       "operation_id": "createPlatformSession",

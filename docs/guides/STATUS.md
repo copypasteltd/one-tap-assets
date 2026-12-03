@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 第三十二批原工单追问后端
+
+| 编号 | 本批验证 | 剩余 |
+| --- | --- | --- |
+| C27 / T14部分 | 原工单文本追问私有追加/双方API读取/原请求恢复及实际撤回 | 买家/客服UI、通知接收附件归档和真实协作 |
+| 验证 | 13单元/33原生、类型serverpreview、058→059非空升级PASS | 无新UI浏览器，双端本批NOT_RUN，真实资金模型真机未验 |
+| 兼容 | 4schema3operation追加，原58迁移旧用例合同required保持 | 059仅隔离schema，无主开发生产变更/部署启售，完整58false |
+
+[实施范围](../实施/原工单买家文本追问与私有追加撤回-v1.0.md) · [准确证据](../verification/support-followups-progress-2026-12-03.json)。
+
 ## 2026-12-03 · 第三十一批发布清单排序
 
 T03/D01/D05：固定新清单UTF16完整路径顺序，旧报告和Release原件不改；15项测试、独立Python100组/784源码、两份真实历史包解析、类型serverpreviewPASS。四LANG在Windows仍zh-CN，另测四显式collator；双端本批NOT_RUN，全面回归/历史媒体SBOM仍待，无部署启售，完整58false。[实施范围](../实施/发布清单固定排序与历史交付摘要兼容-v1.0.md) · [准确证据](../verification/deterministic-inventory-progress-2026-12-03.json)。

@@ -74,7 +74,7 @@ export async function idempotent<T>(db: Db, p: Principal, operation: string, tar
     if (old.rows[0].request_hash !== requestHash) throw new AppError('IDEMPOTENCY_CONFLICT', '同一请求标识不能用于不同内容', 409);
     // Pure eligibility and original-payment projections must observe current revocation/cancellation.
     // This does not recreate a provider payment or change the saved financial response.
-    if (operation === 'checkVariantInput' || operation === 'getOrCreatePaymentAction') return fn();
+    if (operation === 'checkVariantInput' || operation === 'getOrCreatePaymentAction' || operation === 'appendSupportFollowup') return fn();
     return old.rows[0].response;
   }
   const result = await fn();

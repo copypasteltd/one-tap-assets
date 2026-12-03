@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Original-ticket buyer text followups / 持续构建第三十二批
+
+- 原工单买家文本追问后端：精确本人范围/原revision追加，双方读取已保留历史；原key/body只追加一次，已解决回原接手人处理中，关闭/隐私撤销拒绝新写，原费用预算截止不改。
+- 4新schema、买家2operation/客服1只读operation；正文仅原private，回执元数据，100条/128000字节容量拒绝不抽稀，059前缀不可变/下一revision/原隐私授权整字段清除。旧schema/required/paths保持。
+- 13单元/33原生、类型serverpreview和058→059升级PASS。[证据](docs/verification/support-followups-progress-2026-12-03.json)保留原合同模板/语法/schema引用失败，原privacy路径未匹配后另跑5项准确记录。无新UI或浏览器，真实账户付款语义合成，不是全协作/真机。
+- 001—058原件、旧测试品牌媒体Release保持，059仅隔离schema，所属apps/pools退出PG正常停数据保留。买家客服UI/通知附件容量归档待，双端NOT_RUN无部署启售，完整58false。
+
 ## 2026-12-03 — Deterministic release inventory / 持续构建第三十一批
 
 修复delivery/common及完整验证器两处localeCompare清单变体，新增纯排序辅助器，完整路径UTF16顺序、复制输入、重复路径拒绝。旧解析/原准入签名和业务源码不改。15项测试/独立100组Python与实际784源码、真实batch30/v0.1.0旧包解析及篡改拒绝通过，类型serverpreviewPASS。[证据](docs/verification/deterministic-inventory-progress-2026-12-03.json)记录WindowsLANG不改变默认语言及显式四collator验证，未跑全面验证器或第二OS。T03D01D05部分，历史媒体SBOM/全面回归待，双端NOT_RUN，无数据库浏览器/部署启售，完整58false。

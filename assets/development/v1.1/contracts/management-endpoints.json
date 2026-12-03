@@ -3,6 +3,20 @@
   "endpoints": [
     {
       "method": "GET",
+      "path": "/support-tickets/{ticket_id}/followups",
+      "operation_id": "getManagedSupportFollowups",
+      "summary": "客服读取原工单买家追问",
+      "permission": "support:read",
+      "request_schema": null,
+      "response_schema": "SupportFollowupHistory",
+      "requirements": [
+        "P01-F14",
+        "P01-F50"
+      ],
+      "implementation_status": "IMPLEMENTED_FOCUSED_VERIFICATION_PENDING"
+    },
+    {
+      "method": "GET",
       "path": "/variants/{variant_id}/versions/{version}/resume-context",
       "operation_id": "readVariantResumeContext",
       "summary": "核验原规格恢复新售依据与当前条件",

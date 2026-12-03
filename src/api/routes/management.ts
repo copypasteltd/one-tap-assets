@@ -29,6 +29,7 @@ import {verifyImportedAdmission} from '../admission/service.js';
 import {requestPlatformMediaRefund} from '../modules/platform-media-refund.js';
 import {supportMediaRefundContext,supportMediaRefundImage} from '../modules/support-media-refund.js';
 import {managedReplyHistory} from '../modules/support-replies.js';
+import {managedSupportFollowups} from '../modules/support-followups.js';
 import {transferSupportTicket,readSupportTransfer} from '../modules/support-transfers.js';
 import {listSupportTransferTargets} from '../modules/support-transfer-targets.js';
 import {recordSupportLabor,reviewSupportLabor,listSupportLabor,supportLaborSummary} from '../modules/support-labor.js';
@@ -57,6 +58,7 @@ async function lockActiveCommunityLicense(c: Context): Promise<void> {
   if (source?.source === 'COMMUNITY') requireThat((await license(c.db, source.license_version, true)).state === 'ACTIVE', 'LICENSE_NOT_AVAILABLE', '当前许可已停止用于新交易', 422);
 }
 const handlers: Record<string, (c: Context) => Promise<unknown>> = {
+  getManagedSupportFollowups:async c=>managedSupportFollowups(c.db,c.admin,c.params.ticket_id!,c.query,c.traceId),
   readProductInsights:async c=>{const data=await productInsights(c.db,c.query);await audit(c.db,null,c.admin.actor,'PRODUCT_INSIGHTS_READ','aggregate',{window_start:data.window_start,window_end:data.window_end,traffic_group:data.traffic_group},c.traceId);return data;},
   getTrafficClassification:async c=>{const data=await trafficClassification(c.db,c.params.tenant_id!,c.params.user_id!);await audit(c.db,null,c.admin.actor,'TRAFFIC_CLASSIFICATION_READ',hash(c.params),{},c.traceId);return data;},
   setTrafficClassification:async c=>trafficClassification(c.db,c.params.tenant_id!,c.params.user_id!,validate('TrafficClassificationRequest',c.body)),
