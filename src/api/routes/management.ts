@@ -139,7 +139,7 @@ const handlers: Record<string, (c: Context) => Promise<unknown>> = {
   },
   getManagedVariantVersion: async c => {
     const row = await getVariant(c.db, c.params.variant_id!, c.params.version!);
-    return { resource_id: row.id, kind: 'VARIANT', revision: row.revision ?? 0, version: row.data.version, admission_state: row.data.admission_state, sale_enabled: row.data.sale_enabled,
+    return { suspend_access:c.admin.permissions.has('registry:availability')||c.admin.permissions.has('*'),resource_id: row.id, kind: 'VARIANT', revision: row.revision ?? 0, version: row.data.version, admission_state: row.data.admission_state, sale_enabled: row.data.sale_enabled,
       price_fen: row.data.price_fen, actual_model: null, model_version_ids: row.private.model_version_ids ?? [], evidence_set_id: typeof row.private.evidence_set_id === 'string' ? row.private.evidence_set_id : null, reason_codes: row.data.reason_codes } satisfies DTO<'ManagedVersion'>;
   },
   getManagedModelVersion: async c => {

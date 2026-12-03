@@ -1,0 +1,28 @@
+{
+  "before": "柚子创作社 一品成片 · 规格管理\n新售范围核对\n把停售，\n落到一个版本。\n\n按明确规格与版本读取当前状态，核对后停止该版本的新交易。\n\n运营看板 ↗\n客服工作台 ↗\n先找到原版本\n断开并清空\n规格编号\n明确版本\n读取精确版本\n\n输入原编号与完整版本，不自动选最新版。改范围会清除旧核对和确认。\n\n当前版本核对\n新售标记：可售\n精确资源编号\nminimal-clean.photo-layout.3.1.0\n版本 · 管理修订\n3.1.0 · 7\n准入状态\n已准入\n原定价\n199 分（CNY）\n原证据集编号\nsynthetic-suspend-original-evidence\n核对原模型关联与原因码\n\n这里的可售标记不代表模型、支付、许可和生产验收已通过。停售只改变该规格版本的新售标记；其他版本、模型状态及已售原单的费用、截止和权益不随此操作改写。\n\n明确停止这个版本的新售\n停售理由\n再次输入精确资源编号\n已核对原规格、版本、管理修订和证据编号，确认只停止 minimal-clean.photo-layout.3.1.0 的新交易；已售原单继续按原合同处理。\n确认停止该版本新售\n一品成片 · 规格管理\n每一次变更，都有明确的原范围。",
+  "after": "柚子创作社 一品成片 · 规格管理\n新售范围核对\n把停售，\n落到一个版本。\n\n按明确规格与版本读取当前状态，核对后停止该版本的新交易。\n\n运营看板 ↗\n客服工作台 ↗\n先找到原版本\n断开并清空\n规格编号\n明确版本\n读取精确版本\n\n输入原编号与完整版本，不自动选最新版。改范围会清除旧核对和确认。\n\n当前版本核对\n新售标记：可售\n精确资源编号\nminimal-clean.photo-layout.3.1.0\n版本 · 管理修订\n3.1.0 · 7\n准入状态\n已准入\n原定价\n199 分（CNY）\n原证据集编号\nsynthetic-suspend-original-evidence\n核对原模型关联与原因码\n\n这里的可售标记不代表模型、支付、许可和生产验收已通过。停售只改变该规格版本的新售标记；其他版本、模型状态及已售原单的费用、截止和权益不随此操作改写。\n\n明确停止这个版本的新售\n停售理由\n再次输入精确资源编号\n已核对原规格、版本、管理修订和证据编号，确认只停止 minimal-clean.photo-layout.3.1.0 的新交易；已售原单继续按原合同处理。\n确认停止该版本新售\n一品成片 · 规格管理\n每一次变更，都有明确的原范围。",
+  "input": {
+    "variant": "minimal-clean.photo-layout",
+    "version": "3.1.0"
+  },
+  "recordCount": 1,
+  "reasonCount": 1,
+  "errors": [],
+  "responses": [
+    {
+      "url": "/v1/internal/p01/variants/minimal-clean.photo-layout/versions/3.1.0",
+      "status": 200,
+      "body": "{\"data\":{\"suspend_access\":true,\"resource_id\":\"minimal-clean.photo-layout.3.1.0\",\"kind\":\"VARIANT\",\"revision\":7,\"version\":\"3.1.0\",\"admission_state\":\"ADMITTED\",\"sale_enabled\":true,\"price_fen\":199,\"actual_model\":null,\"model_version_ids\":[\"model_3132e0647496400785ea86bae89dc659\"],\"evidence_set_id\":\"synthetic-suspend-original-evidence\",\"reason_codes\":[]},\"trace_id\":\"trace_45fdc0894de94129a1279765eb9f2491\"}"
+    },
+    {
+      "url": "/v1/internal/p01/variants/minimal-clean.photo-layout/versions/does-not-exist",
+      "status": 404,
+      "body": "{\"code\":\"NOT_FOUND\",\"message\":\"内容不存在或无权访问\",\"retryable\":false,\"trace_id\":\"trace_6f13c477b9754063801a3e337e5c7865\",\"details\":[]}"
+    },
+    {
+      "url": "/v1/internal/p01/variants/minimal-clean.photo-layout/versions/3.1.0",
+      "status": 200,
+      "body": "{\"data\":{\"suspend_access\":true,\"resource_id\":\"minimal-clean.photo-layout.3.1.0\",\"kind\":\"VARIANT\",\"revision\":7,\"version\":\"3.1.0\",\"admission_state\":\"ADMITTED\",\"sale_enabled\":true,\"price_fen\":199,\"actual_model\":null,\"model_version_ids\":[\"model_3132e0647496400785ea86bae89dc659\"],\"evidence_set_id\":\"synthetic-suspend-original-evidence\",\"reason_codes\":[]},\"trace_id\":\"trace_ef90226fd51245e780a58286d25c9f58\"}"
+    }
+  ]
+}

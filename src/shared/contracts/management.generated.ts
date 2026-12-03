@@ -1771,6 +1771,7 @@ export interface components {
             updated_at: string;
         };
         ManagedVersion: {
+            suspend_access?: boolean;
             resource_id: string;
             /** @enum {string} */
             kind: "MODEL" | "VARIANT";

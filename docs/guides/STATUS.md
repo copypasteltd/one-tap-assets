@@ -1,5 +1,15 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 持续构建第二十八批 / Exact variant SUSPEND
+
+| 编号 | 本批验证范围 | 仍待 |
+| --- | --- | --- |
+| C26 / T14部分 | 单规格明确版本核对停售、原请求恢复与当前状态分离 | 模型联动停售、恢复销售/回滚和全运营 |
+| 验证 | 10单元/12原生、11Edge/4截图、类型/server/preview PASS | 原类型夹具导航/标签失败保持，合成准入标记非真销售 |
+| 兼容 | 原API写入/幂等/准入规则、58迁移旧用例前27报告保持，仅optional hint | 无新API/schema/迁移生产变更，双端NOT_RUN，无部署启售，完整58/生产false |
+
+[实施边界](../实施/精确规格版本停售核对与原请求恢复-v1.0.md) · [准确证据](../verification/variant-suspend-ui-progress-2026-12-03.json)
+
 ## 2026-12-03 · 持续构建第二十七批 / Independent labor review
 
 | 编号 | 本批验证范围 | 仍待 |

@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Exact variant suspension workbench / 持续构建第二十八批
+
+- C26/T14新增单规格版本精确停售工作台：主动读取原variant/version/revision与证据编号，明确理由/完整资源编号/确认后停止新售，原key/body恢复；历史回执与当前可售状态分开，错版/旧修订/撤权清空，其他版本模型和原单费用期限不改。
+- 新/ops/versions与原metrics/support入口，原GET/POST/权限/写入幂等逻辑不改，仅optional suspend_access。strict scope+11requiredprojection/5result、字符边界、原SUSPEND请求冻结，原RESUME准入不开放。无新API/schema/迁移。
+- 10单元/12原生、11Edge/4截图、类型/server/preview PASS；[证据](docs/verification/variant-suspend-ui-progress-2026-12-03.json)保留类型初始化、错neighbor夹具/同步拒绝断言、首导航原10s超时及隐式textarea标签问题，修正显式标签后原断言原时限通过。
+- 实际HTTPPG/五并发原请求仅一动作，原订单UNKNOWN/模型/对照版本保持；sale/admission/evidence索引/身份付款均合成非真实准入。原58迁移旧用例前27报告品牌媒体保持，无主开发生产变更，所属页面app池关闭PG正常停数据保留，双端NOT_RUN无部署启售，C26/T14部分。
+
 ## 2026-12-03 — Independent labor review workbench / 持续构建第二十七批
 
 - C11/C26/T14新增原工时独立复核界面：原申报人/固定费率/审计hash与审批作废依据，批准/驳回/作废明确理由确认和原key/body恢复；自审无动作、冲突决定拒绝，回执先确认再独立读当前状态，撤权与退出迟到清空。
