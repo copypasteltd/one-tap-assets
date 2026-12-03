@@ -1,0 +1,125 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the tagged source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Install native Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+      - name: Install pnpm
+        shell: pwsh
+        run: npm install --global pnpm@10.13.1
+      - name: Install the locked dependencies
+        shell: pwsh
+        run: pnpm install --frozen-lockfile
+      - name: Build all current targets
+        shell: pwsh
+        run: node --import tsx scripts/delivery/build.ts
+      - name: Require all four current components
+        shell: pwsh
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const b=JSON.parse(fs.readFileSync('docs/delivery/current.json','utf8')); if(b.build_selection!=='ALL'||!b.builds_passed||b.components.some(c=>c.status!=='PASS')) throw new Error('All four current targets must pass'); console.log(JSON.stringify({build_id:b.id,components:b.components.map(({name,status})=>({name,status}))}));"
+      - name: Package the tagged source and current builds
+        shell: pwsh
+        run: node --import tsx scripts/delivery/package.ts
+      - name: Independently verify every archive entry
+        shell: python
+        run: |
+          import json,hashlib,zipfile,pathlib,shutil,os
+          root=pathlib.Path.cwd()
+          p=json.loads((root/'docs/delivery/package.json').read_text(encoding='utf-8'))
+          b=json.loads((root/'docs/delivery/current.json').read_text(encoding='utf-8'))
+          archive=root/p['archive_path']
+          digest=hashlib.sha256(archive.read_bytes()).hexdigest()
+          assert digest==p['archive_sha256'] and archive.stat().st_size==p['archive_bytes']
+          manifest_bytes=(root/p['manifest_path']).read_bytes()
+          manifest=json.loads(manifest_bytes)
+          expected={f['path']:f for f in manifest['files']}
+          assert len(expected)==len(manifest['files'])
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None
+              prefix='one-tap-assets/'
+              names=z.namelist()
+              assert len(names)==len(set(names)) and all(n.startswith(prefix) for n in names)
+              assert {n[len(prefix):] for n in names}==set(expected)|{'DELIVERY-MANIFEST.json'}
+              assert z.read(prefix+'DELIVERY-MANIFEST.json')==manifest_bytes
+              for name,item in expected.items():
+                  path=pathlib.PurePosixPath(name)
+                  assert not path.is_absolute() and '..' not in path.parts
+                  assert '.git' not in path.parts and 'node_modules' not in path.parts
+                  assert not any(part.startswith('.env') for part in path.parts) or name=='.env.example'
+                  assert not name.startswith('runtime/') or name.startswith('runtime/build/')
+                  data=z.read(prefix+name)
+                  assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256'],name
+                  if name!='docs/delivery/package.json':
+                      source=b['build_root']+'/'+name[len('runtime/build/'):] if name.startswith('runtime/build/') else name
+                      assert (root/source).read_bytes()==data,name
+              descriptor=json.loads(z.read(prefix+'docs/delivery/package.json'))
+              assert descriptor['source_set_hash']==p['source_set_hash'] and descriptor['archive_sha256'] is None
+          assert b['builds_passed'] and b['build_selection']=='ALL'
+          out=root/'runtime/github-release-assets'
+          out.mkdir(parents=True,exist_ok=False)
+          shutil.copy2(archive,out/'one-tap-assets-source-and-builds.zip')
+          (out/'DELIVERY-MANIFEST.json').write_bytes(manifest_bytes)
+          shutil.copy2(root/'docs/delivery/current.json',out/'BUILD-REPORT.json')
+          notes=root/'docs/releases'/(os.environ['GITHUB_REF_NAME']+'.md')
+          assert notes.is_file()
+          shutil.copy2(notes,out/'RELEASE-NOTES.md')
+          verification={'status':'PASS','method':'INDEPENDENT_PYTHON_ZIPFILE_CRC_AND_SHA256','archive_sha256':digest,'archive_entries':len(names),'payload_files_verified':len(expected),'all_four_builds_passed':True,'full_product_verified':False,'production_admitted':False}
+          (out/'ARCHIVE-VERIFICATION.json').write_text(json.dumps(verification,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          info={'tag':os.environ['GITHUB_REF_NAME'],'commit':os.environ['GITHUB_SHA'],'source_set_hash':p['source_set_hash'],'build_id':b['id'],'archive_sha256':digest,'host_launch_verified':False,'real_device_verified':False,'full_product_verified':False,'production_admitted':False}
+          (out/'RELEASE-INFO.json').write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          sums=''.join(hashlib.sha256(f.read_bytes()).hexdigest()+'  '+f.name+'\n' for f in sorted(out.iterdir()) if f.is_file())
+          (out/'SHA256SUMS').write_text(sums,encoding='utf-8')
+          print(json.dumps(verification))
+      - name: Preserve build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-build-evidence
+          path: |
+            runtime/delivery-builds/**/result.json
+            runtime/delivery-builds/**/*.log
+          if-no-files-found: ignore
+      - name: Publish the verified release
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('fs');
+            const path=require('path');
+            const tag=context.ref.replace('refs/tags/','');
+            if(!/^v\d+\.\d+\.\d+$/.test(tag))throw new Error('A stable semantic version tag is required');
+            const notes=fs.readFileSync(path.join('docs','releases',tag+'.md'),'utf8');
+            const {owner,repo}=context.repo;
+            let existing;
+            try{existing=(await github.rest.repos.getReleaseByTag({owner,repo,tag})).data;}catch(e){if(e.status!==404)throw e;}
+            if(existing&&!existing.draft)throw new Error('Published release already exists; never replace its assets');
+            const release=existing??(await github.rest.repos.createRelease({owner,repo,tag_name:tag,target_commitish:context.sha,name:'一品成片 '+tag,body:notes,draft:true,prerelease:false})).data;
+            const assets=(await github.rest.repos.listReleaseAssets({owner,repo,release_id:release.id})).data;
+            if(assets.length)throw new Error('Draft has existing assets; inspect before retrying');
+            const directory=path.join('runtime','github-release-assets');
+            for(const name of fs.readdirSync(directory).sort()){
+              const data=fs.readFileSync(path.join(directory,name));
+              await github.rest.repos.uploadReleaseAsset({owner,repo,release_id:release.id,name,data,headers:{'content-type':name.endsWith('.zip')?'application/zip':'application/octet-stream','content-length':data.length}});
+            }
+            const done=(await github.rest.repos.updateRelease({owner,repo,release_id:release.id,draft:false,prerelease:false,make_latest:'true'})).data;
+            core.info(JSON.stringify({id:done.id,url:done.html_url,tag:done.tag_name,prerelease:done.prerelease,draft:done.draft}));

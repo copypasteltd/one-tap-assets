@@ -1,0 +1,80 @@
+{
+  "status": "LOCAL_ALL_TARGETS_BUILT_PUBLICATION_PREPARED",
+  "checked_at": "2026-12-03T01:33:15.652Z",
+  "tag": "v0.1.0",
+  "source_checkpoint": "eb2f2cb9dcf2ed1e39d8d7efdd2849110accf532",
+  "source_set_hash": "41a29ed2da9fff020e7abc344ea824faa4e44fb1532edf0b696059af60579b9f",
+  "build_id": "2026-12-03T01-24-59-285Z-c9d64e4f",
+  "components": [
+    {
+      "name": "server",
+      "status": "PASS"
+    },
+    {
+      "name": "preview",
+      "status": "PASS"
+    },
+    {
+      "name": "alipay",
+      "status": "PASS",
+      "artifact_validation": {
+        "status": "PASS",
+        "page_count": 17,
+        "file_count": 71,
+        "javascript_files_parsed": 22,
+        "local_dependencies_checked": 22,
+        "project_configuration": "mini.project.json",
+        "host_launch_verified": false,
+        "real_device_verified": false
+      }
+    },
+    {
+      "name": "douyin",
+      "status": "PASS",
+      "artifact_validation": {
+        "status": "PASS",
+        "page_count": 17,
+        "file_count": 70,
+        "javascript_files_parsed": 22,
+        "local_dependencies_checked": 21,
+        "project_configuration": "project.config.json",
+        "host_launch_verified": false,
+        "real_device_verified": false
+      }
+    }
+  ],
+  "retained": [
+    {
+      "path": "docs/verification/release-v0.1.0-2026-12-03/typecheck.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/release-v0.1.0-2026-12-03/build-server.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/release-v0.1.0-2026-12-03/exec.log.txt",
+      "sha256": "df92cca86330b461ebf51c5e1bd29a0f8cc661cecddebbec28b1a544a8500a6b",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/release-v0.1.0-2026-12-03/build-alipay.log.txt",
+      "sha256": "62248ff0a99f0cf5189d1e5ba8445995624fea24d4222197d8945934b23a4991",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/release-v0.1.0-2026-12-03/build-douyin.log.txt",
+      "sha256": "ee6d835e55a6bdc618e921bdb1f90d80e1c7c4976172f489fd583eb905203b75",
+      "status": "PASS"
+    }
+  ],
+  "verification_scope": "Current all-target compilation and existing focused15unit19native11Edge4screenshots;not full suite or real provider/payment/device acceptance",
+  "release_workflow": ".github/workflows/release.yml",
+  "publication": "Tag triggers fresh native Windows GitHub build;actual published receipt recorded separately after verification",
+  "functional_development": "PAUSED",
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false
+}

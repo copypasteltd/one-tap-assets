@@ -1,5 +1,9 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — v0.1.0 release delivery
+
+按用户要求准备正式GitHub Release。暂停源码eb2f2cb保持，四目标重新构建PASS、双端各17页；新增仅版本标签触发的原生Windows构建与独立归档校验发布工作流，上传源码产物ZIP/清单/校验和/构建报告。全产品及生产准入不随发布改变。功能开发保持暂停，无生产部署。[发布说明](docs/releases/v0.1.0.md)。
+
 ## 2026-12-03 — Paused source checkpoint29
 
 模型完整直接关联影响、可选摘要复验、5s关系锁/model NOWAIT与原请求恢复已完成相关验证：15unit/19native/11Edge4PNG/type-server-preview PASS。旧请求保留语义并采用新锁序；生产吞吐和真实准入未验。用户要求立即暂停功能修改，仅封存源码和准确证据并推送，未生成新ZIP；现有包仍批28。[当前缺口](docs/实施/暂停检查点与当前推进缺口-2026-12-03.md)。

@@ -3,7 +3,7 @@
   "requirements_version": "3.1",
   "development_contract_version": "1.1",
   "status": "IN_PROGRESS",
-  "checked_at": "2026-12-03T00:48:36.301Z",
+  "checked_at": "2026-12-03T01:29:01.077Z",
   "full_product_verified": false,
   "production_admitted": false,
   "cloud_deployed": false,
@@ -23,8 +23,8 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 22777,
-      "log_path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/typecheck.log",
+      "elapsed_ms": 42197,
+      "log_path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/typecheck.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
@@ -40,29 +40,61 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 3365,
-      "log_path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/server.log",
+      "elapsed_ms": 1672,
+      "log_path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/server.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "task": "exec",
-      "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-03T00-48-06-610Z-1ab991b2\\runtime\\build\\preview",
+      "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-03T01-24-59-285Z-c9d64e4f\\runtime\\build\\preview",
       "argv": [
         "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
         "build",
         "--config",
         "src/preview/vite.config.ts",
         "--outDir",
-        "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-03T00-48-06-610Z-1ab991b2\\runtime\\build\\preview"
+        "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-03T01-24-59-285Z-c9d64e4f\\runtime\\build\\preview"
       ],
       "shell": false,
       "status": "PASS",
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 2573,
-      "log_path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/preview.log",
-      "log_sha256": "24dd7181d831f321fe32a21b93a0b1b93c4c1af38c65bb075acfb12d08a64646"
+      "elapsed_ms": 9429,
+      "log_path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/preview.log",
+      "log_sha256": "df92cca86330b461ebf51c5e1bd29a0f8cc661cecddebbec28b1a544a8500a6b"
+    },
+    {
+      "task": "build:alipay",
+      "command": "node scripts/build-mini.cjs alipay",
+      "argv": [
+        "scripts/build-mini.cjs",
+        "alipay"
+      ],
+      "shell": false,
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_ms": 360000,
+      "elapsed_ms": 150479,
+      "log_path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/alipay.log",
+      "log_sha256": "62248ff0a99f0cf5189d1e5ba8445995624fea24d4222197d8945934b23a4991"
+    },
+    {
+      "task": "build:douyin",
+      "command": "node scripts/build-mini.cjs tt",
+      "argv": [
+        "scripts/build-mini.cjs",
+        "tt"
+      ],
+      "shell": false,
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_ms": 360000,
+      "elapsed_ms": 18892,
+      "log_path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/douyin.log",
+      "log_sha256": "ee6d835e55a6bdc618e921bdb1f90d80e1c7c4976172f489fd583eb905203b75"
     }
   ],
   "suites": [],
@@ -3721,7 +3753,7 @@
   ],
   "source_license": "Independently written project source; upstream AGPL clone remains research-only; no upstream production implementation copied.",
   "historical_full_chain": "docs/verification/repair-cost-native-source.json",
-  "delivery_builds_passed": false,
+  "delivery_builds_passed": true,
   "full_suite_executed": false,
   "repair_candidate": {
     "photo_connected": true,
@@ -4214,8 +4246,8 @@
   "current_browser_checks_executed": true,
   "delivery_selected_builds_passed": true,
   "latest_evidence": "docs/verification/video-range-source.json",
-  "delivery_build_id": "2026-12-03T00-48-06-610Z-1ab991b2",
-  "delivery_all_builds_passed": false,
+  "delivery_build_id": "2026-12-03T01-24-59-285Z-c9d64e4f",
+  "delivery_all_builds_passed": true,
   "focused_functional_evidence": "docs/verification/final-closure-source.json",
   "retained_application_evidence": {
     "baseline_commit": "a4798df2388a9d35db7cf6db854dd39760052bbb",

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "checked_at": "2026-12-03T00:48:36.301Z",
-  "id": "2026-12-03T00-48-06-610Z-1ab991b2",
-  "build_root": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build",
+  "checked_at": "2026-12-03T01:29:01.077Z",
+  "id": "2026-12-03T01-24-59-285Z-c9d64e4f",
+  "build_root": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build",
   "source_set_hash": "41a29ed2da9fff020e7abc344ea824faa4e44fb1532edf0b696059af60579b9f",
   "mini_api_configuration": "LOOPBACK_DEVELOPMENT_DEFAULT_REBUILD_FOR_DEVICE",
   "files": [
@@ -3300,7 +3300,7 @@
     }
   ],
   "strategy": "USER_REQUESTED_FOCUSED_DELIVERY",
-  "build_selection": "SERVER_AND_PREVIEW",
+  "build_selection": "ALL",
   "full_suite_executed": false,
   "full_suite_required_for_packaging": false,
   "checks": [
@@ -3316,8 +3316,8 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 22777,
-      "log_path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/typecheck.log",
+      "elapsed_ms": 42197,
+      "log_path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/typecheck.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
@@ -3333,29 +3333,61 @@
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 3365,
-      "log_path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/server.log",
+      "elapsed_ms": 1672,
+      "log_path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/server.log",
       "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "task": "exec",
-      "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-03T00-48-06-610Z-1ab991b2\\runtime\\build\\preview",
+      "command": "node E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js build --config src/preview/vite.config.ts --outDir E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-03T01-24-59-285Z-c9d64e4f\\runtime\\build\\preview",
       "argv": [
         "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\node_modules\\vite\\bin\\vite.js",
         "build",
         "--config",
         "src/preview/vite.config.ts",
         "--outDir",
-        "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-03T00-48-06-610Z-1ab991b2\\runtime\\build\\preview"
+        "E:\\dev\\sandbox\\支付宝黑客松\\一品成片\\runtime\\delivery-builds\\2026-12-03T01-24-59-285Z-c9d64e4f\\runtime\\build\\preview"
       ],
       "shell": false,
       "status": "PASS",
       "exit_code": 0,
       "signal": null,
       "timeout_ms": 180000,
-      "elapsed_ms": 2573,
-      "log_path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/preview.log",
-      "log_sha256": "24dd7181d831f321fe32a21b93a0b1b93c4c1af38c65bb075acfb12d08a64646"
+      "elapsed_ms": 9429,
+      "log_path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/preview.log",
+      "log_sha256": "df92cca86330b461ebf51c5e1bd29a0f8cc661cecddebbec28b1a544a8500a6b"
+    },
+    {
+      "task": "build:alipay",
+      "command": "node scripts/build-mini.cjs alipay",
+      "argv": [
+        "scripts/build-mini.cjs",
+        "alipay"
+      ],
+      "shell": false,
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_ms": 360000,
+      "elapsed_ms": 150479,
+      "log_path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/alipay.log",
+      "log_sha256": "62248ff0a99f0cf5189d1e5ba8445995624fea24d4222197d8945934b23a4991"
+    },
+    {
+      "task": "build:douyin",
+      "command": "node scripts/build-mini.cjs tt",
+      "argv": [
+        "scripts/build-mini.cjs",
+        "tt"
+      ],
+      "shell": false,
+      "status": "PASS",
+      "exit_code": 0,
+      "signal": null,
+      "timeout_ms": 360000,
+      "elapsed_ms": 18892,
+      "log_path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/douyin.log",
+      "log_sha256": "ee6d835e55a6bdc618e921bdb1f90d80e1c7c4976172f489fd583eb905203b75"
     }
   ],
   "components": [
@@ -3364,72 +3396,72 @@
       "status": "PASS",
       "files": [
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/api/main.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/api/main.js",
           "sha256": "55836ebaa4fcdc341cc747bc44c4508af57717d41a97e761ff77fce07a896d2c",
           "bytes": 1185977
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/api/main.js.map",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/api/main.js.map",
           "sha256": "c81ad9b3e23128d7cefed55b90ea2a7ba23d748968dff457fd8e29f0355e5055",
           "bytes": 2485344
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/worker/lifecycle/media-maintenance-main.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/worker/lifecycle/media-maintenance-main.js",
           "sha256": "9a89d9c791a0642600d0c94d49aa61e06546c4f7ec70327400ef83f4e509d010",
           "bytes": 834865
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/worker/lifecycle/media-maintenance-main.js.map",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/worker/lifecycle/media-maintenance-main.js.map",
           "sha256": "d4eea033259c829e066e376de1aae950ea3505168fedde617ddad941ea67d642",
           "bytes": 1803494
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/worker/lifecycle/privacy-journal-main.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/worker/lifecycle/privacy-journal-main.js",
           "sha256": "6ebe42d3345295909524b0487770e986510d55f418cbf020e26aee7ddeb5c32f",
           "bytes": 128643
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/worker/lifecycle/privacy-journal-main.js.map",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/worker/lifecycle/privacy-journal-main.js.map",
           "sha256": "e4924a5b25b28062e46ea912837110725039ffd8a7da516ad2669f4c2c745e41",
           "bytes": 542245
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/worker/lifecycle/reaper-main.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/worker/lifecycle/reaper-main.js",
           "sha256": "00b8c3d622010406700aff2959fa352b7629fbf7a57ad093d6000be6e25eafac",
           "bytes": 164140
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/worker/lifecycle/reaper-main.js.map",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/worker/lifecycle/reaper-main.js.map",
           "sha256": "5dae44db25c46dbd45216614e64da73f31e1aeb3275edbb49a575b9bacfe04b5",
           "bytes": 520553
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/worker/main.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/worker/main.js",
           "sha256": "4f0e45cfc23e19f33234978e639f4667530650dd088d3a5dcf73f1f90cf08efd",
           "bytes": 1341408
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/worker/main.js.map",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/worker/main.js.map",
           "sha256": "7667c88d5f33afd707856375b3d40c8e4f6098b128fb2072b2731283a84635f3",
           "bytes": 2442867
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/worker/tool-gateway/mcp-main.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/worker/tool-gateway/mcp-main.js",
           "sha256": "cf8ab55ef97624d430e63bcf3e8dd7ba58d59f69249ba09d36bd99f37a136489",
           "bytes": 7120
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/worker/tool-gateway/mcp-main.js.map",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/worker/tool-gateway/mcp-main.js.map",
           "sha256": "093eba08a2549d5341d37791bd6e6b6d837a99925b192d30cbd06cf0a058dfa2",
           "bytes": 16008
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/ops/agent-doctor.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/ops/agent-doctor.js",
           "sha256": "f941c00c634481af29faae3d73c449f5948e6b0655327994208b2c568d5552ea",
           "bytes": 21046
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/ops/agent-doctor.js.map",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/ops/agent-doctor.js.map",
           "sha256": "060679e6c56da6d1ca18d88426a84da2245e671e1a8b49a39a010d2b2a5bade1",
           "bytes": 54391
         }
@@ -3440,192 +3472,192 @@
       "status": "PASS",
       "files": [
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/api-DhPST8We.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/api-DhPST8We.js",
           "sha256": "4493d69abd2bedb42d6a88cbf0a0027bf634b08baff92523e82cd19d157ae5e4",
           "bytes": 160825
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/browser-clipboard-BfnlP1Ia.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/browser-clipboard-BfnlP1Ia.js",
           "sha256": "b2abe01d36e6f7f1a17cfcf7ea3a3c6f0c2df6e6a67c3df2f7a9ce0e484a235b",
           "bytes": 3431
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/example-0.png",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/example-0.png",
           "sha256": "20392025fceaab450a37805d63cce766bdc8f619a96465b1386c44c32cff3138",
           "bytes": 20355
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/example-1.png",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/example-1.png",
           "sha256": "20392025fceaab450a37805d63cce766bdc8f619a96465b1386c44c32cff3138",
           "bytes": 20355
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/example-2.png",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/example-2.png",
           "sha256": "20392025fceaab450a37805d63cce766bdc8f619a96465b1386c44c32cff3138",
           "bytes": 20355
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/index-atJc7AIw.css",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/index-atJc7AIw.css",
           "sha256": "b169eea9e3298362712a467776da2c16739159bd0f73b5b2432037646b28fe13",
           "bytes": 9568
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/index-Dz5C_rAL.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/index-Dz5C_rAL.js",
           "sha256": "35f087d58e689642fe1d42298b42d89b7ed10158d50d6ddb1ed1f199f725bd26",
           "bytes": 250265
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/json-DxmAIDRf.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/json-DxmAIDRf.js",
           "sha256": "ab8d5fbcc09334c231a8d7168121b345c3c57d93bc3dcd0a1efd96fc168c3e17",
           "bytes": 1071
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/metrics-C1d8y4a0.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/metrics-C1d8y4a0.js",
           "sha256": "44b13706caabeef1c672851f72f005a95845d68db7f66532592fc44bfc53b282",
           "bytes": 25707
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/metrics-DfNV7gck.css",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/metrics-DfNV7gck.css",
           "sha256": "1ad89dea8336c9ba6eb681f8fb8bc32beeb817b55c71ac2c13d20f38df875597",
           "bytes": 5557
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/models-C51RPMQV.css",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/models-C51RPMQV.css",
           "sha256": "2964618127b7501e58a885dbf15c43a963756e413e145ac6dce42fb134a93bd1",
           "bytes": 393
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/models-DYhKwUtN.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/models-DYhKwUtN.js",
           "sha256": "fab70f19aa6399ca9cd062fb889a7e8b240b19cbd620084a694fd4c97e00ebd7",
           "bytes": 16558
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/NotoSansSC_wght_-Dz1u1FRy.ttf",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/NotoSansSC_wght_-Dz1u1FRy.ttf",
           "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
           "bytes": 17772300
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/plus-BIWECHHL.css",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/plus-BIWECHHL.css",
           "sha256": "d6da6f2836f18d2580f8fb205b495220cbf1b71260a628be339a469a2b079ed1",
           "bytes": 14663
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/plus-COTzTppz.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/plus-COTzTppz.js",
           "sha256": "59d87d68e3d19de803940ed2d06bef0bf16068199d002b7a3cb292b1a38aef3a",
           "bytes": 62962
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/request-key-DkgFdBnX.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/request-key-DkgFdBnX.js",
           "sha256": "152893d692926357193475a3a82666c35bfa2716ffbd5e72a7801b4fe1e3cae5",
           "bytes": 459
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/review-BBVEGBhv.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/review-BBVEGBhv.js",
           "sha256": "15417e1e7e58ad11feff51304084ac10cdf6c830ca411bddd5e87b5cf979cfd6",
           "bytes": 17165
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/review-BdrArJjk.css",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/review-BdrArJjk.css",
           "sha256": "84b8c39804ca921c9ad865e28ae8ff6464a499da7429a66262636ce7328bcf08",
           "bytes": 2010
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/sha256-EkjAO4AL.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/sha256-EkjAO4AL.js",
           "sha256": "d008925628bde1ceb69849610e86bd6ed6f26600ce3c874c0badb5d622484678",
           "bytes": 1879
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/support-B99OFJt0.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/support-B99OFJt0.js",
           "sha256": "0b2ea8254548684e59ee5bc45f4e9bf7bd7f748fc4a91c89a5ee8c85f4b63221",
           "bytes": 94290
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/support-console-ClwvL2kG.css",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/support-console-ClwvL2kG.css",
           "sha256": "957b5cc3025309c6c6e29acd770beafdaa3d710510291775ee6f17d93191e1fa",
           "bytes": 4212
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/support-CyAao-BN.css",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/support-CyAao-BN.css",
           "sha256": "803487e2c6c29034a4c5af2cab5c4c2f2a9d7d85316f59c20cca7930ec1810a3",
           "bytes": 10107
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/support-history-DW4LZ117.css",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/support-history-DW4LZ117.css",
           "sha256": "f68c3482cdd216481fd40e45d946431a4846f71f98223c2cf8a9fd9f6a73b688",
           "bytes": 1664
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/support-history-qY3UgSRn.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/support-history-qY3UgSRn.js",
           "sha256": "a0daad7414dd142097f4bc92ae81152fd24b25c36cf7eef301d9472857510aed",
           "bytes": 8997
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/support-labor-summary-peu2BLN3.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/support-labor-summary-peu2BLN3.js",
           "sha256": "71d3804dbc6ebf6301fa3b7bac7a4181884c11f00c2b9617ed7ca148a224d5ee",
           "bytes": 2041
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/versions-CCzpwGNc.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/versions-CCzpwGNc.js",
           "sha256": "49b2dea7755f4bdb30a858205b7c984706401297360c5c0e7f363342d3d9cc9d",
           "bytes": 9956
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/versions-CgAo1d4p.css",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/versions-CgAo1d4p.css",
           "sha256": "de1c6075948dd157a7eb6db196048e8c02478ebdb08be9ed2f569286479e5aad",
           "bytes": 2136
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/assets/versions-NbtL8Ovq.js",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/assets/versions-NbtL8Ovq.js",
           "sha256": "b169c98b4e800e30ac5d3e4dc9fa596eba1d21eeb357d1156982cc71da5ed83e",
           "bytes": 5846
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/index.html",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/index.html",
           "sha256": "75c2ba9f41edcec05653380dad5e78c446dbaac4be8f3c0ec4dc21bb1833a0c3",
           "bytes": 842
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/metrics.html",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/metrics.html",
           "sha256": "ffee8ee2cd36d08069c4689d1eb11523b160ca044c37c4ae2f5d7552d338c710",
           "bytes": 626
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/models.html",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/models.html",
           "sha256": "5689c8824bf88014c689e939d81398f05c1537065029ac39c5d711806801770a",
           "bytes": 924
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/plus.html",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/plus.html",
           "sha256": "bec115d91175cdc9177ff2df29623feec749b930610f027e56544e44b6b7df2c",
           "bytes": 666
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/product-card.png",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/product-card.png",
           "sha256": "f791d4b6e6c6445365811b2f404b1bb24587c934b7e6c539239709a188dca145",
           "bytes": 86842
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/product-motion.mp4",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/product-motion.mp4",
           "sha256": "d5d02a3733a704a5f9117f490cfc86ed3c2bb7ec30be31bfca5252fdfbb6e3b0",
           "bytes": 18398
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/product.svg",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/product.svg",
           "sha256": "2c507fbbdd3fad7e9f99beb6faca1f9bd608d1148e49c1665c052b956e6ed313",
           "bytes": 1693
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/review.html",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/review.html",
           "sha256": "afce38ee93b1069405daff1949a29cf6ccb0c88e98c730b16afd163119129515",
           "bytes": 623
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/support.html",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/support.html",
           "sha256": "773825a4d5c16a33737f9de7a042a4fa609857e97266e3c6412894849ce34e05",
           "bytes": 1028
         },
         {
-          "path": "runtime/delivery-builds/2026-12-03T00-48-06-610Z-1ab991b2/runtime/build/preview/versions.html",
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/preview/versions.html",
           "sha256": "b9172193f7293e70f47ade70cf60f6f13d4be326b9688389a2a914955918cb41",
           "bytes": 696
         }
@@ -3633,16 +3665,743 @@
     },
     {
       "name": "alipay",
-      "status": "NOT_RUN",
-      "files": []
+      "status": "PASS",
+      "files": [
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/.browserslistrc",
+          "sha256": "69d1831b4ef2b668d044d740d8c962d7eb56c752dc13b1fe6f7bac7770b98eeb",
+          "bytes": 38
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/app-origin.acss",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/app.acss",
+          "sha256": "c3afefcfcda8af414a0ba1625662166c66a3e88819b3af58091121dff64086d8",
+          "bytes": 52
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/app.js",
+          "sha256": "81244f0977ec3d4998fe6a92bd2d2fb28ab42d51999096d7c8af3bb24c88b090",
+          "bytes": 115162
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/app.js.LICENSE.txt",
+          "sha256": "08604636b38ae83699d7a95fc32255f871cbee504511ee89fdef4f98cdfcc356",
+          "bytes": 749
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/app.json",
+          "sha256": "69a49d9335479b7ff4c952eb2c624a6e79a55174bf85a1e3692ca0e2f66d39e3",
+          "bytes": 508
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/assets/example-0.png",
+          "sha256": "fbe417da970e88dc1f5a8cebada560262222de086649b9b4126e1a2ad7e17e78",
+          "bytes": 32740
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/assets/example-1.png",
+          "sha256": "38926cb4ece3c397ec8419afc28d1801669a1205a7585017435c239084566d32",
+          "bytes": 41136
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/assets/example-2.png",
+          "sha256": "81d9dc630343ab058245fcb816eda598b7fe845f77fd0aab226ebbba9b359ce2",
+          "bytes": 30067
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/base.axml",
+          "sha256": "350c24760c231036ef401a575ff0bbf1550bc1dfb6c66436a7e5f1b49dea4c74",
+          "bytes": 11178
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/common.acss",
+          "sha256": "b5c3235ef0c3a623aacee0299ee836f484323a143cc9b0284546edcca4ddb8bd",
+          "bytes": 9611
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/common.js",
+          "sha256": "777882aebda1e5a66946e12e83ce56f49604fbf0dad833cec57999e976642534",
+          "bytes": 258498
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/delivery-manifest.json",
+          "sha256": "8670ce7ca65c1e556b6e8596e784199e7fe6e925a3f5f6fca2e36d52c2162dd2",
+          "bytes": 11580
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/example-source.json",
+          "sha256": "6f2f30b3ea1b36e59493a102b9c517df23a7415fd4491d1cf94e7e378a10d3b0",
+          "bytes": 428
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/mini.project.json",
+          "sha256": "9d465d1555f31230883f57205028bac0be2c8a0511d240acb5a2c0fd90bd132b",
+          "bytes": 30
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/analysis/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/analysis/index.js",
+          "sha256": "be2317dbfc6d35908a46021b4164b511b164055b74b97d3304602aa6246a6e01",
+          "bytes": 418
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/analysis/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/catalog/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/catalog/index.js",
+          "sha256": "dca10ad7a62a5a828feaf5de2d9b44ec7fdd7065189ad1dceb68b93d44f5837e",
+          "bytes": 415
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/catalog/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/confirm/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/confirm/index.js",
+          "sha256": "681cc68976c7c30fa85773314ddddf1efaf877425df251ccc93ebefcb95f40bf",
+          "bytes": 414
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/confirm/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/creator/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/creator/index.js",
+          "sha256": "f9c66a0f785cafb0741da830a4d3e08ea3babdaa432946316566bf833d618d40",
+          "bytes": 414
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/creator/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/draft/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/draft/index.js",
+          "sha256": "aad2f93838aa03ea2485cb49db826a28063723397497fd9f46c8fd71f870dd84",
+          "bytes": 412
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/draft/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/favorites/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/favorites/index.js",
+          "sha256": "04c61008286f24e908b654c20f721fdf54ddfaad686de2d8f0ea60f7546cd40b",
+          "bytes": 418
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/favorites/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/help/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/help/index.js",
+          "sha256": "04f916ea6c19d5969391b53d1900566047c64c100b3543adad4506dcc75f6655",
+          "bytes": 410
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/help/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/home/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/home/index.js",
+          "sha256": "88595f70181400e651747131bdeabf21b91aa7f3d43d5d0577f7d90d7aa84f94",
+          "bytes": 410
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/home/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/library/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/library/index.js",
+          "sha256": "c0e939c14b29fdd35cc193e6707a9a2c23dc87df8bd6d50677d29ea08fb7afa1",
+          "bytes": 416
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/library/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/moderation/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/moderation/index.js",
+          "sha256": "c6fea8b664d64065f7d8fed64701314d88ad52dfb992f11bbf41f0f21ced8987",
+          "bytes": 422
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/moderation/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/order/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/order/index.js",
+          "sha256": "f9dcfb347ae704a34dbcff2784d77b62adcd78843267bd7de9e920a9886d0053",
+          "bytes": 412
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/order/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/pack/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/pack/index.js",
+          "sha256": "9b9025f86e1695836c5e3993d4213d21bbb85ec99287574303bbceacaa5b6eee",
+          "bytes": 410
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/pack/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/photos/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/photos/index.js",
+          "sha256": "574e8045049a49d8144b774e2cc19946bdff695beb97c3187f29b241d48568d7",
+          "bytes": 414
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/photos/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/preset/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/preset/index.js",
+          "sha256": "5943bb234201491b4c1d7b9e009c9c8db1111daa06ef3d69de9ccd2105037805",
+          "bytes": 414
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/preset/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/publication/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/publication/index.js",
+          "sha256": "98ec7f5bdfe8d067afe259e490870092d1f7b153ae99226744d54a685c9d78c1",
+          "bytes": 424
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/publication/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/rights/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/rights/index.js",
+          "sha256": "0c9f97019bfbdd792dfdbce68f00fb9508d6eb5f390801a2683bd339a0146536",
+          "bytes": 414
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/rights/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/settings/index.axml",
+          "sha256": "0a583e97185dccf4bac14706400588b7b5e410d6f46b05a2a08f552d4cc1ecea",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/settings/index.js",
+          "sha256": "aac15e86bdcf72361f18a1636c5b355599f58e552cd8af3eaa64941bf663388b",
+          "bytes": 418
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/pages/settings/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/runtime.js",
+          "sha256": "529ee3cc8614557c350692990e82ff7e972691ac84ba27dfed40613984d0e7d6",
+          "bytes": 2187
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/taro.js",
+          "sha256": "1a23be6195b065afc8ef18ca9335927e8190d278a19362fa4eadeb2f8cc1139e",
+          "bytes": 134858
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/utils.sjs",
+          "sha256": "506b1943de96f44954d0c0e0d98d7a879ab2109ebc4250f501056e89ff4d322f",
+          "bytes": 467
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/vendors.js",
+          "sha256": "3d02b4179326f18150af1c8729e427e81c1803826555acc4719e8cd1b33b15c5",
+          "bytes": 19313
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-alipay/vendors.js.LICENSE.txt",
+          "sha256": "784f801887c62e7fca78a248e53a4d12adaa07e92a30941269d1f6408e95584f",
+          "bytes": 651
+        }
+      ],
+      "artifact_validation": {
+        "status": "PASS",
+        "page_count": 17,
+        "file_count": 71,
+        "javascript_files_parsed": 22,
+        "local_dependencies_checked": 22,
+        "project_configuration": "mini.project.json",
+        "host_launch_verified": false,
+        "real_device_verified": false
+      }
     },
     {
       "name": "douyin",
-      "status": "NOT_RUN",
-      "files": []
+      "status": "PASS",
+      "files": [
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/app-origin.ttss",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/app.js",
+          "sha256": "acdd16b4cd473a484f2292daa092d83dcc5e57600cdfddf03b760cef9e9d2367",
+          "bytes": 116807
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/app.js.LICENSE.txt",
+          "sha256": "08604636b38ae83699d7a95fc32255f871cbee504511ee89fdef4f98cdfcc356",
+          "bytes": 749
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/app.json",
+          "sha256": "4f61bf2d665c9e5bc63876d0d806595d8dc1e1f29f69e7d75e6a343cd4956c2f",
+          "bytes": 533
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/app.ttss",
+          "sha256": "c66d9dacffd7f389152f9648daf9eac7edb7bc1142f9e44d824a6d7d3acf3ed1",
+          "bytes": 52
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/assets/example-0.png",
+          "sha256": "fbe417da970e88dc1f5a8cebada560262222de086649b9b4126e1a2ad7e17e78",
+          "bytes": 32740
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/assets/example-1.png",
+          "sha256": "38926cb4ece3c397ec8419afc28d1801669a1205a7585017435c239084566d32",
+          "bytes": 41136
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/assets/example-2.png",
+          "sha256": "81d9dc630343ab058245fcb816eda598b7fe845f77fd0aab226ebbba9b359ce2",
+          "bytes": 30067
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/base.ttml",
+          "sha256": "b5ac7f8b8f71e60327c03b73fd5fd1254938bdc936a690a209ba1a947830c1cd",
+          "bytes": 11430
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/common.js",
+          "sha256": "1cfcd09a1a91ae38325c32353b5ae808c5379bc660a28fba9df5234dc0708201",
+          "bytes": 258499
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/common.ttss",
+          "sha256": "b5c3235ef0c3a623aacee0299ee836f484323a143cc9b0284546edcca4ddb8bd",
+          "bytes": 9611
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/delivery-manifest.json",
+          "sha256": "170a110c428bb22032a9e2cbf2fd8358e38c233327b3597de92222e60a375621",
+          "bytes": 11433
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/example-source.json",
+          "sha256": "6f2f30b3ea1b36e59493a102b9c517df23a7415fd4491d1cf94e7e378a10d3b0",
+          "bytes": 428
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/analysis/index.js",
+          "sha256": "b9bbfcdf4759dda64252bd451ad3cccdea167f4c9ed8ce73f9b98b65fc762d87",
+          "bytes": 424
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/analysis/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/analysis/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/catalog/index.js",
+          "sha256": "801379a1833bcf1d6f1ab72a4f9d3e46ccc2abb912b462b81e38e8c15b9082b7",
+          "bytes": 421
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/catalog/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/catalog/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/confirm/index.js",
+          "sha256": "ebee00262a9b1f4f6407c47934a10e30cba278bc7bb837f294e62c5572fe52cc",
+          "bytes": 422
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/confirm/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/confirm/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/creator/index.js",
+          "sha256": "7fa4df7bb05e697446a2a6308455423a52ab05896bcaf49594c38c56cc128364",
+          "bytes": 422
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/creator/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/creator/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/draft/index.js",
+          "sha256": "c68d10da9fa8fda9f250550f09b29a7202744fc53e3143d879ec88b74874859c",
+          "bytes": 418
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/draft/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/draft/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/favorites/index.js",
+          "sha256": "2a5c9021050e1189212bde3cd0f3af2dcf64841d99ec6cde21b8fa811f533450",
+          "bytes": 426
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/favorites/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/favorites/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/help/index.js",
+          "sha256": "d629924441ea48931a15f16d78faf23b85cacce0338f8591ee1119d5f566f96f",
+          "bytes": 416
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/help/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/help/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/home/index.js",
+          "sha256": "1992d7e0d69c977ebb852b5d5bfb386193bdfdcaea46cb79e6e3b584e48c77dd",
+          "bytes": 416
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/home/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/home/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/library/index.js",
+          "sha256": "07a72ea6136649382811d85164517b834a00fa3ce3aa675e5acf79079d0f4c7f",
+          "bytes": 422
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/library/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/library/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/moderation/index.js",
+          "sha256": "87b2bd8ffd0f04e01bd72f9e535ca577bae29591d881ec3f29e7034d0258bc49",
+          "bytes": 426
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/moderation/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/moderation/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/order/index.js",
+          "sha256": "89b0621b773b7b4ca2f87bd9c8877c83fe5b2c59b77b25c1c71224f257a2d802",
+          "bytes": 418
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/order/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/order/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/pack/index.js",
+          "sha256": "690b4f090939d14b02a03954bd1d0257c18a5128fd30d50adb4af8d2fde22a08",
+          "bytes": 414
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/pack/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/pack/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/photos/index.js",
+          "sha256": "d10fb4bd924eec2978427519dd77d33cce45c2aaed007529c478edbeb6797b31",
+          "bytes": 420
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/photos/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/photos/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/preset/index.js",
+          "sha256": "3cfe2b34ef8f871918ff9a30d0f13b72b76cd0be38f638878d040d6dc3b6158b",
+          "bytes": 420
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/preset/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/preset/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/publication/index.js",
+          "sha256": "4967d6aea15f4b920163123a931a4a9d1e789be84a02316e85ea3bda2d924acb",
+          "bytes": 430
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/publication/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/publication/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/rights/index.js",
+          "sha256": "7ffe9deb50de983ade82fb5a2a84bb3546478cf073a99a1d83da830de7a723df",
+          "bytes": 420
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/rights/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/rights/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/settings/index.js",
+          "sha256": "26c8f58d834c8e3c6b9926299c6d6347e9c3e4d9e03345a95943279899f191e1",
+          "bytes": 424
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/settings/index.json",
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973",
+          "bytes": 22
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/pages/settings/index.ttml",
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a",
+          "bytes": 80
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/project.config.json",
+          "sha256": "38d2d4864000bc96b882cf03f5a35989238238532dbd3439f1601cea299553c3",
+          "bytes": 104
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/runtime.js",
+          "sha256": "1a2c5ba9721b09b7ff91e09f9459e5f52aaa3980f3e79f7b5f3cc38a2aaa26d8",
+          "bytes": 2187
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/taro.js",
+          "sha256": "5a5095d9cc1072e5191e894f024c2f63abc3eefbc0e26dd8cd939810c7780c32",
+          "bytes": 128985
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/utils.sjs",
+          "sha256": "eceadd23ee3adbfce85e755dd0d18b1120ec236ea70b479f4f209a894bba1537",
+          "bytes": 391
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/vendors.js",
+          "sha256": "61934f67b41e27dd805f370dbf017708e812ee1e9d631aa5b6bdbaa833a880cc",
+          "bytes": 19313
+        },
+        {
+          "path": "runtime/delivery-builds/2026-12-03T01-24-59-285Z-c9d64e4f/runtime/build/mini-douyin/vendors.js.LICENSE.txt",
+          "sha256": "784f801887c62e7fca78a248e53a4d12adaa07e92a30941269d1f6408e95584f",
+          "bytes": 651
+        }
+      ],
+      "artifact_validation": {
+        "status": "PASS",
+        "page_count": 17,
+        "file_count": 70,
+        "javascript_files_parsed": 22,
+        "local_dependencies_checked": 21,
+        "project_configuration": "project.config.json",
+        "host_launch_verified": false,
+        "real_device_verified": false
+      }
     }
   ],
-  "builds_passed": false,
+  "builds_passed": true,
   "selected_builds_passed": true,
   "full_product_verified": false,
   "production_admitted": false,

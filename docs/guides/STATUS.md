@@ -1,5 +1,9 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · v0.1.0正式交付发布
+
+用户另行授权构建并推送正式Release；功能开发仍暂停。当前服务端/网页/支付宝/抖音全部重新构建PASS，双端各17页结构核验。标签触发GitHub原生Windows重建/独立ZIP校验后发布附件。[发布说明](../releases/v0.1.0.md) · [本机构建证据](../verification/release-v0.1.0-progress-2026-12-03.json)。真实服务/支付许可/真机/完整58与生产准入仍false。
+
 ## 2026-12-03 · 用户暂停检查点29
 
 模型完整直接关联停售/摘要漂移拒绝与原请求恢复已定向验证：15单元/19原生/11Edge4PNG、类型serverpreview通过，双端NOT_RUN。目标已暂停，仅源码检查点，无新ZIP，现有归档仍批28；无生产迁移/部署启售，完整58false。[当前缺口](../实施/暂停检查点与当前推进缺口-2026-12-03.md) · [证据](../verification/model-suspend-ui-progress-2026-12-03.json)。
