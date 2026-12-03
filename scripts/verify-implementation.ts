@@ -2,20 +2,21 @@ import { spawnSync } from 'node:child_process';
 import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { resolve, relative, join } from 'node:path';
 import { sha256, hash } from '../src/api/lib/crypto.js';
+import {compareInventoryPath,orderedInventory} from './delivery/inventory-order.js';
 const root = process.cwd(); const pnpm = resolve('runtime/tools/package-manager/node_modules/pnpm/bin/pnpm.cjs');
 await mkdir('runtime/test-results', { recursive: true }); await mkdir('assets/implementation', { recursive: true });
 interface FileHash {path:string;sha256:string}
 async function sourceFiles():Promise<FileHash[]> {
   const found:FileHash[]=[];
   async function walk(dir:string):Promise<void>{
-    for(const item of (await readdir(dir,{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){
+    for(const item of (await readdir(dir,{withFileTypes:true})).sort((a,b)=>compareInventoryPath(a.name,b.name))){
       const path=join(dir,item.name);if(item.isDirectory())await walk(path);
       else if(/\.(?:ts|tsx|cjs|mjs|js|css|html|sql|json|py|ps1)$/.test(item.name))found.push({path:relative(root,path).replaceAll('\\','/'),sha256:sha256(await readFile(path))});
     }
   }
   for(const dir of ['src','tests','scripts'])await walk(resolve(dir));
   for(const path of ['package.json','pnpm-lock.yaml','.npmrc','tsconfig.json','vitest.config.ts','vitest.integration.config.ts'])found.push({path,sha256:sha256(await readFile(path))});
-  return found;
+  return orderedInventory(found);
 }
 type CommandCheck={command:string;status:'PASS'|'FAIL';log_path:string;log_sha256:string};
 let retainedIntegration:{checked_at:string;previous_source_set_hash:string;validated_source_set_hash:string;allowed_changed_files:string[];report_sha256:string;command:CommandCheck}|undefined;
@@ -89,7 +90,7 @@ const files=await sourceFiles();
 if(retainedIntegration&&hash(files)!==retainedIntegration.validated_source_set_hash)throw new Error('Source changed during mini retry');
 const contractFiles: { path: string; sha256: string }[] = [];
 async function contractInventory(dir: string): Promise<void> {
-  for (const item of (await readdir(dir, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
+  for (const item of (await readdir(dir, { withFileTypes: true })).sort((a, b) => compareInventoryPath(a.name,b.name))) {
     const path = join(dir, item.name);
     if (item.isDirectory()) await contractInventory(path);
     else if (/\.(?:json|md)$/.test(item.name)) contractFiles.push({ path: relative(root, path).replaceAll('\\', '/'), sha256: sha256(await readFile(path)) });
@@ -105,10 +106,10 @@ const report = {
   retained_integration:retainedIntegration??null,
   command_checks_passed: results.length === commands.length && results.every(r => r.status === 'PASS'), commands: results, suites,
   source_files: files.length, source_set_hash: hash(files), files,
-  runtime_contract_files: contractFiles, runtime_contract_set_hash: hash(contractFiles),
-  resource_files: await Promise.all(['NotoSansSC[wght].ttf', 'OFL.txt', 'METADATA.pb', 'source.json'].map(async name => {
+  runtime_contract_files: orderedInventory(contractFiles), runtime_contract_set_hash: hash(orderedInventory(contractFiles)),
+  resource_files: orderedInventory(await Promise.all(['NotoSansSC[wght].ttf', 'OFL.txt', 'METADATA.pb', 'source.json'].map(async name => {
     const path = `assets/resources/fonts/noto-sans-sc/${name}`; return { path, sha256: sha256(await readFile(path)) };
-  })),
+  }))),
   order_cost_envelope:{repair_hold_protected_from_first_pass:true,aftercare_hold_protected_from_first_pass:true,
     original_total_budget_unchanged:true,unknown_holds_retained:true,canonical_rate_and_owner_replay_guard:true,
     payment_revocation_and_wall_clock_deadline_guard:true,historical_obligations_preserved:true,

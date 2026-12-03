@@ -1,5 +1,9 @@
 # 当前交付与功能状态 / Delivery and functional status
 
+## 2026-12-03 · 第三十一批发布清单排序
+
+T03/D01/D05：固定新清单UTF16完整路径顺序，旧报告和Release原件不改；15项测试、独立Python100组/784源码、两份真实历史包解析、类型serverpreviewPASS。四LANG在Windows仍zh-CN，另测四显式collator；双端本批NOT_RUN，全面回归/历史媒体SBOM仍待，无部署启售，完整58false。[实施范围](../实施/发布清单固定排序与历史交付摘要兼容-v1.0.md) · [准确证据](../verification/deterministic-inventory-progress-2026-12-03.json)。
+
 ## 2026-12-03 · 恢复持续构建第三十批
 
 | 编号 | 本批范围 | 未关闭 |

@@ -3,6 +3,7 @@ import {createWriteStream} from 'node:fs';
 import {lstat,readFile,readdir,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,relative,join,sep,isAbsolute} from 'node:path';
 import {spawn,execFileSync} from 'node:child_process';
+import {compareInventoryPath,orderedInventory} from './inventory-order.js';
 export const root=process.cwd();
 export const sha=(data:Buffer|string):string=>createHash('sha256').update(data).digest('hex');
 export interface FileEntry {path:string;sha256:string;bytes:number}
@@ -20,13 +21,13 @@ export async function checked(path:string):Promise<string>{
 export async function inventory(directory:string,accept:(name:string)=>boolean=()=>true):Promise<FileEntry[]>{
   const out:FileEntry[]=[];
   async function walk(dir:string):Promise<void>{
-    for(const item of (await readdir(await checked(dir),{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))){
+    for(const item of (await readdir(await checked(dir),{withFileTypes:true})).sort((a,b)=>compareInventoryPath(a.name,b.name))){
       const path=join(dir,item.name);if(item.isSymbolicLink())throw new Error('Linked delivery input');
       if(item.isDirectory())await walk(path);else if(item.isFile()&&accept(item.name)){
         const data=await readFile(path);out.push({path:relative(root,path).replaceAll('\\','/'),sha256:sha(data),bytes:data.length});
       }
     }
-  }await walk(local(directory));return out;
+  }await walk(local(directory));return orderedInventory(out);
 }
 export async function snapshot(){
   const files:Pick<FileEntry,'path'|'sha256'>[]=[];
@@ -37,7 +38,8 @@ export async function snapshot(){
   for(const dir of ['assets/development/v1.1/contracts','assets/skills/ypcc/v1.0'])contracts.push(...(await inventory(dir,n=>/\.(json|md)$/.test(n))).map(({path,sha256})=>({path,sha256})));
   for(const path of ['assets/presets/presets.v3.1.json','assets/blueprints/云端方案映射.v3.1.json','assets/design/柚子创作社/v1.0/design-tokens.json'])contracts.push({path,sha256:sha(await readFile(path))});
   const resources=await Promise.all(['NotoSansSC[wght].ttf','OFL.txt','METADATA.pb','source.json'].map(async n=>{const path=`assets/resources/fonts/noto-sans-sc/${n}`;return {path,sha256:sha(await readFile(path))};}));
-  return {source_set_hash:sha(JSON.stringify(files)),files,runtime_contract_files:contracts,resource_files:resources};
+  const orderedFiles=orderedInventory(files);
+  return {source_set_hash:sha(JSON.stringify(orderedFiles)),files:orderedFiles,runtime_contract_files:orderedInventory(contracts),resource_files:orderedInventory(resources)};
 }
 export async function directory(path:string):Promise<string>{
   const target=local(path);let current=root;

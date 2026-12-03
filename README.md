@@ -1,5 +1,7 @@
 # 一品成片 · One Tap Assets
 
+**2026-12-03持续构建第三十一批：发布清单固定排序。** 修复本地与GitHub逐文件相同但总摘要因语言排序不同的缺口。新清单按完整路径原始UTF-16顺序，旧报告/签名/Release原件保持。15项测试、独立Python100组/784源码、两份真实旧包解析及类型/server/preview PASS。[实施范围](docs/实施/发布清单固定排序与历史交付摘要兼容-v1.0.md) · [准确证据](docs/verification/deterministic-inventory-progress-2026-12-03.json)。Windows四LANG实际均zh-CN，另以四显式collator验证，不冒称四OS；双端本批NOT_RUN，无部署启售，完整58false。
+
 **2026-12-03 恢复持续构建第三十批：C26/T14新增原有效准入依据恢复单规格新售。主动核对原双签/报告字节/26表原评测窗口与当前源码模型Skill绑定，明确原版本修订理由确认，条件变化拒绝、原key/body恢复，历史回执与当前状态分开；实际撤销拒绝旧恢复，不改已售金额预算截止。** 19单元/25原生、12Edge/4截图及类型/server/preview PASS。[实施边界](docs/实施/原有效准入依据恢复单规格新售与同请求恢复-v1.0.md) · [准确证据](docs/verification/variant-resume-ui-progress-2026-12-03.json)。新1只读GET/3schema，可选恢复摘要兼容旧请求，原58迁移保持；模型恢复回滚/真实准入全58仍待。双端本批NOT_RUN无部署启售，v0.1.0原Release附件不覆盖。
 
 **2026-12-03 正式交付发布 v0.1.0：** 以暂停源码检查点eb2f2cb构建服务端、网页及支付宝/抖音，两端各17页，四目标PASS。仅继续构建发布，功能开发保持暂停。发布附件由标签触发GitHub原生Windows重新构建、独立ZIP CRC/SHA256校验后上传。[发布说明](docs/releases/v0.1.0.md) · [本机构建证据](docs/verification/release-v0.1.0-progress-2026-12-03.json)。真实模型支付许可/真机及完整58仍未通过，生产准入关闭。

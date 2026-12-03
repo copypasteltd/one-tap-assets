@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-12-03T05:02:47.935Z",
+  "scope": "T03_D01_D05_DETERMINISTIC_DELIVERY_INVENTORY_ORDER",
+  "base_commit": "b5318211e8f90bd4d34886909b2df683161c1bb8",
+  "source_set_hash": "209e514cf5e633cc945c4de186dc005ddc51276e714f4ffe3ff39ba9cc6388e4",
+  "source_files_total": 784,
+  "build_id": "2026-12-03T04-59-36-419Z-09a3f473",
+  "checks": {
+    "unit": {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/unit-final.json",
+      "sha256": "119ace62a28711450056ea045230722a483ad9922a1ece35d92771638f9d45c2",
+      "status": "PASS",
+      "name": "unit-final",
+      "passed": 15,
+      "failed": 0,
+      "total": 15,
+      "files": [
+        {
+          "path": "tests/unit/delivery-build-selection.test.ts",
+          "status": "passed",
+          "passed": 6
+        },
+        {
+          "path": "tests/unit/delivery-component-inventory.test.ts",
+          "status": "passed",
+          "passed": 3
+        },
+        {
+          "path": "tests/unit/deterministic-inventory.test.ts",
+          "status": "passed",
+          "passed": 6
+        }
+      ]
+    },
+    "independent_python": {
+      "generated_cases": 100,
+      "source_files": 784,
+      "contracts": 42,
+      "resources": 4,
+      "status": "PASS"
+    },
+    "legacy": {
+      "status": "PASS",
+      "artifacts": [
+        {
+          "name": "batch30",
+          "status": "PASS",
+          "original_build_id": "2026-12-03T04-32-58-171Z-d7d10114",
+          "original_source_set_hash": "b53e90272ccc0cb6413750c1d3e5701c80bb12d4efa237c947a41c4495867c43",
+          "original_archive_sha256": "6a70e9372cd33883ce2d0ec2df0cb55739404d2c9dedac8591d724caa26b0d4e",
+          "files_checked": 881,
+          "server_selection": "MAPPED_DELIVERY",
+          "preview_selection": "MAPPED_DELIVERY",
+          "changed_source_refused": true,
+          "original_bytes_restored": true
+        },
+        {
+          "name": "v0.1.0",
+          "status": "PASS",
+          "original_build_id": "2026-12-03T01-37-40-984Z-39fe2432",
+          "original_source_set_hash": "06d23a132a205237fce6ce0d665ac5da90e6166315350851173f87833d3608bd",
+          "original_archive_sha256": "298fe2ae411563afed6e21e4557d99e1f13918cd866bec95188ac291379b945b",
+          "files_checked": 875,
+          "server_selection": "MAPPED_DELIVERY",
+          "preview_selection": "MAPPED_DELIVERY",
+          "changed_source_refused": true,
+          "original_bytes_restored": true
+        }
+      ]
+    },
+    "current_resolver": {
+      "status": "PASS",
+      "server": "CURRENT_DELIVERY",
+      "preview": "CURRENT_DELIVERY",
+      "hashes_verified": true
+    },
+    "types": "PASS",
+    "server": "PASS",
+    "preview": "PASS",
+    "alipay": "NOT_RUN",
+    "douyin": "NOT_RUN",
+    "full_suite_executed": false
+  },
+  "attempts": [
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/unit-attempt1.json",
+      "sha256": "6612201a1a0b6d6c61e3b08f0e614d8bdb119b52f040f4fe2bdf2b447297ed3e",
+      "status": "PASS",
+      "name": "unit-attempt1",
+      "passed": 14,
+      "failed": 0,
+      "total": 14,
+      "files": [
+        {
+          "path": "tests/unit/delivery-build-selection.test.ts",
+          "status": "passed",
+          "passed": 6
+        },
+        {
+          "path": "tests/unit/delivery-component-inventory.test.ts",
+          "status": "passed",
+          "passed": 3
+        },
+        {
+          "path": "tests/unit/deterministic-inventory.test.ts",
+          "status": "passed",
+          "passed": 5
+        }
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/build-attempt1.json",
+      "sha256": "d2f346f6bffa6c703f8077d5d947721a7f089fdf35e4d1e045cc8f2eb011edb0",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-03T04-57-05-978Z-1a07b0ac",
+      "source_set_hash": "ce862f1cbf65f1d7f2574b3ed1e848c71267df596dea21081ed44d3cf4e35d2d"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/build-final.json",
+      "sha256": "b04f7bb6313c476b0d62aa07cb1310c82c88f140d85c5417d0611d816813e9fa",
+      "status": "PASS_SELECTED",
+      "id": "2026-12-03T04-59-36-419Z-09a3f473",
+      "source_set_hash": "209e514cf5e633cc945c4de186dc005ddc51276e714f4ffe3ff39ba9cc6388e4"
+    }
+  ],
+  "retained": [
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/types-attempt1.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/oracle-earlier-input.json",
+      "sha256": "7a884abde7e71850a171529d9f482bfddfac44c7eb32242912c1671bf18fe181",
+      "status": "EARLIER_SOURCE"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/oracle-earlier-result.json",
+      "sha256": "3f2c14311c112e5e52eb96dffeefd93c60723267f819ad190b769f1e8315983e",
+      "status": "EARLIER_SOURCE_PASS"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/oracle-final-input.json",
+      "sha256": "5737faad4384b906b9301947069ae633ec74544adcad2acad326d8d7a439366a",
+      "status": "PASS_INPUT"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/oracle-final-result.json",
+      "sha256": "c6e1005bb1966b406d26ca04314599dbeccce4bdb9654604c3523b443a8125ed",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/language-environment-observation.json",
+      "sha256": "920dd27c91db066285d441464e24b888b8dd22612b2d6154d98324be6cc1943d",
+      "status": "PASS_ENVIRONMENT_LIMITATION_OBSERVED"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/legacy-result.json",
+      "sha256": "b2653b35d34047e82da4934c6431bd940a7e71a004df57191457e2bc66b517dc",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/oracle.py",
+      "sha256": "843c4d11b8aa2e1f05d3f4576e98363c3ceece5105ff27112215956975c73851",
+      "status": "INDEPENDENT_IMPLEMENTATION"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/build-attempt1-typecheck.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/build-attempt1-build-server.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/build-attempt1-exec.log.txt",
+      "sha256": "5193827d08ccbf82877e82343a6b0b6ff8763aa90d49bfc1bebc5a7f05d5136a",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/build-final-typecheck.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/build-final-build-server.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/verification/deterministic-inventory-2026-12-03/build-final-exec.log.txt",
+      "sha256": "d57ea03f350fc1464cf262b0904ca1271470afe6ba2ba653d60972eb597f0dcd",
+      "status": "PASS"
+    }
+  ],
+  "implementation": [
+    "Known observed Releasev0.1.0 local and GitHub per-path hashes matched but overall inventory hash differed because localeCompare orders raw path names by hostlocale. One known instance in delivery/common and two same-root-cause source/contract walkers in verify-implementation were found and corrected. This is a reproducibility/integrity false-mismatch bug,not a demonstrated code-execution vulnerability.",
+    "New pure shared compareInventoryPath uses rawUTF16 relational stringorder,orderedInventory copies then sorts by full normalized path and rejects duplicate path identities. Distinct casing/decomposed Unicode/nonBMP names remain distinct;no normalization/casefold. Directory link/path guards unchanged.",
+    "Delivery source/contract/resource lists globally sorted;per-file inventory outputs sorted. Full verifier preserves its original source inclusion scope but now uses samecomparator andgloballysorted outputs. Verification source set still differs intentionally fromdelivery scope;sortingdoesnotclaimidenticalscope.",
+    "Oldsource and contract JSON hash serializationalgorithms unchanged,onlynewlistorder canonicalized. Legacy report/source_set_hash validation andper-pathchecksum verification inresolve-build unchanged. Admission source signatures andsrcmodulecode unchanged. Existingreports/Releaseassets are not resorted or rehashed.",
+    "15unit=6newdeterminism+6oldresolver+3oldcomponent tests.512fixedseedpermutations,ordering algebra,case/normalization/nonBMPedges,duplicate rejection,actualnestedfiles,no localeCompare allowed,4environmentchildren and4explicitICUstrategies. IndependentPython UTF16BE oracle100cases plusactual784source/42contract/4resources verified.",
+    "Real retained batch30 anddownloadedv0.1.0 archives extractedonly original resolver-bound source/output files to absent ownedroots;currentresolver verified server/preview mappings,changedsource correctlyrefused,then restoredexactoriginalbytes. Not justsynthetic report replay.",
+    "Current real type/server/preview buildandresolver pass,with sourcehash independentlyreconstructed. No businessAPI/schema/migration/budget/deadline/financialchanges;no browser/device/DBneeded."
+  ],
+  "failure_history": [
+    "Initial longrun_code hadparseerrorbeforeexecution,inspectedactualfileeffects then splitoperations;ambiguousreplacement2matches refused until explicitlyappliedbothknownwalkers. One no-op/notfound edit refused afterread,actualfinaldiffreviewed.",
+    "Initial14unitpassed beforeaddingexplicitlocale strategy. WindowsLANG/LC_ALLdidnotalterdefaultICUlocale,allfourenvironmentchildrenresolvedzh-CN;recordedlimitationratherthanclaimfourOSlanguages. AddedexplicitlyredirectedStringlocaleComparewithen/zh/sv/trcollators andverifiedfourresolvedlocales,new15testsPASS. Assertions/timeoutsunchanged.",
+    "Earlieroracle/build sourcece862...precedednewtest;retainedas earlier sourceonly. Finaloracle/buildsource209e...matchcurrent. No test/buildfailuresconvertedtoPASS."
+  ],
+  "limitations": [
+    "NativeWindowsNode24only,nosecondOSactualbuildinthisbatch.FourrequestedLANGsallresolvedzh-CN;explicitfourcollatorstrategiesplusindependentPythonvalidatealgorithm,notproductionmultihostacceptance.",
+    "Full verify-implementation command ischangedonlysortwiring/typechecked,didnotrunfullunit/native/mini suite;itsoriginal inclusionandhashfunction remain distinct fromdeliveryscope.Fullsuite/report claims not upgraded.",
+    "Deterministic inventory order does not makecompileroutputsZIPtimestampsorallartifactbytesreproducible,doesnotnormalizecaseUnicodeorrecovercase-insensitivefilesystemcollisions. Inputpathcontainment/linkguards remainoriginal;newhelperonlyordersprovidedpaths.",
+    "T03/D01/D05remainpartial:oldmediaoriginfailures,fullSBOMlicencereview,currentfullsuiteandalltarget/device/productionacceptance remainpending.15finaltestscover focusedreleaseintegrityonly. CurrentminisNOT_RUNexcluded;oldv0.1.0releaseremainsimmutable."
+  ],
+  "prior_progress_reports_preserved": 31,
+  "new_migration": false,
+  "published_migrations_unchanged": 58,
+  "resources": {
+    "database": "NOT_STARTED",
+    "browser": "NOT_USED",
+    "owned_background_jobs": "NONE_REMAINING"
+  },
+  "full_product_verified": false,
+  "production_admitted": false,
+  "cloud_deployed": false
+}

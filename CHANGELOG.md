@@ -1,5 +1,9 @@
 # 更新记录 / Changelog
 
+## 2026-12-03 — Deterministic release inventory / 持续构建第三十一批
+
+修复delivery/common及完整验证器两处localeCompare清单变体，新增纯排序辅助器，完整路径UTF16顺序、复制输入、重复路径拒绝。旧解析/原准入签名和业务源码不改。15项测试/独立100组Python与实际784源码、真实batch30/v0.1.0旧包解析及篡改拒绝通过，类型serverpreviewPASS。[证据](docs/verification/deterministic-inventory-progress-2026-12-03.json)记录WindowsLANG不改变默认语言及显式四collator验证，未跑全面验证器或第二OS。T03D01D05部分，历史媒体SBOM/全面回归待，双端NOT_RUN，无数据库浏览器/部署启售，完整58false。
+
 ## 2026-12-03 — Verified original admission resume / 恢复持续构建第三十批
 
 - 恢复持续构建第三十批：C26/T14新增原有效准入依据恢复单规格新售。主动核对原双签/报告字节/26表原评测窗口与当前源码模型Skill绑定，明确原版本修订理由确认，条件变化拒绝、原key/body恢复，历史回执与当前状态分开；实际撤销拒绝旧恢复，不改已售金额预算截止。
